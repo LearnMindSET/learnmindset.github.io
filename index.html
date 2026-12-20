@@ -230,7 +230,7 @@ p.tm{background:none!important;color:var(--ink)!important;font-size:15px}
 .skf summary i{width:12px;height:12px;border-radius:4px;display:inline-block}.skf summary small{font-weight:600;color:#6741d9}
 .skg{margin:4px 0 8px 20px}.skgh{display:flex;gap:10px;align-items:baseline;margin:6px 0 2px}.skg .chk{display:flex;margin:3px 0}.skg .chk small{opacity:.6;margin-left:4px}
 .hebin{font-size:30px!important;font-family:'Frank Ruhl Libre','David',serif;letter-spacing:2px;text-align:right}
-.means{color:#5f3dc4;font-size:.8em;font-weight:600}
+.means{color:light-dark(#5f3dc4,#c4b5fd);font-size:.8em;font-weight:600}
 .cref{display:block;font:600 18px 'Frank Ruhl Libre',serif;color:#5f3dc4;margin-top:8px;text-align:center}
 .live-q{font-size:clamp(40px,9vw,72px)!important;margin:10px 0 24px}
 .lopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:760px;margin:0 auto}
@@ -250,7 +250,7 @@ p.tm{background:none!important;color:var(--ink)!important;font-size:15px}
 .folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px 18px;margin:28px 0 48px}
 .folder{position:relative;display:flex;flex-direction:column;gap:6px;min-height:150px;padding:22px 20px 18px;border-radius:4px 16px 16px 16px;background:var(--fc);color:#fff;text-decoration:none;box-shadow:0 6px 0 rgba(0,0,0,.18)}
 .folder .tab{position:absolute;left:0;top:-14px;width:44%;height:16px;background:var(--fc);border-radius:10px 10px 0 0}
-.folder h3{font-size:30px}.folder span{font-weight:600}.folder b{margin-top:auto;font-size:15px}
+.folder h3,.folder h2.fh{font-size:30px}.folder span{font-weight:600}.folder b{margin-top:auto;font-size:15px}
 .folder:hover{filter:brightness(1.08)}
 #results .grid{margin-top:8px}
 .waitbox{max-width:1000px;margin:0 auto 18px;padding:16px;border:3px dashed var(--blue);border-radius:16px;background:var(--selbg)}
@@ -357,7 +357,7 @@ body.gm .stage{padding:8px 0 10px}
 .fxbad{position:absolute;inset:0;box-shadow:inset 0 0 0 0 rgba(224,49,49,0);animation:fxbad .45s ease-out}
 @keyframes fxbad{30%{box-shadow:inset 0 0 120px 40px rgba(224,49,49,.55)}}
 .fxshake{animation:shake .12s 3}
-.fxpep{position:absolute;left:50%;top:18px;transform:translateX(-50%);pointer-events:auto;display:flex;gap:12px;align-items:center;max-width:min(520px,92vw);padding:14px 44px 14px 14px;border-radius:20px;background:#fff;color:#212529;box-shadow:0 14px 40px rgba(0,0,0,.25);border:4px solid #7048e8;animation:fxin .35s cubic-bezier(.3,1.6,.6,1)}
+.fxpep{position:fixed;z-index:950;left:50%;top:18px;transform:translateX(-50%);pointer-events:auto;display:flex;gap:12px;align-items:center;max-width:min(520px,92vw);padding:14px 44px 14px 14px;border-radius:20px;background:#fff;color:#212529;box-shadow:0 14px 40px rgba(0,0,0,.25);border:4px solid #7048e8;animation:fxin .35s cubic-bezier(.3,1.6,.6,1)}
 .fxpep.rush{border-color:#f08c00}.fxpep.hype{border-color:#2f9e44}.fxpep img{width:56px;height:56px;flex:none}.fxpep b{display:block;font-size:20px;margin-bottom:2px}.fxpep span{font-size:16px;line-height:1.35}
 .fxpep button{position:absolute;top:8px;right:8px;border:0;background:#f1f3f5;border-radius:50%;width:30px;height:30px;min-height:0;padding:0;font-size:14px;cursor:pointer}
 .fxpep.out{opacity:0;transition:opacity .5s}@keyframes fxin{from{transform:translate(-50%,-40px) scale(.8);opacity:0}}
@@ -668,7 +668,7 @@ body.gm main.wrap{max-width:1240px}
 .upg{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:12px;padding:8px 10px}.upg>img{width:40px}.upg div{flex:1;display:flex;flex-direction:column}.upg small{color:var(--soft);font-weight:600}
 .upg button{display:inline-flex;align-items:center;gap:4px;min-height:38px;padding:4px 12px}.upg button img{width:22px}.upg.owned{opacity:.7}
 .teachlink{position:fixed;top:8px;right:12px;z-index:40;display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 6px;border-radius:99px;background:rgba(255,255,255,.9);border:2px solid var(--line);color:#17181c;font-weight:800;font-size:14px;text-decoration:none}
-.teachlink img{width:24px}.slim ~ .teachlink,body.gm .teachlink{display:none}
+.teachlink img{width:24px}.slim ~ .teachfoot,body.gm .teachfoot{display:none}
 .wordbank{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px;padding:10px;border-radius:12px;background:var(--zone)}.wordbank .label{flex-basis:100%;text-align:center;margin:0}
 .wordbank button{min-height:36px;padding:4px 12px;font-size:16px}.wordbank button.used{opacity:.45}
 .modes .btnlink.ghost{min-height:38px;padding:6px 14px;font-size:16px}
@@ -697,7 +697,7 @@ body.hebset .card .face .term,body.hebset .q .prompt{font-size:clamp(34px,5vw,56
 .kstyle button{min-height:34px;padding:2px 12px;font-size:14px}
 .book{border:2px solid var(--line);border-radius:14px;padding:4px 14px;margin:10px 0}.book summary{cursor:pointer;font:600 22px Fredoka,sans-serif;padding:8px 0}.book summary span{font:600 14px Nunito,sans-serif;color:var(--soft);margin-left:8px}
 .kstyle{display:inline-flex;border:2px solid var(--ink);border-radius:99px;overflow:hidden}.kstyle button{border:0;border-radius:0;background:transparent;color:var(--ink)}.kstyle button[aria-pressed=true]{background:var(--ink);color:var(--bg,#fff)}
-.qmodal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(20,20,30,.55);padding:16px;animation:fadein .25s}
+.qmodal{position:fixed;inset:0;z-index:90;display:grid;place-items:start center;align-content:start;overflow-y:auto;overscroll-behavior:contain;background:rgba(20,20,30,.55);padding:72px 16px 24px;animation:fadein .25s}
 @keyframes fadein{from{opacity:0}}
 .qcard{position:relative;max-width:520px;width:100%;background:linear-gradient(160deg,#fffdf3,#fff3c4);border-radius:24px;padding:26px 26px 20px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:popin .4s cubic-bezier(.3,1.5,.5,1)}
 @keyframes popin{from{transform:scale(.7);opacity:0}}
@@ -877,8 +877,13 @@ body.hebset .stage .center .prompt,body.hebset .stage .q.center .label,body.hebs
 body.hebset .stage .opt{text-align:right}body.hebset .stage .progress i{margin-left:auto}
 body.hebset .stage .opt span,body.hebset .stage .prompt{font-family:"SBL Hebrew","Taamey Frank CLM","Arial Hebrew","David","Noto Sans Hebrew",Nunito,sans-serif}
 #hkb{position:fixed;left:50%;bottom:8px;transform:translate(-50%,140%);z-index:90;background:#1f2430;padding:8px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:6px;transition:transform .25s;width:min(640px,98vw)}
-#hkb:not(.on){visibility:hidden;pointer-events:none}#hkb.on{transform:translate(-50%,0)}.hkr{display:flex;gap:5px;justify-content:center}
-#hkb button{flex:1;min-width:0;height:48px;border-radius:10px;border:0;background:#fff;color:#111;font:700 24px "SBL Hebrew","Arial Hebrew","Noto Sans Hebrew",sans-serif;box-shadow:0 3px 0 #9aa3b5;padding:0}
+#hkb:not(.on){visibility:hidden;pointer-events:none}
+.teachfoot{position:fixed;top:8px;right:12px;z-index:40;display:flex;gap:6px}.teachfoot .teachlink{position:static}
+.focusbox{margin:8px 0 22px;padding:16px 20px;border-radius:18px;background:var(--zone);border:2px solid var(--line)}.focusbox h2{margin:0 0 8px}
+.gcard{border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}.gcard h3{margin:0 0 6px}.gsign{margin:4px 0 10px}.mono{font-family:ui-monospace,Menlo,monospace;letter-spacing:.08em}
+body.locked .herolink,body.locked #shopbtn~.x{display:none!important}
+.srt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.wstype{margin-top:12px;gap:8px;flex-wrap:wrap;align-items:center}.wstype input{max-width:220px}#wsmsg{font-weight:700}#hkb.on{transform:translate(-50%,0)}.hkr{display:flex;gap:5px;justify-content:center}
+#hkb button{flex:1;min-width:0;height:clamp(34px,6vh,48px);border-radius:10px;border:0;background:#fff;color:#111;font:700 24px "SBL Hebrew","Arial Hebrew","Noto Sans Hebrew",sans-serif;box-shadow:0 3px 0 #9aa3b5;padding:0}
 #hkb button.hit{transform:translateY(2px);box-shadow:0 1px 0 #9aa3b5;background:#ffe066}#hkb .sp{flex:4;font-size:16px}#hkb .go{background:#40c057;color:#fff}#hkb .w{flex:1.2;font-size:20px}
 #hkbt{position:fixed;left:12px;bottom:12px;z-index:91;display:none;border-radius:99px;padding:8px 14px;font-weight:800;background:#fff;border:2px solid #1f2430}#hkbt.on{display:block}#hkbt[aria-pressed=true]{background:#1f2430;color:#fff}
 body.hkbon{padding-bottom:260px}body.hkbon .qbubble,body.hkbon #qbub{display:none}
@@ -915,10 +920,10 @@ body.hkbon{padding-bottom:260px}body.hkbon .qbubble,body.hkbon #qbub{display:non
 .mecoin{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:18px}.mecoin img{width:34px}.mecoin b{font:800 30px Fredoka,sans-serif}
 .todayq{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;color:#222;border:0;border-radius:16px;padding:12px;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .15s}
 .tqch{display:block;margin-top:8px;padding-top:8px;border-top:2px dashed #e9d8fd;font-style:normal;font-weight:600;font-size:15px;color:#3b1f72}.tqch b{color:#7c3aed}.mecoinrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.shopbtn{display:inline-flex;align-items:center;gap:6px;background:#ffd43b;color:#3b2a00;border:0;border-radius:999px;padding:8px 16px;font:800 16px Nunito,sans-serif;box-shadow:0 4px 0 #e0a800;cursor:pointer}.shopbtn img{width:26px}.shopbtn:hover{transform:translateY(-2px)}.shopcard{max-width:760px;text-align:left;--ink:#17181c;--soft:#444;--zone:#f4f6fb;--line:#ddd;--card:#fff;color:#17181c}.mecoin.dark{color:var(--ink);font-weight:800;display:flex;align-items:center;gap:6px}.mecoin.dark img{width:28px}.todayq:hover{transform:translateY(-3px) rotate(-.5deg)}.todayq img{width:54px}.todayq small{display:block;color:#7c3aed;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:12px}.todayq span{font-weight:700;font-size:16px}
-.crumbs{font-weight:700;opacity:.95;margin-bottom:4px}.crumbs a{color:inherit}.folders.sub{margin:18px 0 32px}.folder.small{min-height:120px}.folder.small h3{font-size:20px}.stretchf{background:linear-gradient(135deg,#6741d9,#e64980)!important;--fc:#6741d9!important}.stretchf .tab{background:#6741d9!important}.findtop{position:relative;z-index:3;margin:-30px 0 0}.findtop .find input{box-shadow:0 8px 22px rgba(0,0,0,.15)}.subjnav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 6px}.subjnav a{padding:8px 16px;border-radius:999px;border:2px solid var(--fc);color:var(--fc);font-weight:800;text-decoration:none;background:var(--card,#fff)}.subjnav a[aria-current]{background:var(--fc);color:#fff}.herofind{margin:12px 0 0;max-width:520px}.herofind input{box-shadow:0 6px 18px rgba(0,0,0,.2);border:0}.folders.top{margin:-22px 0 26px;position:relative;z-index:2}.jump{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:-22px 0 18px;position:relative;z-index:2}
+.crumbs{font-weight:700;opacity:.95;margin-bottom:4px}.crumbs a{color:inherit}.folders.sub{margin:18px 0 32px}.folder.small{min-height:120px}.folder.small h3,.folder.small h2.fh{font-size:20px}.stretchf{background:linear-gradient(135deg,#6741d9,#e64980)!important;--fc:#6741d9!important}.stretchf .tab{background:#6741d9!important}.findtop{position:relative;z-index:3;margin:-30px 0 0}.findtop .find input{box-shadow:0 8px 22px rgba(0,0,0,.15)}.subjnav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 6px}.subjnav a{padding:8px 16px;border-radius:999px;border:2px solid var(--fc);color:var(--fc);font-weight:800;text-decoration:none;background:var(--card,#fff)}.subjnav a[aria-current]{background:var(--fc);color:#fff}.herofind{margin:12px 0 0;max-width:520px}.herofind input{box-shadow:0 6px 18px rgba(0,0,0,.2);border:0}.folders.top{margin:-22px 0 26px;position:relative;z-index:2}.jump{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:-22px 0 18px;position:relative;z-index:2}
 .jump a{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px 16px;border-radius:18px;background:var(--jc);color:#fff;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.18);transition:transform .15s}
 .jump a:hover{transform:translateY(-4px) scale(1.02)}.jump span{font-size:34px}.jump b{font:800 20px Fredoka,sans-serif}.jump small{opacity:.85}
-.folder{transition:transform .18s,box-shadow .18s}.folder h3,.folder>span{padding-right:64px}.folder:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 16px 30px rgba(0,0,0,.2)}
+.folder{transition:transform .18s,box-shadow .18s}.folder h3,.folder h2.fh,.folder>span{padding-right:64px}.folder:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 16px 30px rgba(0,0,0,.2)}
 .femo{position:absolute;right:16px;top:14px;font-style:normal;font-size:46px;opacity:.9;font-family:"SBL Hebrew","Noto Sans Hebrew",sans-serif;font-weight:700;filter:drop-shadow(0 4px 4px rgba(0,0,0,.2))}
 @media (max-width:820px){.herow{grid-template-columns:1fr}.jump{grid-template-columns:1fr 1fr;margin-top:12px}}
 .pteach{background:#fff4e6;border:2px solid #ffc078;border-radius:12px;padding:8px 14px}
@@ -1083,7 +1088,7 @@ const TAGLINE = 'Pick a subject, then practice with flashcards, games and quizze
    Folders with no sets yet stay hidden. */
 const FOLDERS = [
   {id:'little', title:'Little Learners', blurb:'Colors, shapes, numbers, letters and sight words', color:'#c2410c'},
-  {id:'math', title:'Math', blurb:'Times tables, Grade 4 topics and more', color:'#2357d9'},
+  {id:'math', title:'Math', blurb:'Times tables, Grade 4 topics, statistics and more', color:'#2357d9'},
   {id:'ela', title:'ELA', blurb:'Reading skills, vocabulary and spelling', color:'#d62839'},
   {id:'science', title:'Science', blurb:'Science vocabulary and facts', color:'#11804a'},
   {id:'social-studies', title:'Social studies', blurb:'History, maps and more', color:'#b5651d'}
@@ -2347,10 +2352,11 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const keys = n => [...Array(n).keys()];
 const shuffle = a => {a = a.slice(); for (let i = a.length - 1; i > 0; i--) {const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]];} return a;};
 const rnd = n => Math.random() * n | 0;
+const LOCK = {get() {try {return JSON.parse(localStorage.getItem('fc-lock')) || null;} catch (e) {return null;}}, set(v) {try {v ? localStorage.setItem('fc-lock', JSON.stringify(v)) : localStorage.removeItem('fc-lock');} catch (e) {}}};
 const PLAYER = {
-  list() {try {return JSON.parse(localStorage.getItem('fc-profiles')) || [{id: 'main', name: 'Player 1', av: '🦊', pin: ''}];} catch (e) {return [{id: 'main', name: 'Player 1', av: '🦊', pin: ''}];}},
+  list() {const L = LOCK.get(); if (L) return [{id: 'k' + L.g.slice(1, 7) + L.pid, name: L.name, av: L.av, pin: ''}];try {return JSON.parse(localStorage.getItem('fc-profiles')) || [{id: 'main', name: 'Player 1', av: '🦊', pin: ''}];} catch (e) {return [{id: 'main', name: 'Player 1', av: '🦊', pin: ''}];}},
   save(l) {try {localStorage.setItem('fc-profiles', JSON.stringify(l));} catch (e) {}},
-  act() {try {const L = this.list(), ss = sessionStorage.getItem('fc-prof');
+  act() {if (LOCK.get()) return this.list()[0].id; try {const L = this.list(), ss = sessionStorage.getItem('fc-prof');
     if (ss && L.some(p => p.id === ss)) return ss;
     /* a new window never opens straight into a PIN-locked player */
     const ls = L.find(p => p.id === localStorage.getItem('fc-prof'));
@@ -2455,7 +2461,7 @@ const dirCtl = (set, D) => set.math || set.spell || set.heb || set.fixed ? '' : 
   <button type="button" data-d="def" aria-pressed="${S.dir[D] === 'def'}">Definition</button>
   <button type="button" data-d="term" aria-pressed="${S.dir[D] === 'term'}">Term</button></div>`;
 const bindDir = (set, st, D) => st.querySelectorAll('[data-d]').forEach(b => b.onclick = () => {S.dir[D] = b.dataset.d; mode(set);});
-const foot = () => `<a class="teachlink" href="#teach" title="Teacher sign-in"><img src="${IMG.glove}" alt="">For teachers</a>`;
+const foot = () => LOCK.get() ? '' : `<footer class="teachfoot"><a class="teachlink" href="#teach" title="Teacher sign-in"><img src="${IMG.glove}" alt="">For teachers</a><a class="teachlink parlink" href="#family" title="Parent sign-in">For parents</a></footer>`;
 const missedList = (set, ks) => {
   const u = [...new Set(ks)];
   return u.length ? `<p><b>Facts to practice:</b></p><ul class="missed">${u.map(k => `<li>${esc(gq(set, k)[0])} = <b>${esc(gq(set, k)[1])}</b></li>`).join('')}</ul>` : '';
@@ -3290,7 +3296,7 @@ const EMO_ONE = /\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictograph
 const topicPic = set => {const f = folderOf(set).id, g = String(set.group || '') + ' ' + set.title;
   return set.math || f === 'math' ? 'Abacus' : set.spell ? 'Pencil' : /grammar/i.test(g) ? 'Pencil' : /prefix|תחיל|skill|dikduk/i.test(g) ? 'Scroll' : f === 'chumash' ? 'Scroll' : f === 'little' ? 'Teddy bear' : f === 'ela' ? 'Open book' : 'Glowing star';};
 /* her own picture cards (pics-*.js next to index.html): loaded one pack at a time when a set needs it */
-const UPACK = {}, upackOf = set => {const m = /^s(\d+)-/.exec(set.id || ''); return m && set.spell ? 'spell-' + m[1] : set.vocab ? 'vocab' : folderOf(set).id === 'chumash' || set.heb ? 'chumash' : folderOf(set).id === 'little' ? 'little' : '';};
+const UPACK = {}, upackOf = set => {const m = /^s(\d+)-/.exec(set.id || ''); return m && set.spell ? 'spell-' + m[1] : set.vocab && !/^st-/.test(set.id) ? 'vocab' : folderOf(set).id === 'chumash' || set.heb ? 'chumash' : folderOf(set).id === 'little' ? 'little' : '';};
 const upLoad = pk => {if (!pk || UPACK[pk]) return; UPACK[pk] = 1; const sc = document.createElement('script'); sc.src = 'pics-' + pk + '.js'; sc.async = true; sc.onerror = () => {UPACK[pk] = 3; fillPics(document);}; document.head.appendChild(sc);};
 addEventListener('upic', e => {UPACK[e.detail] = 2; fillPics(document);});
 const upKeys = (set, c, pk) => {const a = unEmo(c[1]), f = unEmo(c[0]), L = x => String(x).toLowerCase();
@@ -5008,6 +5014,22 @@ What rhymes with star?|car|stop, sun, bell`).map(([q, a, w]) => [q, a, w.split('
   AS('s10', 'Subtract within 10', 'Take away from 10 or less', 1, pairs(10, (a, b) => b <= a && a > 0 ? [`${a} − ${b}`, String(a - b)] : null));
   AS('s20', 'Subtract within 20', 'Take away from 11 to 20', 2, pairs(20, (a, b) => a > 10 && b <= 10 && b > 0 && a - b <= 10 ? [`${a} − ${b}`, String(a - b)] : null));
   AS('mix', 'Mixed + and −', 'Addition and subtraction within 20', 2, [...pairs(10, (a, b) => a + b > 5 && (a * 7 + b) % 3 === 0 ? [`${a} + ${b}`, String(a + b)] : null), ...pairs(20, (a, b) => a > 5 && b > 0 && b <= a && a - b <= 10 && (a * 5 + b) % 4 === 0 ? [`${a} − ${b}`, String(a - b)] : null)]);
+  /* Statistics: key terms adapted from OpenStax Introductory Statistics (CC BY 4.0, openstax.org); practice problems written for MindSET */
+  const STV = (n, title, src, rows) => SETS.push({id: 'st-v' + n, title, short: title, subject: 'Statistics · ' + src, folder: 'math', group: 'Statistics · Key terms', grade: 9, vocab: true, cards: rows.map(r => [r[0], r[1]]), ctx: rows.map(r => [r[2]])});
+  STV(1, "Sampling and data", "Chapter 1", [["statistics", "the science of collecting, organizing, analyzing and interpreting data", "In statistics, we learn to make good decisions from data."], ["population", "all the people, objects or measurements being studied", "The population for the survey was every student in the school."], ["sample", "a smaller group chosen from the population to study", "We surveyed a sample of 50 students instead of all 600."], ["parameter", "a number that describes a whole population", "The average height of every 8th grader in the country is a parameter."], ["statistic", "a number that describes a sample and estimates a parameter", "The average height of the 30 students we measured is a statistic."], ["variable", "a characteristic of interest for each person or object", "Favorite fruit is the variable we asked about."], ["data", "the actual values collected for a variable", "We wrote all the data in a table."], ["qualitative", "data that are labels or categories, not numbers", "Eye color is qualitative data."], ["quantitative", "data that are numbers from counting or measuring", "The number of siblings is quantitative data."], ["discrete", "quantitative data that come from counting", "The number of books on a shelf is discrete data."], ["continuous", "quantitative data that come from measuring", "A person's weight is continuous data."], ["random sampling", "choosing a sample so every member has an equal chance of being picked", "Pulling names from a hat is random sampling."], ["stratified sampling", "splitting the population into groups and randomly picking some from every group", "With stratified sampling, we picked 10 students from each grade."], ["cluster sampling", "splitting the population into groups and randomly picking whole groups", "With cluster sampling, we picked three classes and surveyed everyone in them."], ["systematic sampling", "picking a random start, then choosing every kth member of a list", "With systematic sampling, we chose every 10th name on the list."], ["convenience sampling", "choosing whoever is easy to reach; it may give biased data", "Asking only your friends is convenience sampling."], ["sampling bias", "when some members of the population are more likely to be chosen than others", "Surveying only the basketball team about sports caused sampling bias."], ["sampling error", "the natural difference between a sample and the population; larger samples reduce it", "A bigger sample gives a smaller sampling error."], ["explanatory variable", "the variable the researcher changes or controls (independent variable)", "In the plant study, the amount of water was the explanatory variable."], ["response variable", "the variable that is measured for change (dependent variable)", "The height of the plants was the response variable."], ["lurking variable", "a hidden variable that affects the results but is not being studied", "The weather was a lurking variable in the plant study."], ["placebo", "an inactive treatment that has no real effect", "The control group got a placebo pill made of sugar."], ["control group", "the group in an experiment that gets no real treatment, for comparison", "The control group helps us see whether the treatment really worked."], ["blinding", "not telling participants which treatment they are getting", "Blinding keeps people's expectations from changing the results."], ["relative frequency", "how often a value occurs divided by the total number of values", "If 5 of 20 students chose blue, the relative frequency is 5/20."]]);
+  STV(2, "Describing data", "Chapter 2", [["mean", "the sum of the values divided by how many values there are", "The mean of 2, 4 and 6 is 4."], ["median", "the middle value when the data are in order", "The median of 1, 3 and 8 is 3."], ["mode", "the value that appears most often", "In 2, 5, 5, 7 the mode is 5."], ["range", "the largest value minus the smallest value", "The range of 3, 9 and 12 is 9."], ["outlier", "a value that is very different from the rest of the data", "In 4, 5, 6, 5 and 40, the value 40 is an outlier."], ["quartiles", "the values that split ordered data into four equal parts", "The quartiles divide the data into quarters."], ["first quartile", "the median of the lower half of the ordered data (Q1)", "The first quartile marks the 25th percentile."], ["interquartile range", "the third quartile minus the first quartile; the spread of the middle 50%", "The interquartile range tells us how spread out the middle half is."], ["percentile", "a value with a given percent of the data at or below it", "Scoring at the 90th percentile means you did as well as or better than 90% of test takers."], ["box plot", "a graph that shows the minimum, Q1, median, Q3 and maximum", "The box plot shows the middle 50% of the data as a box."], ["histogram", "a bar graph of touching bars that shows how often values fall in each interval", "The histogram showed most scores between 70 and 90."], ["frequency table", "a table that lists values or intervals and how often each occurs", "We tallied the votes in a frequency table."], ["stem-and-leaf plot", "a display that splits each number into a stem (leading digits) and a leaf (last digit)", "In the stem-and-leaf plot, 47 is written as stem 4, leaf 7."], ["skewed", "describes data that are not symmetrical and have a long tail on one side", "Incomes are skewed to the right because a few people earn very much."], ["symmetrical", "describes data whose left and right sides are mirror images", "A bell-shaped graph is symmetrical."], ["standard deviation", "a number that measures how far the data values are from the mean", "A small standard deviation means the values are close to the mean."], ["variance", "the average of the squared distances from the mean; the square of the standard deviation", "The variance is the standard deviation squared."]]);
+  STV(3, "Probability", "Chapter 3", [["probability", "a number from 0 to 1 that tells how likely an event is", "The probability of flipping heads is 1/2."], ["experiment", "a planned activity done under controlled conditions", "Rolling a die is an experiment."], ["outcome", "one possible result of an experiment", "Rolling a 4 is one outcome."], ["sample space", "the set of all possible outcomes", "The sample space for a coin flip is heads and tails."], ["event", "a set of one or more outcomes", "Rolling an even number is an event."], ["equally likely", "when every outcome has the same probability", "On a fair die, all six numbers are equally likely."], ["complement", "all the outcomes that are NOT in an event", "The complement of rolling a 6 is rolling 1, 2, 3, 4 or 5."], ["independent events", "events where one happening does not change the probability of the other", "Two coin flips are independent events."], ["dependent events", "events where one happening changes the probability of the other", "Drawing two cards without putting the first back makes dependent events."], ["mutually exclusive", "events that cannot happen at the same time", "Rolling a 2 and rolling a 5 on one roll are mutually exclusive."], ["conditional probability", "the probability of an event given that another event has happened", "P(A|B) is a conditional probability."], ["tree diagram", "a branching picture that shows outcomes and their probabilities", "We used a tree diagram to show two coin flips."], ["Venn diagram", "overlapping circles that show events and what they share", "The Venn diagram showed students who play soccer, basketball or both."], ["contingency table", "a table with rows and columns that shows how two variables relate", "The contingency table compared grade level with favorite lunch."], ["with replacement", "putting each chosen item back before choosing again", "Sampling with replacement means a name can be picked twice."], ["without replacement", "not putting a chosen item back, so it can be chosen only once", "Sampling without replacement means each name can be picked only once."]]);
+  STV(4, "Random variables and distributions", "Chapters 4\u20135", [["random variable", "a variable whose value is a numerical result of chance", "The number of heads in 10 flips is a random variable."], ["discrete random variable", "a random variable whose outcomes are counted", "The number of goals in a game is a discrete random variable."], ["continuous random variable", "a random variable whose outcomes are measured", "The time it takes to run a mile is a continuous random variable."], ["probability distribution", "a list or formula giving each value of a random variable and its probability", "The probability distribution showed P(0), P(1) and P(2)."], ["expected value", "the long-run average of a random variable; also called the mean", "The expected value of a fair die roll is 3.5."], ["law of large numbers", "as the number of trials grows, the experimental probability gets closer to the true probability", "By the law of large numbers, 1,000 flips will be close to half heads."], ["Bernoulli trial", "one trial with only two outcomes, success or failure", "Each free throw is a Bernoulli trial: make it or miss it."], ["binomial distribution", "the number of successes in a fixed number of independent trials with the same probability of success", "The number of heads in 20 flips follows a binomial distribution."], ["geometric distribution", "the number of trials until the first success", "The number of rolls until you get a 6 follows a geometric distribution."], ["hypergeometric distribution", "the number of successes when sampling without replacement from two groups", "Picking 5 cards and counting hearts follows a hypergeometric distribution."], ["Poisson distribution", "the number of times an event happens in a fixed interval of time or space", "The number of calls a store gets per hour may follow a Poisson distribution."], ["uniform distribution", "a distribution where all values in an interval are equally likely", "A spinner that can stop anywhere follows a uniform distribution."], ["exponential distribution", "a distribution for the time between random events", "The minutes until the next bus may follow an exponential distribution."], ["memoryless property", "the past has no effect on future probabilities", "The memoryless property means having waited 10 minutes doesn't change the chance of waiting 5 more."]]);
+  STV(5, "Normal distribution and the CLT", "Chapters 6\u20137", [["normal distribution", "a symmetrical, bell-shaped distribution described by its mean and standard deviation", "Many heights follow a normal distribution."], ["standard normal distribution", "the normal distribution with mean 0 and standard deviation 1", "A z-score follows the standard normal distribution."], ["z-score", "the number of standard deviations a value is above or below the mean", "A z-score of 2 means the value is two standard deviations above the mean."], ["empirical rule", "about 68%, 95% and 99.7% of normal data fall within 1, 2 and 3 standard deviations of the mean", "By the empirical rule, about 95% of scores are within two standard deviations."], ["sampling distribution", "the distribution of a statistic, such as the mean, over many samples", "The sampling distribution of the mean is narrower than the population."], ["central limit theorem", "for large samples, the sample means are about normally distributed, whatever the population looks like", "The central limit theorem lets us use the normal curve for sample means."], ["standard error", "the standard deviation of the sample means; σ divided by the square root of n", "The standard error shrinks as the sample size grows."]]);
+  STV(6, "Confidence intervals", "Chapter 8", [["inferential statistics", "using a sample to draw conclusions about a population", "Inferential statistics lets us estimate a parameter from a sample."], ["point estimate", "one number from a sample used to estimate a parameter", "The sample mean is a point estimate of the population mean."], ["confidence interval", "a range of values likely to contain the population parameter", "The confidence interval for the mean was 62 to 68."], ["confidence level", "the percent of such intervals that would contain the true parameter", "A 95% confidence level is common."], ["margin of error", "how far the interval reaches on each side of the point estimate (error bound)", "The poll had a margin of error of 3 points."], ["degrees of freedom", "the number of values in a sample that are free to vary; for a t interval, n − 1", "With 10 values, there are 9 degrees of freedom."], ["t-distribution", "a bell-shaped distribution with thicker tails, used when σ is unknown", "We used the t-distribution because we didn't know the population standard deviation."]]);
+  STV(7, "Hypothesis testing", "Chapters 9\u201310", [["hypothesis", "a statement about a population parameter", "Our hypothesis was that the average is 50."], ["null hypothesis", "the statement of no change or no difference that we test (H₀)", "The null hypothesis said the coin is fair."], ["alternative hypothesis", "the statement we look for evidence of (Hₐ)", "The alternative hypothesis said the coin is not fair."], ["hypothesis test", "a procedure that uses sample data to decide whether to reject the null hypothesis", "We ran a hypothesis test on the survey results."], ["p-value", "the probability of results at least this extreme if the null hypothesis is true", "A tiny p-value is strong evidence against the null hypothesis."], ["level of significance", "the cutoff for rejecting the null hypothesis, called alpha (α)", "We used a level of significance of 0.05."], ["Type I error", "rejecting the null hypothesis when it is actually true", "Saying a fair coin is unfair would be a Type I error."], ["Type II error", "not rejecting the null hypothesis when it is actually false", "Missing a real effect is a Type II error."], ["one-tailed test", "a test where the alternative hypothesis looks in only one direction (< or >)", "We used a one-tailed test because we only cared whether scores went up."], ["two-tailed test", "a test where the alternative hypothesis looks in both directions (≠)", "A two-tailed test checks for any difference."], ["pooled proportion", "the combined proportion of successes from two samples", "The pooled proportion estimates the common value of p₁ and p₂."], ["matched pairs", "two measurements taken on the same subjects, like before and after", "The before-and-after scores were matched pairs."]]);
+  STV(8, "Chi-square, regression and ANOVA", "Chapters 11\u201313", [["chi-square distribution", "a right-skewed distribution used to test counts in categories", "We used the chi-square distribution to compare the observed and expected counts."], ["goodness-of-fit test", "a test of whether data fit a claimed distribution", "A goodness-of-fit test checked whether the die was fair."], ["test of independence", "a test of whether two categorical variables are related", "A test of independence checked whether gender and favorite sport are related."], ["test for homogeneity", "a test of whether two populations have the same distribution", "A test for homogeneity compared two schools' lunch choices."], ["scatter plot", "a graph of paired data shown as points", "The scatter plot showed that more study time went with higher scores."], ["correlation coefficient", "a number r from −1 to 1 that measures the strength and direction of a linear relationship", "A correlation coefficient of 0.9 shows a strong positive relationship."], ["coefficient of determination", "r², the fraction of the variation in y explained by the line", "A coefficient of determination of 0.81 means the line explains 81% of the variation."], ["line of best fit", "the line that best fits the points on a scatter plot (least-squares line)", "We used the line of best fit to predict scores."], ["slope", "how much y changes for each one-unit increase in x", "A slope of 3 means y goes up 3 for each 1 in x."], ["residual", "the observed y value minus the predicted y value", "A large residual means the point is far from the line."], ["extrapolation", "predicting outside the range of the data, which is risky", "Using the line to predict for age 100 is extrapolation."], ["F distribution", "a right-skewed distribution used to compare variances", "The F distribution is used in ANOVA."], ["ANOVA", "analysis of variance; a test of whether three or more means are equal", "We used ANOVA to compare the three teaching methods."]]);
+  const STP = (id, title, subject, cards) => SETS.push({id: 'st-' + id, title, short: title, subject, folder: 'math', group: 'Statistics · Practice', grade: 9, math: true, cards});
+  STP("center", "Mean, median, mode, range", "Find the center and range of a data set", [["Mean of 7, 2, 3, 14, 14", "8"], ["Median of 4, 18, 3, 19", "11"], ["Range of 6, 8, 3, 19", "16"], ["Mean of 15, 13, 18, 9, 5", "12"], ["Median of 16, 16, 10, 3, 5, 4", "7.5"], ["Mean of 1, 17, 10, 3, 9", "8"], ["Median of 12, 6, 12, 8, 18, 18, 17", "12"], ["Range of 8, 7, 17, 16, 12", "10"], ["Mean of 3, 13, 15, 13", "11"], ["Median of 5, 19, 15, 5", "10"], ["Mean of 1, 1, 4, 17, 5, 14, 7", "7"], ["Median of 8, 19, 11, 9, 18", "11"], ["Range of 17, 1, 15, 6, 20, 1", "19"], ["Mean of 18, 2, 11, 17, 17", "13"], ["Median of 9, 5, 15, 8, 4, 13, 16", "9"], ["Mean of 11, 14, 7, 12, 11", "11"], ["Median of 15, 15, 1, 13", "14"], ["Range of 9, 1, 3, 9, 3", "8"], ["Mean of 8, 4, 6, 9, 2, 6, 7", "6"], ["Median of 17, 6, 9, 12, 1", "9"], ["Mean of 4, 14, 16, 18, 13", "13"], ["Median of 8, 10, 2, 15, 6, 6, 9", "8"], ["Range of 2, 16, 9, 4, 7, 16", "14"], ["Mean of 16, 1, 10, 15, 3", "9"], ["Median of 18, 18, 7, 3, 2, 14, 15", "14"], ["Mean of 7, 8, 3, 6, 11, 18, 3", "8"], ["Median of 8, 12, 9, 19, 7", "9"], ["Range of 7, 13, 9, 11", "6"], ["Mean of 16, 9, 19, 12", "14"], ["Median of 16, 19, 16, 1, 3", "16"], ["Mean of 12, 13, 7, 1, 10, 17", "10"], ["Median of 7, 16, 7, 10", "8.5"], ["Range of 8, 15, 8, 9, 10", "7"], ["Mean of 8, 16, 14, 2", "10"], ["Median of 14, 2, 2, 6, 13, 15, 11", "11"], ["Mean of 6, 17, 15, 2", "10"], ["Median of 4, 1, 3, 9, 3", "3"], ["Range of 14, 8, 13, 2, 13", "12"], ["Mean of 12, 9, 11, 20", "13"], ["Median of 13, 9, 14, 16", "13.5"], ["Mode of 3, 8, 3, 1, 12, 5", "3"], ["Mode of 12, 3, 10, 4, 6, 6", "6"], ["Mode of 7, 3, 4, 7, 2, 11", "7"], ["Mode of 1, 8, 9, 9, 6, 3", "9"], ["Mode of 7, 2, 2, 5, 10, 2", "2"], ["Mode of 4, 2, 7, 8, 12, 8", "8"], ["Mode of 3, 4, 3, 7, 8, 10", "3"], ["Mode of 11, 4, 12, 9, 11, 2", "11"]]);
+  STP("spread", "Spread: SD, variance, IQR", "Standard deviation, variance, IQR, standard error", [["Population standard deviation of 2, 4, 4, 4, 5, 5, 7, 9", "2"], ["Population variance of 2, 4, 4, 4, 5, 5, 7, 9", "4"], ["Population standard deviation of 1, 3, 5, 7, 9 (round to hundredths)", "2.83"], ["Population variance of 1, 3, 5, 7, 9", "8"], ["Population standard deviation of 10, 10, 10, 10", "0"], ["Population variance of 10, 10, 10, 10", "0"], ["Population standard deviation of 2, 4, 6, 8 (round to hundredths)", "2.24"], ["Population variance of 2, 4, 6, 8", "5"], ["Population standard deviation of 6, 8, 10 (round to hundredths)", "1.63"], ["Population variance of 6, 8, 10 (round to hundredths)", "2.67"], ["Population standard deviation of 1, 1, 7, 7", "3"], ["Population variance of 1, 1, 7, 7", "9"], ["Population standard deviation of 3, 5, 7, 9, 11 (round to hundredths)", "2.83"], ["Population variance of 3, 5, 7, 9, 11", "8"], ["Q1 = 12, Q3 = 20. Interquartile range", "8"], ["Q1 = 12, Q3 = 20. Upper outlier fence (Q3 + 1.5 × IQR)", "32"], ["Q1 = 35, Q3 = 52. Interquartile range", "17"], ["Q1 = 35, Q3 = 52. Upper outlier fence (Q3 + 1.5 × IQR)", "77.5"], ["Q1 = 4, Q3 = 11. Interquartile range", "7"], ["Q1 = 4, Q3 = 11. Upper outlier fence (Q3 + 1.5 × IQR)", "21.5"], ["Q1 = 60, Q3 = 85. Interquartile range", "25"], ["Q1 = 60, Q3 = 85. Upper outlier fence (Q3 + 1.5 × IQR)", "122.5"], ["σ = 10, n = 25. Standard error σ/√n", "2"], ["σ = 12, n = 36. Standard error σ/√n", "2"], ["σ = 20, n = 100. Standard error σ/√n", "2"], ["σ = 9, n = 81. Standard error σ/√n", "1"], ["σ = 15, n = 9. Standard error σ/√n", "5"]]);
+  STP("prob", "Probability basics", "Dice, coins, cards, marbles; answers in simplest form", [["P(rolling a 3 on a die)", "1/6"], ["P(rolling an even number on a die)", "1/2"], ["P(rolling a number greater than 4 on a die)", "1/3"], ["P(rolling a 7 on a die)", "0"], ["P(rolling a number less than 7 on a die)", "1"], ["P(heads on one coin flip)", "1/2"], ["P(two heads in two coin flips)", "1/4"], ["P(three heads in three coin flips)", "1/8"], ["P(at least one head in two flips)", "3/4"], ["P(drawing a heart from a deck of 52 cards)", "1/4"], ["P(drawing a king from a deck of 52 cards)", "1/13"], ["P(drawing a red card from a deck of 52 cards)", "1/2"], ["P(drawing the ace of spades)", "1/52"], ["P(rolling a sum of 7 with two dice)", "1/6"], ["P(rolling double sixes with two dice)", "1/36"], ["P(rolling a sum of 2 with two dice)", "1/36"], ["P(rolling a sum of 12 with two dice)", "1/36"], ["P(rolling doubles with two dice)", "1/6"], ["A bag has 3 red, 5 blue and 2 green marbles. P(red)", "3/10"], ["A bag has 3 red, 5 blue and 2 green marbles. P(not blue)", "1/2"], ["A bag has 4 red, 4 blue and 2 green marbles. P(red)", "2/5"], ["A bag has 4 red, 4 blue and 2 green marbles. P(not blue)", "3/5"], ["A bag has 2 red, 6 blue and 4 green marbles. P(red)", "1/6"], ["A bag has 2 red, 6 blue and 4 green marbles. P(not blue)", "1/2"], ["A bag has 5 red, 3 blue and 2 green marbles. P(red)", "1/2"], ["A bag has 5 red, 3 blue and 2 green marbles. P(not blue)", "7/10"], ["A bag has 1 red, 7 blue and 2 green marbles. P(red)", "1/10"], ["A bag has 1 red, 7 blue and 2 green marbles. P(not blue)", "3/10"], ["A bag has 6 red, 2 blue and 4 green marbles. P(red)", "1/2"], ["A bag has 6 red, 2 blue and 4 green marbles. P(not blue)", "5/6"], ["P(A) = 1/5. P(not A)", "4/5"], ["P(A) = 3/8. P(not A)", "5/8"], ["P(A) = 0.3. P(not A)", "0.7"], ["P(A) = 0.75. P(not A)", "0.25"], ["A and B are independent. P(A) = 1/2, P(B) = 1/3. P(A and B)", "1/6"], ["A and B are independent. P(A) = 1/4, P(B) = 1/2. P(A and B)", "1/8"], ["A and B are independent. P(A) = 0.5, P(B) = 0.4. P(A and B)", "0.2"], ["A and B are independent. P(A) = 2/3, P(B) = 3/4. P(A and B)", "1/2"], ["A and B are mutually exclusive. P(A) = 1/6, P(B) = 1/3. P(A or B)", "1/2"], ["A and B are mutually exclusive. P(A) = 0.2, P(B) = 0.5. P(A or B)", "0.7"], ["A and B are mutually exclusive. P(A) = 1/4, P(B) = 1/8. P(A or B)", "3/8"]]);
+  STP("z", "z-scores and the empirical rule", "How many standard deviations from the mean?", [["Mean 60, standard deviation 10. z-score of 50", "-1"], ["Mean 60, standard deviation 4. z-score of 56", "-1"], ["Mean 60, standard deviation 5. z-score of 50", "-2"], ["Mean 75, standard deviation 5. z-score of 70", "-1"], ["Mean 80, standard deviation 15. z-score of 65", "-1"], ["Mean 100, standard deviation 2. z-score of 106", "3"], ["Mean 75, standard deviation 2. z-score of 71", "-2"], ["Mean 50, standard deviation 10. z-score of 40", "-1"], ["Mean 500, standard deviation 10. z-score of 505", "0.5"], ["Mean 50, standard deviation 5. z-score of 45", "-1"], ["Mean 50, standard deviation 2. z-score of 48", "-1"], ["Mean 40, standard deviation 10. value with z = 3", "70"], ["Mean 60, standard deviation 12. value with z = 3", "96"], ["Mean 100, standard deviation 5. value with z = -2", "90"], ["Mean 100, standard deviation 8. value with z = -2", "84"], ["Mean 100, standard deviation 10. value with z = -1", "90"], ["Mean 40, standard deviation 8. value with z = 1", "48"], ["Mean 40, standard deviation 25. value with z = -1", "15"], ["Mean 40, standard deviation 10. value with z = 2", "60"], ["Mean 100, standard deviation 8. value with z = 3", "124"], ["Mean 100, standard deviation 5. value with z = -1", "95"], ["Empirical rule: percent of normal data within 1 standard deviation of the mean", "68"], ["Empirical rule: percent of normal data within 2 standard deviations of the mean", "95"], ["Empirical rule: percent of normal data within 3 standard deviations of the mean", "99.7"]]);
+  STP("ev", "Expected value and binomial", "Expected value, binomial mean and SD, geometric", [["Expected value of one roll of a fair die", "3.5"], ["Expected number of heads in 10 fair coin flips", "5"], ["Expected number of heads in 50 fair coin flips", "25"], ["Binomial: n = 20, p = 0.5. Mean μ = np", "10"], ["Binomial: n = 10, p = 0.3. Mean μ = np", "3"], ["Binomial: n = 40, p = 0.25. Mean μ = np", "10"], ["Binomial: n = 50, p = 0.1. Mean μ = np", "5"], ["Binomial: n = 100, p = 0.2. Mean μ = np", "20"], ["Binomial: n = 30, p = 0.6. Mean μ = np", "18"], ["Binomial: n = 100, p = 0.5. Standard deviation √(npq)", "5"], ["Binomial: n = 25, p = 0.2. Standard deviation √(npq)", "2"], ["Binomial: n = 16, p = 0.5. Standard deviation √(npq)", "2"], ["Binomial: n = 400, p = 0.5. Standard deviation √(npq)", "10"], ["Geometric: P(success) = 1/6. Expected number of trials until the first success", "6"], ["Geometric: P(success) = 1/4. Expected number of trials until the first success", "4"], ["Geometric: P(success) = 0.2. Expected number of trials until the first success", "5"], ["Geometric: P(success) = 0.5. Expected number of trials until the first success", "2"], ["Expected value: P(0) = 0.5, P(1) = 0.3, P(2) = 0.2", "0.7"], ["Expected value: P(1) = 0.2, P(2) = 0.5, P(3) = 0.3", "2.1"], ["Expected value: P(0) = 0.6, P(10) = 0.3, P(20) = 0.1", "5"], ["Expected value: P(2) = 0.25, P(4) = 0.5, P(6) = 0.25", "4"], ["Expected value: P(0) = 0.1, P(1) = 0.2, P(2) = 0.3, P(3) = 0.4", "2"]]);
 
   /* grammar */
   const GR = (id, title, subject, text) => SETS.push({id: 'gr-' + id, title, short: title, subject, folder: 'ela', group: 'Grammar', fixed: true, caseSens: id === 'caps', cards: lines(text)});
@@ -5287,11 +5309,11 @@ function home() {
   const bits = ['🧠', '✏️', '⭐', '🚀', '🏆', '📚', '🎮', '💡', '🔢', '✨', 'א', '🎯'];
   app.innerHTML = `<header class="hero"><div class="floaters" aria-hidden="true">${bits.map((b, i) => `<span style="left:${(i * 8.3 + 3) % 100}%;animation-delay:${-i * 2.3}s;animation-duration:${22 + i % 5 * 4}s">${b}</span>`).join('')}</div>
     <div class="wrap herow"><div class="herol"><div class="toprow"><div class="logopill">${LOGO}</div>${profChip()}</div><p class="hi">${hi}!</p><h1 class="bigh">Ready to <span>grow your brain</span> today?</h1>
-    <div class="bar left"><a class="btnlink hot" href="#join">Join a live game</a><a class="herolink" href="#duel">Have a code from a friend?</a></div><div class="find herofind"><input id="q" type="search" placeholder="Search all sets, like “7 times” or “spelling”" aria-label="Search sets" autocomplete="off"></div></div>
+    <div class="bar left"><a class="btnlink hot" href="#join">Join a live game</a><a class="herolink" href="#duel">Have a code from a friend?</a><a class="herolink sinlink" href="#signin">Sign in with a class or family code</a></div><div class="find herofind"><input id="q" type="search" placeholder="Search all sets, like “7 times” or “spelling”" aria-label="Search sets" autocomplete="off"></div></div>
     <div class="heror"><div class="mecard"><div class="mecoinrow"><span class="mecoin"><img src="${IMG.coin}" alt=""><b class="coinv">${fmtN(coins())}</b> coins</span><button type="button" class="shopbtn" id="shopbtn">Coin shop</button></div><button class="todayq" id="todayq"><img src="${BRAIN}" alt=""><span><small>Today's MindSET</small>${esc(dailyQ()[0])}<em class="tqch"><b>${store.get('qdone', 0) === today() ? 'Challenge done!' : 'Today\'s challenge:'}</b> ${esc(dailyQ()[3] || '')}</em></span></button></div></div></div></header>
   <main class="wrap"><div id="results" hidden></div>
-  <div id="main"><div class="folders top">${fs.map(f => {const n = SETS.filter(s => folderOf(s).id === f.id).length; return `<a class="folder" href="#f-${f.id}" style="--fc:${f.color}"><span class="tab"></span><i class="femo"${f.id === 'kriya' ? ' dir="rtl"' : ''}>${EMO[f.id] || '📁'}</i><h3>${esc(f.title)}</h3><span>${esc(f.blurb || '')}</span><b>${n} set${n === 1 ? '' : 's'} →</b></a>`;}).join('')}</div></div>
-  ${progHTML()}
+  <div id="main"><div class="folders top">${fs.map(f => {const n = SETS.filter(s => folderOf(s).id === f.id).length; return `<a class="folder" href="#f-${f.id}" style="--fc:${f.color}"><span class="tab"></span><i class="femo"${f.id === 'kriya' ? ' dir="rtl"' : ''}>${EMO[f.id] || '📁'}</i><h2 class="fh">${esc(f.title)}</h2><span>${esc(f.blurb || '')}</span><b>${n} set${n === 1 ? '' : 's'} →</b></a>`;}).join('')}</div></div>
+  ${focusHTML()}${progHTML()}
   <div id="filtered"></div>
   </main>${foot()}`;
   $('#todayq').onclick = () => dailyCard();
@@ -5314,9 +5336,11 @@ function home() {
   apply();
 }
 /* the folder path a set lives in (vocab and spelling fold into Grade folders) */
+const focusHTML = () => {const L = LOCK.get(); if (!L) return ''; const fs = (L.focus || []).map(id => SETS.find(s => s.id === id)).filter(Boolean);
+  return `<section class="focusbox"><h2>${esc(L.av)} Hi, ${esc(L.name)}!</h2>${fs.length ? setRow(L.kind === 'family' ? 'Practice these first' : 'Your teacher wants you to practice', fs) : '<p>Pick any subject below to practice.</p>'}</section>`;};
 const dispGroup = x => {const L = {vocab: 'Vocabulary', spelling: 'Spelling'}[x.folder]; if (!L || (x.group || '').startsWith(L + ' · ')) return x.group || ''; return [L, x.grade ? 'Grade ' + x.grade : '', x.group || 'More sets'].filter(Boolean).join(' · ');};
 const folderHref = (fid, parts) => '#f-' + fid + parts.map(p => '/' + encodeURIComponent(p)).join('');
-const TOPIC_EMO = [[/brain stretch/i, '🚀'], [/temperature|time/i, '⏰'], [/divid/i, '➗'], [/multipl|times/i, '✖️'], [/place value|rounding/i, '🔢'], [/perimeter|area/i, '📐'], [/angle/i, '📐'], [/decimal/i, '💲'], [/measure/i, '📏'], [/^data/i, '📊'], [/factor/i, '🧮'], [/sight word/i, '👀'], [/phonics/i, '🔊'], [/color/i, '🎨'], [/shape/i, '🔷'], [/number|count/i, '🔢'], [/letter|abc/i, '🔤'], [/spelling/i, '🐝'], [/vocab/i, '📖'], [/grammar/i, '✍️'], [/reading|comprehension/i, '📚'], [/times|multipl/i, '✖️'], [/addition|subtraction|add|subtract/i, '➕'], [/fraction/i, '🍕'], [/go math|chapter/i, '📘'], [/grade|kindergarten|pre-k/i, '🎒'], [/shorash|perek|parsha|פרשת|chumash/i, '📜'], [/skill/i, '🛠️'], [/builder|build/i, '🧱'], [/teaser|puzzle|riddle/i, '🧩']];
+const TOPIC_EMO = [[/brain stretch/i, '🚀'], [/temperature|time/i, '⏰'], [/divid/i, '➗'], [/multipl|times/i, '✖️'], [/place value|rounding/i, '🔢'], [/perimeter|area/i, '📐'], [/angle/i, '📐'], [/decimal/i, '💲'], [/measure/i, '📏'], [/^data/i, '📊'], [/statistic/i, '📊'], [/key terms/i, '📖'], [/practice/i, '🎯'], [/factor/i, '🧮'], [/sight word/i, '👀'], [/phonics/i, '🔊'], [/color/i, '🎨'], [/shape/i, '🔷'], [/number|count/i, '🔢'], [/letter|abc/i, '🔤'], [/spelling/i, '🐝'], [/vocab/i, '📖'], [/grammar/i, '✍️'], [/reading|comprehension/i, '📚'], [/times|multipl/i, '✖️'], [/addition|subtraction|add|subtract/i, '➕'], [/fraction/i, '🍕'], [/go math|chapter/i, '📘'], [/grade|kindergarten|pre-k/i, '🎒'], [/shorash|perek|parsha|פרשת|chumash/i, '📜'], [/skill/i, '🛠️'], [/builder|build/i, '🧱'], [/teaser|puzzle|riddle/i, '🧩']];
 /* every topic folder on a page gets its own color (all dark enough for white text) */
 const TILE_COLORS = ['#1d4ed8', '#047857', '#7c3aed', '#c2410c', '#0e7490', '#be123c', '#4338ca', '#a16207', '#15803d', '#9d174d', '#0369a1', '#86198f', '#b45309', '#065f46', '#6d28d9', '#334155'];
 function folderPage(fid, path = []) {
@@ -5337,7 +5361,7 @@ function folderPage(fid, path = []) {
     let to = [...path, n];
     for (;;) {const P = to.join(' · '), gs = groups.filter(g => g === P || g.startsWith(P + ' · ')), nx = [...new Set(gs.filter(g => g !== P).map(g => g.slice(P.length + 3).split(' · ')[0]))];
       if (gs.includes(P) || nx.length !== 1) break; to.push(nx[0]);}
-    return `<a class="folder small${n === 'Brain Stretch' ? ' stretchf' : ''}" href="${folderHref(fid, to)}" style="--fc:${TILE_COLORS[(ti + TILE_COLORS.indexOf(f.color) + 1) % TILE_COLORS.length]}"><span class="tab"></span><i class="femo">${emo(n)}</i><h3>${esc(n)}</h3><b>${deeper.size ? `${deeper.size} folder${deeper.size === 1 ? '' : 's'} · ` : ''}${ss.length} set${ss.length === 1 ? '' : 's'} →</b></a>`;}).join('');
+    return `<a class="folder small${n === 'Brain Stretch' ? ' stretchf' : ''}" href="${folderHref(fid, to)}" style="--fc:${TILE_COLORS[(ti + TILE_COLORS.indexOf(f.color) + 1) % TILE_COLORS.length]}"><span class="tab"></span><i class="femo">${emo(n)}</i><h2 class="fh">${esc(n)}</h2><b>${deeper.size ? `${deeper.size} folder${deeper.size === 1 ? '' : 's'} · ` : ''}${ss.length} set${ss.length === 1 ? '' : 's'} →</b></a>`;}).join('');
   const direct = sets.filter(s => dispGroup(s) === here), shown = sets.filter(s => inside.includes(dispGroup(s))).length;
   const title = path.length ? path[path.length - 1] : f.title;
   const crumbs = [`<a href="#">Home</a>`, ...[f.title, ...path].map((p, k) => k === path.length ? `<b>${esc(p)}</b>` : `<a href="${folderHref(fid, path.slice(0, k))}">${esc(p)}</a>`)].join(' › ');
@@ -5364,7 +5388,7 @@ const HKB = (() => {
   const ROWS = [['ק', 'ר', 'א', 'ט', 'ו', 'ן', 'ם', 'פ'], ['ש', 'ד', 'ג', 'כ', 'ע', 'י', 'ח', 'ל', 'ך', 'ף'], ['ז', 'ס', 'ב', 'ה', 'נ', 'מ', 'צ', 'ת', 'ץ']];
   const MAP = {e: 'ק', r: 'ר', t: 'א', y: 'ט', u: 'ו', i: 'ן', o: 'ם', p: 'פ', a: 'ש', s: 'ד', d: 'ג', f: 'כ', g: 'ע', h: 'י', j: 'ח', k: 'ל', l: 'ך', ';': 'ף', z: 'ז', x: 'ס', c: 'ב', v: 'ה', b: 'נ', n: 'מ', m: 'צ', ',': 'ת'};
   let set = null, inp = null, open = false;
-  const el = document.createElement('div'); el.id = 'hkb'; el.setAttribute('dir', 'rtl'); el.setAttribute('aria-label', 'Hebrew keyboard');
+  const el = document.createElement('div'); el.id = 'hkb'; el.setAttribute('role', 'region'); el.setAttribute('dir', 'rtl'); el.setAttribute('aria-label', 'Hebrew keyboard');
   el.innerHTML = ROWS.map(r => `<div class="hkr">${r.map(c => `<button type="button" data-k="${c}">${c}</button>`).join('')}</div>`).join('')
     + `<div class="hkr"><button type="button" data-k="." class="w">.</button><button type="button" data-k=" " class="sp">רווח</button><button type="button" data-k="BS" class="w">⌫</button><button type="button" data-k="GO" class="go">✓</button><button type="button" data-k="X" class="w" aria-label="Hide keyboard">⌄</button></div>`;
   const tog = document.createElement('button'); tog.id = 'hkbt'; tog.type = 'button'; tog.innerHTML = '⌨️ עברית';
@@ -5386,7 +5410,13 @@ const HKB = (() => {
   tog.addEventListener('pointerdown', e => {e.preventDefault(); flip(); if (inp) inp.focus();});
   tog.addEventListener('click', e => {if (e.detail !== 0) return; flip(); if (open) {const f = el.querySelector('[data-k]'); if (f) f.focus();}});
   const usable = () => !!(set && set.heb && inp && inp.isConnected && !inp.disabled);
-  const show = () => {const u = usable(); el.classList.toggle('on', u && open); tog.classList.toggle('on', !!u); tog.setAttribute('aria-pressed', open); document.body.classList.toggle('hkbon', u && open);};
+  /* keep the question, the answer box and the keyboard all on screen together */
+  let wasOn = false, fitFor = null;
+  const fit = () => {if (!el.classList.contains('on') || !inp) return; const kh = el.offsetHeight; document.body.style.paddingBottom = (kh + 24) + 'px';
+    requestAnimationFrame(() => {const kbTop = innerHeight - 8 - kh, ir = inp.getBoundingClientRect(), st = inp.closest('#stage') || inp.form || inp, sr = st.getBoundingClientRect();
+      const top = sr.top - 8, need = ir.bottom + 10 - kbTop;
+      let dy = top; if (ir.bottom - dy > kbTop - 10) dy = need; if (Math.abs(dy) > 2) scrollBy({top: dy, behavior: 'smooth'});});};
+  const show = () => {const u = usable(); el.classList.toggle('on', u && open); const now = u && open; if (now && (!wasOn || fitFor !== inp)) {fitFor = inp; setTimeout(fit, 30);} if (!now && wasOn) document.body.style.paddingBottom = ''; wasOn = now; tog.classList.toggle('on', !!u); tog.setAttribute('aria-pressed', open); document.body.classList.toggle('hkbon', u && open);};
   document.addEventListener('focusin', e => {
     const t = e.target; if (!(t instanceof HTMLInputElement) || t.type !== 'text' || !document.body.classList.contains('hebset')) return;
     inp = t; t.dir = 'auto';
@@ -5812,7 +5842,7 @@ const SHAPES = ['▲', '◆', '●', '■'];
 /* a live game can use several sets at once: g.set = "id1,id2" */
 const MERGED = {};
 const liveSet = ids => {
-  const list = String(ids || '').split(',').map(id => SETS.find(s => s.id === id)).filter(Boolean);
+  const list = String(ids || '').split(',').map(id => (ALLSETS || SETS).find(s => s.id === id)).filter(Boolean);
   if (!list.length) return SETS[0];
   if (list.length === 1) return list[0];
   const key = list.map(s => s.id).join(',');
@@ -5922,8 +5952,9 @@ const whoAmI = async net => {
   if (!u || u.isAnonymous || !u.email) return {user: null};
   const key = emailKey(u.email);
   const teacher = !!(await net.get('teachers/' + key).catch(() => null));
-  const list = await net.get('teachers').catch(() => undefined);
-  return {user: u, teacher, owner: list !== undefined, list: list || {}};
+  const list = await net.get('teachers').catch(() => undefined), owner = list !== undefined;
+  const maker = teacher && (owner || !(await net.get('nosets/' + key).catch(() => null)));
+  return {user: u, teacher, owner, maker, list: list || {}};
 };
 
 const contactBox = (email = '') => `<div class="contact"><img src="${SKADINA}" alt="Skadina logo"><div class="cbody"><h3>Request a teacher account</h3>
@@ -6017,7 +6048,7 @@ async function teachPage(pre) {
   const who = `<p class="tip left">Signed in as <b>${esc(me.user.email)}</b> · <button class="linkbtn" id="out">Sign out</button></p>`;
   const bindOut = () => $('#out').onclick = async () => {await net.signOut(); PRINT_TEACHER = null; teachPage(pre);};
   const ownerPanel = () => !me.owner ? '' : `<div class="q wide" style="margin-top:24px"><div id="reqs"></div><h2>Teachers who can host</h2>
-    <p>Only you can see and change this list. Add a teacher's school email, then send them the teacher page link: <b>${esc(siteURL().replace(/index\.html$/, ''))}#teach</b></p>
+    <p>Only you can see and change this list. Untick “Can make sets” for a teacher who should only run live games and classes. Add a teacher's school email, then send them the teacher page link: <b>${esc(siteURL().replace(/index\.html$/, ''))}#teach</b></p>
     <ul class="tlist" id="tl"></ul>
     <form id="addt" class="bar left"><input id="te" type="email" placeholder="teacher@school.org" aria-label="Teacher email" autocomplete="off" style="max-width:340px"><button class="primary">Add teacher</button></form><div id="terr"></div></div>`;
   const drawReqs = async () => {
@@ -6028,9 +6059,10 @@ async function teachPage(pre) {
     el.querySelectorAll('[data-dx]').forEach(b => b.onclick = async () => {await net.remove('requests/' + b.dataset.dx); drawReqs();});
   };
   const drawList = async () => {
-    const list = (await net.get('teachers').catch(() => ({}))) || {};
-    $('#tl').innerHTML = Object.entries(list).map(([k, v]) => `<li><span>${esc(v)}</span><button data-rm="${esc(k)}" aria-label="Remove ${esc(v)}">Remove</button></li>`).join('') || '<li>No teachers yet. Add yourself first.</li>';
-    $('#tl').querySelectorAll('[data-rm]').forEach(b => b.onclick = async () => {await net.remove('teachers/' + b.dataset.rm); drawList();});
+    const list = (await net.get('teachers').catch(() => ({}))) || {}, no = (await net.get('nosets').catch(() => ({}))) || {};
+    $('#tl').innerHTML = Object.entries(list).map(([k, v]) => `<li><span>${esc(v)}</span><span class="bar" style="margin:0"><label class="chk"><input type="checkbox" data-mk="${esc(k)}"${no[k] ? '' : ' checked'}> Can make sets</label><button data-rm="${esc(k)}" aria-label="Remove ${esc(v)}">Remove</button></span></li>`).join('') || '<li>No teachers yet. Add yourself first.</li>';
+    $('#tl').querySelectorAll('[data-rm]').forEach(b => b.onclick = async () => {await net.remove('teachers/' + b.dataset.rm); await net.remove('nosets/' + b.dataset.rm).catch(() => {}); drawList();});
+    $('#tl').querySelectorAll('[data-mk]').forEach(c => c.onchange = async () => {c.disabled = true; try {c.checked ? await net.remove('nosets/' + c.dataset.mk) : await net.set('nosets/' + c.dataset.mk, true);} catch (e) {c.checked = !c.checked;} c.disabled = false;});
   };
   const bindOwner = () => {
     if (!me.owner) return;
@@ -6066,7 +6098,7 @@ async function teachPage(pre) {
   $('#hs').insertAdjacentHTML('afterend', `<div class="q wide" id="wsmk"><h2>Make a test or worksheet</h2><p>Pick one or more skills. Their questions are mixed onto one sheet, and you can add an answer key.</p><div id="wsets"></div><div id="wserr"></div><div class="bar left"><button class="primary" id="wsgo">🖨️ Make the test or worksheet</button></div></div>`);
   const wp = skillPicker($('#wsets'), []);
   $('#wsgo').onclick = () => {const ids = wp.get(); if (!ids.length) {$('#wserr').innerHTML = '<div class="fb bad">Pick at least one skill.</div>'; return;} location.hash = 'print-' + ids.join(',');};
-  setsPanel(net, me, box); if (me.owner) builtinPanel(net, box); voicePanel(net, me, box); if (me.owner) foldersPanel(net, box);
+  groupsPanel(net, me, box, 'class'); if (me.maker) setsPanel(net, me, box); if (me.owner) builtinPanel(net, box); voicePanel(net, me, box); if (me.owner) foldersPanel(net, box);
   $('#hs').onsubmit = async e => {
     e.preventDefault(); if (!hp.get().length) {$('#err').innerHTML = '<div class="fb bad">Pick at least one skill.</div>'; return;} $('#mk').disabled = true;
     try {
@@ -6076,6 +6108,156 @@ async function teachPage(pre) {
       location.hash = 'live-' + code;
     } catch (err) {$('#err').innerHTML = '<div class="fb bad">Could not create the game. Check that your account is on the teacher list and try again.</div>'; $('#mk').disabled = false;}
   };
+}
+
+/* ===== Family and class accounts =====
+   A parent (any Google account) or an approved teacher makes a group with a username and an auto-made code.
+   On a child's device: "Sign in with a code" → username + code → the group's children appear → tap your name.
+   The device is then locked: only the subjects and skills the grown-up allowed, their "focus" skills first,
+   no friend codes, no teacher pages. Leaving needs the grown-up PIN. */
+const sha = async t => {const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');};
+const newCode = () => {const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const r = crypto.getRandomValues(new Uint8Array(6)); return [...r].map(x => A[x % A.length]).join('');};
+const newGid = () => 'g' + [...crypto.getRandomValues(new Uint8Array(15))].map(x => 'abcdefghijklmnopqrstuvwxyz0123456789'[x % 36]).join('');
+let ALLSETS = null;
+const lockOK = s => {const L = LOCK.get(); if (!L) return true; const f = L.f || [], ss = L.s || []; if (!f.length && !ss.length) return true; return f.includes(folderOf(s).id) || ss.includes(s.id);};
+const lockApply = () => {ALLSETS = SETS.slice(); if (!LOCK.get()) return; for (let i = SETS.length - 1; i >= 0; i--) if (!lockOK(SETS[i])) SETS.splice(i, 1);};
+/* pull the grown-up's latest choices; reload once if they changed */
+const lockRefresh = async () => {
+  const L = LOCK.get(); if (!L || !liveReady()) return;
+  try {const net = await getNet(), pub = await net.get('groups/' + L.g + '/pub'); const k = pub && pub.kids && pub.kids[L.pid];
+    if (!k) {LOCK.set(null); location.hash = ''; location.reload(); return;}
+    const nx = {...L, name: k.name, av: k.av, f: k.f || [], s: k.s || [], focus: k.focus || [], gname: pub.name || '', pinH: pub.pinH || L.pinH};
+    if (JSON.stringify(nx) !== JSON.stringify(L)) {LOCK.set(nx); if (JSON.stringify([nx.f, nx.s]) !== JSON.stringify([L.f, L.s])) location.reload(); else if (!location.hash.slice(1)) route();}
+  } catch (e) {}
+};
+const kidsGrid = (kids, cur) => `<div class="plgrid">${Object.entries(kids || {}).sort((a, b) => String(a[1].name).localeCompare(b[1].name)).map(([id, k]) => `<button type="button" class="pl${id === cur ? ' on' : ''}" data-kid="${esc(id)}"><span class="pav big">${esc(k.av || '🙂')}</span><b>${esc(k.name)}</b></button>`).join('')}</div>`;
+const lockIn = (g, pub, pid, uname) => {const k = pub.kids[pid];
+  LOCK.set({g, pid, uname, name: k.name, av: k.av || '🙂', f: k.f || [], s: k.s || [], focus: k.focus || [], gname: pub.name || '', kind: pub.kind, pinH: pub.pinH || ''});
+  try {sessionStorage.setItem('fc-picked', '1');} catch (e) {} location.hash = ''; location.reload();};
+/* the child's sign-in page */
+async function signinPage() {
+  const box = livePage('Sign in with a code', 'Your teacher or parent gives you a username and a code.');
+  if (!liveReady()) return notReady(box);
+  let net; try {net = await getNet();} catch (e) {return netFail(box);}
+  box.innerHTML = `<form class="q" id="sif"><h2>Sign in</h2>
+    <p><label class="label" for="siu">Username</label><input id="siu" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20"></p>
+    <p><label class="label" for="sic">Code</label><input id="sic" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="6" style="text-transform:uppercase;letter-spacing:.2em"></p>
+    <div id="sierr" role="alert"></div><div class="bar left"><button class="primary">Next</button></div></form>`;
+  $('#siu').focus();
+  $('#sif').onsubmit = async e => {e.preventDefault();
+    const u = $('#siu').value.trim().toLowerCase().replace(/[^a-z0-9]/g, ''), c = $('#sic').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, ''), er = $('#sierr');
+    if (!u || c.length !== 6) {er.innerHTML = '<div class="fb bad">Type the username and the 6-letter code.</div>'; return;}
+    let g = null, pub = null; try {g = await net.get(`glogin/${u}/${c}`); if (g) pub = await net.get('groups/' + g + '/pub');} catch (x) {}
+    if (!g || !pub || !pub.kids) {er.innerHTML = '<div class="fb bad">That username and code don\'t match. Check them with your teacher or parent.</div>'; return;}
+    box.innerHTML = `<div class="q"><h2>${esc(pub.name || 'Who are you?')}</h2><p>Tap your name.</p>${kidsGrid(pub.kids)}<div class="bar left"><button type="button" id="siback">Back</button></div></div>`;
+    box.querySelectorAll('[data-kid]').forEach(b => b.onclick = () => lockIn(g, pub, b.dataset.kid, u));
+    $('#siback').onclick = signinPage; (box.querySelector('[data-kid]') || $('#siback')).focus();
+  };
+}
+/* signed-in child: switch to a brother/sister in the same group, or leave with the grown-up PIN */
+function lockedPlayers() {
+  const L = LOCK.get(), m = document.createElement('div'); m.className = 'qmodal players'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', 'Signed in');
+  const main = async () => {
+    m.innerHTML = `<div class="qcard plcard"><button class="qx" aria-label="Close">✕</button><h2><span class="pav">${esc(L.av)}</span> ${esc(L.name)}</h2><p>${esc(L.gname || '')}</p><div id="lkids"></div>
+      <div class="bar"><button type="button" id="lleave">Sign out (grown-up PIN)</button></div></div>`;
+    m.querySelector('.qx').onclick = () => m.remove(); m.querySelector('#lleave').onclick = leave;
+    try {const pub = await (await getNet()).get('groups/' + L.g + '/pub'); if (pub && pub.kids && Object.keys(pub.kids).length > 1) {
+      m.querySelector('#lkids').innerHTML = '<p class="tip">Not you? Tap your name.</p>' + kidsGrid(pub.kids, L.pid);
+      m.querySelectorAll('[data-kid]').forEach(b => b.onclick = () => b.dataset.kid === L.pid ? m.remove() : lockIn(L.g, pub, b.dataset.kid, L.uname));}} catch (e) {}
+    m.querySelector('.qx').focus();
+  };
+  const leave = () => {
+    m.innerHTML = `<div class="qcard plcard"><h2>Grown-up PIN</h2><form id="lpf"><label class="label" for="lpb">Type the 4-digit grown-up PIN</label><input id="lpb" class="pinbox" inputmode="numeric" maxlength="4" type="password" autocomplete="off">
+      <p id="lpm" class="tip" role="alert"></p><div class="bar"><button class="primary">Sign out</button><button type="button" id="lpback">Back</button></div></form></div>`;
+    const i = m.querySelector('#lpb'); i.focus(); m.querySelector('#lpback').onclick = main;
+    m.querySelector('#lpf').onsubmit = async e => {e.preventDefault(); if (L.pinH && await sha(L.g + ':' + i.value) !== L.pinH) {m.querySelector('#lpm').textContent = 'That PIN is not right.'; i.value = ''; i.focus(); return;}
+      LOCK.set(null); location.hash = ''; location.reload();};
+  };
+  m.onclick = e => {if (e.target === m) m.remove();};
+  document.body.appendChild(m); main();
+}
+/* the grown-up's side: one panel per group (a family, or each class) */
+async function groupsPanel(net, me, host, kind) {
+  const uid = me.user.uid, wrap = document.createElement('div'); host.appendChild(wrap);
+  const draw = async () => {
+    const meRec = (await net.get('users/' + uid).catch(() => null)) || {};
+    if (!meRec.uname) {
+      wrap.innerHTML = `<form class="q wide" id="unf"><h2>${kind === 'class' ? 'Class sign-in for students' : 'Set up your family'}</h2>
+        <p>First pick a username. ${kind === 'class' ? 'Students' : 'Your children'} type it with a code to sign in.</p>
+        <p><label class="label" for="unv">Username (letters and numbers, 3 to 20)</label><input id="unv" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" style="max-width:280px"></p>
+        <div id="unerr" role="alert"></div><div class="bar left"><button class="primary">Save username</button></div></form>`;
+      $('#unf').onsubmit = async e => {e.preventDefault(); const v = $('#unv').value.trim().toLowerCase();
+        if (!/^[a-z0-9]{3,20}$/.test(v)) {$('#unerr').innerHTML = '<div class="fb bad">Use 3 to 20 letters and numbers, no spaces.</div>'; return;}
+        try {const t = await net.get('unames/' + v); if (t && t !== uid) throw 0; await net.set('unames/' + v, uid); await net.update('users/' + uid, {uname: v}); draw();}
+        catch (x) {$('#unerr').innerHTML = '<div class="fb bad">That username is taken. Try another.</div>';}};
+      return;
+    }
+    const gids = Object.keys(meRec.groups || {}), groups = [];
+    for (const g of gids) {const r = await net.get('groups/' + g).catch(() => null); if (r && r.kind === kind) groups.push([g, r]);}
+    wrap.innerHTML = `<div class="q wide"><h2>${kind === 'class' ? 'My classes' : 'My children'}</h2>
+      <p>Choose what each ${kind === 'class' ? 'student' : 'child'} may practice and what to focus on. ${kind === 'class' ? 'Students' : 'Children'} can't make sets and can't see anything you didn't allow.</p>
+      <div id="glist"></div>${kind === 'class' || !groups.length ? `<form id="gnew" class="bar left" style="margin-top:14px">${kind === 'class' ? '<input id="gname" maxlength="40" placeholder="Class name, like Grade 4 Math" aria-label="Class name" style="max-width:300px">' : ''}
+      <input id="gpin" class="pinbox" inputmode="numeric" maxlength="4" placeholder="PIN" aria-label="Grown-up PIN, 4 digits, needed to sign a child out" style="max-width:110px" autocomplete="off">
+      <button class="primary">${kind === 'class' ? 'Make a class' : 'Start my family'}</button></form><p class="tip left">The 4-digit grown-up PIN is needed to sign out on a ${kind === 'class' ? 'student\'s' : 'child\'s'} device. Don't share it with them.</p>` : ''}<div id="gerr" role="alert"></div></div>`;
+    const gl = $('#glist', wrap) || wrap.querySelector('#glist');
+    gl.innerHTML = groups.map(([g, r]) => {const kids = Object.entries((r.pub && r.pub.kids) || {});
+      return `<div class="gcard" data-g="${g}"><h3>${esc((r.pub && r.pub.name) || 'My family')}</h3>
+        <p class="gsign">Sign in at <b>${esc(siteURL().replace(/index\.html$/, ''))}#signin</b> · Username <b class="mono">${esc(meRec.uname)}</b> · Code <b class="mono">${esc(r.code || '—')}</b>
+        <button type="button" class="linkbtn" data-newcode="${g}">Make a new code</button></p>
+        <ul class="tlist">${kids.map(([pid, k]) => `<li><span><span class="pav">${esc(k.av || '🙂')}</span> <b>${esc(k.name)}</b> <small>${(k.f || []).length || (k.s || []).length ? 'Limited' : 'Everything'}${(k.focus || []).length ? ` · ${k.focus.length} focus skill${k.focus.length > 1 ? 's' : ''}` : ''}</small></span>
+          <span class="bar" style="margin:0"><button type="button" data-edit="${pid}">Choose topics</button><button type="button" data-del="${pid}" aria-label="Remove ${esc(k.name)}">Remove</button></span></li>`).join('') || '<li>No one yet.</li>'}</ul>
+        <form class="bar left" data-add="${g}"><input maxlength="16" placeholder="First name" aria-label="First name" style="max-width:200px" required><button>Add ${kind === 'class' ? 'student' : 'child'}</button></form>
+        ${kind === 'class' ? `<p><button type="button" class="linkbtn danger" data-gdel="${g}">Delete this class</button></p>` : ''}<div class="gedit"></div></div>`;}).join('');
+    const G = Object.fromEntries(groups);
+    if ($('#gnew')) $('#gnew').onsubmit = async e => {e.preventDefault(); const pin = $('#gpin').value.trim(), name = kind === 'class' ? $('#gname').value.trim() : 'My family';
+      if (!name) return $('#gname').focus(); if (!/^\d{4}$/.test(pin)) {$('#gerr').innerHTML = '<div class="fb bad">Pick a 4-digit grown-up PIN.</div>'; return;}
+      const g = newGid(), code = newCode();
+      try {await net.set('groups/' + g, {owner: uid, kind, code, pub: {name, kind, pinH: await sha(g + ':' + pin)}}); await net.set(`glogin/${meRec.uname}/${code}`, g); await net.set(`users/${uid}/groups/${g}`, true); draw();}
+      catch (x) {$('#gerr').innerHTML = '<div class="fb bad">Could not save. Try again.</div>';}};
+    gl.querySelectorAll('[data-newcode]').forEach(b => b.onclick = async () => {const g = b.dataset.newcode, old = G[g].code, code = newCode();
+      await net.set(`glogin/${meRec.uname}/${code}`, g); await net.update('groups/' + g, {code}); if (old) await net.remove(`glogin/${meRec.uname}/${old}`).catch(() => {}); draw();});
+    gl.querySelectorAll('[data-gdel]').forEach(b => b.onclick = async () => {const g = b.dataset.gdel; if (!confirm('Delete this class? Students will be signed out.')) return;
+      if (G[g].code) await net.remove(`glogin/${meRec.uname}/${G[g].code}`).catch(() => {}); await net.remove('groups/' + g); await net.remove(`users/${uid}/groups/${g}`); draw();});
+    gl.querySelectorAll('[data-add]').forEach(f => f.onsubmit = async e => {e.preventDefault(); const g = f.dataset.add, n = f.querySelector('input').value.trim().slice(0, 16); if (!n) return;
+      const used = Object.values((G[g].pub && G[g].pub.kids) || {}).map(k => k.av);
+      await net.set(`groups/${g}/pub/kids/k${Date.now().toString(36)}`, {name: n, av: AVS.find(a => !used.includes(a)) || AVS[0]}); draw();});
+    gl.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {const g = b.closest('.gcard').dataset.g; if (!confirm('Remove this name? Their sign-in stops working.')) return; await net.remove(`groups/${g}/pub/kids/${b.dataset.del}`); draw();});
+    gl.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => {
+      const card = b.closest('.gcard'), g = card.dataset.g, pid = b.dataset.edit, k = G[g].pub.kids[pid], ed = card.querySelector('.gedit');
+      ed.innerHTML = `<form class="q" style="margin-top:12px"><h3>${esc(k.name)}</h3>
+        <div class="label">Picture</div><div class="avgrid">${AVS.map(x => `<button type="button" data-av="${x}" aria-pressed="${x === k.av}">${x}</button>`).join('')}</div>
+        <fieldset><legend class="label">Subjects ${esc(k.name)} may practice (none checked = everything)</legend><div class="bar left">${usedFolders().map(f => `<label class="chk"><input type="checkbox" value="${f.id}"${(k.f || []).includes(f.id) ? ' checked' : ''}> ${esc(f.title)}</label>`).join('')}</div></fieldset>
+        <div class="label">Or allow only these skills</div><div class="gsk"></div>
+        <div class="label">Focus: practice these first</div><div class="gfo"></div>
+        <div class="bar left"><button class="primary">Save</button><button type="button" class="gcancel">Close</button></div><p class="gsaved tip left" role="status"></p></form>`;
+      let av = k.av; ed.querySelectorAll('[data-av]').forEach(x => x.onclick = () => {av = x.dataset.av; ed.querySelectorAll('[data-av]').forEach(y => y.setAttribute('aria-pressed', y === x));});
+      const sp = skillPicker(ed.querySelector('.gsk'), k.s || []), fp = skillPicker(ed.querySelector('.gfo'), k.focus || []);
+      ed.querySelector('.gcancel').onclick = () => {ed.innerHTML = '';};
+      ed.querySelector('form').onsubmit = async e => {e.preventDefault();
+        const f = [...ed.querySelectorAll('fieldset input:checked')].map(x => x.value), s = sp.get().slice(0, 200), focus = fp.get().slice(0, 40);
+        await net.set(`groups/${g}/pub/kids/${pid}`, {name: k.name, av, f, s, focus}); ed.querySelector('.gsaved').textContent = 'Saved. It shows up next time they open the site.'; setTimeout(draw, 900);};
+      ed.querySelector('[data-av]').focus();
+    });
+  };
+  draw();
+}
+/* parents' page */
+async function familyPage() {
+  const box = livePage('For parents', 'Choose what your children can practice.');
+  if (!liveReady()) return notReady(box);
+  let net; try {net = await getNet();} catch (e) {return netFail(box);}
+  const u = await net.user();
+  if (!u || u.isAnonymous || !u.email) {
+    box.innerHTML = `<div class="q"><h2>Parent sign-in</h2><p>Sign in with Google to make profiles for your children. You choose the subjects and skills each child can practice. Parents can't make or change sets.</p>
+      <div id="err" role="alert"></div><div class="bar left"><button class="primary" id="gin">Sign in with Google</button></div></div>`;
+    $('#gin').onclick = async () => {try {await net.teacherSignIn(); familyPage();} catch (e) {$('#err').innerHTML = '<div class="fb bad">Sign-in didn\'t finish. Please try again.</div>';}};
+    return;
+  }
+  box.innerHTML = `<p class="tip left">Signed in as <b>${esc(u.email)}</b> · <button class="linkbtn" id="out">Sign out</button></p>
+    <div class="q wide"><h2>How it works</h2><ol><li>Make a username and add your children.</li><li>Pick the subjects or skills each child may practice, and the ones to focus on.</li>
+    <li>On your child's device, open <b>${esc(siteURL().replace(/index\.html$/, ''))}#signin</b> and type your username and code. Your child taps their name.</li><li>To sign out on that device, use your 4-digit PIN.</li></ol></div>`;
+  $('#out').onclick = async () => {await net.signOut(); familyPage();};
+  groupsPanel(net, {user: u}, box, 'family');
 }
 
 /* ----- Teacher: run a game ----- */
@@ -6581,6 +6763,7 @@ const applyRemote = (sets, folders, bi) => {
     if (!cards.length) continue;
     SETS.push({id, title: String(s.title || 'Untitled set'), folder: String(s.folder || 'other'), group: s.group ? String(s.group) : '', grade: +s.grade || 0, math: !!s.math, cards, author: s.author || '', authorEmail: String(s.authorEmail || ''), remote: true});
   }
+  lockApply();
 };
 const pullRemote = async net => {const [sets, folders, bi] = await Promise.all([net.get('sets'), net.get('folders'), net.get('builtin').catch(() => null)]); applyRemote(sets, folders, bi);};
 const loadRemote = async () => {
@@ -7451,7 +7634,9 @@ function wsearch(set, st) {
       let found = 0, a0 = null;
       box.innerHTML = `<div class="hud"><span>Found <b id="fd">0 / ${placed.length}</b></span><span>Time <b id="tl">0.0</b></span></div>
         <div class="wsbox"><div class="wsgrid" id="wg" style="--n:${N}">${grid.map((c, i) => `<span data-i="${i}">${c}</span>`).join('')}</div>
-        <ul class="wsclues">${placed.map((p, i) => `<li data-c="${i}">${set.vocab ? esc(set.cards[p.k][1]) : `<b>${esc(spellClue(set.cards[p.k][1]))}</b> <button type="button" class="hear" data-say="${p.k}" aria-label="Hear the word">🔊</button>`}</li>`).join('')}</ul></div>`;
+        <ul class="wsclues">${placed.map((p, i) => `<li data-c="${i}">${set.vocab ? esc(set.cards[p.k][1]) : `<b>${esc(spellClue(set.cards[p.k][1]))}</b> <button type="button" class="hear" data-say="${p.k}" aria-label="Hear the word">🔊</button>`}</li>`).join('')}</ul></div>
+        <form class="wstype bar left" id="wsf"><label for="wsi">Found a word? Type it:</label><input id="wsi" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"><button>Check</button><span id="wsmsg" role="status" aria-live="polite"></span></form>`;
+      $('#wg').setAttribute('aria-label', 'Letter grid'); $('#wg').setAttribute('role', 'img');
       const t = upClock($('#tl')), cells = [...box.querySelectorAll('.wsgrid span')];
       box.querySelectorAll('[data-say]').forEach(b => b.onclick = () => sayWord(set, +b.dataset.say));
       const line = (a, b) => {const ax = a % N, ay = a / N | 0, bx = b % N, by = b / N | 0, dx = Math.sign(bx - ax), dy = Math.sign(by - ay), len = Math.max(Math.abs(bx - ax), Math.abs(by - ay));
@@ -7475,6 +7660,8 @@ function wsearch(set, st) {
         if (d.moved) {tryLine(line(d.s, d.e)); a0 = null; return;}
         if (a0 == null) {a0 = d.s; hi([a0]);} else {const ok = tryLine(line(a0, d.s)); a0 = ok ? null : d.s; if (!ok) hi([d.s]);}
       };
+      $('#wsf').onsubmit = e => {e.preventDefault(); const v = $('#wsi').value.trim().toUpperCase(), p = placed.find(p => !p.got && p.w === v), m = $('#wsmsg');
+        if (p) {tryLine(p.cells); m.textContent = `Yes! ${v} found. ${found} of ${placed.length}.`; $('#wsi').value = '';} else m.textContent = placed.some(p => p.got && p.w === v) ? 'You already found that one.' : 'That word is not hiding here. Try again.';};
       $('#wg').onpointerup = up; $('#wg').onpointerleave = () => {if (drag && drag.moved) up();};
     }});
 }
@@ -7859,8 +8046,8 @@ function maze(set, st) {
       if (pick === 'keys') {const ends = [...seen].filter(i => i !== s0 && i !== goal && !gates.has(i) && nb(i).filter(([, w]) => !W[i][w]).length === 1); shuffle(ends).slice(0, 3).forEach(i => keySpots.add(i));}
       const open = new Set(), got = new Set(); let pos = s0, asking = null, deck = []; const missed = [];
       box.innerHTML = `<div class="hud"><span>Time <b id="tl">0.0</b></span><span>Gates <b id="go2">0 / ${gates.size}</b></span>${pick === 'keys' ? `<span>Keys <b id="ky">0 / ${keySpots.size}</b></span>` : ''}</div>
-        <div class="mazebox"><div class="mzwrap"><div class="maze2 ${pick}" id="mz" style="--c:${C};--r:${R}">${keys(C * R).map(i => IN.has(i) ? `<div class="cell${W[i].t ? ' t' : ''}${W[i].r ? ' r' : ''}${W[i].b ? ' b' : ''}${W[i].l ? ' l' : ''}" data-i="${i}"></div>` : '<div class="void"></div>').join('')}</div></div>
-        <div class="mzside"><div id="gatebox"><div class="q"><p><b>Find the trophy!</b></p><p class="tip left">Arrow keys, the pad, swipe, or tap the next square.</p></div></div>
+        <div class="mazebox"><div class="mzwrap"><div class="maze2 ${pick}" id="mz" data-nokb role="img" aria-label="Maze. Use the arrow keys or the arrow buttons to move." style="--c:${C};--r:${R}">${keys(C * R).map(i => IN.has(i) ? `<div class="cell${W[i].t ? ' t' : ''}${W[i].r ? ' r' : ''}${W[i].b ? ' b' : ''}${W[i].l ? ' l' : ''}" data-i="${i}"></div>` : '<div class="void"></div>').join('')}</div></div>
+        <div class="mzside"><div id="gatebox"><div class="q"><p><b>Find the trophy!</b></p><p class="tip left">Arrow keys, the pad, swipe, or tap the next square.</p></div></div><p class="srt" id="mzsay" role="status" aria-live="polite"></p>
         <div class="pad"><button class="u" data-dir="0,-1" aria-label="Up">▲</button><button class="l" data-dir="-1,0" aria-label="Left">◀</button><button class="d" data-dir="0,1" aria-label="Down">▼</button><button class="r" data-dir="1,0" aria-label="Right">▶</button></div></div></div>`;
       const cells = {}; box.querySelectorAll('.cell').forEach(c => cells[c.dataset.i] = c);
       const t = upClock($('#tl')), gb = $('#gatebox');
@@ -7888,8 +8075,11 @@ function maze(set, st) {
         };
         $('#gx').onclick = () => {asking = null; gb.innerHTML = ''; draw();};
       };
+      const say = m => {const e = $('#mzsay'); if (e) e.textContent = m;};
+      const ways = () => {const n = nb(pos).filter(([, w]) => !W[pos][w]).map(([j]) => {const dx = j % C - pos % C, dy = (j / C | 0) - (pos / C | 0); return dx > 0 ? 'right' : dx < 0 ? 'left' : dy > 0 ? 'down' : 'up';});
+        const gx = goal % C - pos % C, gy = (goal / C | 0) - (pos / C | 0); return `Open: ${n.join(', ')}. Trophy is ${[gy < 0 ? -gy + ' up' : gy > 0 ? gy + ' down' : '', gx > 0 ? gx + ' right' : gx < 0 ? -gx + ' left' : ''].filter(Boolean).join(' and ')}.`;};
       const step = j => {
-        pos = j; if (keySpots.has(j) && !got.has(j)) {got.add(j); $('#ky').textContent = `${got.size} / ${keySpots.size}`; gb.innerHTML = '<div class="q"><div class="fb good" style="margin:0">🔑 Got a key!</div></div>';}
+        pos = j; setTimeout(() => pos !== goal && asking === null && say(ways()), 50); if (keySpots.has(j) && !got.has(j)) {got.add(j); $('#ky').textContent = `${got.size} / ${keySpots.size}`; gb.innerHTML = '<div class="q"><div class="fb good" style="margin:0">🔑 Got a key!</div></div>';}
         draw();
         if (pos === goal) {
           if (pick === 'keys' && got.size < keySpots.size) {gb.innerHTML = `<div class="q"><div class="fb bad" style="margin:0">The exit is locked. Find ${keySpots.size - got.size} more key${keySpots.size - got.size > 1 ? 's' : ''}!</div></div>`; return;}
@@ -7899,7 +8089,7 @@ function maze(set, st) {
       const move = (dx, dy) => {
         if (asking !== null) return;
         const x = pos % C + dx, y = (pos / C | 0) + dy, hit = nb(pos).find(([j]) => j === y * C + x);
-        if (!hit || W[pos][hit[1]]) {const c = cells[pos]; c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); return;}
+        if (!hit || W[pos][hit[1]]) {say('Wall. ' + ways()); const c = cells[pos]; c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); return;}
         if (gates.has(hit[0]) && !open.has(hit[0])) ask(hit[0]); else step(hit[0]);
       };
       box.querySelectorAll('[data-dir]').forEach(b => b.onclick = () => {const [dx, dy] = b.dataset.dir.split(',').map(Number); move(dx, dy);});
@@ -8269,7 +8459,7 @@ const SFX = (() => {
 })();
 /* keyboard users: anything clickable that isn't a button or link gets Tab focus, and Enter/Space clicks it */
 new MutationObserver(ms => setTimeout(() => {for (const m of ms) for (const n of m.addedNodes) {if (n.nodeType !== 1) continue;
-  [n, ...n.querySelectorAll('div,span,li,img,i,td,svg')].forEach(el => {if (el.onclick && !el.closest('a,button') && !el.hasAttribute('tabindex')) {el.tabIndex = 0; if (!el.getAttribute('role')) el.setAttribute('role', 'button');}});}}, 0)).observe(document.documentElement, {childList: true, subtree: true});
+  [n, ...n.querySelectorAll('div,span,li,img,i,td,svg')].forEach(el => {if (el.onclick && !el.closest('a,button,[data-nokb]') && !el.hasAttribute('tabindex')) {el.tabIndex = 0; if (!el.getAttribute('role')) el.setAttribute('role', 'button');}});}}, 0)).observe(document.documentElement, {childList: true, subtree: true});
 document.addEventListener('keydown', e => {const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t.getAttribute && t.getAttribute('role') === 'button' && !t.matches('a,button,input,select,textarea')) {e.preventDefault(); t.click();}});
 /* ===== PROGRESS: right answers today and in all, days in a row, sets practiced ===== */
 const PROG = (() => {
@@ -8282,7 +8472,7 @@ const PROG = (() => {
     {id: 'pb', t: 'Beat your own best score in a game', c: 10, ok: p => !!p.pb},
     {id: 'fix', t: 'Practice a set from "Practice next"', c: 10, ok: p => !!p.fixed}
   ];
-  const cheer = g => {try {const l = document.getElementById('fxl') || document.body, d = document.createElement('div'); d.className = 'fxpep hype'; d.setAttribute('role', 'status');
+  const cheer = g => {try {const l = document.body, d = document.createElement('div'); d.className = 'fxpep hype'; d.setAttribute('role', 'status');
     d.innerHTML = `<img src="${BRAIN}" alt=""><div><b>⭐ Bonus goal done!</b><span>${esc(g.t)}: +${g.c} coins</span></div><button type="button" aria-label="Close">✕</button>`;
     l.appendChild(d); d.querySelector('button').onclick = () => d.remove(); setTimeout(() => d.classList.add('out'), 5000); setTimeout(() => d.remove(), 5600); SFX.win();} catch (e) {}};
   const newDay = p => {const d = today(); if (p.day !== d) {p.day = d; p.today = 0; p.tries = 0; p.rowMax = 0; p.row = 0; p.subj = []; p.bonus = []; p.pb = false; p.fixed = false;}};
@@ -8339,7 +8529,7 @@ const FX = (() => {
   const HYPE = [['🔥', 'On fire!', 'Ten in a row. Your hard work is paying off!'], ['🚀', 'Unstoppable!', 'Look at that streak. Keep the focus going!'], ['🏆', 'Champion focus!', 'That is what practice looks like. Amazing!']];
   const pep = (list, cls) => {
     const now = Date.now(); if (now < cool) return; cool = now + 45000;
-    const [e, h, p] = list[rnd(list.length)], l = layer(), d = document.createElement('div');
+    const [e, h, p] = list[rnd(list.length)], l = document.body, d = document.createElement('div');
     d.className = 'fxpep ' + cls; d.setAttribute('role', 'status');
     d.innerHTML = `<img src="${BRAIN}" alt=""><div><b>${e} ${esc(h)}</b><span>${esc(p)}</span></div><button type="button" aria-label="Close">✕</button>`;
     l.appendChild(d); d.querySelector('button').onclick = () => d.remove(); setTimeout(() => d.classList.add('out'), 6000); setTimeout(() => d.remove(), 6600);
@@ -9113,8 +9303,11 @@ function duelRun(net, u, code, me, set) {
 function route() {
   const h = location.hash.slice(1), [id, m] = h.split('--');
   liveStop(); document.body.classList.remove('gm', 'hebset', 'home'); MUSIC.set(/^(teach|host|print)/.test(h) ? null : 'focus');
-  document.body.classList.toggle('noq', /^(teach|host|live|join|play|duel|print)/.test(h));
+  document.body.classList.toggle('noq', /^(teach|host|live|join|play|duel|print|family|signin)/.test(h));
   let x;
+  if (LOCK.get() && /^(teach|host|duel|print|family|signin)/.test(h)) {location.hash = ''; return;}
+  if (h === 'signin') {cur = null; clear(); signinPage(); window.scrollTo(0, 0); return;}
+  if (h === 'family') {cur = null; clear(); familyPage(); window.scrollTo(0, 0); return;}
   if (id === 'teach' || id === 'host') {cur = null; clear(); teachPage(m); window.scrollTo(0, 0); return;}
   if ((x = h.match(/^live-(\d{6})$/))) {cur = null; clear(); hostGame(x[1]); window.scrollTo(0, 0); return;}
   if ((x = h.match(/^join(?:-(\d{6}))?$/))) {cur = null; clear(); joinPage(x[1]); window.scrollTo(0, 0); return;}
@@ -9344,13 +9537,14 @@ function openPlayers(mustPick) {
   m.onclick = e => {if (e.target === m) close();};
   document.body.appendChild(m); list();
 }
-document.addEventListener('click', e => {if (e.target.closest('#profchip')) openPlayers(false);});
+document.addEventListener('click', e => {if (e.target.closest('#profchip')) LOCK.get() ? lockedPlayers() : openPlayers(false);});
 /* with more than one player on this device, ask who is playing when the site opens */
 const askPlayer = () => {try {if ((PLAYER.list().length > 1 || PLAYER.act() === '__locked') && !sessionStorage.getItem('fc-picked') && !/^(teach|host|print)/.test(location.hash.slice(1))) openPlayers(true);} catch (e) {}};
+lockApply(); document.body.classList.toggle('locked', !!LOCK.get());
 addEventListener('hashchange', route);
 if (window.TEST_HOOK) window.__T = {SETS, misspell, wrongs, grade, printKind, PRINT_FMTS, sheetHTML, builtinPanel, applyRemote, getNet, worldBoard, picOf, upSrc};
 const start = d => {
-  if (d && d.dir) Object.assign(S.dir, d.dir); if (d && d.sprint) S.sprint = d.sprint; route(); dailyUI(); askPlayer();
+  if (d && d.dir) Object.assign(S.dir, d.dir); if (d && d.sprint) S.sprint = d.sprint; route(); dailyUI(); if (LOCK.get()) lockRefresh(); else askPlayer();
   /* teacher-made sets arrive from Firebase a moment later */
   loadRemote().then(ok => {const h = location.hash.slice(1); if (ok && (!h || /^f-/.test(h) || missedHash)) {missedHash = false; route();}});
 };
