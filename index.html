@@ -891,6 +891,7 @@ body.hebset .stage .opt span,body.hebset .stage .prompt{font-family:"SBL Hebrew"
 .mate:hover,.mate:focus-visible{border-color:#7c3aed;transform:translateY(-2px)}.mate .dot{position:absolute;top:8px;right:8px;width:12px;height:12px;border-radius:50%;background:#2f9e44;box-shadow:0 0 0 3px light-dark(#fff,#222)}
 .kscard{text-align:center;max-width:420px}.kscard select{width:100%;padding:10px;border-radius:10px;border:2px solid var(--line);font:inherit}.kscard .pav.big{font-size:52px;margin:0}
 .kstoast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:960;background:#1b1f3b;color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.addkids{margin-top:12px}.addkids textarea{width:100%;max-width:420px;display:block;padding:10px;border:2px solid var(--line);border-radius:12px;font:inherit;color:var(--ink);background:var(--card,#fff);margin:4px 0 8px}
 .namerow{display:flex;gap:14px;flex-wrap:wrap}.namerow p{flex:1;min-width:180px;margin:0 0 10px}
 .focusbox{color:var(--ink);margin:8px 0 22px;padding:16px 20px;border-radius:18px;background:var(--zone);border:2px solid var(--line)}.focusbox h2{margin:0 0 8px}
 .gcard{color:var(--ink);background:var(--card,#fff);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}.gcard h3{margin:0 0 6px}.gsign{margin:4px 0 10px}.mono{font-family:ui-monospace,Menlo,monospace;letter-spacing:.08em}
@@ -6110,9 +6111,11 @@ async function teachPage(pre) {
     el.querySelectorAll('[data-ap]').forEach(b => b.onclick = async () => {const q = r[b.dataset.ap]; b.disabled = true; await net.set('teachers/' + emailKey(q.email), q.email); await net.remove('requests/' + b.dataset.ap); drawReqs(); drawList(); welcomeNote($('#terr'), q.email, await welcomeTeacher(q.email)); $('#terr').scrollIntoView({block: 'center'});});
     el.querySelectorAll('[data-dx]').forEach(b => b.onclick = async () => {await net.remove('requests/' + b.dataset.dx); drawReqs();});
   };
+  let drawN = 0;
   const drawParents = async () => {
-    const el = $('#parl'); if (!el) return;
+    const el = $('#parl'); if (!el) return; const my = ++drawN;
     const all = (await net.get('groups').catch(() => null)) || {}, bl = (await net.get('blocked').catch(() => null)) || {}, us = (await net.get('users').catch(() => null)) || {};
+    const mine = (await net.user()).uid; if (my !== drawN) return;
     Object.values(all).forEach(g => {if (!g) return; const r = us[g.owner] || {}; g.who = {name: (g.who && g.who.name) || [r.first, r.last].filter(Boolean).join(' '), email: (g.who && g.who.email) || r.email || '', uname: (g.who && g.who.uname) || r.uname || ''};});
     const fams = Object.entries(all).filter(([, g]) => g && g.kind === 'family').sort((a, b) => (b[1].t || 0) - (a[1].t || 0));
     const nm = g => (g.who && g.who.name) || '(no name given)', em = g => (g.who && g.who.email) || '';
@@ -6124,14 +6127,29 @@ async function teachPage(pre) {
         await net.set('blocked/' + g.owner, {name: nm(g), email: em(g), t: Date.now()});
         await net.remove('groups/' + id); await net.remove(`users/${g.owner}/groups/${id}`).catch(() => {}); for (const n of ['kprog', 'kon', 'kinv']) await net.remove(`${n}/${id}`).catch(() => {});
       } catch (e) {alert('Could not remove it. Check that the new Firebase rules are published.');} drawParents();});
-    const mine = (await net.user()).uid, others = Object.keys(us).filter(k => k !== mine);
-    el.insertAdjacentHTML('beforeend', `<p style="margin-top:18px"><button type="button" class="danger" id="wipe"${others.length ? '' : ' disabled'}>Delete all accounts except mine (${others.length})</button></p><div id="wipem" role="status"></div>`);
-    $('#wipe').onclick = async () => {if (!confirm(`Delete all ${others.length} parent and class accounts except yours? Their usernames, codes and children's profiles are erased. This can't be undone.`)) return;
+    const others = Object.keys(us).filter(k => k !== mine);
+    /* every account but mine, from user records and from group owners */
+    const accts = {}; others.forEach(k => accts[k] = {r: us[k] || {}, gs: []});
+    Object.entries(all).forEach(([id, g]) => {if (!g || g.owner === mine) return; (accts[g.owner] = accts[g.owner] || {r: us[g.owner] || {}, gs: []}).gs.push([id, g]);});
+    const label = a => {const g0 = (a.gs[0] || [])[1] || {}, w = g0.who || {}; return {name: [a.r.first, a.r.last].filter(Boolean).join(' ') || w.name || '', email: a.r.email || w.email || '', uname: a.r.uname || w.uname || ''};};
+    const delAcct = async k => {const a = accts[k] || {r: us[k] || {}, gs: []};
+      for (const [id, g] of a.gs) {const un = (g.who && g.who.uname) || a.r.uname; if (un && g.code) await net.remove(`glogin/${un}/${g.code}`).catch(() => {});
+        await net.remove('groups/' + id); for (const n of ['kprog', 'kon', 'kinv']) await net.remove(`${n}/${id}`).catch(() => {});}
+      if (a.r.uname) await net.remove('unames/' + a.r.uname).catch(() => {});
+      await net.remove('users/' + k); await net.remove('blocked/' + k).catch(() => {});};
+    const ak = Object.keys(accts).sort((x, y) => (label(accts[x]).name || label(accts[x]).uname).localeCompare(label(accts[y]).name || label(accts[y]).uname));
+    el.insertAdjacentHTML('beforeend', `<h3 style="margin-top:22px">All accounts</h3><p class="tip left">Delete completely erases an account so that person can sign up again from scratch. (To stop a teacher from hosting, also press Remove in the teacher list above.)</p>
+      <label class="label" for="accq">Find an account</label><input type="search" id="accq" placeholder="Name, email or username" autocomplete="off" style="max-width:340px">
+      <ul class="tlist" id="accl">${ak.map(k => {const a = accts[k], l = label(a), kinds = a.gs.map(([, g]) => g.kind === 'class' ? 'class “' + ((g.pub && g.pub.name) || '') + '”' : 'family').join(', ');
+        return `<li data-acc="${esc((l.name + ' ' + l.email + ' ' + l.uname).toLowerCase())}"><span><b>${esc(l.name || l.email || l.uname || 'Unnamed account')}</b>${l.email && l.name ? ' · ' + esc(l.email) : ''}<br><small>${l.uname ? 'Username ' + esc(l.uname) : 'No username yet'}${kinds ? ' · ' + esc(kinds) : ''}</small></span><button type="button" class="danger" data-del="${esc(k)}">Delete completely</button></li>`;}).join('') || '<li>No other accounts.</li>'}</ul>`);
+    $('#accq').oninput = () => {const q = $('#accq').value.trim().toLowerCase(); el.querySelectorAll('[data-acc]').forEach(li => li.hidden = !!q && !li.dataset.acc.includes(q));};
+    el.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {const l = label(accts[b.dataset.del]);
+      if (!confirm(`Delete ${l.name || l.email || l.uname || 'this account'} completely? Their username, codes and children's profiles are erased. They can sign up again from scratch.`)) return;
+      b.disabled = true; try {await delAcct(b.dataset.del);} catch (e) {alert('Could not delete it. Check that the newest Firebase rules are published.');} drawParents();});
+    el.insertAdjacentHTML('beforeend', `<p style="margin-top:18px"><button type="button" class="danger" id="wipe"${ak.length ? '' : ' disabled'}>Delete all accounts except mine (${ak.length})</button></p><div id="wipem" role="status"></div>`);
+    $('#wipe').onclick = async () => {if (!confirm(`Delete all ${ak.length} parent and class accounts except yours? Their usernames, codes and children's profiles are erased. This can't be undone.`)) return;
       const btn = $('#wipe'); btn.disabled = true; $('#wipem').textContent = 'Deleting…'; let n = 0;
-      try {for (const [id, g] of Object.entries(all)) {if (!g || g.owner === mine) continue;
-          if (g.who.uname && g.code) await net.remove(`glogin/${g.who.uname}/${g.code}`).catch(() => {});
-          await net.remove('groups/' + id); for (const n of ['kprog', 'kon', 'kinv']) await net.remove(`${n}/${id}`).catch(() => {});}
-        for (const k of others) {const r = us[k] || {}; if (r.uname) await net.remove('unames/' + r.uname).catch(() => {}); await net.remove('users/' + k); n++;}
+      try {for (const k of Object.keys(accts)) {await delAcct(k); n++;}
         $('#wipem').textContent = `Done. Deleted ${n} accounts.`;}
       catch (e) {$('#wipem').textContent = 'Could not finish. Check that the new Firebase rules are published, then try again.';}
       setTimeout(drawParents, 1500);};
@@ -6323,6 +6341,7 @@ async function signinPage() {
     const u = $('#siu').value.trim().toLowerCase().replace(/[^a-z0-9]/g, ''), c = $('#sic').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, ''), er = $('#sierr');
     if (!u || c.length !== 6) {er.innerHTML = '<div class="fb bad">Type the username and the 6-letter code.</div>'; return;}
     let g = null, pub = null; try {g = await net.get(`glogin/${u}/${c}`); if (g) pub = await net.get('groups/' + g + '/pub');} catch (x) {}
+    if (g && pub && !pub.kids) {er.innerHTML = `<div class="fb bad">That's the right code, but no names have been added to ${pub.kind === 'family' ? 'this family' : 'this class'} yet. Ask your ${pub.kind === 'family' ? 'parent' : 'teacher'} to add your name.</div>`; return;}
     if (!g || !pub || !pub.kids) {er.innerHTML = '<div class="fb bad">That username and code don\'t match. Check them with your teacher or parent.</div>'; return;}
     box.innerHTML = `<div class="q"><h2>${esc(pub.name || 'Who are you?')}</h2><p>Tap your name.</p>${kidsGrid(pub.kids)}<div class="bar left"><button type="button" id="siback">Back</button></div></div>`;
     box.querySelectorAll('[data-kid]').forEach(b => b.onclick = () => lockIn(g, pub, b.dataset.kid, u, c));
@@ -6372,7 +6391,7 @@ const emailSignin = async (to, uname, code, kind, gname, first, who = '') => {
   try {const r = await fetch('https://formsubmit.co/ajax/' + CONTACT_EMAIL, {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'},
       body: JSON.stringify({_subject: first ? (kind === 'family' ? 'MindSET: new parent signed up: ' + (who || to) : 'MindSET: new class "' + gname + '" (' + to + ')') : 'MindSET: sign-in details re-sent (' + to + ')',
         message: first ? (kind === 'family' ? `A new parent signed up.\n\nName: ${who}\nEmail: ${to}\nUsername: ${uname}\n\nTheir sign-in details were emailed to them.` : `${to} made a new class: ${gname}\nUsername: ${uname}`) : `Sign-in details for a ${kind} account were emailed again to ${to}.`, _autoresponse: signinText(uname, code, kind, gname), _template: 'box', _captcha: 'false'})});
-    const j = await r.json().catch(() => ({})); return r.ok && String(j.success) !== 'false';} catch (e) {return false;}
+    const j = await r.json().catch(() => ({})); if (r.ok && String(j.success) !== 'false') return true; emailSignin.why = String(j.message || ('error ' + r.status)).slice(0, 160); return false;} catch (e) {emailSignin.why = 'no internet connection'; return false;}
 };
 /* the grown-up's side: one panel per group (a family, or each class) */
 async function groupsPanel(net, me, host, kind) {
@@ -6380,7 +6399,7 @@ async function groupsPanel(net, me, host, kind) {
   let toEmail = me.user.email, who = '';
   const mail = async (uname, code, gname, first) => {const ok = await emailSignin(toEmail, uname, code, kind, gname, first, who);
     note = ok ? `<div class="fb good">✓ We emailed the username and code to <b>${esc(toEmail)}</b>. If you don't see it, check your spam folder.</div>`
-      : `<div class="fb bad">The email didn't send. <a href="mailto:${esc(toEmail)}?subject=${encodeURIComponent('My MindSET sign-in')}&body=${encodeURIComponent(signinText(uname, code, kind, gname))}">Send it to myself from my email</a></div>`;};
+      : `<div class="fb bad">The email didn't send${emailSignin.why ? ` (${esc(emailSignin.why)})` : ''}. <a href="mailto:${esc(toEmail)}?subject=${encodeURIComponent('My MindSET sign-in')}&body=${encodeURIComponent(signinText(uname, code, kind, gname))}">Send it to myself from my email</a></div>`;};
   const draw = async () => {
     const meRec = (await net.get('users/' + uid).catch(() => null)) || {};
     const fam = kind === 'family';
@@ -6405,6 +6424,10 @@ async function groupsPanel(net, me, host, kind) {
     if (meRec.email) toEmail = meRec.email; who = [meRec.first, meRec.last].filter(Boolean).join(' ');
     const gids = Object.keys(meRec.groups || {}), groups = [];
     for (const g of gids) {const r = await net.get('groups/' + g).catch(() => null); if (r && r.kind === kind) groups.push([g, r]);}
+    /* repair: make sure each username + code still leads to its group */
+    try {const un = await net.get('unames/' + meRec.uname); if (!un) await net.set('unames/' + meRec.uname, uid);
+      for (const [g, r] of groups) if (r.code && (await net.get(`glogin/${meRec.uname}/${r.code}`)) !== g) await net.set(`glogin/${meRec.uname}/${r.code}`, g);}
+    catch (x) {note = note || '<div class="fb bad">Your sign-in code may not work: the username is held by another account. Press Change username and pick a new one.</div>';}
     wrap.innerHTML = `<div class="q wide"><h2>${kind === 'class' ? 'My classes' : 'My children'}</h2>
       <p class="tip left">Your username: <b class="mono">${esc(meRec.uname)}</b> · <button type="button" class="linkbtn" id="unch">Change username</button></p><div id="unbox"></div>
       <p>Choose what each ${kind === 'class' ? 'student' : 'child'} may practice and what to focus on. ${kind === 'class' ? 'Students' : 'Children'} can't make sets and can't see anything you didn't allow.</p>
@@ -6416,9 +6439,11 @@ async function groupsPanel(net, me, host, kind) {
       return `<div class="gcard" data-g="${g}"><h3>${esc((r.pub && r.pub.name) || 'My family')}</h3>
         <p class="gsign">Sign in at <b>${esc(siteURL().replace(/index\.html$/, ''))}#signin</b> · Username <b class="mono">${esc(meRec.uname)}</b> · Code <b class="mono">${esc(r.code || '—')}</b>
         <button type="button" class="linkbtn" data-newcode="${g}">Make a new code</button> · <button type="button" class="linkbtn" data-mail="${g}">Email me these</button></p>
-        <ul class="tlist">${kids.map(([pid, k]) => `<li><span><span class="pav">${esc(k.av || '🙂')}</span> <b>${esc(k.name)}</b> <small>${(k.f || []).length || (k.s || []).length ? 'Limited' : 'Everything'}${(k.focus || []).length ? ` · ${k.focus.length} focus skill${k.focus.length > 1 ? 's' : ''}` : ''}</small></span>
+        <ul class="tlist">${kids.map(([pid, k]) => `<li><span><span class="pav">${esc(k.av || '🙂')}</span> <b>${esc(k.name)}</b> <small>${(k.f || []).length ? usedFolders().filter(x => k.f.includes(x.id)).map(x => x.title).join(', ') + ((k.s || []).length ? ` + ${k.s.length} skills` : '') : (k.s || []).length ? `${k.s.length} skill${k.s.length > 1 ? 's' : ''}` : 'Everything'}${(k.focus || []).length ? ` · ${k.focus.length} focus skill${k.focus.length > 1 ? 's' : ''}` : ''}</small></span>
           <span class="bar" style="margin:0"><button type="button" data-edit="${pid}">Choose topics</button><button type="button" data-del="${pid}" aria-label="Remove ${esc(k.name)}">Remove</button></span></li>`).join('') || '<li>No one yet.</li>'}</ul>
-        <form class="bar left" data-add="${g}"><input type="text" maxlength="16" placeholder="First name" aria-label="First name" style="max-width:200px" required><button>Add ${kind === 'class' ? 'student' : 'child'}</button></form>
+        ${kids.length > 1 ? `<p><button type="button" data-editall="${g}">Choose topics for everyone at once</button></p>` : ''}
+        <form class="addkids" data-add="${g}"><label class="label" for="ak${g}">Add ${kind === 'class' ? 'students' : 'children'}: type or paste first names, one per line</label>
+        <textarea id="ak${g}" rows="${kids.length ? 2 : 4}" placeholder="Avi&#10;Dina&#10;Moshe"></textarea><div class="bar left"><button class="primary">Add</button><span class="tip addmsg" role="status"></span></div></form>
         ${kind === 'class' ? `<p><button type="button" class="linkbtn danger" data-gdel="${g}">Delete this class</button></p>` : ''}<div class="gedit"></div></div>`;}).join('');
     const G = Object.fromEntries(groups);
     /* change the username: claim the new one, move every sign-in code over, then let the old one go */
@@ -6442,20 +6467,30 @@ async function groupsPanel(net, me, host, kind) {
       if (!name) return $('#gname').focus(); if (!/^\d{4}$/.test(pin)) {$('#gerr').innerHTML = '<div class="fb bad">Pick a 4-digit grown-up PIN.</div>'; return;}
       const g = newGid(), code = newCode();
       try {await net.set('groups/' + g, {owner: uid, kind, code, t: Date.now(), who: {name: who, email: toEmail, uname: meRec.uname}, pub: {name, kind, pinH: await sha(g + ':' + pin)}}); await net.set(`glogin/${meRec.uname}/${code}`, g); await net.set(`users/${uid}/groups/${g}`, true); await mail(meRec.uname, code, name, true); draw();}
-      catch (x) {$('#gerr').innerHTML = '<div class="fb bad">Could not save. Try again.</div>';}};
+      catch (x) {const no = /permission/i.test(String(x && (x.code || x.message)));
+        $('#gerr').innerHTML = no ? `<div class="fb bad">MindSET's database said no. Check two things: (1) the newest rules are pasted into Firebase and <b>Publish</b> was pressed; (2) you are signed in as <b>${esc(me.user.email)}</b>${kind === 'class' ? ' and that email is on the teacher list' : ''}.</div>` : `<div class="fb bad">Could not save (${esc(String(x && (x.code || x.message) || 'no internet?')).slice(0, 80)}). Try again.</div>`;}};
     gl.querySelectorAll('[data-newcode]').forEach(b => b.onclick = async () => {const g = b.dataset.newcode, old = G[g].code, code = newCode();
       await net.set(`glogin/${meRec.uname}/${code}`, g); await net.update('groups/' + g, {code}); if (old) await net.remove(`glogin/${meRec.uname}/${old}`).catch(() => {}); await mail(meRec.uname, code, (G[g].pub && G[g].pub.name) || ''); draw();});
     gl.querySelectorAll('[data-mail]').forEach(b => b.onclick = async () => {const g = b.dataset.mail; b.disabled = true; b.textContent = 'Sending…'; await mail(meRec.uname, G[g].code, (G[g].pub && G[g].pub.name) || ''); draw();});
     gl.querySelectorAll('[data-gdel]').forEach(b => b.onclick = async () => {const g = b.dataset.gdel; if (!confirm('Delete this class? Students will be signed out.')) return;
       if (G[g].code) await net.remove(`glogin/${meRec.uname}/${G[g].code}`).catch(() => {}); await net.remove('groups/' + g); await net.remove(`users/${uid}/groups/${g}`); draw();});
-    gl.querySelectorAll('[data-add]').forEach(f => f.onsubmit = async e => {e.preventDefault(); const g = f.dataset.add, n = f.querySelector('input').value.trim().slice(0, 16); if (!n) return;
-      const used = Object.values((G[g].pub && G[g].pub.kids) || {}).map(k => k.av);
-      await net.set(`groups/${g}/pub/kids/k${Date.now().toString(36)}`, {name: n, av: AVS.find(a => !used.includes(a)) || AVS[0]}); draw();});
+    gl.querySelectorAll('[data-add]').forEach(f => {const ta = f.querySelector('textarea');
+      ta.onkeydown = e => {if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) f.requestSubmit();};
+      f.onsubmit = async e => {e.preventDefault(); const g = f.dataset.add, have = Object.values((G[g].pub && G[g].pub.kids) || {});
+        const seen = new Set(have.map(k => k.name.toLowerCase())), names = [];
+        ta.value.split(/[\n,;]+/).map(x => x.replace(/\s+/g, ' ').trim().slice(0, 16)).forEach(n => {if (n && !seen.has(n.toLowerCase())) {seen.add(n.toLowerCase()); names.push(n);}});
+        if (!names.length) {f.querySelector('.addmsg').textContent = ta.value.trim() ? 'Those names are already in the list.' : 'Type at least one name.'; ta.focus(); return;}
+        const used = have.map(k => k.av), up = {}, base = Date.now().toString(36);
+        names.slice(0, 60).forEach((n, i) => {const av = AVS.find(a => !used.includes(a)) || AVS[(used.length) % AVS.length]; used.push(av); up[`k${base}${i.toString(36)}`] = {name: n, av};});
+        f.querySelector('button').disabled = true;
+        try {await net.update(`groups/${g}/pub/kids`, up); note = `<div class="fb good">✓ Added ${names.length} ${names.length === 1 ? 'name' : 'names'}. Everyone can practice everything until you choose topics.</div>`; draw();}
+        catch (x) {f.querySelector('button').disabled = false; f.querySelector('.addmsg').textContent = 'Could not add them. Try again.';}};});
     gl.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {const g = b.closest('.gcard').dataset.g; if (!confirm('Remove this name? Their sign-in stops working.')) return; await net.remove(`groups/${g}/pub/kids/${b.dataset.del}`); draw();});
-    gl.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => {
-      const card = b.closest('.gcard'), g = card.dataset.g, pid = b.dataset.edit, k = G[g].pub.kids[pid], ed = card.querySelector('.gedit');
+    gl.querySelectorAll('[data-edit],[data-editall]').forEach(b => b.onclick = () => {
+      const card = b.closest('.gcard'), g = card.dataset.g, all = !!b.dataset.editall, pid = b.dataset.edit, kids0 = G[g].pub.kids || {};
+      const k = all ? {...(Object.values(kids0)[0] || {}), name: 'Everyone' } : kids0[pid], ed = card.querySelector('.gedit');
       ed.innerHTML = `<form class="q" style="margin-top:12px"><h3>${esc(k.name)}</h3>
-        <div class="label">Picture</div><div class="avgrid">${AVS.map(x => `<button type="button" data-av="${x}" aria-pressed="${x === k.av}">${x}</button>`).join('')}</div>
+        ${all ? `<p class="tip left">This sets the same topics for all ${Object.keys(kids0).length}. You can still change one child afterward.</p>` : ''}<div class="label"${all ? ' hidden' : ''}>Picture</div><div class="avgrid"${all ? ' hidden' : ''}>${AVS.map(x => `<button type="button" data-av="${x}" aria-pressed="${x === k.av}">${x}</button>`).join('')}</div>
         <fieldset><legend class="label">Subjects ${esc(k.name)} may practice (none checked = everything)</legend><div class="bar left">${usedFolders().map(f => `<label class="chk"><input type="checkbox" value="${f.id}"${(k.f || []).includes(f.id) ? ' checked' : ''}> ${esc(f.title)}</label>`).join('')}</div></fieldset>
         <div class="label">Or allow only these skills</div><div class="gsk"></div>
         <div class="label">Focus: practice these first</div><div class="gfo"></div>
@@ -6465,8 +6500,10 @@ async function groupsPanel(net, me, host, kind) {
       ed.querySelector('.gcancel').onclick = () => {ed.innerHTML = '';};
       ed.querySelector('form').onsubmit = async e => {e.preventDefault();
         const f = [...ed.querySelectorAll('fieldset input:checked')].map(x => x.value), s = sp.get().slice(0, 200), focus = fp.get().slice(0, 40);
-        await net.set(`groups/${g}/pub/kids/${pid}`, {name: k.name, av, f, s, focus}); ed.querySelector('.gsaved').textContent = 'Saved. It shows up next time they open the site.'; setTimeout(draw, 900);};
-      ed.querySelector('[data-av]').focus();
+        if (all) {const up = {}; Object.keys(kids0).forEach(id => {up[id + '/f'] = f; up[id + '/s'] = s; up[id + '/focus'] = focus;}); await net.update(`groups/${g}/pub/kids`, up);}
+        else await net.set(`groups/${g}/pub/kids/${pid}`, {name: k.name, av, f, s, focus});
+        ed.querySelector('.gsaved').textContent = 'Saved. It shows up next time they open the site.'; setTimeout(draw, 900);};
+      (all ? ed.querySelector('fieldset input') : ed.querySelector('[data-av]')).focus();
     });
   };
   draw();
