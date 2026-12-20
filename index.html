@@ -712,7 +712,7 @@ body{padding-bottom:96px}body.gm,body.noq{padding-bottom:0}.qbubble{max-width:mi
 .fcard span{position:relative;font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.15;color:#111;overflow-wrap:anywhere}
 .fcard .hebtxt{font-family:"SBL Hebrew","Taamey Frank CLM","Arial Hebrew","David","Noto Sans Hebrew",serif;font-weight:700}
 .fnum{position:absolute;bottom:10px;left:0;right:0;font-style:normal;font-size:11px;color:#555;text-align:center}
-.fmark{position:absolute;bottom:10px;right:14px;width:22px;opacity:.55}.fcard.empty{background:#fafafa}
+.fmark{position:absolute;bottom:8px;right:12px;width:36px;opacity:1}.fcard.empty{background:#fafafa}
 @media print{.fcsheet{padding:0}.fcgrid{grid-auto-rows:62mm;border-width:1px}.fcard{min-height:0}.fcsheet+.fcsheet{break-before:page}.fcsheet{break-after:page}}
 
 /* ===== Phase 2 games ===== */
@@ -867,7 +867,7 @@ body.hkbon{padding-bottom:260px}body.hkbon .qbubble,body.hkbon #qbub{display:non
 .mecoin{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:18px}.mecoin img{width:34px}.mecoin b{font:800 30px Fredoka,sans-serif}
 .todayq{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;color:#222;border:0;border-radius:16px;padding:12px;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .15s}
 .todayq:hover{transform:translateY(-3px) rotate(-.5deg)}.todayq img{width:54px}.todayq small{display:block;color:#7c3aed;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:12px}.todayq span{font-weight:700;font-size:16px}
-.jump{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:-22px 0 18px;position:relative;z-index:2}
+.crumbs{font-weight:700;opacity:.95;margin-bottom:4px}.crumbs a{color:inherit}.folders.sub{margin:18px 0 32px}.folder.small{min-height:120px}.folder.small h3{font-size:20px}.stretchf{background:linear-gradient(135deg,#6741d9,#e64980)!important}.folders.top{margin:-22px 0 26px;position:relative;z-index:2}.jump{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:-22px 0 18px;position:relative;z-index:2}
 .jump a{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px 16px;border-radius:18px;background:var(--jc);color:#fff;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.18);transition:transform .15s}
 .jump a:hover{transform:translateY(-4px) scale(1.02)}.jump span{font-size:34px}.jump b{font:800 20px Fredoka,sans-serif}.jump small{opacity:.85}
 .folder{transition:transform .18s,box-shadow .18s}.folder h3,.folder>span{padding-right:64px}.folder:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 16px 30px rgba(0,0,0,.2)}
@@ -904,7 +904,7 @@ const TAGLINE = 'Pick a subject, then practice with flashcards, games and quizze
    Folders with no sets yet stay hidden. */
 const FOLDERS = [
   {id:'little', title:'Little Learners', blurb:'Colors, shapes, numbers, letters and sight words', color:'#f76707'},
-  {id:'math', title:'Math', blurb:'Times tables, Go Math Grade 4 and more', color:'#2357d9'},
+  {id:'math', title:'Math', blurb:'Times tables, Grade 4 topics and more', color:'#2357d9'},
   {id:'ela', title:'ELA', blurb:'Reading skills, vocabulary and spelling', color:'#d62839'},
   {id:'science', title:'Science', blurb:'Science vocabulary and facts', color:'#11804a'},
   {id:'social-studies', title:'Social studies', blurb:'History, maps and more', color:'#b5651d'}
@@ -3222,10 +3222,7 @@ const SHOR_ALL = `
   /* the full list from the teacher's sheet, a few letters at a time */
   const abKey = r => [...r.replace(/[^\u05d0-\u05ea]/g, '')].map(c => String.fromCharCode((({'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ'})[c] || c).charCodeAt(0) + 100)).join('');
   const all = SHOR_ALL.trim().split('\n').map(l => l.split('|')).sort((x, y) => abKey(x[0]) < abKey(y[0]) ? -1 : abKey(x[0]) > abKey(y[0]) ? 1 : 0), per = 13;
-  for (let i = 0; i < all.length; i += per) {
-    const part = all.slice(i, i + per), a = part[0][0][0], z = part[part.length - 1][0][0];
-    SETS.push({id: `sh-all${i / per + 1}`, title: `All shorashim: ${a}–${z}`, short: `${a} – ${z}`, subject: 'The full shorashim list, in alef-beis order', folder: 'chumash', group: 'Full list (alef-beis)', heb: true, cards: part.map(x => [x[0], x[1]])});
-  }
+  /* the full alef-beis list sets were taken off the site at the owner's request (the sorted list stays for other uses) */
 
   /* Word builder: put a prefix and a suffix on a word (letters only, no nekudos) */
   const FIN = {'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ'}, TOFIN = {'כ': 'ך', 'מ': 'ם', 'נ': 'ן', 'פ': 'ף', 'צ': 'ץ'};
@@ -3820,7 +3817,7 @@ A narrator's voice in a video explains what you are seeing.|narration`);
   const NAMES = ['Chaya', 'Moshe', 'Rivka', 'Dovid', 'Leah', 'Eli', 'Sara', 'Yehuda', 'Miriam', 'Avi', 'Tova', 'Shmuel', 'Batya', 'Ari'];
   const CH = {1: 'Place value and rounding', 2: 'Add and subtract', 3: 'Multiply by 1-digit numbers', 4: 'Multiply 2-digit numbers', 5: 'Divide: remainders and strategies', 6: 'Divide by 1-digit numbers', 7: 'Perimeter and area', 8: 'Factors, multiples and patterns', 9: 'Equivalent fractions', 10: 'Compare fractions', 11: 'Add and subtract fractions', 12: 'Multiply fractions by whole numbers', 13: 'Decimals', 14: 'Lines, angles and shapes', 15: 'Angles', 16: 'Measurement', 17: 'Temperature and time', 18: 'Data'};
   /* a card may carry its own wrong choices as a third item: [question, answer, [wrong, wrong, wrong]] */
-  const G = (ch, ln, title, subject, cards, math = true) => SETS.push({id: `gm-${ch}-${ln}`, title: `${ch}.${ln} ${title}`, short: `${ch}.${ln} ${title}`, subject, folder: 'math', group: `Go Math · Grade 4 · Ch ${ch}: ${CH[ch]}`, grade: 4, math, fixed: true,
+  const G = (ch, ln, title, subject, cards, math = true) => SETS.push({id: `gm-${ch}-${ln}`, title: `${ch}.${ln} ${title}`, short: `${ch}.${ln} ${title}`, subject, folder: 'math', group: `Grade 4 · ${CH[ch]}`, grade: 4, math, fixed: true,
     cards: cards.map(([q, a, w]) => w ? [q, String(a), [...new Set(w.map(String))].filter(x => x !== String(a) && x !== '' && !/^-|NaN/.test(x))] : [q, String(a)])});
 
   /* ---------- Chapter 1 ---------- */
@@ -4346,6 +4343,154 @@ How many corners does a circle have?|0`), {math: true});
 🦓 zebra|z`));
   LL('l4', 'Vowels', 'Is it a vowel?', 'Letters', [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].filter((c, i) => i % 2 === 0 || 'AEIOU'.includes(c)).map(c => [`Is ${c} a vowel?`, 'AEIOU'.includes(c) ? 'yes' : 'no']));
 
+  /* phonics: picture + word with a missing sound; the third item gives sound-alike wrong choices */
+  const PH = (id, title, subject, pool, text) => LL(id, title, subject, 'Phonics', lines(text).map(([q, a]) => [q, a, pool.filter(v => v !== a)]));
+  const VOW = ['a', 'e', 'i', 'o', 'u'];
+  PH('ph-sa', 'Short a and short e', 'Fill in the missing vowel', VOW, `
+🐱 c_t|a
+🎩 h_t|a
+🗺️ m_p|a
+🐀 r_t|a
+🧢 c_p|a
+🥫 c_n|a
+👜 b_g|a
+🛏️ b_d|e
+🐔 h_n|e
+✏️ p_n|e
+🕸️ w_b|e
+🔟 t_n|e
+🐶 p_t|e
+🦵 l_g|e`);
+  PH('ph-si', 'Short i, o and u', 'Fill in the missing vowel', VOW, `
+🐷 p_g|i
+💋 l_ps|i
+👶 k_d|i
+🐟 f_sh|i
+6️⃣ s_x|i
+🐶 d_g|o
+🦊 f_x|o
+📦 b_x|o
+🧦 s_ck|o
+🐖 h_g|o
+🐛 b_g|u
+🚌 b_s|u
+☀️ s_n|u
+🥤 c_p|u
+🦆 d_ck|u
+🥜 n_t|u`);
+  PH('ph-dg', 'sh, ch, th, wh', 'Which two letters make the sound?', ['sh', 'ch', 'th', 'wh'], `
+🐑 __eep|sh
+🐚 __ell|sh
+🚢 __ip|sh
+👕 __irt|sh
+🐟 fi__|sh
+🧀 __eese|ch
+🍒 __erry|ch
+🪑 __air|ch
+🐥 __ick|ch
+👍 __umb|th
+3️⃣ __ree|th
+🛁 ba__|th
+🐳 __ale|wh
+🛞 __eel|wh
+🤫 __isper|wh`);
+  PH('ph-bl', 'Blends at the start', 'Which two letters start the word?', ['bl', 'cl', 'fl', 'fr', 'gr', 'tr', 'st', 'sn', 'sp', 'dr', 'cr', 'pl'], `
+🐸 __og|fr
+🌸 __ower|fl
+🏳️ __ag|fl
+🍇 __apes|gr
+🌳 __ee|tr
+🚂 __ain|tr
+⭐ __ar|st
+🐌 __ail|sn
+⛄ __owman|sn
+🕷️ __ider|sp
+🥁 __um|dr
+🦀 __ab|cr
+🖍️ __ayon|cr
+🧱 __ocks|bl
+☁️ __oud|cl
+✈️ __ane|pl`);
+  PH('ph-end', 'Sounds at the end', 'Which letters end the word?', ['ck', 'ng', 'nk', 'st', 'mp', 'nd'], `
+🦆 du__|ck
+🧦 so__|ck
+🔒 lo__|ck
+💍 ri__|ng
+🎤 si__|ng
+🪽 wi__|ng
+🦨 sku__|nk
+🚰 si__|nk
+🪺 ne__|st
+✋ ha__|nd
+🏖️ sa__|nd
+💡 la__|mp
+🏕️ ca__|mp
+🦘 ju__|mp`);
+  LL('ph-se', 'Magic e', 'Add an e. What new word do you get?', 'Phonics', lines(`
+cap + e|cape
+tap + e|tape
+can + e|cane
+mad + e|made
+hat + e|hate
+pin + e|pine
+kit + e|kite
+bit + e|bite
+dim + e|dime
+rid + e|ride
+hop + e|hope
+not + e|note
+rob + e|robe
+cub + e|cube
+tub + e|tube
+cut + e|cute`));
+  LL('ph-sl', 'Short or long?', 'Is the vowel short or long?', 'Phonics', 'cat cake pig kite hop rope bed tub cube sun bike map name fish home'.split(' ').map(w => [w, /e$/.test(w) ? 'long' : 'short', [/e$/.test(w) ? 'short' : 'long']]));
+  PH('ph-vt', 'Vowel teams', 'Which two vowels make the sound?', ['ai', 'ay', 'ee', 'ea', 'oa', 'ow'], `
+🚂 tr__n|ai
+🐌 sn__l|ai
+🌧️ r__n|ai
+🗓️ d__|ay
+🌾 h__|ay
+🐝 b__|ee
+🌳 tr__|ee
+🦶 f__t|ee
+🍑 p__ch|ea
+🍃 l__f|ea
+🌊 s__|ea
+⛵ b__t|oa
+🐐 g__t|oa
+🧼 s__p|oa
+❄️ sn__|ow
+🌈 rainb__|ow`);
+  PH('ph-rc', 'Bossy r', 'Which letters make the sound?', ['ar', 'or', 'er', 'ir', 'ur'], `
+🚗 c__|ar
+⭐ st__|ar
+🦈 sh__k|ar
+🧶 y__n|ar
+🌽 c__n|or
+🍴 f__k|or
+🐴 h__se|or
+🐦 b__d|ir
+👗 sk__t|ir
+🔥 b__n|ur
+🐢 t__tle|ur
+👛 p__se|ur
+🌸 flow__|er
+🐅 tig__|er`);
+  LL('ph-bd', 'Blend the sounds', 'Put the sounds together. What word is it?', 'Phonics', 'c-a-t s-u-n p-i-g h-o-p b-e-d f-i-sh sh-o-p ch-i-n th-i-n m-a-sk s-t-o-p f-r-o-g d-u-ck r-i-ng c-a-k-e k-i-t-e'.split(' ').map(s => [s.split('-').join(' · '), s.replace(/-/g, '')]));
+  LL('ph-rh', 'Rhyme time', 'Which word rhymes?', 'Phonics', lines(`
+What rhymes with cat?|hat|dog, cup, sun
+What rhymes with pig?|wig|pen, top, bat
+What rhymes with sun?|run|sit, map, bed
+What rhymes with hop?|mop|hip, can, rug
+What rhymes with bed?|red|bad, lip, pot
+What rhymes with cake?|lake|cook, kite, bug
+What rhymes with bug?|rug|bag, ten, pin
+What rhymes with ten?|hen|tin, cup, log
+What rhymes with kite?|bite|cat, kit, nose
+What rhymes with goat?|boat|gate, fish, sock
+What rhymes with tree?|bee|try, cow, hat
+What rhymes with star?|car|stop, sun, bell`).map(([q, a, w]) => [q, a, w.split(', ')]));
+
   /* sight words (the classic Dolch lists) */
   const SW = [['Pre-K', 'a and away big blue can come down find for funny go help here I in is it jump little look make me my not one play red run said see the three to two up we where yellow you'],
     ['Kindergarten', 'all am are at ate be black brown but came did do eat four get good have he into like must new no now on our out please pretty ran ride saw say she so soon that there they this too under want was well went what white who will with yes'],
@@ -4642,12 +4787,12 @@ function home() {
     <div class="wrap herow"><div class="herol"><div class="logopill">${LOGO}</div><p class="hi">${hi}! 👋</p><h1 class="bigh">Ready to <span>grow your brain</span> today?</h1><p class="sub">${esc(TAGLINE)}</p>
     <div class="bar left"><a class="btnlink hot" href="#join">🎮 Join a live game</a><a class="btnlink glass" href="#duel">⚔️ Join a friend's challenge</a></div></div>
     <div class="heror"><div class="mecard"><span class="mecoin"><img src="${IMG.coin}" alt=""><b class="coinv">${fmtN(coins())}</b> coins</span><button class="todayq" id="todayq"><img src="${BRAIN}" alt=""><span><small>Today's MindSET</small>${esc(dailyQ()[0])}</span></button></div></div></div></header>
-  <main class="wrap"><div class="jump"><a href="#x2-12--chef" style="--jc:#e8590c"><span>🧑‍🍳</span><b>Order Up!</b><small>Run a restaurant</small></a><a href="#x2-12--race" style="--jc:#343a40"><span>🏎️</span><b>Brain Race</b><small>Zoom past the racers</small></a><a href="#x2-12--boss" style="--jc:#e03131"><span>🔥</span><b>Challenge</b><small>How far can you go?</small></a><a href="#x2-12--trail" style="--jc:#0c8599"><span>🧭</span><b>Treasure Trail</b><small>Sail to the treasure</small></a></div>
+  <main class="wrap"><div id="main"><div class="folders top">${fs.map(f => {const n = SETS.filter(s => folderOf(s).id === f.id).length; return `<a class="folder" href="#f-${f.id}" style="--fc:${f.color}"><span class="tab"></span><i class="femo"${f.id === 'kriya' ? ' dir="rtl"' : ''}>${EMO[f.id] || '📁'}</i><h3>${esc(f.title)}</h3><span>${esc(f.blurb || '')}</span><b>${n} set${n === 1 ? '' : 's'} →</b></a>`;}).join('')}</div></div>
   ${progHTML()}
   ${findBox('Search all sets, like “7 times” or “spelling”')}
   <div class="filters"><span class="flab">Subject</span><span class="fchips" id="fsj"><button data-s="all" aria-pressed="${store.get('fsj', 'all') === 'all'}">All</button>${fs.map(f => `<button data-s="${f.id}" aria-pressed="${store.get('fsj', 'all') === f.id}" style="--fc:${f.color}">${esc(f.title)}</button>`).join('')}</span></div>
   <div id="filtered"></div>
-  <div id="main"><h2 class="sec">Pick a subject</h2><div class="folders">${fs.map(f => {const n = SETS.filter(s => folderOf(s).id === f.id).length; return `<a class="folder" href="#f-${f.id}" style="--fc:${f.color}"><span class="tab"></span><i class="femo"${f.id === 'kriya' ? ' dir="rtl"' : ''}>${EMO[f.id] || '📁'}</i><h3>${esc(f.title)}</h3><span>${esc(f.blurb || '')}</span><b>${n} set${n === 1 ? '' : 's'} →</b></a>`;}).join('')}</div></div></main>${foot()}`;
+  </main>${foot()}`;
   $('#todayq').onclick = () => dailyCard();
   const redo = searchUI($('#main'), null, s => {const sj = store.get('fsj', 'all'); return sj === 'all' || folderOf(s).id === sj;});
   const apply = () => {
@@ -4666,27 +4811,35 @@ function home() {
   app.querySelectorAll('[data-s]').forEach(b => b.onclick = () => {store.set('fsj', b.dataset.s); apply();});
   apply();
 }
-function folderPage(fid) {
+/* the folder path a set lives in (vocab and spelling fold into Grade folders) */
+const dispGroup = x => {const L = {vocab: 'Vocabulary', spelling: 'Spelling'}[x.folder]; if (!L || (x.group || '').startsWith(L + ' · ')) return x.group || ''; return [L, x.grade ? 'Grade ' + x.grade : '', x.group || 'More sets'].filter(Boolean).join(' · ');};
+const folderHref = (fid, parts) => '#f-' + fid + parts.map(p => '/' + encodeURIComponent(p)).join('');
+const TOPIC_EMO = [[/brain stretch/i, '🚀'], [/temperature|time/i, '⏰'], [/divid/i, '➗'], [/multipl|times/i, '✖️'], [/place value|rounding/i, '🔢'], [/perimeter|area/i, '📐'], [/angle/i, '📐'], [/decimal/i, '💲'], [/measure/i, '📏'], [/^data/i, '📊'], [/factor/i, '🧮'], [/sight word/i, '👀'], [/phonics/i, '🔊'], [/color/i, '🎨'], [/shape/i, '🔷'], [/number|count/i, '🔢'], [/letter|abc/i, '🔤'], [/spelling/i, '🐝'], [/vocab/i, '📖'], [/grammar/i, '✍️'], [/reading|comprehension/i, '📚'], [/times|multipl/i, '✖️'], [/addition|subtraction|add|subtract/i, '➕'], [/fraction/i, '🍕'], [/go math|chapter/i, '📘'], [/grade|kindergarten|pre-k/i, '🎒'], [/shorash|perek|parsha|פרשת|chumash/i, '📜'], [/skill/i, '🛠️'], [/builder|build/i, '🧱'], [/teaser|puzzle|riddle/i, '🧩']];
+function folderPage(fid, path = []) {
   clear(); cur = null; HKB.set(null);
   const f = usedFolders().find(x => x.id === fid);
   if (!f) {location.hash = ''; return;}
-  document.title = f.title + ' · ' + SITE;
-  /* vocabulary and spelling sets fold into Grade folders */
-  const SUBL = {vocab: 'Vocabulary', spelling: 'Spelling'};
-  const dg = x => {const L = SUBL[x.folder]; if (!L || (x.group || '').startsWith(L + ' · ')) return x.group || ''; return [L, x.grade ? 'Grade ' + x.grade : '', x.group || 'More sets'].filter(Boolean).join(' · ');};
-  const sets = SETS.filter(s => folderOf(s).id === f.id).sort((x, y) => SUBL[x.folder] && SUBL[y.folder] ? 0 : 0), groups = [...new Set(sets.map(dg))].sort((x, y) => {const gx = /Grade (\d+)/.exec(x), gy = /Grade (\d+)/.exec(y); return gx && gy && x.split(' · ')[0] === y.split(' · ')[0] ? gx[1] - gy[1] : 0;});
-  app.innerHTML = `<header class="band slim" style="--band:${f.color};--bandink:#fff"><div class="wrap"><a class="brand" href="#" aria-label="MindSET home">${LOGO}</a><a class="homelink" href="#">All subjects</a><h1>${esc(f.title)}</h1><p>${sets.length} set${sets.length === 1 ? '' : 's'}${f.blurb ? ' · ' + esc(f.blurb) : ''}</p></div></header>
-  <main class="wrap">${findBox('Search all sets')}<div id="main">${(() => {
-    /* groups named "Book · Part" (or "Book · Grade · Part") fold into sections, nested as deep as the name goes */
-    const nest = (gs, pre, depth) => {
-      const rest = g => g.slice(pre.length), books = [...new Set(gs.filter(g => rest(g).includes(' · ')).map(g => rest(g).split(' · ')[0]))].sort((x, y) => (y === 'Brain Stretch') - (x === 'Brain Stretch'));
-      const first = books.find(b => b !== 'Brain Stretch');
-      return books.map((b, i) => {const inner = gs.filter(g => rest(g).startsWith(b + ' · ')), subs = new Set(inner.map(g => rest(g).slice(b.length + 3).split(' · ')[0]));
-        return `<details class="book${depth ? ' sub' : ''}${b === 'Brain Stretch' ? ' stretchbook' : ''}"${b === first || (!first && i === 0) ? ' open' : ''}><summary>${b === 'Brain Stretch' ? '🚀 ' : ''}${esc(b)} <span>${subs.size} ${inner.some(g => rest(g).split(' · ').length > 2) ? 'folder' : 'part'}${subs.size === 1 ? '' : 's'}</span></summary>${nest(inner, pre + b + ' · ', depth + 1)}</details>`;}).join('')
-        + gs.filter(g => !rest(g).includes(' · ')).map(g => setRow(rest(g), sets.filter(s => dg(s) === g))).join('');
-    };
-    return nest(groups, '', 0);
-  })()}</div></main>${foot()}`;
+  const sets = SETS.filter(s => folderOf(s).id === f.id);
+  const groups = [...new Set(sets.map(dispGroup))].sort((x, y) => {const gx = /Grade (\d+)/.exec(x), gy = /Grade (\d+)/.exec(y); return gx && gy && x.split(' · ')[0] === y.split(' · ')[0] ? gx[1] - gy[1] : 0;});
+  const here = path.join(' · '), pre = here ? here + ' · ' : '';
+  const inside = groups.filter(g => !here || g === here || g.startsWith(pre));
+  if (here && !inside.length) {location.hash = '#f-' + fid; return;}
+  const rest = g => g.slice(pre.length);
+  const loose = inside.filter(g => g === here), subs = [...new Set(inside.filter(g => g !== here).map(g => rest(g).split(' · ')[0]))]
+    .sort((x, y) => (y === 'Brain Stretch') - (x === 'Brain Stretch'));
+  const inSub = n => sets.filter(s => {const g = dispGroup(s); return g === pre + n || g.startsWith(pre + n + ' · ');});
+  const emo = n => (TOPIC_EMO.find(([r]) => r.test(n)) || [0, '📁'])[1];
+  const tiles = subs.map(n => {const ss = inSub(n), deeper = new Set(ss.map(s => dispGroup(s).slice((pre + n).length + 3).split(' · ')[0]).filter(Boolean));
+    let to = [...path, n];
+    for (;;) {const P = to.join(' · '), gs = groups.filter(g => g === P || g.startsWith(P + ' · ')), nx = [...new Set(gs.filter(g => g !== P).map(g => g.slice(P.length + 3).split(' · ')[0]))];
+      if (gs.includes(P) || nx.length !== 1) break; to.push(nx[0]);}
+    return `<a class="folder small${n === 'Brain Stretch' ? ' stretchf' : ''}" href="${folderHref(fid, to)}" style="--fc:${f.color}"><span class="tab"></span><i class="femo">${emo(n)}</i><h3>${esc(n)}</h3><b>${deeper.size ? `${deeper.size} folder${deeper.size === 1 ? '' : 's'} · ` : ''}${ss.length} set${ss.length === 1 ? '' : 's'} →</b></a>`;}).join('');
+  const direct = sets.filter(s => dispGroup(s) === here), shown = sets.filter(s => inside.includes(dispGroup(s))).length;
+  const title = path.length ? path[path.length - 1] : f.title;
+  const crumbs = [`<a href="#">Home</a>`, ...[f.title, ...path].map((p, k) => k === path.length ? `<b>${esc(p)}</b>` : `<a href="${folderHref(fid, path.slice(0, k))}">${esc(p)}</a>`)].join(' › ');
+  document.title = title + ' · ' + SITE;
+  app.innerHTML = `<header class="band slim" style="--band:${f.color};--bandink:#fff"><div class="wrap"><a class="brand" href="#" aria-label="MindSET home">${LOGO}</a><nav class="crumbs" aria-label="You are here">${crumbs}</nav><h1>${esc(title)}</h1><p>${shown} set${shown === 1 ? '' : 's'}${!path.length && f.blurb ? ' · ' + esc(f.blurb) : ''}</p></div></header>
+  <main class="wrap">${findBox('Search all sets')}<div id="main">${tiles ? `<div class="folders sub">${tiles}</div>` : ''}${direct.length ? (path.length && !tiles ? `<div class="grid">${direct.map(x => setCard(x).replace(/<span class="subj">[\s\S]*?<\/span>/, '')).join('')}</div>` : setRow(path.length ? '' : 'More sets', direct)) : ''}</div></main>${foot()}`;
   searchUI($('#main'));
 }
 
@@ -4736,7 +4889,7 @@ function setPage(set) {
   PROG.seen(set.id);
   document.title = set.title + ' · ' + SITE; document.body.classList.toggle('hebset', !!set.heb); HKB.set(set);
   const btn = ([k, l]) => `<button data-m="${k}">${l}</button>`;
-  app.innerHTML = `<header class="band slim"><div class="wrap"><a class="brand" href="#" aria-label="MindSET home">${LOGO}</a><a class="homelink" href="#f-${folderOf(set).id}">${esc(folderOf(set).title)}${set.group ? ' · ' + esc(set.group) : ''}</a><h1>${esc(set.title)}</h1>
+  app.innerHTML = `<header class="band slim"><div class="wrap"><a class="brand" href="#" aria-label="MindSET home">${LOGO}</a><a class="homelink" href="${folderHref(folderOf(set).id, dispGroup(set) ? dispGroup(set).split(' · ') : [])}">${esc(folderOf(set).title)}${set.group ? ' · ' + esc(set.group) : ''}</a><h1>${esc(set.title)}</h1>
   <p>${set.cards.length} ${set.math ? 'facts' : set.spell || set.vocab ? 'words' : 'cards'}${set.subject ? ' · ' + esc(set.subject) : ''}</p>
   <nav class="modes" aria-label="Ways to practice"><span class="grp">Practice</span>${practiceModes(set).map(m => btn(m) + (m[0] === 'learn' && !set.kriya && set.cards.length >= 4 ? `<a class="btnlink duelbtn" href="#duel-${esc(set.id)}">⚔️ Challenge a friend</a>` : '')).join('')}${set.kriya || set.cards.length < 4 ? '' : '<button data-m="boss" class="bossbtn">🔥 Challenge</button>'}<button data-m="games" class="gamesbtn">🎮 Games</button><a class="btnlink ghost" href="#print-${esc(set.id)}">🖨️ Print</a></nav><div class="hdrtools">${set.kriya ? krToggle() : ''}${coinBadge()}${musicBtn()}</div></div></header>
   <main class="wrap"><section id="stage" class="stage" aria-live="polite"></section></main>${foot()}`;
@@ -5350,7 +5503,7 @@ async function teachPage(pre) {
     row.querySelector('button').onclick = () => row.remove();
     $('#hsets').appendChild(row); row.querySelector('select').focus();
   };
-  setsPanel(net, me, box); voicePanel(net, me, box); if (me.owner) foldersPanel(net, box);
+  setsPanel(net, me, box); if (me.owner) builtinPanel(net, box); voicePanel(net, me, box); if (me.owner) foldersPanel(net, box);
   $('#hs').onsubmit = async e => {
     e.preventDefault(); $('#mk').disabled = true;
     try {
@@ -5752,10 +5905,23 @@ async function playGame() {
 /* ===== TEACHER-MADE SETS AND FOLDERS (stored in Firebase) =====
    Approved teachers make sets on the teacher page. The site owner sees every set and can delete any. */
 const BUILT_IN = new Set(SETS.map(s => s.id));
+/* the owner can hide, move or rename built-in sets; the changes live in Firebase under builtin/<set id> */
+const BI_ALL = SETS.slice(), BI_ORIG = Object.fromEntries(SETS.map(s => [s.id, {folder: s.folder, group: s.group || '', title: s.title, short: s.short}]));
+let BI_CFG = {};
 const BUILT_IN_FOLDERS = new Set(FOLDERS.map(f => f.id));
 let missedHash = false;
 const listOf = v => Array.isArray(v) ? v : Object.values(v || {});
-const applyRemote = (sets, folders) => {
+const applyRemote = (sets, folders, bi) => {
+  BI_CFG = bi && typeof bi === 'object' ? bi : {};
+  SETS.length = 0;
+  for (const st of BI_ALL) {
+    const o = BI_ORIG[st.id], c = BI_CFG[st.id] || {};
+    st.folder = typeof c.folder === 'string' && c.folder ? c.folder : o.folder;
+    st.group = typeof c.group === 'string' ? c.group : o.group;
+    st.title = typeof c.title === 'string' && c.title ? c.title : o.title;
+    st.short = typeof c.title === 'string' && c.title ? c.title : o.short;
+    if (!c.hidden) SETS.push(st);
+  }
   for (let i = FOLDERS.length - 1; i >= 0; i--) if (!BUILT_IN_FOLDERS.has(FOLDERS[i].id)) FOLDERS.splice(i, 1);
   for (const [id, f] of Object.entries(folders || {})) if (f && !BUILT_IN_FOLDERS.has(id))
     FOLDERS.push({id, title: String(f.title || id), blurb: String(f.blurb || ''), color: /^#[0-9a-f]{6}$/i.test(f.color) ? f.color : '#5b5f6b', remote: true});
@@ -5767,9 +5933,10 @@ const applyRemote = (sets, folders) => {
     SETS.push({id, title: String(s.title || 'Untitled set'), folder: String(s.folder || 'other'), group: s.group ? String(s.group) : '', grade: +s.grade || 0, math: !!s.math, cards, author: s.author || '', authorEmail: String(s.authorEmail || ''), remote: true});
   }
 };
+const pullRemote = async net => {const [sets, folders, bi] = await Promise.all([net.get('sets'), net.get('folders'), net.get('builtin').catch(() => null)]); applyRemote(sets, folders, bi);};
 const loadRemote = async () => {
   if (!liveReady()) return false;
-  try {const net = await getNet(); const [sets, folders] = await Promise.all([net.get('sets'), net.get('folders')]); applyRemote(sets, folders); return true;}
+  try {await pullRemote(await getNet()); return true;}
   catch (e) {return false;}
 };
 const slug = t => norm(t).replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '').slice(0, 30) || 'set';
@@ -5970,6 +6137,45 @@ function setsPanel(net, me, box) {
   };
   draw();
 }
+/* owner only: every built-in set, to hide, move or rename (nothing is deleted, so anything can be brought back) */
+function builtinPanel(net, box) {
+  const wrap = document.createElement('div'); box.appendChild(wrap);
+  let q = '', open = new Set();
+  const fopts = sel => [...FOLDERS, {id: 'other', title: 'More sets'}].map(f => `<option value="${esc(f.id)}"${sel === f.id ? ' selected' : ''}>${esc(f.title)}</option>`).join('');
+  const save = async (id, patch) => {const c = {...(BI_CFG[id] || {}), ...patch}; Object.keys(c).forEach(k => (c[k] === '' || c[k] === false || c[k] == null) && k !== 'group' && delete c[k]);
+    await net.set('builtin/' + id, Object.keys(c).length ? c : null); await pullRemote(net);};
+  const draw = () => {
+    const t = norm(q), all = BI_ALL.filter(st => !t || norm(st.title + ' ' + dispGroup(st) + ' ' + folderOf(st).title).includes(t));
+    const nHid = BI_ALL.filter(st => (BI_CFG[st.id] || {}).hidden).length;
+    const byF = [...FOLDERS, {id: 'other', title: 'More sets'}].map(f => [f, all.filter(st => folderOf(st).id === f.id)]).filter(([, l]) => l.length);
+    wrap.innerHTML = `<div class="q wide" style="margin-top:24px"><h2>Site sets (built in)</h2>
+      <p>All ${BI_ALL.length} sets that come with MindSET. <b>Hide</b> takes a set off the site for students (you can bring it back any time). <b>Move</b> puts it in a different folder. <b>Rename</b> changes its name. Changes show for everyone right away.${nHid ? ` <b>${nHid} hidden.</b>` : ''}</p>
+      <input id="biq" type="search" placeholder="Find a set (like “fractions” or “Noach”)" aria-label="Find a site set" value="${esc(q)}" style="max-width:420px">
+      ${byF.map(([f, l]) => {const gs = [...new Set(l.map(dispGroup))];
+        return `<details class="book" data-bf="${esc(f.id)}"${t || open.has(f.id) ? ' open' : ''}><summary>${esc(f.title)} <span>${l.length} sets</span></summary>${gs.map(g => `<h4 style="margin:14px 0 4px">${esc(g || 'No folder')}</h4><ul class="tlist">${l.filter(st => dispGroup(st) === g).map(st => {const hid = (BI_CFG[st.id] || {}).hidden;
+          return `<li data-bi="${esc(st.id)}"${hid ? ' style="opacity:.55"' : ''}><span><b>${esc(st.title)}</b> · ${st.cards.length} cards${hid ? ' · <b>hidden</b>' : ''}${BI_CFG[st.id] && !hid ? ' · <small>changed</small>' : ''}</span>
+            <span class="bar" style="margin:0">${hid ? '' : `<a class="btnlink" href="#${esc(st.id)}">Open</a>`}<button data-a="hide">${hid ? 'Show' : 'Hide'}</button><button data-a="move">Move</button><button data-a="ren">Rename</button>${BI_CFG[st.id] ? '<button data-a="reset">Undo changes</button>' : ''}</span></li>`;}).join('')}</ul>`).join('')}</details>`;}).join('') || '<p>No sets match.</p>'}
+      <div id="bierr"></div></div>`;
+    const qi = wrap.querySelector('#biq'); qi.oninput = () => {q = qi.value; draw(); const n = wrap.querySelector('#biq'); n.focus(); n.setSelectionRange(q.length, q.length);};
+    wrap.querySelectorAll('details[data-bf]').forEach(d => d.ontoggle = () => d.open ? open.add(d.dataset.bf) : open.delete(d.dataset.bf));
+    const fail = () => wrap.querySelector('#bierr').innerHTML = '<div class="fb bad">Couldn\'t save. Check the internet, and that the newest Firebase rules are pasted in.</div>';
+    wrap.querySelectorAll('[data-bi] [data-a]').forEach(b => b.onclick = async () => {
+      const li = b.closest('li'), id = li.dataset.bi, st = BI_ALL.find(x => x.id === id), a = b.dataset.a;
+      if (a === 'hide') {try {await save(id, {hidden: !(BI_CFG[id] || {}).hidden}); draw();} catch (e) {fail();} return;}
+      if (a === 'reset') {try {await net.set('builtin/' + id, null); await pullRemote(net); draw();} catch (e) {fail();} return;}
+      li.innerHTML = a === 'move'
+        ? `<form class="bar left" style="margin:0;width:100%"><b>${esc(st.title)}</b> → <select aria-label="Folder">${fopts(folderOf(st).id)}</select><input type="text" maxlength="120" value="${esc(dispGroup(st))}" placeholder="Topic folder, like Grade 4 · Fractions" aria-label="Topic folder (use · between levels)" style="max-width:320px"><button class="primary">Save</button><button type="button" data-no>Cancel</button></form><small>Use “ · ” between folder levels, like <b>Grade 4 · Fractions</b>.</small>`
+        : `<form class="bar left" style="margin:0;width:100%"><input type="text" maxlength="80" value="${esc(st.title)}" aria-label="New name" style="max-width:360px"><button class="primary">Save</button><button type="button" data-no>Cancel</button></form>`;
+      li.querySelector('[data-no]').onclick = draw;
+      li.querySelector('input').focus();
+      li.querySelector('form').onsubmit = async e => {e.preventDefault();
+        try {if (a === 'move') await save(id, {folder: li.querySelector('select').value, group: li.querySelector('input').value.trim()});
+          else await save(id, {title: li.querySelector('input').value.trim()});
+          draw();} catch (x) {fail();}};
+    });
+  };
+  pullRemote(net).catch(() => {}).then(draw);
+}
 function foldersPanel(net, box) {
   const wrap = document.createElement('div'); box.appendChild(wrap);
   const draw = async () => {
@@ -6066,16 +6272,26 @@ const MUSIC = (() => {
     ns.connect(nf); nf.connect(ng); ng.connect(master); ns.start();
     const padF = ac.createBiquadFilter(); padF.type = 'lowpass'; padF.frequency.value = 850; padF.connect(out);
     nodes.push(dl, fb, lp, wet, out, ns, nf, ng, padF);
-    /* focus = a steady, driving beat (like "ADHD focus" tracks): kick, hats, pulsing bass and a 16th-note arpeggio */
-    const CH = zen ? [[48, 55, 62, 64], [45, 52, 60, 64], [41, 48, 57, 62], [43, 50, 55, 62]] : [[57, 60, 64, 69], [53, 57, 60, 65], [48, 52, 55, 60], [55, 59, 62, 67]];
+    /* focus = brain reset + ADHD focus: a chill steady groove, dreamy pads, deep sub bass, soft plucks and an alpha hum */
+    const CH = zen ? [[48, 55, 62, 64], [45, 52, 60, 64], [41, 48, 57, 62], [43, 50, 55, 62]] : [[57, 60, 64, 67, 71], [53, 57, 60, 64, 67], [48, 52, 55, 59, 64], [55, 59, 62, 64, 69]];
     const MEL = zen ? [72, 74, 76, 79, 81, 84, 86, 88] : [60, 62, 64, 67, 69, 72];
-    const BAR = zen ? 10 : 4, STEP = zen ? 1.25 : .125;
+    const STEP = zen ? 1.25 : 60 / 88 / 4, BAR = zen ? 10 : STEP * 16;
     const wbuf = ac.createBuffer(1, ac.sampleRate / 4, ac.sampleRate), wd = wbuf.getChannelData(0); for (let i = 0; i < wd.length; i++) wd[i] = Math.random() * 2 - 1;
     const dry = ac.createGain(); dry.gain.value = 1; dry.connect(master); nodes.push(dry);
-    const kick = t => {const o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(42, t + .18);
-      g.gain.setValueAtTime(.42, t); g.gain.exponentialRampToValueAtTime(.0001, t + .32); o.connect(g); g.connect(dry); o.start(t); o.stop(t + .35);};
+    const kick = t => {const o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(40, t + .2);
+      g.gain.setValueAtTime(.34, t); g.gain.exponentialRampToValueAtTime(.0001, t + .32); o.connect(g); g.connect(dry); o.start(t); o.stop(t + .35);};
     const hat = (t, v) => {const n = ac.createBufferSource(), hp = ac.createBiquadFilter(), g = ac.createGain(); n.buffer = wbuf; hp.type = 'highpass'; hp.frequency.value = 7000;
       g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + .05); n.connect(hp); hp.connect(g); g.connect(dry); n.start(t); n.stop(t + .06);};
+    const snare = t => {const n = ac.createBufferSource(), bp = ac.createBiquadFilter(), g = ac.createGain(); n.buffer = wbuf; bp.type = 'bandpass'; bp.frequency.value = 1800; bp.Q.value = .8;
+      g.gain.setValueAtTime(.07, t); g.gain.exponentialRampToValueAtTime(.0001, t + .18); n.connect(bp); bp.connect(g); g.connect(dry); g.connect(dl); n.start(t); n.stop(t + .2);};
+    const sub = (m, t, len) => {const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = hz(m);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g); g.connect(dry); o.start(t); o.stop(t + len + .05);};
+    if (!zen) {
+      /* "brain reset" layer: a quiet alpha binaural hum (10 Hz apart, best with headphones) and a slow filter sweep on the pads */
+      [[196, -1], [206, 1]].forEach(([f, pan]) => {const o = ac.createOscillator(), g = ac.createGain(), pn = ac.createStereoPanner ? ac.createStereoPanner() : null; o.frequency.value = f; g.gain.value = .014;
+        o.connect(g); if (pn) {pn.pan.value = pan; g.connect(pn); pn.connect(master); nodes.push(pn);} else g.connect(master); o.start(); nodes.push(o, g);});
+      const lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = 1 / 12; lg.gain.value = 450; lfo.connect(lg); lg.connect(padF.frequency); padF.frequency.value = 1000; lfo.start(); nodes.push(lfo, lg);
+    }
     const bass = (m, t) => {const o = ac.createOscillator(), lp2 = ac.createBiquadFilter(), g = ac.createGain(); o.type = 'sawtooth'; o.frequency.value = hz(m); lp2.type = 'lowpass'; lp2.frequency.value = 380;
       g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.1, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + .22); o.connect(lp2); lp2.connect(g); g.connect(dry); o.start(t); o.stop(t + .25);};
     let next = ac.currentTime + .2, beat = 0, bar = 0;
@@ -6086,7 +6302,7 @@ const MUSIC = (() => {
     };
     const pad = (ms, t) => ms.forEach(m => [-7, 7].forEach(det => {
       const o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.value = hz(m); o.detune.value = det;
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(zen ? .016 : .02, t + BAR * .4); g.gain.linearRampToValueAtTime(0, t + BAR * 1.08);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(zen ? .016 : .026, t + BAR * .3); g.gain.linearRampToValueAtTime(0, t + BAR * 1.08);
       o.connect(g); g.connect(padF); o.start(t); o.stop(t + BAR * 1.1);
     }));
     const sched = () => {
@@ -6096,10 +6312,13 @@ const MUSIC = (() => {
         if (zen) {if (Math.random() < .42) tone(MEL[rnd(MEL.length)], next, .05, 4.5, 'sine');}
         else {
           const ch = CH[bar % 4], s16 = Math.round(beat / STEP);
-          if (s16 % 4 === 0) kick(next);
-          if (s16 % 4 === 2) hat(next, .09); else if (s16 % 2 === 1) hat(next, .03);
-          if (s16 % 2 === 0) bass(ch[0] - 24 + (s16 % 8 === 6 ? 12 : 0), next);
-          tone(ch[[0, 1, 2, 3, 2, 1][s16 % 6]] + 12, next, .022, .2, 'square');
+          /* a laid-back head-nod groove: steady enough to lock in, calm enough to think */
+          if (s16 === 0 || s16 === 10) kick(next);
+          if (s16 === 4 || s16 === 12) snare(next);
+          if (s16 % 2 === 0) hat(next, s16 % 4 === 2 ? .045 : .022); else if (Math.random() < .25) hat(next, .015);
+          if (s16 === 0) sub(ch[0] - 24, next, STEP * 9); else if (s16 === 10) sub(ch[0] - 24 + (bar % 2 ? 7 : 12), next, STEP * 5);
+          if (s16 % 2 === 0) tone(ch[[0, 2, 3, 1, 4, 2, 3, 1][(s16 / 2) % 8]] + 12, next, .03, .45, 'triangle');
+          if (s16 % 4 === 3 && Math.random() < .18) tone(MEL[rnd(MEL.length)] + 12, next, .02, 1.2, 'sine');
         }
         next += STEP; beat += STEP; if (beat >= BAR - 1e-6) {beat = 0; bar++;}
       }
@@ -8060,7 +8279,7 @@ function sheetHTML0(set, fmt, count, withKey) {
       const back = k => set.spell ? (set.sent && set.sent[k] ? set.sent[k] : spellClue(Ans(k))) : set.math ? Ans(k) : def(k);
       const fs = (t, big) => {const n = String(t).replace(/[\u0591-\u05C7]/g, '').length; return big ? (n <= 4 ? 72 : n <= 7 ? 58 : n <= 12 ? 44 : n <= 22 ? 32 : 24) : (n <= 10 ? 30 : n <= 22 ? 24 : n <= 50 ? 19 : 16);};
       const isHeb = t => /[\u05D0-\u05EA]/.test(t);
-      const card = (t, num, big) => `<div class="fcard${big ? ' fr' : ' bk'}"><span${isHeb(t) ? ' dir="rtl" class="hebtxt"' : ''} style="font-size:${fs(t, big || isHeb(t))}px">${esc(t)}</span><i class="fnum">-${num}-</i><img class="fmark" src="${BRAIN}" alt=""></div>`;
+      const card = (t, num, big) => `<div class="fcard${big ? ' fr' : ' bk'}"><span${isHeb(t) ? ' dir="rtl" class="hebtxt"' : ''} style="font-size:${fs(t, big || isHeb(t))}px">${esc(t)}</span><i class="fnum">-${num}-</i><img class="fmark" src="${SKADINA}" alt="Skadina"></div>`;
       const pages = [];
       for (let i = 0; i < ks.length; i += 8) {
         const grp = ks.slice(i, i + 8);
@@ -8182,7 +8401,7 @@ function route() {
   if (id === 'teach' || id === 'host') {cur = null; clear(); teachPage(m); window.scrollTo(0, 0); return;}
   if ((x = h.match(/^live-(\d{6})$/))) {cur = null; clear(); hostGame(x[1]); window.scrollTo(0, 0); return;}
   if ((x = h.match(/^join(?:-(\d{6}))?$/))) {cur = null; clear(); joinPage(x[1]); window.scrollTo(0, 0); return;}
-  if ((x = h.match(/^f-([a-z0-9-]+)$/))) {liveStop(); folderPage(x[1]); window.scrollTo(0, 0); return;}
+  if ((x = h.match(/^f-([a-z0-9-]+)((?:\/[^/]*)*)$/))) {liveStop(); folderPage(x[1], x[2].split('/').filter(Boolean).map(decodeURIComponent)); window.scrollTo(0, 0); return;}
   if (h === 'play') {cur = null; clear(); playGame(); window.scrollTo(0, 0); return;}
   if ((x = h.match(/^print-(.+)$/))) {cur = null; clear(); printPage(x[1]); window.scrollTo(0, 0); return;}
   if ((x = h.match(/^duel(?:-(\d{5}))?$/))) {cur = null; clear(); duelJoin(x[1]); window.scrollTo(0, 0); return;}
@@ -8317,7 +8536,7 @@ const dailyUI = () => {
   if (!window.TEST_HOOK && !window.FB_EMU && store.get('qseen', 0) !== today() && !/^(teach|host|play|join|live|duel)/.test(location.hash.slice(1))) {store.set('qseen', today()); dailyCard();}
 };
 addEventListener('hashchange', route);
-if (window.TEST_HOOK) window.__T = {SETS, misspell, wrongs, grade, printKind, PRINT_FMTS, sheetHTML};
+if (window.TEST_HOOK) window.__T = {SETS, misspell, wrongs, grade, printKind, PRINT_FMTS, sheetHTML, builtinPanel, applyRemote};
 const start = d => {
   if (d && d.dir) Object.assign(S.dir, d.dir); if (d && d.sprint) S.sprint = d.sprint; route(); dailyUI();
   /* teacher-made sets arrive from Firebase a moment later */
