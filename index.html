@@ -616,7 +616,7 @@ body.gm main.wrap{max-width:1240px}
 .schips{display:flex;flex-wrap:wrap;gap:8px}.schip{display:flex;flex-direction:column;padding:8px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;min-width:110px;box-shadow:0 3px 0 var(--line);transition:transform .12s}
 .schip:hover{transform:translateY(-2px);border-color:var(--ink)}.schip b{font-size:16px}.schip span{font-size:13px;color:var(--soft);font-weight:600}
 @media(max-width:640px){.srow{flex-direction:column;align-items:flex-start;gap:6px}.srow h3{flex:none}}
-body.hebset .prompt,body.hebset .card .face,body.hebset .opt span,body.hebset .mole span,body.hebset .bal span,body.hebset .cl b,body.hebset .ws-clue,.hebbig,.rcell,.bres,.bw,.htile{font-family:"SBL Hebrew","Taamey Frank CLM","Arial Hebrew","David","Noto Sans Hebrew",serif}
+body.hebset .prompt,body.hebset .card .face,body.hebset .opt span,body.hebset .mole span,body.hebset .bal span,body.hebset .cl b,body.hebset .ws-clue,.hebbig,.rcell,.bres,.bw,.htile{font-family:"SBL Hebrew","Taamey Frank CLM","Arial Hebrew","David","Noto Sans Hebrew",Nunito,sans-serif}
 .prompt,.card .face,.opt span,.choice,.tq legend{unicode-bidi:plaintext}
 body.hebset .card .face .term,body.hebset .q .prompt{font-size:clamp(34px,5vw,56px)}
 .hebbig{display:block;font-size:44px;direction:rtl}
@@ -639,11 +639,11 @@ body.hebset .card .face .term,body.hebset .q .prompt{font-size:clamp(34px,5vw,56
 .qx{position:absolute;top:10px;right:10px;width:40px;height:40px;min-height:0;padding:0;border-radius:50%}
 .qbrain{width:84px;margin-top:-64px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.2))}.qkick{margin:4px 0;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#b07d00;font-size:14px}
 .qcard blockquote{margin:6px 0;font:600 clamp(22px,3vw,28px)/1.25 Fredoka,sans-serif;color:#17181c}.qsrc{color:#6b6f7b;font-weight:700;margin:4px 0 12px}
-.qch{background:#fff;border:2px dashed #f0b400;border-radius:16px;padding:10px 14px;text-align:left}.qch b{color:#b07d00}.qch p{margin:4px 0 0;font-size:18px;font-weight:600}
-.qbubble{position:fixed;left:12px;bottom:12px;z-index:45;display:flex;align-items:flex-end;gap:0;padding:0;border:0;background:none;min-height:0;cursor:pointer;max-width:min(330px,70vw)}
-.qbubble img{width:62px;flex:none;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25));animation:bob 3s ease-in-out infinite}
+.qcard{color:#17181c}.qch{background:#fff;border:2px dashed #f0b400;border-radius:16px;padding:10px 14px;text-align:left;margin-top:12px}.qch b{color:#8a5a00}.qch p{margin:4px 0 0;font-size:19px;font-weight:700;color:#17181c}
+.qbubble{position:fixed;right:12px;bottom:12px;flex-direction:row-reverse;z-index:45;display:flex;align-items:flex-end;gap:0;padding:0;border:0;background:none;min-height:0;cursor:pointer;max-width:min(330px,70vw)}
+.qbubble img{width:54px;flex:none;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25));animation:bob 3s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-4px) rotate(-3deg)}}
-.qsay{position:relative;margin:0 0 44px -6px;background:#fff;border:2px solid #17181c;border-radius:16px 16px 16px 4px;padding:6px 10px;font:600 13.5px/1.25 Nunito,sans-serif;color:#17181c;text-align:left;box-shadow:0 3px 0 rgba(0,0,0,.15);transition:transform .2s}
+.qsay{position:relative;margin:0 -6px 44px 0;background:#fff;border:2px solid #17181c;border-radius:16px 16px 4px 16px;padding:6px 10px;font:600 13.5px/1.25 Nunito,sans-serif;color:#17181c;text-align:left;box-shadow:0 3px 0 rgba(0,0,0,.15);transition:transform .2s}
 .qbubble:hover .qsay{transform:scale(1.04)}
 body.gm .qbubble,body.noq .qbubble{display:none}
 @media(max-width:600px){.qsay{display:none}}
@@ -679,6 +679,10 @@ body.gm .qbubble,body.noq .qbubble{display:none}
 .sh-key{columns:3;font-size:14px;padding-left:26px}.keypage{border-top:6px solid #000}
 @media print{body{background:#fff}.noprint,.teachlink,.qbubble,.qmodal{display:none!important}.sheetwrap{background:none;padding:0}.wrap{max-width:none;padding:0}
   .sheet{box-shadow:none;margin:0;padding:0 6mm;max-width:none}.keypage{break-before:page;border-top:0}.sheet+.sheet:not(.keypage){break-before:page}}
+body{padding-bottom:96px}body.gm,body.noq{padding-bottom:0}.qbubble{max-width:min(260px,60vw)}
+.qbubble.mini .qsay{display:none}.qbubble.mini:hover .qsay,.qbubble.mini:focus .qsay{display:block}
+.band h1,.schip b,.srow h3,.book summary,.homelink,.band p{unicode-bidi:plaintext}.band h1,.band p,.homelink{text-align:left}.band.slim h1{padding-right:170px}
+.readgrid.sentgrid{grid-template-columns:repeat(2,1fr)}.readgrid.hardgrid{grid-template-columns:repeat(4,1fr)}
 </style>
 </head>
 <body>
@@ -703,7 +707,7 @@ const TAGLINE = 'Pick a subject, then practice with flashcards, games and quizze
    Folders with no sets yet stay hidden. */
 const FOLDERS = [
   {id:'math', title:'Math', blurb:'Times tables and more', color:'#2357d9'},
-  {id:'ela', title:'ELA', blurb:'Reading, spelling and vocabulary', color:'#d62839'},
+  {id:'ela', title:'ELA', blurb:'Vocabulary and spelling, week by week', color:'#d62839'},
   {id:'science', title:'Science', blurb:'Science vocabulary and facts', color:'#11804a'},
   {id:'social-studies', title:'Social studies', blurb:'History, maps and more', color:'#b5651d'}
 ];
@@ -1080,12 +1084,11 @@ stationery|I wrote the letter on pretty ___ with flowers on it.
 `;
 const HOMOPHONES = [['heel','heal'],['peak','peek'],['feet','feat'],['wait','weight'],['days','daze'],['vain','vane','vein'],['heard','herd'],['miner','minor'],['scent','cent','sent'],['allowed','aloud'],["who's",'whose'],['steel','steal'],['lesson','lessen'],['manor','manner'],['pedal','peddle'],['berry','bury'],['hanger','hangar'],['overdo','overdue'],['rain','reign'],['principle','principal'],['stationary','stationery']];
 
-FOLDERS.splice(1, 0,
-  {id:'vocab', title:'Vocabulary', blurb:'Grade 4 vocabulary, week by week', color:'#0e7c86'},
-  {id:'spelling', title:'Spelling', blurb:'Grade 4 spelling, week by week', color:'#7a3fb8'},
-  {id:'chumash', title:'Shorashim & Chumash', blurb:'Shorashim perek by perek, Bereishis to Pekudei, and Chumash skills', color:'#1d4e89'},
-  {id:'builder', title:'Word builder', blurb:'Prefixes and suffixes: build Hebrew words', color:'#c2410c'},
-  {id:'kriya', title:'Kriya center', blurb:'Learn to read Hebrew: letters, nekudos, words', color:'#0f766e'});
+FOLDERS.splice(2, 0,
+  {id:'chumash', title:'Chumash', blurb:'Shorashim by parsha, word builder and Chumash skills', color:'#1d4e89'},
+  {id:'kriya', title:'Kriya', blurb:'Learn to read Hebrew: letters, nekudos, words, sentences', color:'#0f766e'});
+/* older folder names now live inside the four main subjects */
+const SUBFOLDER = {vocab: 'ela', spelling: 'ela', builder: 'chumash'};
 
 const SPELL_SENT = `
 ## 1-1
@@ -1948,7 +1951,7 @@ const spellClue = w => w[0] + w.slice(1).replace(/[aeiou]/gi, '_');
   VOCAB.trim().split(/^## /m).filter(Boolean).forEach(block => {
     const [head, ...lines] = block.trim().split('\n'), [m, w] = head.split('-').map(Number);
     const rows = lines.map(l => l.split('|'));
-    SETS.push({id: `v${m}-${w}`, title: `Week ${w} vocabulary`, short: `Week ${w}`, subject: `Grade 4 · Module ${m}, week ${w}`, folder: 'vocab', group: `Module ${m}`,
+    SETS.push({id: `v${m}-${w}`, title: `Week ${w} vocabulary`, short: `Week ${w}`, subject: `Grade 4 · Module ${m}, week ${w}`, folder: 'vocab', group: `Vocabulary · Module ${m}`,
       vocab: true, cards: rows.map(r => [r[0], r[1]]), ctx: rows.map(r => r.slice(2))});
   });
   const sents = {}; let sc = null;
@@ -1956,7 +1959,7 @@ const spellClue = w => w[0] + w.slice(1).replace(/[aeiou]/gi, '_');
   SPELLING.trim().split('\n').forEach(l => {
     const [head, ...rest] = l.trim().split(' '), [m, w] = head.split('-').map(Number), [main, ch] = rest.join(' ').split(' | ');
     const words = [...main.split(' '), ...ch.split(' ')], hs = homo[head];
-    SETS.push({id: `s${m}-${w}`, title: `Week ${w} spelling words`, short: `Week ${w}`, subject: `Grade 4 · Module ${m}, week ${w} · ${ch.split(' ').length} challenge words`, folder: 'spelling', group: `Module ${m}`,
+    SETS.push({id: `s${m}-${w}`, title: `Week ${w} spelling words`, short: `Week ${w}`, subject: `Grade 4 · Module ${m}, week ${w} · ${ch.split(' ').length} challenge words`, folder: 'spelling', group: `Spelling · Module ${m}`,
       spell: true, homo: !!hs, challenge: ch.split(' '), cards: words.map(x => [hs && hs[x] ? hs[x] : spellClue(x), x]), sent: words.map(x => (sents[head] || {})[x] || '')});
   });
 }
@@ -2049,7 +2052,7 @@ const gradeName = g => 'Grade ' + g;
 const gradeOf = s => +s.grade || (s.math ? 3 : ['ela', 'vocab', 'spelling', 'hebrew', 'chumash', 'kriya', 'builder'].includes(s.folder) ? 4 : null);
 /* a module or unit as one compact row of buttons instead of a page of big cards */
 const setRow = (title, sets) => `<div class="srow">${title ? `<h3>${esc(title)}</h3>` : ''}<div class="schips">${sets.map(s => `<a class="schip" href="#${esc(s.id)}"><b>${esc(s.short || s.title)}</b><span>${s.cards.length} ${s.math ? 'facts' : s.spell || s.vocab ? 'words' : 'cards'}</span></a>`).join('')}</div></div>`;
-const folderOf = s => FOLDERS.find(f => f.id === s.folder) || {id: 'other', title: 'More sets', color: '#5b5f6b'};
+const folderOf = s => FOLDERS.find(f => f.id === (SUBFOLDER[s.folder] || s.folder)) || {id: 'other', title: 'More sets', color: '#5b5f6b'};
 const usedFolders = () => [...FOLDERS, {id: 'other', title: 'More sets', blurb: 'Other practice sets', color: '#5b5f6b'}].filter(f => SETS.some(s => folderOf(s).id === f.id));
 const setCard = s => `<a class="set" href="#${esc(s.id)}"><span class="subj">${esc(folderOf(s).title)}${s.group ? ' · ' + esc(s.group) : ''}</span><h3>${esc(s.title)}</h3><span class="count">${s.cards.length} ${s.math ? 'facts' : s.spell || s.vocab ? 'words' : 'cards'}</span></a>`;
 const searchText = s => norm([s.title, s.subject, s.group, folderOf(s).title, ...s.cards.slice(0, 200).flat()].join(' '));
@@ -2986,18 +2989,21 @@ const SHOR_ALL = `
 `;
 {
   const PAR = {
-    b: [['Bereishis', 1, 5], ['Noach', 6, 11], ['Lech Lecha', 12, 17], ['Vayeira', 18, 22], ['Chayei Sarah', 23, 24], ['Toldos', 25, 27], ['Vayeitzei', 28, 31], ['Vayishlach', 32, 36], ['Vayeshev', 37, 40], ['Mikeitz', 41, 44], ['Vayigash', 45, 47], ['Vayechi', 48, 50]],
-    s: [['Shemos', 1, 5], ["Va'eira", 6, 9], ['Bo', 10, 13], ['Beshalach', 14, 17], ['Yisro', 18, 20], ['Mishpatim', 21, 24], ['Terumah', 25, 27], ['Tetzaveh', 28, 30], ['Ki Sisa', 31, 34], ['Vayakhel', 35, 38], ['Pekudei', 39, 40]]
+    b: [['בראשית', 1, 5, 'Bereishis'], ['נח', 6, 11, 'Noach'], ['לך לך', 12, 17, 'Lech Lecha'], ['וירא', 18, 22, 'Vayeira'], ['חיי שרה', 23, 24, 'Chayei Sarah'], ['תולדות', 25, 27, 'Toldos'], ['ויצא', 28, 31, 'Vayeitzei'], ['וישלח', 32, 36, 'Vayishlach'], ['וישב', 37, 40, 'Vayeshev'], ['מקץ', 41, 44, 'Mikeitz'], ['ויגש', 45, 47, 'Vayigash'], ['ויחי', 48, 50, 'Vayechi']],
+    s: [['שמות', 1, 5, 'Shemos'], ['וארא', 6, 9, "Va'eira"], ['בא', 10, 13, 'Bo'], ['בשלח', 14, 17, 'Beshalach'], ['יתרו', 18, 20, 'Yisro'], ['משפטים', 21, 24, 'Mishpatim'], ['תרומה', 25, 27, 'Terumah'], ['תצוה', 28, 30, 'Tetzaveh'], ['כי תשא', 31, 34, 'Ki Sisa'], ['ויקהל', 35, 38, 'Vayakhel'], ['פקודי', 39, 40, 'Pekudei']]
   };
   const parse = txt => {const by = {}; let c = 0; txt.trim().split('\n').forEach(l => {if (l.startsWith('##')) {c = +l.slice(2); by[c] = [];} else if (l.includes('|')) by[c].push(l.split('|'));}); return by;};
-  [['b', 'Bereishis', SHOR_BER], ['s', 'Shemos', SHOR_SHM]].forEach(([bk, book, txt]) => {
+  /* Hebrew numbers: 1 → א׳, 15 → ט״ו, 23 → כ״ג */
+  const hnum = n => {const T = ['', 'י', 'כ', 'ל', 'מ', 'נ'], U = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט']; let w = n === 15 ? 'טו' : n === 16 ? 'טז' : T[Math.floor(n / 10)] + U[n % 10]; return w.length === 1 ? w + '׳' : w.slice(0, -1) + '״' + w.slice(-1);};
+  [['b', 'בראשית', SHOR_BER, 'Bereishis'], ['s', 'שמות', SHOR_SHM, 'Shemos']].forEach(([bk, book, txt, bookEn]) => {
     const by = parse(txt);
-    PAR[bk].forEach(([par, a, z]) => {
+    PAR[bk].forEach(([par, a, z, parEn]) => {
       for (let p = a; p <= z; p++) {
         const seen = new Set(), cards = [];
         for (let q = a; q <= p; q++) (by[q] || []).forEach(([r, m]) => {if (!seen.has(r)) {seen.add(r); cards.push([r, m]);}});
-        SETS.push({id: `sh-${bk}${p}`, title: p === a ? `${par}: perek ${p}` : `${par}: perakim ${a}–${p}`, short: p === a ? `Perek ${p}` : `Perakim ${a}–${p}`,
-          subject: `Sefer ${book} · parshas ${par}${p > a ? ' · builds up from perek ' + a : ''}`, folder: 'chumash', group: `${book} · ${par}`, heb: true, cards});
+        const pk = p === a ? `פרק ${hnum(p)}` : `פרקים ${hnum(a)}–${hnum(p)}`;
+        SETS.push({id: `sh-${bk}${p}`, title: `פרשת ${par}: ${pk}`, short: pk,
+          subject: `Sefer ${bookEn} · Parshas ${parEn} · ${p === a ? 'perek ' + p : 'perakim ' + a + '–' + p}`, folder: 'chumash', group: `ספר ${book} · פרשת ${par}`, heb: true, cards});
       }
     });
   });
@@ -3026,7 +3032,7 @@ const SHOR_ALL = `
   const BLV = [['pre', 'Prefixes', 'ו ה ב ל מ כ at the front'], ['suf', 'Suffixes', 'my, your, his, her, our, their at the end'], ['both', 'Prefix + suffix', 'both at once, like בביתו (in his house)']];
   BLV.forEach(([k, t, d], i) => {
     const list = shuffle(B[k]);
-    for (let j = 0; j < 2; j++) SETS.push({id: `wb-${k}${j + 1}`, title: `${t} ${j + 1}`, short: `${t} ${j + 1}`, subject: 'Word builder · ' + d, folder: 'builder', group: `${i + 1}. ${t}`, heb: true,
+    for (let j = 0; j < 2; j++) SETS.push({id: `wb-${k}${j + 1}`, title: `${t} ${j + 1}`, short: `${t} ${j + 1}`, subject: 'Word builder · ' + d, folder: 'builder', group: `Word builder · ${t}`, heb: true,
       build: {pre: k !== 'suf' ? PRE : null, suf: k !== 'pre' ? SUF : null}, cards: list.slice(j * 24, j * 24 + 24).sort((a, b) => a[0].localeCompare(b[0], 'he'))});
   });
   window.__WB = {WORDS, PRE, SUF, unfin, fin, stem};
@@ -3055,16 +3061,21 @@ const KR_WORDS = [['שָׁלוֹם', 'shalom', 'shalom'], ['תּוֹרָה', 'To
   ['סֻכָּה', 'sukkah', 'sukkah'], ['מְזוּזָה', 'mezuzah', 'mezuzah'], ['בַּיִת', 'bayis', 'bayit'], ['סֵפֶר', 'sefer', 'sefer'], ['יָד', 'yad', 'yad'], ['לֵב', 'lev', 'lev'], ['אוֹר', 'ohr', 'or'], ['מַיִם', 'mayim', 'mayim'], ['לֶחֶם', 'lechem', 'lechem'], ['אֶרֶץ', 'eretz', 'eretz'],
   ['שָׁמַיִם', 'shamayim', 'shamayim'], ['יְלָדִים', 'yeladim', 'yeladim'], ['תַּלְמִיד', 'talmid', 'talmid'], ['מוֹרָה', 'morah', 'mora'], ['כִּפָּה', 'kippah', 'kippah'], ['חַלָּה', 'challah', 'challah'], ['נֵר', 'ner', 'ner'], ['עֵץ', 'etz', 'etz'], ['דָּג', 'dag', 'dag'], ['גָּדוֹל', 'gadol', 'gadol'],
   ['קָטָן', 'katan', 'katan'], ['טוֹב', 'tov', 'tov'], ['יוֹם', 'yom', 'yom'], ['לַיְלָה', 'laylah', 'layla'], ['מֶלֶךְ', 'melech', 'melech'], ['בְּרֵאשִׁית', 'Bereishis', 'Bereshit'], ['אַבְרָהָם', 'Avraham', 'Avraham'], ['יִצְחָק', 'Yitzchak', 'Yitzchak'], ['יַעֲקֹב', 'Yaakov', 'Yaakov'], ['מֹשֶׁה', 'Moshe', 'Moshe']];
+const KR_SPLIT = {"שָׁלוֹם": "שָׁ · לוֹם", "תּוֹרָה": "תּוֹ · רָה", "שַׁבָּת": "שַׁ · בָּת", "בְּרָכָה": "בְּ · רָ · כָה", "מִצְוָה": "מִצְ · וָה", "תְּפִלָּה": "תְּ · פִ · לָּה", "אֱמֶת": "אֱ · מֶת", "חֶסֶד": "חֶ · סֶד", "סֻכָּה": "סֻ · כָּה", "מְזוּזָה": "מְ · זוּ · זָה", "בַּיִת": "בַּ · יִת", "סֵפֶר": "סֵ · פֶר", "יָד": "יָד", "לֵב": "לֵב", "אוֹר": "אוֹר", "מַיִם": "מַ · יִם", "לֶחֶם": "לֶ · חֶם", "אֶרֶץ": "אֶ · רֶץ", "שָׁמַיִם": "שָׁ · מַ · יִם", "יְלָדִים": "יְ · לָ · דִים", "תַּלְמִיד": "תַּלְ · מִיד", "מוֹרָה": "מוֹ · רָה", "כִּפָּה": "כִּ · פָּה", "חַלָּה": "חַ · לָּה", "נֵר": "נֵר", "עֵץ": "עֵץ", "דָּג": "דָּג", "גָּדוֹל": "גָּ · דוֹל", "קָטָן": "קָ · טָן", "טוֹב": "טוֹב", "יוֹם": "יוֹם", "לַיְלָה": "לַיְ · לָה", "מֶלֶךְ": "מֶ · לֶךְ", "בְּרֵאשִׁית": "בְּ · רֵא · שִׁית", "אַבְרָהָם": "אַבְ · רָ · הָם", "יִצְחָק": "יִצְ · חָק", "יַעֲקֹב": "יַ · עֲ · קֹב", "מֹשֶׁה": "מֹ · שֶׁה"};
+const KR_SENT = [["מוֹדֶה אֲנִי לְפָנֶיךָ", "מוֹ · דֶה אֲ · נִי לְ · פָ · נֶי · ךָ"], ["שְׁמַע יִשְׂרָאֵל", "שְׁ · מַע יִשְׂ · רָ · אֵל"], ["תּוֹרָה צִוָּה לָנוּ מֹשֶׁה", "תּוֹ · רָה צִ · וָּה לָ · נוּ מֹ · שֶׁה"], ["מוֹרָשָׁה קְהִלַּת יַעֲקֹב", "מוֹ · רָ · שָׁה קְ · הִ · לַּת יַ · עֲ · קֹב"], ["וְאָהַבְתָּ לְרֵעֲךָ כָּמוֹךָ", "וְ · אָ · הַבְ · תָּ לְ · רֵ · עֲ · ךָ כָּ · מוֹ · ךָ"], ["אֵלֶּה תּוֹלְדוֹת נֹחַ", "אֵ · לֶּה תּוֹלְ · דוֹת נֹ · חַ"], ["וַיֵּלֶךְ מֹשֶׁה", "וַ · יֵּ · לֶךְ מֹ · שֶׁה"], ["שַׁבָּת שָׁלוֹם", "שַׁ · בָּת שָׁ · לוֹם"], ["הַיֶּלֶד הוֹלֵךְ לַבַּיִת", "הַ · יֶּ · לֶד הוֹ · לֵךְ לַ · בַּ · יִת"], ["הַסֵּפֶר עַל הַשֻּׁלְחָן", "הַ · סֵּ · פֶר עַל הַ · שֻּׁלְ · חָן"], ["אֲנִי אוֹהֵב אֶת הַתּוֹרָה", "אֲ · נִי אוֹ · הֵב אֶת הַ · תּוֹ · רָה"], ["אַבָּא וְאִמָּא בַּבַּיִת", "אַ · בָּא וְ · אִ · מָּא בַּ · בַּ · יִת"], ["הַכֶּלֶב גָּדוֹל", "הַ · כֶּ · לֶב גָּ · דוֹל"], ["הַשֶּׁמֶשׁ בַּשָּׁמַיִם", "הַ · שֶּׁ · מֶשׁ בַּ · שָּׁ · מַ · יִם"], ["עֵץ חַיִּים הִיא לַמַּחֲזִיקִים בָּהּ", "עֵץ חַ · יִּים הִיא לַ · מַּ · חֲ · זִי · קִים בָּהּ"], ["דֶּרֶךְ אֶרֶץ קָדְמָה לַתּוֹרָה", "דֶּ · רֶךְ אֶ · רֶץ קָדְ · מָה לַ · תּוֹ · רָה"], ["כָּל יִשְׂרָאֵל עֲרֵבִים זֶה בָּזֶה", "כָּל יִשְׂ · רָ · אֵל עֲ · רֵ · בִים זֶה בָּ · זֶה"]];
+const KR_HARD = [["יִשְׂרָאֵל", "יִשְׂ · רָ · אֵל"], ["יְרוּשָׁלַיִם", "יְ · רוּ · שָׁ · לַ · יִם"], ["מִשְׁפָּחָה", "מִשְׁ · פָּ · חָה"], ["תַּלְמִידִים", "תַּלְ · מִי · דִים"], ["הַמִּשְׁכָּן", "הַ · מִּשְׁ · כָּן"], ["מִצְרַיִם", "מִצְ · רַ · יִם"], ["שֻׁלְחָן", "שֻׁלְ · חָן"], ["וַיֹּאמֶר", "וַ · יֹּ · אמֶר"], ["וַיְדַבֵּר", "וַיְ · דַ · בֵּר"], ["תְּהִלִּים", "תְּ · הִ · לִּים"], ["מְנוֹרָה", "מְ · נוֹ · רָה"], ["אֲרוֹן", "אֲ · רוֹן"], ["הַבְדָּלָה", "הַבְ · דָּ · לָה"], ["קִדּוּשׁ", "קִ · דּוּשׁ"], ["שׁוֹפָר", "שׁוֹ · פָר"], ["לוּלָב", "לוּ · לָב"], ["אֶתְרוֹג", "אֶתְ · רוֹג"], ["מַצָּה", "מַ · צָּה"], ["חֲנֻכָּה", "חֲ · נֻ · כָּה"], ["פּוּרִים", "פּוּ · רִים"], ["סִדּוּר", "סִ · דּוּר"], ["מְלָאכָה", "מְ · לָא · כָה"], ["עֲבוֹדָה", "עֲ · בוֹ · דָה"], ["בֵּית הַמִּקְדָּשׁ", "בֵּית הַ · מִּקְ · דָּשׁ"], ["בֵּית כְּנֶסֶת", "בֵּית כְּ · נֶ · סֶת"]];
 const krCards = id => {
   const a = KR.style === 'ashk';
   if (id === 'kr-letters') return KR_LET.map(l => [l[0], a ? l[1] : l[2]]);
   if (id === 'kr-alike') return KR_LET.filter(l => KR_ALIKE.includes(l[0])).map(l => [l[0], a ? l[1] : l[2]]);
   if (id === 'kr-vowels') return KR_VOW.map(v => ['בּ' + v[0], `${v[1]} (${a ? v[2] : v[3]})`]);
   if (id === 'kr-syl') return KR_SYL.flatMap(([c, s]) => KR_VOW.filter((v, i) => [0, 2, 4, 6, 8].includes(i) || (a && i === 1)).map(v => [c + v[0], s + (a ? v[2] : v[3]).slice(1)]));
-  if (id === 'kr-words') return KR_WORDS.map(w => [w[0], a ? w[1] : w[2]]);
+  if (id === 'kr-sent') return KR_SENT.map(x => [...x]);
+  if (id === 'kr-hard') return KR_HARD.map(x => [...x]);
+  if (id === 'kr-words') return KR_WORDS.map(w => [w[0], KR_SPLIT[w[0]] || w[0]]); /* the back shows the word in syllables */
   return [];
 };
-[['kr-letters', 'Alef-beis letter names', 'Letters'], ['kr-alike', 'Look-alike letters', 'Look-alikes'], ['kr-vowels', 'Nekudos (vowels)', 'Nekudos'], ['kr-syl', 'Read syllables', 'Syllables'], ['kr-words', 'Read words', 'Words']].forEach(([id, t, sh], i) =>
+[['kr-letters', 'Alef-beis letter names', 'Letters'], ['kr-alike', 'Look-alike letters', 'Look-alikes'], ['kr-vowels', 'Nekudos (vowels)', 'Nekudos'], ['kr-syl', 'Read syllables', 'Syllables'], ['kr-words', 'Read words', 'Words'], ['kr-hard', 'Challenge words', 'Challenge words'], ['kr-sent', 'Read sentences', 'Sentences']].forEach(([id, t, sh], i) =>
   SETS.push({id, title: t, short: sh, subject: 'Kriya center · reading Hebrew', folder: 'kriya', group: `Step ${i + 1}`, heb: true, kriya: true, cards: krCards(id)}));
 const krRestyle = st => {KR.style = st; store.set('kstyle', st); SETS.forEach(s => {if (s.kriya) s.cards = krCards(s.id);});};
 const krToggle = () => `<span class="seg kstyle" role="group" aria-label="Pronunciation"><button data-ks="ashk" aria-pressed="${KR.style === 'ashk'}">Ashkenazi</button><button data-ks="mod" aria-pressed="${KR.style === 'mod'}">Modern</button></span>`;
@@ -3111,9 +3122,9 @@ function read(set, st) {
   let rec = null, clip = null;
   const draw = () => {
     clear();
-    const items = shuffle(set.cards.map(c => c[0])).concat(shuffle(set.cards.map(c => c[0]))).slice(0, 40);
+    const items = shuffle(set.cards.map(c => c[0])).concat(shuffle(set.cards.map(c => c[0]))).slice(0, set.id === 'kr-sent' ? 12 : set.id === 'kr-hard' ? 24 : 40);
     st.innerHTML = `<div class="q wide"><div class="readtop"><div><h2 style="margin:0">Read it out loud</h2><p class="tip left" style="margin:2px 0">Read right to left, row by row. Tap any one that was hard.</p></div>${krToggle()}</div>
-      <div class="readgrid" dir="rtl">${items.map((h, i) => `<button class="rcell" data-i="${i}">${esc(h)}</button>`).join('')}</div>
+      <div class="readgrid${set.id === 'kr-sent' ? ' sentgrid' : set.id === 'kr-hard' ? ' hardgrid' : ''}" dir="rtl">${items.map((h, i) => `<button class="rcell" data-i="${i}">${esc(h)}</button>`).join('')}</div>
       <div class="bar"><button class="primary" id="rgo">⏱ Start 1-minute reading</button>${navigator.mediaDevices && window.MediaRecorder ? '<button id="rrec">🎙️ Record myself</button><button id="rplay" disabled>▶ Hear myself</button>' : ''}<button id="rnew">New mix</button></div><div id="rfb"></div></div>`;
     st.querySelectorAll('.rcell').forEach(b => b.onclick = () => b.classList.toggle('hard'));
     $('#rnew').onclick = draw;
@@ -3145,13 +3156,12 @@ function home() {
   const fs = usedFolders();
   app.innerHTML = `<header class="band"><div class="wrap"><h1 class="logo">${LOGO}</h1><p>${esc(TAGLINE)}</p><div class="bar left"><a class="btnlink dark" href="#join">Join a live game</a><a class="btnlink" href="#duel">⚔️ Challenge a friend</a></div></div></header>
   <main class="wrap">${findBox('Search all sets, like “7 times” or “spelling”')}
-  <div class="filters"><span class="flab">Grade</span><span class="fchips" id="fg">${['all', ...new Set(SETS.map(gradeOf).filter(g => g != null))].sort((a, b) => a === 'all' ? -1 : b === 'all' ? 1 : a - b).map(g => `<button data-g="${g}" aria-pressed="${String(store.get('fgr', 'all')) === String(g)}">${g === 'all' ? 'All' : g}</button>`).join('')}</span>
-    <span class="flab">Subject</span><span class="fchips" id="fsj"><button data-s="all" aria-pressed="${store.get('fsj', 'all') === 'all'}">All</button>${fs.map(f => `<button data-s="${f.id}" aria-pressed="${store.get('fsj', 'all') === f.id}" style="--fc:${f.color}">${esc(f.title)}</button>`).join('')}</span></div>
+  <div class="filters"><span class="flab">Subject</span><span class="fchips" id="fsj"><button data-s="all" aria-pressed="${store.get('fsj', 'all') === 'all'}">All</button>${fs.map(f => `<button data-s="${f.id}" aria-pressed="${store.get('fsj', 'all') === f.id}" style="--fc:${f.color}">${esc(f.title)}</button>`).join('')}</span></div>
   <div id="filtered"></div>
   <div id="main"><h2 class="sec">Subjects</h2><div class="folders">${fs.map(f => {const n = SETS.filter(s => folderOf(s).id === f.id).length; return `<a class="folder" href="#f-${f.id}" style="--fc:${f.color}"><span class="tab"></span><h3>${esc(f.title)}</h3><span>${esc(f.blurb || '')}</span><b>${n} set${n === 1 ? '' : 's'}</b></a>`;}).join('')}</div></div></main>${foot()}`;
   searchUI($('#main'));
   const apply = () => {
-    const g = store.get('fgr', 'all'), sj = store.get('fsj', 'all'), out = $('#filtered');
+    const g = 'all', sj = store.get('fsj', 'all'), out = $('#filtered');
     app.querySelectorAll('[data-g]').forEach(b => b.setAttribute('aria-pressed', String(g) === b.dataset.g));
     app.querySelectorAll('[data-s]').forEach(b => b.setAttribute('aria-pressed', sj === b.dataset.s));
     if (g === 'all' && sj === 'all') {out.innerHTML = ''; $('#main').hidden = false; return;}
@@ -3263,7 +3273,7 @@ function learn(set, st) {
     st.innerHTML = dirCtl(set, D) + `<div class="progress"><i style="width:${done / total * 100}%"></i></div>
       <div class="q"><div class="label">${lab[0]}</div><div class="prompt">${esc(Q(set, k, D))}</div>
       <div class="label">${lab[1]}</div>
-      <div class="opts">${opts.map((v, x) => `<button class="opt" data-x="${x}"><b>${x + 1}</b><span>${esc(v)}</span></button>`).join('')}</div>
+      <div class="opts">${opts.map((v, x) => `<button class="opt" data-x="${x}"><b>${x + 1}</b><span dir="auto">${esc(v)}</span></button>`).join('')}</div>
       <div id="fb"></div></div><p class="tip">${done} of ${total} learned · Keyboard: press 1–${opts.length} to answer.</p>`;
     bindDir(set, st, D);
     let locked = false;
@@ -3369,7 +3379,7 @@ function quiz(set, st) {
     const body = (q, i) => {
       const {k, ty} = q;
       if (ty === 'mc') return `<legend><span class="num">${i + 1}</span>${esc(Q(set, k, D))}${set.math ? ' = ?' : ''}</legend>
-        ${q.opts.map(v => `<label class="choice"><input type="radio" name="a${i}" value="${esc(v)}"> ${esc(v)}</label>`).join('')}`;
+        ${q.opts.map(v => `<label class="choice"><input type="radio" name="a${i}" value="${esc(v)}"> <span dir="auto">${esc(v)}</span></label>`).join('')}`;
       if (ty === 'tf') return `<legend><span class="num">${i + 1}</span>True or false?</legend><p><b>${esc(Q(set, k, D))}</b> ${set.math ? '=' : '—'} ${esc(q.shown)}</p>
         <label class="choice"><input type="radio" name="a${i}" value="1"> True</label><label class="choice"><input type="radio" name="a${i}" value="0"> False</label>`;
       return `<legend><span class="num">${i + 1}</span>${esc(gq(set, k)[0])}${set.math ? ' = ?' : ''}</legend><label class="label" for="w${i}">${set.math ? 'Type the answer' : set.spell ? 'Type the word' : 'Type the term'}</label>
@@ -4930,7 +4940,7 @@ const tokenQuiz = (box, set, next, missed, onRight) => {
   const ask = () => {
     const q = next(); done = false;
     qb.innerHTML = `<div class="label">Answer right to earn a shot</div><div class="prompt">${esc(q.prompt)}</div>
-      <div class="opts">${q.opts.map((v, i) => `<button class="opt" data-i="${i}"><b>${i + 1}</b><span>${esc(v)}</span></button>`).join('')}</div><div class="tfb"></div>`;
+      <div class="opts">${q.opts.map((v, i) => `<button class="opt" data-i="${i}"><b>${i + 1}</b><span dir="auto">${esc(v)}</span></button>`).join('')}</div><div class="tfb"></div>`;
     const pick = i => {
       if (done) return; done = true; const ok = q.opts[i] === q.right;
       qb.querySelectorAll('.opt').forEach(b => {b.disabled = true; if (q.opts[+b.dataset.i] === q.right) b.classList.add('right'); else if (+b.dataset.i === i) b.classList.add('wrong');});
@@ -5478,7 +5488,7 @@ function context(set, st) {
       } else {
         const opts = shuffle([word, ...shuffle(keys(n).filter(j => j !== k)).slice(0, 3).map(j => set.cards[j][0])]);
         st.innerHTML = top + `<div class="q"><div class="label">Which word fits in the sentence?</div><div class="prompt">${blankOut(sent, word)}</div>
-          <div class="opts">${opts.map((v, x) => `<button class="opt" data-x="${x}"><b>${x + 1}</b><span>${esc(v)}</span></button>`).join('')}</div><div id="fb"></div></div>
+          <div class="opts">${opts.map((v, x) => `<button class="opt" data-x="${x}"><b>${x + 1}</b><span dir="auto">${esc(v)}</span></button>`).join('')}</div><div id="fb"></div></div>
           <p class="tip">Question ${num} of ${total} · Keyboard: press 1–4.</p>`;
         const pick = x => {if (done) return; st.querySelectorAll('.opt').forEach(b => {b.disabled = true; const v = opts[+b.dataset.x]; if (v === word) b.classList.add('right'); else if (+b.dataset.x === x) b.classList.add('wrong');}); after(opts[x] === word);};
         st.querySelectorAll('.opt').forEach(b => b.onclick = () => pick(+b.dataset.x));
@@ -5520,7 +5530,7 @@ function fix(set, st) {
         if (done) return; done = true; $('#yes').disabled = $('#no').disabled = true;
         if (!wrong) return after(false, `That one was actually right! “${esc(word)}” means ${esc(set.cards[k][1])}.`);
         const opts = shuffle([word, ...shuffle(keys(n).filter(x => x !== k && x !== j)).slice(0, 2).map(x => set.cards[x][0])]);
-        $('#fb').innerHTML = `<div class="fb good">Good catch! Now fix it: which word belongs there?</div><div class="opts">${opts.map(v => `<button class="opt" data-v="${esc(v)}"><span>${esc(v)}</span></button>`).join('')}</div>`;
+        $('#fb').innerHTML = `<div class="fb good">Good catch! Now fix it: which word belongs there?</div><div class="opts">${opts.map(v => `<button class="opt" data-v="${esc(v)}"><span dir="auto">${esc(v)}</span></button>`).join('')}</div>`;
         st.querySelectorAll('[data-v]').forEach(b => b.onclick = () => after(b.dataset.v === word, b.dataset.v === word ? 'You caught it and fixed it!' : `You caught it, but the right word is “${esc(word)}”.`));
       };
     };
@@ -5938,96 +5948,96 @@ function route() {
 }
 /* ===== Daily mindset: a Torah thought and a challenge, new every day ===== */
 const QUOTES = `
-The world stands on three things: Torah, davening, and doing kindness.|Pirkei Avos 1:2|Al shelosha devarim ha'olam omed|Do one thing for each today: learn something in Torah, daven one bracha slowly, and do one act of chessed.
-Judge every person favorably.|Pirkei Avos 1:6|Hevei dan es kol ha'adam l'kaf zechus|When someone bothers you today, think of one good reason they might have done it.
-Love peace and chase after peace, like Aharon HaKohen.|Pirkei Avos 1:12|Ohev shalom v'rodef shalom|Help two friends make up, or be the first to say "let's be friends" after an argument.
-If not now, when?|Pirkei Avos 1:14|V'im lo achshav eimasai|Pick one job you have been putting off and do it right away today.
-Greet every person with a cheerful face.|Pirkei Avos 1:15|Hevei mekabel es kol ha'adam b'sever panim yafos|Smile and say good morning to five people today, including your teacher.
-Say little and do a lot.|Pirkei Avos 1:15|Emor me'at va'aseh harbeh|Do a helpful job at home today without anyone asking and without talking about it.
-Make your Torah learning a set, regular part of your day.|Pirkei Avos 1:15|Aseh Torascha keva|Choose a set time today to review your Chumash or Mishnah for five minutes.
-Learning is great, but doing is the main thing.|Pirkei Avos 1:17|Lo hamidrash ha'ikar ela hama'aseh|Take one thing you learned this week and actually do it today.
-Be as careful with a small mitzvah as with a big one.|Pirkei Avos 2:1|Hevei zahir b'mitzvah kalah k'vachamurah|Say every bracha today slowly and clearly, even on a small snack.
-Don't judge your friend until you stand in his place.|Pirkei Avos 2:4|Al tadin es chavercha ad shetagia limkomo|Think about a classmate who is having a hard time and do something to make their day easier.
-In a place where no one is acting right, try to be the one who does.|Pirkei Avos 2:5|B'makom she'ein anashim hishtadel lihyos ish|Be the one who cleans up, includes someone, or stops a mean comment today.
+The world stands on three things: Torah, davening, and doing kindness.|Pirkei Avos 1:2|Al shelosha devarim ha'olam omed|Do one small act of chessed for someone today.
+Judge every person favorably.|Pirkei Avos 1:6|Hevei dan es kol ha'adam l'kaf zechus|If someone bumps you today, think: maybe it was an accident.
+Love peace and chase after peace, like Aharon HaKohen.|Pirkei Avos 1:12|Ohev shalom v'rodef shalom|Say "Let's be friends" to someone you argued with.
+If not now, when?|Pirkei Avos 1:14|V'im lo achshav eimasai|Do one job right away today instead of waiting.
+Greet every person with a cheerful face.|Pirkei Avos 1:15|Hevei mekabel es kol ha'adam b'sever panim yafos|Say good morning to your teacher with a big smile.
+Say little and do a lot.|Pirkei Avos 1:15|Emor me'at va'aseh harbeh|Do one helpful job at home today without being asked.
+Make your Torah learning a set, regular part of your day.|Pirkei Avos 1:15|Aseh Torascha keva|Read one pasuk of Chumash before bed tonight.
+Learning is great, but doing is the main thing.|Pirkei Avos 1:17|Lo hamidrash ha'ikar ela hama'aseh|Do one mitzvah today that you learned about this week.
+Be as careful with a small mitzvah as with a big one.|Pirkei Avos 2:1|Hevei zahir b'mitzvah kalah k'vachamurah|Say the bracha on your snack slowly and clearly.
+Don't judge your friend until you stand in his place.|Pirkei Avos 2:4|Al tadin es chavercha ad shetagia limkomo|Ask a friend who looks sad, "Are you okay?"
+In a place where no one is acting right, try to be the one who does.|Pirkei Avos 2:5|B'makom she'ein anashim hishtadel lihyos ish|Pick up one piece of trash that is not yours.
 A person who is too shy to ask cannot learn.|Pirkei Avos 2:5|Lo habayshan lomed|Raise your hand and ask one question in class today.
-Let your friend's honor be as dear to you as your own.|Pirkei Avos 2:10|Yehi chvod chavercha chaviv alecha kishelach|Give a friend a real compliment in front of others today.
-Don't get angry easily.|Pirkei Avos 2:10|Al tehi noach lich'os|When you feel upset today, take three slow breaths before you say anything.
-Do teshuvah every day.|Pirkei Avos 2:10|Shuv yom echad lifnei misascha|Before bed, think of one thing you could do better tomorrow and say sorry to someone if needed.
-Don't make your davening a habit you rush through; ask Hashem from your heart.|Pirkei Avos 2:13|Al ta'as tefilascha keva|Pick one line of davening today and say it slowly, thinking about what it means.
-You don't have to finish the whole job, but you may not stop trying.|Pirkei Avos 2:16|Lo alecha hamelacha ligmor|Work on something hard for ten minutes today even if you can't finish it.
-Who is wise? One who learns from every person.|Pirkei Avos 4:1|Eizehu chacham? Halomed mikol adam|Learn one new thing today from a classmate, a younger child, or a grandparent.
-Who is strong? One who controls his yetzer hara.|Pirkei Avos 4:1|Eizehu gibor? Hakovesh es yitzro|Say no to one thing your yetzer hara wants today, and notice how strong you are.
-Who is rich? One who is happy with what he has.|Pirkei Avos 4:1|Eizehu ashir? Hasame'ach b'chelko|Write or say five things you already have that you are happy about.
-Who is honored? One who honors others.|Pirkei Avos 4:1|Eizehu mechubad? Hamechabed es habriyos|Stand up when your teacher or a grown-up enters, and speak to everyone respectfully today.
-Run to do even a small mitzvah, because one mitzvah brings another.|Pirkei Avos 4:2|Hevei ratz l'mitzvah kalah... mitzvah goreres mitzvah|Be the first to jump up and help the next time someone needs something today.
-Don't look down on any person.|Pirkei Avos 4:3|Al tehi vaz l'chol adam|Say something kind to someone you don't usually talk to.
-Don't look at the jug; look at what's inside it.|Pirkei Avos 4:20|Al tistakel bekankan ela b'mah sheyesh bo|Find one good middah in someone you haven't really gotten to know.
-Be bold as a leopard, light as an eagle, fast as a deer, and strong as a lion to do the will of your Father in Heaven.|Pirkei Avos, Perek 5|Hevei az kanamer v'kal kanesher ratz katzvi v'gibor ka'ari|Jump out of bed right away tomorrow morning and say Modeh Ani with energy.
-The reward is according to the effort.|Pirkei Avos, Perek 5|Lefum tzara agra|Choose the harder way today: try a tough problem yourself before asking for help.
-A gentle answer turns away anger.|Mishlei 15:1|Maaneh rach meshiv chemah|If someone speaks to you angrily today, answer in a soft, calm voice.
-A tzaddik may fall seven times and still gets up.|Mishlei 24:16|Sheva yipol tzaddik vakam|Think of a mistake you made and try again today with a new plan.
-Life and death are in the power of the tongue.|Mishlei 18:21|Maves v'chaim b'yad halashon|Use your words today to make three people feel good.
-In all your ways, know Hashem.|Mishlei 3:6|B'chol derachecha da'ehu|Before eating, playing, or doing homework today, think "I'm doing this so I can serve Hashem."
-Listen, my child, to your father's guidance, and don't leave your mother's teaching.|Mishlei 1:8|Shema beni musar avicha v'al titosh toras imecha|Do what your parents ask the very first time today, with a smile.
-Let someone else praise you, not your own mouth.|Mishlei 27:2|Yehallelcha zar v'lo ficha|Do something good today without telling anyone about it.
-The ways of the Torah are ways of pleasantness.|Mishlei 3:17|Deracheha darchei noam|Make your voice extra pleasant today, even when you disagree.
-A kind word makes a worried heart happy.|Mishlei 12:25|Davar tov yesamchenah|Find someone who looks sad and say something kind to cheer them up.
-Go to the ant, lazy one; watch her ways and become wise.|Mishlei 6:6|Lech el nemalah atzel|Be like an ant: work steadily on your homework today without stopping to complain.
-Serve Hashem with joy.|Tehillim 100:2|Ivdu es Hashem b'simcha|Sing one song in davening today with a big smile and full heart.
-Guard your tongue from saying bad things.|Tehillim 34:14|Netzor leshoncha mera|Go the whole day without saying one word of lashon hara.
-Hashem is my shepherd; I will not be missing anything.|Tehillim 23:1|Hashem ro'i lo echsar|When you feel you don't have enough today, remind yourself that Hashem takes care of you.
-It is good to thank Hashem.|Tehillim 92:2|Tov lehodos laShem|Thank Hashem today for three things you never thought about before.
-The world is built on kindness.|Tehillim 89:3|Olam chessed yibaneh|Do three acts of chessed today and keep a tally on your fingers.
-Hope to Hashem; be strong and let your heart be brave.|Tehillim 27:14|Kaveh el Hashem, chazak v'ya'ametz libecha|Try something you are nervous about today and ask Hashem to help you.
-My help comes from Hashem.|Tehillim 121:2|Ezri me'im Hashem|Before a test or hard task today, whisper a short tefillah asking Hashem for help.
-I place Hashem before me always.|Tehillim 16:8|Shivisi Hashem l'negdi samid|Remind yourself three times today that Hashem is with you and sees the good you do.
-Love your fellow Jew as yourself.|Vayikra 19:18|V'ahavta l'reiacha kamocha|Treat a classmate today exactly the way you would want to be treated.
-What you don't like, don't do to your friend.|Hillel, Shabbos 31a|Da'alach sani l'chavrach lo sa'avid|Before you speak or act today, ask "Would I like this done to me?"
-If someone says "I worked hard and succeeded," believe him.|Megillah 6b|Yagati u'matzasi ta'amin|Pick one thing you want to get better at and practice it hard for ten minutes.
-Honor your father and your mother.|Shemos 20:12|Kabed es avicha v'es imecha|Do something special for your parents today, like serving them a drink or thanking them.
-This too is for the good.|Nachum Ish Gamzu, Taanis 21a|Gam zu l'tovah|When something doesn't go your way today, say "gam zu l'tovah" and look for the good.
-Everything Hashem does is for the good.|Rabbi Akiva, Berachos 60b|Kol d'avid Rachmana l'tav avid|Think of something that seemed bad but turned out good, and share it with your family tonight.
-All Jews are responsible for one another.|Shevuos 39a|Kol Yisrael areivim zeh lazeh|Help a friend with a mitzvah or schoolwork today.
-It is a great mitzvah to always be happy.|Rabbi Nachman of Breslov|Mitzvah gedolah lihyos b'simcha tamid|Find something to be happy about every hour of the school day.
-If you believe you can break something, believe you can fix it.|Rabbi Nachman of Breslov|Im atah ma'amin she'yecholim lekalkel, ta'amin she'yecholim letaken|Fix one thing you messed up: say sorry, clean up, or redo it better.
-The whole world is a very narrow bridge, and the main thing is not to be afraid.|Rabbi Nachman of Breslov|Kol ha'olam kulo gesher tzar me'od, v'ha'ikar lo lefached klal|Do one brave thing today, like answering a question in class or trying a new activity.
-As long as the candle is still burning, you can still fix things.|Rabbi Yisrael Salanter|Kol zman shehaner dolek efshar od letaken|It's never too late: fix one thing today that you thought was too late to fix.
-I can't do it YET, but with Hashem's help I will.|MindSET||Every time you think "I can't," add the word "yet" out loud.
-Hashem gave me exactly the kochos I need to succeed.|MindSET||Write down one strength Hashem gave you and use it to help someone today.
-Effort is my job; the results are Hashem's job.|MindSET||Try your hardest on one assignment today and then say "I did my part, the rest is up to Hashem."
-A kind word costs nothing and can build a whole world.|MindSET||Give three sincere compliments today.
-Saying thank you makes two people happy.|MindSET||Say thank you to three people today and tell them what for.
-Every Jew is a precious diamond, even if they don't sparkle yet.|MindSET||Look for something special in someone you usually don't notice and tell them.
-Big tzaddikim started as kids who kept trying.|MindSET||Practice something you find hard (reading, math, or Chumash) one extra time today.
-When I share, my heart grows bigger.|MindSET||Share something today: a snack, a turn, or a game.
-Brave is asking for help when you need it.|MindSET||Ask a teacher or friend for help with one thing you find confusing.
-Hashem loves me, so I can try without being scared.|MindSET||Try something new today that you were afraid to try.
-A real winner is happy for his friend's success.|MindSET||When a friend does well today, tell them "Mazel tov, great job!"
-My middos are like muscles: the more I use them, the stronger they get.|MindSET||Pick one middah (patience, kindness, or honesty) and practice it all day.
-Honesty is always the right answer, even when it's hard.|MindSET||Tell the truth today in a moment when it would be easier not to.
-Before I complain, I can count my brachos.|MindSET||Every time you want to complain today, name one thing you are thankful for instead.
-Patience is a mitzvah in slow motion.|MindSET||Wait your turn calmly today without pushing or rushing anyone.
-Every new day is a new chance from Hashem.|MindSET||Start today with Modeh Ani said slowly and set one good goal for the day.
-Think good, speak good, and it will be good.|MindSET||Say only positive things about others today.
-I am a member of Hashem's team, and Hashem never gives up on me.|MindSET||When something feels hard today, say "Hashem believes in me" and keep going.
-Your words can be a bandage or a scratch. Choose bandage.|MindSET||If you hurt someone with words today, go back and make it better right away.
-Hard work in learning Torah is never wasted.|MindSET||Review something in Chumash or Mishnah you already learned and see how much you remember.
-Including someone is a chessed that lasts all day.|MindSET||Invite someone who is alone to join your game or table.
-I don't have to be the best; I have to be my best.|MindSET||Compare yourself only to yesterday's you, and do one thing a little better.
-The yetzer hara says "later." The yetzer tov says "now."|MindSET||Do your homework or chore right away today instead of waiting.
-Respect for teachers is respect for Torah.|MindSET||Thank your teacher today for something specific they taught you.
-Hashem runs the world, so I can stay calm.|MindSET||When something goes wrong today, take a breath and say "Hashem is in charge."
-When I clean up, I'm making room for the Shechinah.|MindSET||Clean up your space without being asked today, and help clean one extra thing.
-Every brachah is a thank-you note to Hashem.|MindSET||Say every bracha today out loud and clearly, thinking "thank You, Hashem."
-Being humble means knowing my gifts come from Hashem.|MindSET||When someone praises you today, say "thank you, baruch Hashem."
-A good friend sees what you need before you ask.|MindSET||Notice when someone needs a pencil, a seat, or a hand, and offer it before they ask.
-Forgiving someone makes my own heart lighter.|MindSET||Let go of something someone did to bother you, and be friendly to them today.
-I am a link in a long chain going back to Har Sinai.|MindSET||Ask a parent or grandparent about a minhag in your family and why we keep it.
-A good loser is a great winner in Hashem's eyes.|MindSET||If you lose a game today, congratulate the winner with a smile.
-Davening is talking to Hashem, who always listens.|MindSET||Ask Hashem today in your own words for something for someone else.
-Hashem made each person different on purpose.|MindSET||Find one way a classmate is different from you and tell them something nice about it.
-Hakaras hatov means noticing the good that is always there.|MindSET||Write a short thank-you note to someone at home or school.
-Learning is a gift, not a chore.|MindSET||Tell someone at home one interesting thing you learned in school today.
+Let your friend's honor be as dear to you as your own.|Pirkei Avos 2:10|Yehi chvod chavercha chaviv alecha kishelach|Tell a friend one nice thing about them today.
+Don't get angry easily.|Pirkei Avos 2:10|Al tehi noach lich'os|When you feel upset, take three slow breaths.
+Do teshuvah every day.|Pirkei Avos 2:10|Shuv yom echad lifnei misascha|Say sorry to someone today if you need to.
+Don't make your davening a habit you rush through; ask Hashem from your heart.|Pirkei Avos 2:13|Al ta'as tefilascha keva|Say Shema slowly tonight, thinking about the words.
+You don't have to finish the whole job, but you may not stop trying.|Pirkei Avos 2:16|Lo alecha hamelacha ligmor|Try one hard question today before asking for help.
+Who is wise? One who learns from every person.|Pirkei Avos 4:1|Eizehu chacham? Halomed mikol adam|Ask a friend to teach you something new today.
+Who is strong? One who controls his yetzer hara.|Pirkei Avos 4:1|Eizehu gibor? Hakovesh es yitzro|Stop yourself from saying one unkind thing today.
+Who is rich? One who is happy with what he has.|Pirkei Avos 4:1|Eizehu ashir? Hasame'ach b'chelko|Tell your family one thing you are happy you have.
+Who is honored? One who honors others.|Pirkei Avos 4:1|Eizehu mechubad? Hamechabed es habriyos|Say good morning to your teacher in a respectful voice.
+Run to do even a small mitzvah, because one mitzvah brings another.|Pirkei Avos 4:2|Hevei ratz l'mitzvah kalah... mitzvah goreres mitzvah|Be the first to help when someone needs something today.
+Don't look down on any person.|Pirkei Avos 4:3|Al tehi vaz l'chol adam|Say hello to someone you don't usually talk to.
+Don't look at the jug; look at what's inside it.|Pirkei Avos 4:20|Al tistakel bekankan ela b'mah sheyesh bo|Find one good thing about a classmate and tell them.
+Be bold as a leopard, light as an eagle, fast as a deer, and strong as a lion to do the will of your Father in Heaven.|Pirkei Avos, Perek 5|Hevei az kanamer v'kal kanesher ratz katzvi v'gibor ka'ari|Say Modeh Ani with energy when you wake up tomorrow.
+The reward is according to the effort.|Pirkei Avos, Perek 5|Lefum tzara agra|Try your hardest on one piece of work today.
+A gentle answer turns away anger.|Mishlei 15:1|Maaneh rach meshiv chemah|If someone is upset with you, answer in a soft voice.
+A tzaddik may fall seven times and still gets up.|Mishlei 24:16|Sheva yipol tzaddik vakam|If you make a mistake today, try again with a smile.
+Life and death are in the power of the tongue.|Mishlei 18:21|Maves v'chaim b'yad halashon|Say one kind thing to someone in your family today.
+In all your ways, know Hashem.|Mishlei 3:6|B'chol derachecha da'ehu|Before you eat, say the bracha thinking of Hashem.
+Listen, my child, to your father's guidance, and don't leave your mother's teaching.|Mishlei 1:8|Shema beni musar avicha v'al titosh toras imecha|Do what your parents ask the first time today.
+Let someone else praise you, not your own mouth.|Mishlei 27:2|Yehallelcha zar v'lo ficha|Do one good deed today without telling anyone.
+The ways of the Torah are ways of pleasantness.|Mishlei 3:17|Deracheha darchei noam|Use a pleasant, calm voice when you talk today.
+A kind word makes a worried heart happy.|Mishlei 12:25|Davar tov yesamchenah|Say something kind to cheer up a friend today.
+Go to the ant, lazy one; watch her ways and become wise.|Mishlei 6:6|Lech el nemalah atzel|Start your homework right away without complaining.
+Serve Hashem with joy.|Tehillim 100:2|Ivdu es Hashem b'simcha|Sing one song in davening today with a smile.
+Guard your tongue from saying bad things.|Tehillim 34:14|Netzor leshoncha mera|If you want to say something mean, stay quiet instead.
+Hashem is my shepherd; I will not be missing anything.|Tehillim 23:1|Hashem ro'i lo echsar|Say "Hashem takes care of me" when you feel worried.
+It is good to thank Hashem.|Tehillim 92:2|Tov lehodos laShem|Thank Hashem for one thing before you go to sleep.
+The world is built on kindness.|Tehillim 89:3|Olam chessed yibaneh|Do one kind thing for a friend today.
+Hope to Hashem; be strong and let your heart be brave.|Tehillim 27:14|Kaveh el Hashem, chazak v'ya'ametz libecha|Try one thing today that makes you a little nervous.
+My help comes from Hashem.|Tehillim 121:2|Ezri me'im Hashem|Before something hard, ask Hashem to help you.
+I place Hashem before me always.|Tehillim 16:8|Shivisi Hashem l'negdi samid|Say "Hashem is with me" when you start your day.
+Love your fellow Jew as yourself.|Vayikra 19:18|V'ahavta l'reiacha kamocha|Treat a classmate the way you want to be treated.
+What you don't like, don't do to your friend.|Hillel, Shabbos 31a|Da'alach sani l'chavrach lo sa'avid|Before you speak, ask: would I like this said to me?
+If someone says "I worked hard and succeeded," believe him.|Megillah 6b|Yagati u'matzasi ta'amin|Practice one thing you want to get better at today.
+Honor your father and your mother.|Shemos 20:12|Kabed es avicha v'es imecha|Bring your mother or father a drink today.
+This too is for the good.|Nachum Ish Gamzu, Taanis 21a|Gam zu l'tovah|If something goes wrong, say "Gam zu l'tovah."
+Everything Hashem does is for the good.|Rabbi Akiva, Berachos 60b|Kol d'avid Rachmana l'tav avid|When something is hard today, say "Hashem knows best."
+All Jews are responsible for one another.|Shevuos 39a|Kol Yisrael areivim zeh lazeh|Help a friend with one thing in class today.
+It is a great mitzvah to always be happy.|Rabbi Nachman of Breslov|Mitzvah gedolah lihyos b'simcha tamid|Smile and find one thing to be happy about today.
+If you believe you can break something, believe you can fix it.|Rabbi Nachman of Breslov|Im atah ma'amin she'yecholim lekalkel, ta'amin she'yecholim letaken|If you mess something up, say sorry or fix it today.
+The whole world is a very narrow bridge, and the main thing is not to be afraid.|Rabbi Nachman of Breslov|Kol ha'olam kulo gesher tzar me'od, v'ha'ikar lo lefached klal|Try one brave thing today, like answering in class.
+As long as the candle is still burning, you can still fix things.|Rabbi Yisrael Salanter|Kol zman shehaner dolek efshar od letaken|Fix one thing you did wrong today by saying sorry.
+I can't do it YET, but with Hashem's help I will.|MindSET||When you think "I can't," add the word "yet."
+Hashem gave me exactly the kochos I need to succeed.|MindSET||Use something you are good at to help a friend.
+Effort is my job; the results are Hashem's job.|MindSET||Try your best on one paper today.
+A kind word costs nothing and can build a whole world.|MindSET||Tell one friend something nice about them today.
+Saying thank you makes two people happy.|MindSET||Say thank you to your teacher at the end of the day.
+Every Jew is a precious diamond, even if they don't sparkle yet.|MindSET||Tell someone today what makes them special.
+Big tzaddikim started as kids who kept trying.|MindSET||Read one hard word again until you get it right.
+When I share, my heart grows bigger.|MindSET||Share your snack or a turn with a friend today.
+Brave is asking for help when you need it.|MindSET||Ask your teacher for help with one thing today.
+Hashem loves me, so I can try without being scared.|MindSET||Try one new food or game today.
+A real winner is happy for his friend's success.|MindSET||When a friend does well, say "Great job!"
+My middos are like muscles: the more I use them, the stronger they get.|MindSET||Be extra patient one time today when you have to wait.
+Honesty is always the right answer, even when it's hard.|MindSET||Tell the truth today, even if it's hard.
+Before I complain, I can count my brachos.|MindSET||When you want to complain, say one thing you're thankful for.
+Patience is a mitzvah in slow motion.|MindSET||Wait for your turn in line calmly today.
+Every new day is a new chance from Hashem.|MindSET||Say Modeh Ani slowly when you wake up tomorrow.
+Think good, speak good, and it will be good.|MindSET||Say one nice thing about a friend today.
+I am a member of Hashem's team, and Hashem never gives up on me.|MindSET||When something is hard, say "Hashem believes in me."
+Your words can be a bandage or a scratch. Choose bandage.|MindSET||Use gentle words if you feel like saying something mean.
+Hard work in learning Torah is never wasted.|MindSET||Tell someone at home one thing you learned in Chumash.
+Including someone is a chessed that lasts all day.|MindSET||Invite someone who is alone to play with you.
+I don't have to be the best; I have to be my best.|MindSET||Do one thing a little better than yesterday.
+The yetzer hara says "later." The yetzer tov says "now."|MindSET||Start your homework right when you get home.
+Respect for teachers is respect for Torah.|MindSET||Thank your teacher for something she taught you today.
+Hashem runs the world, so I can stay calm.|MindSET||When something goes wrong, say "Hashem is in charge."
+When I clean up, I'm making room for the Shechinah.|MindSET||Clean up your desk without being asked today.
+Every brachah is a thank-you note to Hashem.|MindSET||Say every bracha out loud and clearly today.
+Being humble means knowing my gifts come from Hashem.|MindSET||When someone praises you, say "Baruch Hashem."
+A good friend sees what you need before you ask.|MindSET||Offer a pencil or a seat to someone who needs one.
+Forgiving someone makes my own heart lighter.|MindSET||Be friendly to someone who bothered you before.
+I am a link in a long chain going back to Har Sinai.|MindSET||Ask a parent about one minhag in your family.
+A good loser is a great winner in Hashem's eyes.|MindSET||If you lose a game today, say "Good game!" with a smile.
+Davening is talking to Hashem, who always listens.|MindSET||Ask Hashem in your own words to help someone else.
+Hashem made each person different on purpose.|MindSET||Tell a classmate one thing you like about them.
+Hakaras hatov means noticing the good that is always there.|MindSET||Say thank you to someone at home today and tell them why.
+Learning is a gift, not a chore.|MindSET||Tell someone at home one thing you learned today.
 `.trim().split('\n').map(l => l.split('|'));
 const today = () => {const d = new Date(); return Math.floor((d - d.getTimezoneOffset() * 6e4) / 864e5);};
 const dailyQ = () => QUOTES[today() % QUOTES.length];
@@ -6035,7 +6045,7 @@ const dailyCard = () => {
   const [q, src, heb, ch] = dailyQ(), done = store.get('qdone', 0) === today();
   const m = document.createElement('div'); m.className = 'qmodal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', "Today's mindset");
   m.innerHTML = `<div class="qcard"><button class="qx" aria-label="Close">✕</button><img src="${BRAIN}" alt="" class="qbrain"><p class="qkick">Today's MindSET</p>
-    <blockquote>“${esc(q)}”</blockquote><p class="qsrc">${src === 'MindSET' ? '' : esc(src) + (heb ? ' · <i>' + esc(heb) + '</i>' : '')}</p>
+    <blockquote>“${esc(q)}”</blockquote>
     <div class="qch"><b>Today's challenge</b><p>${esc(ch)}</p></div>
     <div class="bar"><button class="primary" id="qdid"${done ? ' disabled' : ''}>${done ? '✓ You did it today!' : `I did it! <span class="cost"><img src="${IMG.coin}" alt="">+5</span>`}</button><button id="qok">Got it</button></div></div>`;
   document.body.appendChild(m);
@@ -6050,6 +6060,7 @@ const dailyUI = () => {
     const b = document.createElement('button'); b.className = 'qbubble'; b.setAttribute('aria-label', "Today's mindset");
     b.innerHTML = `<img src="${BRAIN}" alt=""><span class="qsay">${esc(dailyQ()[0].length > 70 ? dailyQ()[0].slice(0, 67).replace(/\s\S*$/, '') + '…' : dailyQ()[0])}</span>`;
     b.onclick = dailyCard; document.body.appendChild(b);
+    setTimeout(() => b.classList.add('mini'), 9000); /* shrink to just the brain so it never covers buttons; hover to peek */
   }
   if (!window.TEST_HOOK && !window.FB_EMU && store.get('qseen', 0) !== today() && !/^(teach|host|play|join|live|duel)/.test(location.hash.slice(1))) {store.set('qseen', today()); dailyCard();}
 };
