@@ -307,8 +307,9 @@ h3{font-size:22px}
 .opts.one{grid-template-columns:1fr}.opts.one .opt span{font-size:18px}
 .blank{display:inline-block;min-width:5em;border-bottom:3px solid var(--ink);height:1em;vertical-align:-.1em}
 .hl{background:var(--band);color:var(--bandink);padding:0 6px;border-radius:6px}
-.slots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:18px 0 12px}
-.slot{width:44px;height:52px;border-bottom:4px solid var(--ink);display:grid;place-items:center;font:600 30px Fredoka,sans-serif}
+.slots{--g:clamp(2px,calc(14px - var(--n,6) * 1px),6px);display:flex;flex-wrap:nowrap;gap:var(--g);justify-content:center;margin:18px auto 12px;width:100%;container-type:inline-size}
+.slots>*{--us:min(48px,calc((100cqw - var(--g) * (var(--n,6) - 1)) / var(--n,6)))}
+.uslot{flex:0 0 var(--us);width:var(--us);height:calc(var(--us) * 1.2);border-bottom:4px solid var(--ink);display:grid;place-items:center;font:600 min(36px,calc(var(--us) * .85)) Fredoka,sans-serif;line-height:1}
 .letters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .ltile{width:52px;height:56px;padding:0;font:600 28px Fredoka,sans-serif;background:var(--band);color:var(--bandink);border-color:var(--bandink)}
 .ltile:disabled{opacity:.25}
@@ -625,7 +626,7 @@ body.gm main.wrap{max-width:1240px}
 .meter.m1 .good{left:39%;right:39%}.meter.m1 .perfect{left:46.5%;right:46.5%}.meter.m2 .good{left:42.5%;right:42.5%}.meter.m2 .perfect{left:47.5%;right:47.5%}
 .meter .good{left:35%;right:35%}.meter .perfect{left:45.5%;right:45.5%}
 /* paint */
-.paintbox{flex:1;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(240px,1fr);gap:12px;align-items:start}
+.paintbox{flex:1;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(240px,1fr);gap:12px;align-items:start;width:100%;align-self:stretch}.pside{min-width:0}
 @media(max-width:820px){.paintbox{grid-template-columns:1fr}}
 .easel{position:relative;background:#fff;border-radius:16px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
 .canvas{width:100%;height:auto;max-height:calc(100dvh - 170px);display:block;touch-action:none;cursor:pointer}
@@ -633,7 +634,7 @@ body.gm main.wrap{max-width:1240px}
 .canvas .strokes.fade{opacity:0;transition:opacity .8s}
 .pnum circle{fill:#17181c;stroke:#fff;stroke-width:2}.pnum text{fill:#fff;font:700 12px Fredoka,sans-serif;text-anchor:middle;pointer-events:none}
 .canvas.framed{animation:yay 1s}
-.brushcur{position:absolute;width:56px;pointer-events:none;transform:translate(-6px,-50px) rotate(-10deg);display:none;z-index:3}.brushcur.on{display:block}
+.brushcur{position:absolute;width:56px;pointer-events:none;transform:translate(-46px,1px) rotate(-10deg);display:none;z-index:3}.brushcur.on{display:block}
 .pside .q{margin-bottom:8px}.pside .prompt{margin:4px 0;font-size:clamp(20px,2.6vw,28px)}
 .meterp{height:14px;border-radius:99px;background:#e9ecef;overflow:hidden;margin-top:8px}.meterp i{display:block;height:100%;width:0;background:linear-gradient(90deg,#74c0fc,#b197fc);transition:width .2s}
 .pots{display:flex;flex-wrap:wrap;gap:8px}
@@ -771,8 +772,19 @@ body{padding-bottom:96px}body.gm,body.noq{padding-bottom:0}.qbubble{max-width:mi
 .gqcard{margin:0!important;padding:12px 16px!important;max-width:none}.gqcard .opts{grid-template-columns:1fr 1fr}.gqcard .prompt{margin:4px 0!important}
 .qtime{height:8px;border-radius:9px;background:#e9ecef;overflow:hidden;margin:6px 0}.qtime i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#fa5252,#fab005,#40c057)}
 .floaty{position:absolute;left:50%;top:40%;transform:translate(-50%,0);font:800 26px Fredoka,sans-serif;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35);pointer-events:none;animation:floaty 1.2s ease-out forwards;z-index:30;white-space:nowrap}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-3px;animation:sspin .8s linear infinite;opacity:.85}.spin.big{width:22px;height:22px;vertical-align:-6px;color:var(--ink,#17181c)}@keyframes sspin{to{transform:rotate(360deg)}}
+.sendnote{display:flex;align-items:center;gap:10px}#csend:disabled{opacity:.8;cursor:wait}
+.newt{margin:14px 0 6px;padding:10px 14px;background:#fff8db;border-radius:12px;font-size:15px}.cfold{margin-top:10px}.cfold>summary{cursor:pointer;font-weight:700;color:var(--muted,#555);font-size:14px;padding:6px 0}.cfold .contact{margin-top:8px}
+.reqbox{background:#fff8db;border:2px solid #ffd43b;border-radius:16px;padding:12px 16px;margin-bottom:18px}.reqbox h2{margin-top:0}
+.thero{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center;background:linear-gradient(135deg,#fff8db,#e7f5ff);border-radius:20px;padding:18px 22px;margin:8px 0 14px;box-shadow:0 4px 0 rgba(0,0,0,.06)}
+.thbrain{width:74px;height:74px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.15))}.thtxt h2{margin:0 0 2px;font-size:clamp(22px,3vw,30px)}.thtxt p{margin:0 0 10px;color:#495057}
+.thstats{display:flex;flex-wrap:wrap;gap:8px}.thchip{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:99px;padding:5px 12px;font-size:14px;border:0;min-height:0;font-weight:600;color:#343a40;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+button.thchip{cursor:pointer}button.thchip:hover{background:#f1f3f5}.thchip.hot{background:#ffd43b}.thchip b{font-weight:800}
+.thgo{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.thgo button{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid #17181c;border-radius:12px;padding:7px 12px;font-weight:800;min-height:0}.thgo button span{font-size:18px}.thgo button:hover{background:#17181c;color:#fff}
+@media(max-width:600px){.thero{grid-template-columns:1fr}.thbrain{grid-row:auto;width:54px;height:54px}.thgo{grid-column:1}}
+.sentok{display:flex;flex-direction:column;gap:4px;text-align:left;font-size:16px}.sentok b{font-size:19px}
 .floaty.warn{color:#fff3bf;background:rgba(201,42,42,.9);padding:6px 14px;border-radius:12px;font-size:20px}
-@keyframes floaty{0%{opacity:0;transform:translate(-50%,10px) scale(.8)}15%{opacity:1;transform:translate(-50%,0) scale(1.1)}100%{opacity:0;transform:translate(-50%,-60px)}}
+@keyframes floaty{0%{opacity:0;transform:translate(-50%,10px) scale(.8)}8%{opacity:1;transform:translate(-50%,0) scale(1.1)}14%{transform:translate(-50%,0) scale(1)}80%{opacity:1;transform:translate(-50%,-14px)}100%{opacity:0;transform:translate(-50%,-50px)}}
 .nitro{padding:2px 12px;border-radius:99px;background:rgba(255,255,255,.12)}.nitro.on{background:#ff6b00;animation:pulse .6s infinite alternate}
 @keyframes pulse{to{transform:scale(1.08)}}
 /* race */
@@ -872,9 +884,9 @@ body{padding-bottom:96px}body.gm,body.noq{padding-bottom:0}.qbubble{max-width:mi
 details.book.sub{margin:8px 0 8px 18px;border-left:4px solid var(--line);padding-left:10px}details.book.sub>summary{font-size:.92em}
 
 /* Hebrew sets read right to left */
-body.hebset .stage{direction:rtl}body.hebset .stage .fb{direction:ltr}body.hebset .stage .prompt,body.hebset .stage .label,body.hebset .stage .tip{text-align:center;direction:ltr}
+/* the page itself stays left to right like every other subject: only Hebrew words run right to left */
+body.hebset .stage .prompt,body.hebset .stage .opt span,body.hebset .stage .face,body.hebset .stage .term,body.hebset .stage .mole span,body.hebset .stage .bal span,body.hebset .stage .pot span,body.hebset .stage td,body.hebset .stage li{unicode-bidi:plaintext}
 body.hebset .stage .center .prompt,body.hebset .stage .q.center .label,body.hebset .stage .center{text-align:center}
-body.hebset .stage .opt{text-align:right}body.hebset .stage .progress i{margin-left:auto}
 body.hebset .stage .opt span,body.hebset .stage .prompt{font-family:"SBL Hebrew","Taamey Frank CLM","Arial Hebrew","David","Noto Sans Hebrew",Nunito,sans-serif}
 #hkb{position:fixed;left:50%;bottom:8px;transform:translate(-50%,140%);z-index:90;background:#1f2430;padding:8px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:6px;transition:transform .25s;width:min(640px,98vw)}
 #hkb:not(.on){visibility:hidden;pointer-events:none}
@@ -908,6 +920,7 @@ body.viewing .ttabs{top:46px}
 .wsteps{list-style:none;padding:0;margin:18px 0 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;counter-reset:w}.wsteps li{background:light-dark(#fff,#1e1e2a);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
 .wsteps b{font:700 17px Fredoka,sans-serif}.wsteps span{color:var(--soft);font-size:14px}.wtip{color:var(--soft);font-size:15px;margin-top:6px!important}.wtip a{color:#7c3aed;font-weight:700}
 @media (max-width:700px){.wsteps{grid-template-columns:1fr}.wtop{align-items:flex-start}.wav{width:64px;height:64px;font-size:42px}}
+.fix2{display:block;font-size:17px;line-height:1.5;margin-bottom:6px;color:var(--ink)}.fix2 s{color:#c92a2a;text-decoration-thickness:2px;font-weight:800}
 .addkids{margin-top:12px}.addkids textarea{width:100%;max-width:420px;display:block;padding:10px;border:2px solid var(--line);border-radius:12px;font:inherit;color:var(--ink);background:var(--card,#fff);margin:4px 0 8px}
 .namerow{display:flex;gap:14px;flex-wrap:wrap}.namerow p{flex:1;min-width:180px;margin:0 0 10px}
 .focusbox{color:var(--ink);margin:8px 0 22px;padding:16px 20px;border-radius:18px;background:var(--zone);border:2px solid var(--line)}.focusbox h2{margin:0 0 8px}
@@ -930,7 +943,7 @@ body.hkbon{padding-bottom:260px}body.hkbon .qbubble,body.hkbon #qbub{display:non
 .ranks2 span.got{opacity:1;background:#fff3bf}.ranks2 b{font-size:14px}.ranks2 small{font-size:12px;color:#666}
 .bosshud{background:#212529;color:#fff;border-radius:14px;padding:6px 14px}.qtime.big{height:14px}.qtime i.low{background:#e03131!important}
 .bossq .prompt{font-size:clamp(30px,6vw,52px)!important}
-.gcard2{position:relative}.gcost{display:inline-flex;align-items:center;gap:4px;margin-top:6px;background:#fff;color:#7a5200;font-style:normal;font-weight:800;font-size:13px;border-radius:99px;padding:2px 10px 2px 4px;box-shadow:0 2px 0 rgba(0,0,0,.2)}.gcost img{width:18px;height:18px}.gcost.free{color:#2b8a3e;padding:2px 10px}
+.gcard2{position:relative}.gcost{display:inline-flex;align-items:center;gap:5px;margin-top:auto;align-self:flex-start;background:#fff;color:#7a5200;font-style:normal;font-weight:800;font-size:13px;border-radius:99px;padding:2px 10px 2px 4px;box-shadow:0 2px 0 rgba(0,0,0,.2)}.gcost img{width:18px;height:18px}.gcard2 .gcost span{font:inherit;opacity:1;line-height:inherit}.gcost small{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#fff;background:#7a5200;border-radius:99px;padding:1px 7px;margin-left:-1px}.gcard2>span{margin-bottom:8px}.gcost.free{color:#2b8a3e;padding:2px 10px}
 
 /* ===== inviting home page ===== */
 .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#4c1d95 0%,#7c3aed 45%,#db2777 80%,#f59e0b 120%);color:#fff;padding:26px 0 52px}
@@ -975,7 +988,9 @@ details.book.stretchbook{border:3px solid #7048e8;background:linear-gradient(135
 /* flashcards in the teacher's style: white card, yellow rounded frame, her logo in the corner, a picture on the meaning side */
 .flip .face{border:6px solid #ffd43b;border-radius:24px;background:#fff;color:#17181c}.flip .face .hint{color:#666}
 .cmark{position:absolute;left:14px;bottom:12px;width:34px;height:34px;border-radius:50%;opacity:.95;pointer-events:none}
-.cpicw:empty{display:none}.cpicw{display:block}.cemo{display:block;font-size:clamp(54px,9vw,88px);line-height:1;margin-bottom:8px}
+.cpicw:empty{display:none}.cpicw{display:block}
+/* a picture plus its word must always fit the card: the picture shrinks instead of the card scrolling */
+.flip .face:has(.c3d){padding:34px 24px 22px;justify-content:center}.flip .face:has(.c3d) .cpicw{flex:0 1 auto;min-height:0;display:flex;justify-content:center}.flip .face:has(.c3d) .c3d{height:auto;max-height:100%;min-height:60px;width:auto;max-width:min(100%,210px);aspect-ratio:1}.flip .face:has(.c3d) #f,.flip .face:has(.c3d) #b{flex:none}.cemo{display:block;font-size:clamp(54px,9vw,88px);line-height:1;margin-bottom:8px}
 .cpic{display:block;max-width:100%;max-height:calc(clamp(260px,45vh,400px) - 40px);border-radius:14px;margin:0 auto}
 .flip .face{flex-direction:column}.flip .face:has(.cpic){padding:10px}.flip .face:has(.cpic) .cpicw{height:100%;width:100%;display:flex;align-items:center;justify-content:center}.flip .face:has(.cpic) .cpic{height:100%;max-width:100%;width:auto;object-fit:contain}.flip .face:has(.cpic) .cmark,.flip .face:has(.cpic) .hint{display:none}.pos{direction:ltr;unicode-bidi:isolate}
 .fcgrid{gap:0!important}.fcard{border:1px dotted #555!important;background:#fff!important;flex-direction:column}
@@ -2451,7 +2466,7 @@ const bestVoice = l => {
 const say = (t, l) => {try {
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(String(t).replace(/×/g, ' times ')), lang = l || 'en-US', v = bestVoice(lang);
-  u.lang = lang; if (v) u.voice = v; u.rate = String(t).length < 25 ? 0.75 : 0.88; u.pitch = 1; u.volume = 1;
+  u.lang = lang; if (v) u.voice = v; u.rate = String(t).length < 25 ? 0.82 : 0.9; u.pitch = 1; u.volume = 1;
   /* Chrome sometimes drops speech right after cancel(); a short pause fixes it */
   setTimeout(() => speechSynthesis.speak(u), 60);
 } catch (e) {}};
@@ -3335,7 +3350,15 @@ const UPACK = {}, upackOf = set => {const m = /^s(\d+)-/.exec(set.id || ''); ret
 const upLoad = pk => {if (!pk || UPACK[pk]) return; UPACK[pk] = 1; const sc = document.createElement('script'); sc.src = 'pics-' + pk + '.js'; sc.async = true; sc.onerror = () => {UPACK[pk] = 3; fillPics(document);}; document.head.appendChild(sc);};
 addEventListener('upic', e => {UPACK[e.detail] = 2; fillPics(document);});
 const upKeys = (set, c, pk) => {const a = unEmo(c[1]), f = unEmo(c[0]), L = x => String(x).toLowerCase();
-  if (pk === 'chumash') return ['h:' + a, 'h:' + f];
+  if (pk === 'chumash') {
+    /* "the horse", "and a house", "his city" use her picture for horse / house / city */
+    const base = w => {w = L(w).replace(/\(.*?\)/g, '').trim(); let p; do {p = w; w = w.replace(/^(?:and|the|a|an|to|in|into|with|like|from|for|of|on|my|his|her|its|their|your|our|you|he|she|they|we|it|him|them|us|me|i|will|shall|all|y'all)\s+/, '').trim();} while (p !== w); return w;};
+    const PAST = {guarded: 'guard', remembered: 'remember', ruled: 'rule', wrote: 'write', counted: 'count', heard: 'hear', said: 'say', went: 'go', saw: 'see', gave: 'give', took: 'take', ate: 'eat', sat: 'sit', called: 'call', blessed: 'bless', built: 'build', made: 'make', spoke: 'speak', sent: 'send', came: 'come'};
+    const FW = /^(?:and|the|a|an|to|in|into|with|like|from|for|of|on|my|his|her|its|their|your|our|you|he|she|they|we|it|him|them|us|me|i|will|shall|all|that|which|this|these|those|is|was|be|not|no|yes|there|here|what|who|whom|whose|than|so|if|or|but|by|at|as|did|do|does)$|^[\d\s.,()-]*$/;
+    const bs = String(a).split(/[,/;]| or /).map(base).filter(x => x && x.length > 2 && !FW.test(x)), more = [];
+    bs.forEach(x => {more.push(x); if (PAST[x]) more.push(PAST[x]); if (/es$/.test(x)) more.push(x.slice(0, -2)); if (/s$/.test(x)) more.push(x.slice(0, -1));});
+    return ['h:' + a, 'h:' + f, ...more.map(x => 'h:' + x)];
+  }
   if (pk === 'vocab') return ['v:' + f, 'v:' + a];
   if (pk.startsWith('spell')) return ['s:' + a, 's:' + a.replace(/'/g, '\u2019')];
   const out = [];
@@ -3358,7 +3381,12 @@ const picOf = (set, k) => {
   return Object.assign({}, base, {u: upKeys(set, c, pk).join('\n'), pk, side: pk === 'vocab' || pk.startsWith('spell') ? 1 : pk === 'little' && !base.strip ? 0 : base.side});
 };
 const unEmo = t => String(t).replace(EMO_ALL, '').replace(/\s+/g, ' ').trim();
-const upSrc = p => {const U = window.UPIC || {}; for (const k of String(p.u).split('\n')) if (U[k]) return U[k]; return '';};
+/* her Chumash pictures are named like "remember, count": each part can be found on its own too */
+let upIdx = null, upIdxN = -1;
+const upPart = k => {const U = window.UPIC || {}, n = Object.keys(U).length;
+  if (n !== upIdxN) {upIdxN = n; upIdx = {}; for (const key in U) if (key.startsWith('h:')) key.slice(2).toLowerCase().split(/[,/;]| or /).forEach(x => {x = x.replace(/\(.*?\)/g, '').trim(); if (x.length > 2 && !/\s/.test(x) && !/^\d/.test(x) && !upIdx[x]) upIdx[x] = U[key];});}
+  return k.startsWith('h:') ? upIdx[k.slice(2).toLowerCase()] || '' : '';};
+const upSrc = p => {const U = window.UPIC || {}, ks = String(p.u).split('\n'); for (const k of ks) if (U[k]) return U[k]; for (const k of ks) {const s = upPart(k); if (s) return s;} return '';};
 const picSrc = p => {const W = window; if (!p) return '';
   if (p.u) {const s = upSrc(p); if (s) return s; if (UPACK[p.pk] === 1) return '';}
   if (!W.EMO3D_IMG) return ''; const i = p.n ? (W.EMO3N || {})[p.n] : (W.EMO3D || {})[String(p.e).replace(/\uFE0F/g, '')]; return i == null ? '' : W.EMO3D_IMG[i];};
@@ -5324,22 +5352,23 @@ function read(set, st) {
 
 /* first visit: a warm welcome instead of a row of zeros */
 const isFresh = () => !PROG.today().total;
-const welcomeHTML = () => {const me = PLAYER.cur(), named = LOCK.get() || (me.name && !/^Player \d+$/.test(me.name)), L = LOCK.get();
+const welcomeHTML = (back) => {const me = PLAYER.cur(), named = LOCK.get() || (me.name && !/^Player \d+$/.test(me.name)), L = LOCK.get();
   return `<section class="welcome" aria-label="Welcome">
     <div class="wtop"><span class="wav" aria-hidden="true">${esc(me.av || '🦊')}</span><div>
-      <h2>${named ? `Welcome, ${esc(me.name)}! 👋` : 'Welcome! 👋 We\'re so glad you\'re here.'}</h2>
-      <p>MindSET is your place to practice, play and grow. No pressure, no rush: a little bit every day adds up to a lot.</p></div></div>
+      <h2>${named ? `Welcome, ${esc(me.name)}! 👋` : back ? 'Hi there! 👋 Let\'s make MindSET yours.' : 'Welcome! 👋 We\'re so glad you\'re here.'}</h2>
+      <p>${back ? 'Tell us your name and pick a buddy, and MindSET will greet you every time you come back.' : 'MindSET is your place to practice, play and grow. No pressure, no rush: a little bit every day adds up to a lot.'}</p></div></div>
     ${named ? '' : `<form id="wname" class="wname"><label class="label" for="wnv">What should we call you?</label>
       <div class="bar left"><input type="text" id="wnv" maxlength="16" placeholder="Your first name" autocomplete="off" style="max-width:220px"><button class="primary">That's me!</button></div>
       <div class="label" style="margin-top:6px">Pick your buddy</div><div class="wavs">${AVS.slice(0, 8).map((a, i) => `<button type="button" data-wav="${a}" aria-pressed="${a === (me.av || '🦊')}" aria-label="Buddy ${i + 1}">${a}</button>`).join('')}</div></form>`}
-    <ol class="wsteps">
+    ${back ? '<p class="wtip"><button type="button" class="linkbtn" id="wskip">Not now</button></p>' : `<ol class="wsteps">
       <li><b>📚 Pick a subject</b><span>${L && (L.focus || []).length ? 'Start with the sets your teacher picked above' : 'Tap any folder above'}</span></li>
       <li><b>🎮 Practice or play</b><span>Flashcards, quizzes and lots of games</span></li>
       <li><b>🪙 Earn coins</b><span>Spend them on upgrades in the coin shop</span></li></ol>
     <p class="wtip">${coins() ? `🎁 You already have <b>${fmtN(coins())} coins</b>, a welcome gift! ` : ''}Your streaks, goals and progress will show up right here after your first right answer.</p>
-    ${L ? '' : `<p class="wtip">Not sure where to start? Try <a href="#x2">2 times tables</a>, <a href="#f-little">Little Learners</a> or <a href="#f-ela">ELA</a>.</p>`}
+    ${L ? '' : `<p class="wtip">Not sure where to start? Try <a href="#x2">2 times tables</a>, <a href="#f-little">Little Learners</a> or <a href="#f-ela">ELA</a>.</p>`}`}
   </section>`;};
-const welcomeBind = () => {const f = document.getElementById('wname'); if (!f) return; let av = PLAYER.cur().av || '🦊';
+const welcomeBind = () => {const sk = document.getElementById('wskip'); if (sk) sk.onclick = () => {store.set('wskip', 1); route();};
+  const f = document.getElementById('wname'); if (!f) return; let av = PLAYER.cur().av || '🦊';
   f.querySelectorAll('[data-wav]').forEach(b => b.onclick = () => {av = b.dataset.wav; f.querySelectorAll('[data-wav]').forEach(x => x.setAttribute('aria-pressed', x === b));});
   f.onsubmit = e => {e.preventDefault(); const n = f.querySelector('#wnv').value.trim().slice(0, 16); if (!n) {f.querySelector('#wnv').focus(); return;}
     const list = PLAYER.list(), id = PLAYER.act(), p = list.find(x => x.id === id) || list[0]; if (p) {p.name = n; p.av = av; PLAYER.save(list);} route();};};
@@ -5368,7 +5397,7 @@ function home() {
     <div class="heror"><div class="mecard"><div class="mecoinrow"><span class="mecoin"><img src="${IMG.coin}" alt=""><b class="coinv">${fmtN(coins())}</b> coins</span><button type="button" class="shopbtn" id="shopbtn">Coin shop</button></div><button class="todayq" id="todayq"><img src="${BRAIN}" alt=""><span><small>Today's MindSET</small>${esc(dailyQ()[0])}<em class="tqch"><b>${store.get('qdone', 0) === today() ? 'Challenge done!' : 'Today\'s challenge:'}</b> ${esc(dailyQ()[3] || '')}</em></span></button></div></div></div></header>
   <main class="wrap"><div id="results" hidden></div>
   <div id="main"><div class="folders top">${fs.map(f => {const n = SETS.filter(s => folderOf(s).id === f.id).length; return `<a class="folder" href="#f-${f.id}" style="--fc:${f.color}"><span class="tab"></span><i class="femo"${f.id === 'kriya' ? ' dir="rtl"' : ''}>${EMO[f.id] || '📁'}</i><h2 class="fh">${esc(f.title)}</h2><span>${esc(f.blurb || '')}</span><b>${n} set${n === 1 ? '' : 's'} →</b></a>`;}).join('')}</div></div>
-  ${focusHTML()}<section id="mates" class="matesbox" aria-label="Classmates online" hidden></section>${isFresh() ? welcomeHTML() : progHTML()}
+  ${focusHTML()}<section id="mates" class="matesbox" aria-label="Classmates online" hidden></section>${isFresh() ? welcomeHTML() : (!LOCK.get() && /^Player \d+$/.test(PLAYER.cur().name || '') && !store.get('wskip') ? welcomeHTML(true) : '') + progHTML()}
   <div id="filtered"></div>
   </main>`;
   $('#todayq').onclick = () => dailyCard(); KS.paint(); welcomeBind();
@@ -5610,7 +5639,7 @@ function cards(set, st) {
   st.innerHTML = `<button class="flip" id="flip" aria-label="Flip card"><span class="in">
     <span class="face front"><small class="hint" id="hf"></small><span class="cpicw" id="pf"></span><span id="f"></span><img class="cmark" src="${SKADINA}" alt=""></span>
     <span class="face back"><small class="hint" id="hb"></small><span class="cpicw" id="pb"></span><span id="b"></span><img class="cmark" src="${SKADINA}" alt=""></span></span></button>
-  <div class="bar"><button id="prev" aria-label="Previous card">←</button><span id="pos" class="pos"></span><button id="next" aria-label="Next card">→</button></div>
+  <div class="bar" dir="ltr"><button id="prev" aria-label="Previous card">←</button><span id="pos" class="pos"></span><button id="next" aria-label="Next card">→</button></div>
   <div class="bar"><button id="shuf">Shuffle</button><button id="swap" aria-pressed="false">${L[1]} first</button>${canSay && !set.heb ? '<button id="say">Hear it</button>' : ''}</div>
   <p class="tip">Tap the card to flip it. Keyboard: space flips, arrow keys move.</p>`;
   const flip = $('#flip');
@@ -6028,7 +6057,7 @@ const contactBox = (email = '') => `<div class="contact"><img src="${SKADINA}" a
   <p>Fill this in and it comes straight to my email. I'll set up your account and write back to you.</p>
   <form id="cform"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
   <p><label class="label" for="cn">Your name</label><input id="cn" type="text" maxlength="60" autocomplete="name" required></p>
-  <p><label class="label" for="ce">Your school email (the one you'll sign in with)</label><input id="ce" type="email" maxlength="100" autocomplete="email" required value="${esc(email)}"></p>
+  <p><label class="label" for="ce">Your school email (the one you'll sign in with)</label><input id="ce" type="email" maxlength="100" autocomplete="email" required value="${esc(email)}"${email ? ' readonly' : ''}></p>
   <p><label class="label" for="cs">School and grade you teach</label><input id="cs" type="text" maxlength="100"></p>
   <p><label class="label" for="cm">Message (optional)</label><textarea id="cm" rows="3" maxlength="600"></textarea></p>
   <div id="cmsg"></div><div class="bar left"><button class="primary" id="csend">Send request</button></div></form></div></div>`;
@@ -6040,18 +6069,39 @@ document.addEventListener('submit', async e => {
   if (f.querySelector('[name=_honey]').value) return;
   if (name.length < 2) return msg('<div class="fb bad">Please type your name.</div>');
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return msg('<div class="fb bad">Please type your full email address.</div>');
-  $('#csend').disabled = true; msg('<p class="tip left">Sending…</p>');
+  $('#csend').disabled = true; $('#csend').innerHTML = '<span class="spin" aria-hidden="true"></span> Sending…';
+  msg('<p class="tip left sendnote" role="status"><span class="spin big" aria-hidden="true"></span> Sending your request… this usually takes a few seconds.</p>');
+  const school = $('#cs').value.trim(), note = $('#cm').value.trim();
+  const sendMail = sig => fetch('https://formsubmit.co/ajax/' + CONTACT_EMAIL, {method: 'POST', signal: sig, headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+    body: JSON.stringify({name, email, school, message: note, _subject: 'MindSET: teacher account request from ' + name, _replyto: email, _template: 'table', _captcha: 'false'})});
+  const done = () => {f.outerHTML = `<div class="fb good sentok"><b>✓ Request sent!</b><span>Thank you, ${esc(name)}. Your request is on its way. You'll get an email at <b>${esc(email)}</b> once your account is ready, usually within a day or two.</span></div>`;};
+  /* signed in with Google: the request is saved on the site (it shows up in the owner's Teachers tab right away), and the email to her goes out in the background */
+  if (liveReady()) try {
+    const net = await getNet(), u = await net.user();
+    if (u && !u.isAnonymous && u.email) {
+      const mine = u.email.toLowerCase(), msg2 = [school, note].filter(Boolean).join(' · ').slice(0, 300);
+      try {await net.set('requests/' + u.uid, {name: name.slice(0, 60), email: mine, t: net.now(), ...(msg2 ? {msg: msg2} : {})});}
+      catch (e) {if (await net.get('requests/' + u.uid).catch(() => null)) {sendMail().catch(() => {}); return done();} throw e;}
+      sendMail().catch(() => {}); return done();
+    }
+  } catch (e) {}
+  /* never leave them waiting: after 12 seconds, offer the one-click email instead */
+  const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 12000);
   try {
-    const r = await fetch('https://formsubmit.co/ajax/' + CONTACT_EMAIL, {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'},
-      body: JSON.stringify({name, email, school: $('#cs').value.trim(), message: $('#cm').value.trim(), _subject: 'MindSET: teacher account request from ' + name, _replyto: email, _template: 'table', _captcha: 'false'})});
+    const r = await sendMail(ac.signal);
     const j = await r.json().catch(() => ({}));
     if (!r.ok || String(j.success) === 'false') throw new Error(j.message || 'send');
-    f.outerHTML = `<div class="fb good">Thank you, ${esc(name)}! Your request was sent. You'll get an email back once your account is ready.</div>`;
+    clearTimeout(tm);
+    done();
   } catch (x) {
-    $('#csend').disabled = false;
-    const body = `Hi! I would like a MindSET teacher account.\n\nName: ${name}\nEmail: ${email}\nSchool: ${$('#cs').value.trim()}\n\n${$('#cm').value.trim()}`;
-    msg(`<div class="fb bad">The form couldn't send right now. Use this button instead: it opens your email with everything already filled in.
-      <div class="bar left" style="margin-top:8px"><a class="btnlink primary" href="mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('MindSET teacher account request from ' + name)}&body=${encodeURIComponent(body)}">✉️ Send by email</a></div>
+    clearTimeout(tm);
+    $('#csend').disabled = false; $('#csend').textContent = 'Try again';
+    const sub = 'MindSET teacher account request from ' + name, body = `Hi! I would like a MindSET teacher account.\n\nName: ${name}\nEmail: ${email}\nSchool: ${$('#cs').value.trim()}\n\n${$('#cm').value.trim()}`;
+    const why = x.name === 'AbortError' ? 'The form is taking too long to send.' : /activat/i.test(x.message) ? "The form isn't switched on yet." : "The form couldn't send right now.";
+    msg(`<div class="fb bad">${why} Send it in one click instead. Everything is already filled in:
+      <span class="bar left" style="margin:8px 0 0"><a class="btnlink primary" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT_EMAIL)}&su=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}">Open in Gmail</a>
+      <a class="btnlink" href="mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}">Other email app</a>
+      <button type="button" class="btnlink" data-copytxt="${esc(body)}">Copy the text</button></span>
       <span style="font-size:14px">Or write to <b>${CONTACT_EMAIL}</b>.</span></div>`);
   }
 });
@@ -6103,14 +6153,15 @@ const newSetEmail = (d, id) => {try {
     body: JSON.stringify({_subject: 'MindSET: new set "' + d.title + '"', message: `${d.authorEmail || 'A teacher'} added a new set.\n\nTitle: ${d.title}\nFolder: ${f ? f.title : d.folder}${d.group ? ' · ' + d.group : ''}\nCards: ${d.cards.length}\n\nSee it: ${link}\nMove or remove it: ${location.href.split('#')[0]}#teach`, _template: 'box', _captcha: 'false'})}).catch(() => {});
 } catch (e) {}};
 const welcomeTeacher = async email => {
+  welcomeTeacher.slow = false;
   try {
-    const ac = new AbortController(); setTimeout(() => ac.abort(), 15000); welcomeTeacher.why = '';
+    const ac = new AbortController(); setTimeout(() => ac.abort(), 30000); welcomeTeacher.why = '';
     const r = await fetch('https://formsubmit.co/ajax/' + CONTACT_EMAIL, {method: 'POST', signal: ac.signal, headers: {'Content-Type': 'application/json', Accept: 'application/json'},
       body: JSON.stringify({_subject: '🧠 Welcome to the MindSET team!', email, message: 'You added ' + email + ' as a MindSET teacher. A welcome email was sent to them.', _autoresponse: welcomeText(email), _template: 'box', _captcha: 'false'})});
     const j = await r.json().catch(() => ({})); if (r.ok && String(j.success) !== 'false') return true; welcomeTeacher.why = String(j.message || ('error ' + r.status)).slice(0, 160); return false;
-  } catch (e) {welcomeTeacher.why = e && e.name === 'AbortError' ? 'the email service took too long' : 'no internet connection'; return false;}
+  } catch (e) {welcomeTeacher.slow = !!(e && e.name === 'AbortError'); welcomeTeacher.why = welcomeTeacher.slow ? '' : 'no internet connection'; return false;}
 };
-const welcomeNote = (el, email, ok) => {el.innerHTML = `<div class="fb ${ok ? 'good' : 'bad'}">${ok ? `✓ Added <b>${esc(email)}</b>. A welcome email is on its way to them.` : `Added <b>${esc(email)}</b>, but the automatic welcome email didn't send${welcomeTeacher.why ? ` (${esc(welcomeTeacher.why)})` : ''}. Send it yourself in one click:`}
+const welcomeNote = (el, email, ok) => {el.innerHTML = `<div class="fb ${ok ? 'good' : 'bad'}">${ok ? `✓ Added <b>${esc(email)}</b>. A welcome email is on its way to them.` : (welcomeTeacher.slow ? `✓ Added <b>${esc(email)}</b>. The email service is being slow, so the welcome email may still arrive. To be sure, send it from your own email in one click:` : `✓ Added <b>${esc(email)}</b>, but the automatic welcome email didn't send${welcomeTeacher.why ? ` (${esc(welcomeTeacher.why)})` : ''}. Send it from your own email in one click:`)}
   <div class="bar left" style="margin-top:6px"><a class="btnlink" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent('🧠 Welcome to the MindSET team!')}&body=${encodeURIComponent(welcomeText(email))}">${ok ? 'Also send it' : 'Open in Gmail'}</a><a class="btnlink" href="mailto:${esc(email)}?subject=${encodeURIComponent('🧠 Welcome to the MindSET team!')}&body=${encodeURIComponent(welcomeText(email))}">Other email app</a><button type="button" class="btnlink" data-copytxt="${esc(welcomeText(email))}">Copy the text</button></div></div>`;};
 /* ----- Teacher page (#teach): sign in, manage teachers, create a game ----- */
 /* teacher skill picker: tick one or more skills from any folder */
@@ -6163,7 +6214,8 @@ const unitTree = (host, preSets = [], preFolders = [], onChange = () => {}) => {
       sc.querySelectorAll('[data-u]').forEach(b => {const hit = !q || (b.textContent + ' ' + sn + ' ' + d.querySelector('label').textContent).toLowerCase().includes(q); b.hidden = !hit; sa = sa || hit;}); sc.hidden = !sa; any = any || sa;});
       d.hidden = !any; if (q) {d.querySelector('.ubody').hidden = false;}});};
   paint();
-  return {count: () => on.size,
+  return {count: () => on.size, keys: () => [...on],
+    add(ks) {let n = 0; ks.forEach(k => {if (U[k] && !on.has(k)) {on.add(k); n++;}}); if (n) paint(); return n;},
     get() {const folders = [], sets = []; fs.forEach(({f, units}) => {const sel = units.filter(u => on.has(u.key)); if (!sel.length) return; if (sel.length === units.length) folders.push(f.id); else sel.forEach(u => sets.push(...u.ids));}); return {folders, sets};},
     ids() {const out = []; on.forEach(k => out.push(...U[k].ids)); return out;}};
 };
@@ -6176,7 +6228,9 @@ async function teachPage(pre) {
   const me = await whoAmI(net);
   if (!me.user) {
     box.innerHTML = `<div class="q"><h2>Teacher sign-in</h2><p>Sign in with your school Google account. Only teachers on the approved list can start live games.</p>
-      <div id="err"></div><div class="bar left"><button class="primary" id="gin">Sign in with Google</button></div>${contactBox()}</div>`;
+      <div id="err"></div><div class="bar left"><button class="primary" id="gin">Sign in with Google</button></div>
+      <div class="newt"><b>New here?</b> Sign in with Google first. If you're not on the list yet, you can ask for an account right there in one step.</div>
+      <details class="cfold"><summary>Can't sign in with Google? Ask by email instead</summary>${contactBox()}</details></div>`;
     $('#gin').onclick = async () => {
       try {await net.teacherSignIn(); PRINT_TEACHER = null; teachPage(pre);}
       catch (e) {$('#err').innerHTML = `<div class="fb bad">Sign-in didn't finish. ${e && e.code === 'auth/popup-blocked' ? 'Allow pop-ups for this site and try again.' : 'Please try again.'}</div>`;}
@@ -6195,10 +6249,10 @@ async function teachPage(pre) {
     <h2 style="margin-top:28px">Parent accounts</h2><p>Parents sign up on their own. Remove one to close the account: their children are signed out and they can't sign up again unless you let them back.</p><div id="parl"></div></div>`;
   const drawReqs = async () => {
     const r = (await net.get('requests').catch(() => ({}))) || {}, el = $('#reqs'), items = Object.entries(r).sort((a, b) => (a[1].t || 0) - (b[1].t || 0));
-    el.innerHTML = items.length ? `<h2>Account requests <span class="pill">${items.length}</span></h2><p>Teachers who asked for an account. Approve adds them to the list below.</p>
-      <ul class="tlist">${items.map(([id, q]) => `<li><span><b>${esc(q.name)}</b> · ${esc(q.email)}${q.msg ? `<br><small>${esc(q.msg)}</small>` : ''}</span><span class="bar" style="margin:0"><button class="primary" data-ap="${esc(id)}">Approve</button><button data-dx="${esc(id)}">Dismiss</button></span></li>`).join('')}</ul>` : '';
-    el.querySelectorAll('[data-ap]').forEach(b => b.onclick = async () => {const q = r[b.dataset.ap]; b.disabled = true; await net.set('teachers/' + emailKey(q.email), q.email); await net.remove('requests/' + b.dataset.ap); drawReqs(); drawList(); welcomeNote($('#terr'), q.email, await welcomeTeacher(q.email)); $('#terr').scrollIntoView({block: 'center'});});
-    el.querySelectorAll('[data-dx]').forEach(b => b.onclick = async () => {await net.remove('requests/' + b.dataset.dx); drawReqs();});
+    el.innerHTML = items.length ? `<div class="reqbox"><h2>🙋 New teacher requests <span class="pill">${items.length}</span></h2><p>Teachers who signed in and asked to join. <b>Accept</b> adds them to the teacher list and sends them a welcome email.</p>
+      <ul class="tlist">${items.map(([id, q]) => `<li><span><b>${esc(q.name)}</b> · ${esc(q.email)}${q.msg ? `<br><small>${esc(q.msg)}</small>` : ''}${q.t ? `<br><small class="muted">Asked ${esc(new Date(q.t).toLocaleDateString(undefined, {month: 'short', day: 'numeric'}))}</small>` : ''}</span><span class="bar" style="margin:0"><button class="primary" data-ap="${esc(id)}">✓ Accept</button><button data-dx="${esc(id)}">Decline</button></span></li>`).join('')}</ul></div>` : '<p class="tip left">No new teacher requests right now. When a teacher signs in and asks to join, they\'ll show up here for you to accept.</p>';
+    el.querySelectorAll('[data-ap]').forEach(b => b.onclick = async () => {const q = r[b.dataset.ap]; b.disabled = true; await net.set('teachers/' + emailKey(q.email), q.email); await net.remove('requests/' + b.dataset.ap); drawReqs(); drawList(); $('#terr').innerHTML = '<p class="tip left sendnote" role="status"><span class="spin big" aria-hidden="true"></span> Accepted! Sending them a welcome email… this can take up to 30 seconds.</p>'; $('#terr').scrollIntoView({block: 'center'}); welcomeNote($('#terr'), q.email, await welcomeTeacher(q.email));});
+    el.querySelectorAll('[data-dx]').forEach(b => b.onclick = async () => {if (!confirm('Decline this request? It will be removed from the list.')) return; await net.remove('requests/' + b.dataset.dx); drawReqs();});
   };
   const drawView = async () => {const sel = $('#vkid'); if (!sel) return; window.__drawView = drawView;
     if (!window.__dvHook) {window.__dvHook = 1; document.addEventListener('click', e => {const tb = e.target.closest('.ttabs [role=tab]'); if (tb && tb.textContent.trim() === 'Teachers' && window.__drawView && document.getElementById('vkid')) window.__drawView();});}
@@ -6274,7 +6328,7 @@ async function teachPage(pre) {
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) {$('#terr').innerHTML = '<div class="fb bad">Type a full email address.</div>'; return;}
       await net.set('teachers/' + emailKey(v), v); $('#te').value = ''; $('#terr').innerHTML = '';
       if (v === me.user.email.toLowerCase()) return teachPage(pre);
-      drawList(); $('#terr').innerHTML = '<div class="tip left">Sending a welcome email…</div>'; welcomeNote($('#terr'), v, await welcomeTeacher(v));
+      drawList(); $('#terr').innerHTML = '<p class="tip left sendnote" role="status"><span class="spin big" aria-hidden="true"></span> Added! Sending them a welcome email… this can take up to 30 seconds.</p>'; welcomeNote($('#terr'), v, await welcomeTeacher(v));
     };
   };
   if (!me.teacher) {
@@ -6282,7 +6336,9 @@ async function teachPage(pre) {
       box.innerHTML = `<div class="q"><h2>Welcome! Add yourself first</h2><p>You run this site. Add your own email (<b>${esc(me.user.email)}</b>) to the teacher list below so you can host games and make sets.</p>${who}</div>${ownerPanel()}`;
       bindOut(); bindOwner(); return;
     }
-    box.innerHTML = `${who}<div class="q"><h2>You're not on the teacher list yet</h2><p><b>${esc(me.user.email)}</b> hasn't been approved yet. Send the form below and you'll get an email when your account is ready. Then come back to this page.</p>${contactBox(me.user.email)}</div>`;
+    const asked = await net.get('requests/' + me.user.uid).catch(() => null);
+    box.innerHTML = asked ? `${who}<div class="q"><h2>Thanks, ${esc(String(asked.name || '').split(' ')[0] || 'teacher')}! Your request is in 🙌</h2><p>Your request to join MindSET as a teacher is waiting for approval. You'll get an email at <b>${esc(me.user.email)}</b> when your account is ready. Then just come back to this page and sign in.</p></div>`
+      : `${who}<div class="q"><h2>Welcome! Let's get you set up 👋</h2><p><b>${esc(me.user.email)}</b> isn't on the teacher list yet. Fill this in to ask for an account. It takes 30 seconds, and you'll get an email when you're approved.</p>${contactBox(me.user.email)}</div>`;
     bindOut();
     return;
   }
@@ -6312,6 +6368,28 @@ async function teachPage(pre) {
   const nav = document.createElement('div'); nav.className = 'ttabs'; nav.setAttribute('role', 'tablist'); nav.setAttribute('aria-label', 'Teacher tools');
   nav.innerHTML = TABS.map(([k, l]) => `<button type="button" role="tab" data-tt="${k}" id="tt-${k}">${l}</button>`).join('') + '<p class="tthint" id="tthint"></p>';
   box.querySelector('.tip.left').after(nav);
+  /* a warm hello at the top: who's here, their classes at a glance, and the things teachers do most */
+  {const nm = String((me.user.displayName || '').split(' ')[0] || me.user.email.split('@')[0]).replace(/^./, c => c.toUpperCase()), hr = new Date().getHours();
+    const hi = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
+    const LINES = ['Every question your students answer is a step forward. Thank you for leading the way.', 'Small steps every day add up to big growth.', 'You plant the seeds. MindSET helps them grow.', 'A great teacher makes learning feel like an adventure.', 'Today is a great day to grow some brains!', 'Patience, practice and a little fun: that\'s how minds grow.', 'Thank you for all the care you put into your students.'];
+    const line = LINES[Math.floor(Date.now() / 864e5) % LINES.length];
+    const hero = document.createElement('div'); hero.className = 'thero';
+    hero.innerHTML = `<img src="${BRAIN}" alt="" class="thbrain"><div class="thtxt"><h2>${hi}, ${esc(nm)}! 👋</h2><p>${esc(line)}</p><div class="thstats" id="thstats"><span class="thchip"><span class="spin" aria-hidden="true"></span> Loading your classes…</span></div></div>
+`;
+    nav.before(hero);
+    (async () => {
+      const meRec = (await net.get('users/' + me.user.uid).catch(() => null)) || {}, gs = (await Promise.all(Object.keys(meRec.groups || {}).map(g => net.get('groups/' + g).then(r => r && [g, r], () => null)))).filter(x => x && x[1].kind === 'class');
+      const kids = gs.flatMap(([g, r]) => Object.keys((r.pub && r.pub.kids) || {}).map(k => [g, k]));
+      const on = (await Promise.all(gs.map(([g]) => net.get('kon/' + g).catch(() => null)))).reduce((n, o) => n + Object.values(o || {}).filter(x => x && Date.now() - (x.t || 0) < 15 * 6e4).length, 0);
+      const day = new Date(); day.setHours(0, 0, 0, 0);
+      const today = (await Promise.all(kids.slice(0, 200).map(([g, k]) => net.get(`kprog/${g}/${k}/t`).catch(() => null)))).filter(t => t && t >= day.getTime()).length;
+      const reqN = me.owner ? Object.keys((await net.get('requests').catch(() => null)) || {}).length : 0;
+      const chip = (e, n, l, go) => `<${go ? `button type="button" data-go="${go}"` : 'span'} class="thchip${go && n ? ' hot' : ''}"><b>${e} ${n}</b> ${l}</${go ? 'button' : 'span'}>`;
+      const el = $('#thstats'); if (!el) return;
+      el.innerHTML = (gs.length ? chip('🏫', gs.length, gs.length === 1 ? 'class' : 'classes', 'class') + chip('🧒', kids.length, kids.length === 1 ? 'student' : 'students') + (today ? chip('📚', today, 'practiced today') : '') + (on ? chip('🟢', on, 'on now') : '')
+        : '<span class="thchip">No classes yet. <button type="button" class="linkbtn" data-go="class">Make your first class</button> and your students can sign in.</span>') + (reqN ? chip('🙋', reqN, reqN === 1 ? 'teacher request' : 'teacher requests', 'admin') : '');
+      el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => {show(b.dataset.go); nav.scrollIntoView({behavior: 'smooth', block: 'start'});});
+    })();}
   const show = k => {if (!TABS.some(t => t[0] === k)) k = 'live'; try {sessionStorage.setItem('fc-tt', k);} catch (e) {}
     nav.querySelectorAll('[data-tt]').forEach(b => {const on = b.dataset.tt === k; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;});
     box.querySelectorAll('[data-tab]').forEach(el => {el.hidden = el.dataset.tab !== k; if (el.dataset.tab === k) {el.setAttribute('role', 'tabpanel'); el.setAttribute('aria-labelledby', 'tt-' + k);}});
@@ -6504,11 +6582,11 @@ Questions? Email ${CONTACT_EMAIL} any time.
 B'hatzlacha!
 The MindSET team`;};
 const emailSignin = async (to, uname, code, kind, gname, first, who = '') => {
-  try {const ac = new AbortController(); setTimeout(() => ac.abort(), 15000);
+  try {const ac = new AbortController(); setTimeout(() => ac.abort(), 30000); emailSignin.slow = false;
     const r = await fetch('https://formsubmit.co/ajax/' + CONTACT_EMAIL, {method: 'POST', signal: ac.signal, headers: {'Content-Type': 'application/json', Accept: 'application/json'},
       body: JSON.stringify({_subject: first ? (kind === 'family' ? '🧠 Welcome to MindSET! Your family sign-in (' + (who || to) + ')' : '🧠 Your MindSET class is ready: ' + gname) : '🧠 Your MindSET sign-in details',
         message: first ? (kind === 'family' ? `A new parent signed up.\n\nName: ${who}\nEmail: ${to}\nUsername: ${uname}\n\nTheir sign-in details were emailed to them.` : `${to} made a new class: ${gname}\nUsername: ${uname}`) : `Sign-in details for a ${kind} account were emailed again to ${to}.`, _autoresponse: signinText(uname, code, kind, gname), _template: 'box', _captcha: 'false'})});
-    const j = await r.json().catch(() => ({})); if (r.ok && String(j.success) !== 'false') return true; emailSignin.why = String(j.message || ('error ' + r.status)).slice(0, 160); return false;} catch (e) {emailSignin.why = e && e.name === 'AbortError' ? 'the email service took too long' : 'no internet connection'; return false;}
+    const j = await r.json().catch(() => ({})); if (r.ok && String(j.success) !== 'false') return true; emailSignin.why = String(j.message || ('error ' + r.status)).slice(0, 160); return false;} catch (e) {emailSignin.slow = !!(e && e.name === 'AbortError'); emailSignin.why = emailSignin.slow ? '' : 'no internet connection'; return false;}
 };
 /* the grown-up's side: one panel per group (a family, or each class) */
 async function groupsPanel(net, me, host, kind) {
@@ -6516,7 +6594,7 @@ async function groupsPanel(net, me, host, kind) {
   let toEmail = me.user.email, who = '';
   const mail = async (uname, code, gname, first) => {const ok = await emailSignin(toEmail, uname, code, kind, gname, first, who);
     note = ok ? `<div class="fb good">✓ We emailed the username and code to <b>${esc(toEmail)}</b>. If you don't see it, check your spam folder.</div>`
-      : `<div class="fb bad">The automatic email didn't send${emailSignin.why ? ` (${esc(emailSignin.why)})` : ''}. Send it yourself in one click:
+      : `<div class="fb bad">${emailSignin.slow ? 'The email service is being slow, so the email may still arrive. To be sure, send it from your own email in one click:' : `The automatic email didn't send${emailSignin.why ? ` (${esc(emailSignin.why)})` : ''}. Send it from your own email in one click:`}
         <span class="bar left" style="margin:8px 0 0"><a class="btnlink" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(toEmail)}&su=${encodeURIComponent('🧠 Your MindSET sign-in details')}&body=${encodeURIComponent(signinText(uname, code, kind, gname))}">Open in Gmail</a>
         <a class="btnlink" href="mailto:${esc(toEmail)}?subject=${encodeURIComponent('🧠 Your MindSET sign-in details')}&body=${encodeURIComponent(signinText(uname, code, kind, gname))}">Other email app</a>
         <button type="button" class="btnlink" data-copytxt="${esc(signinText(uname, code, kind, gname))}">Copy the text</button></span></div>`;};
@@ -6603,7 +6681,7 @@ async function groupsPanel(net, me, host, kind) {
     gl.querySelectorAll('[data-newcode]').forEach(b => b.onclick = async () => {if (b.disabled) return; b.disabled = true; b.textContent = 'Making a new code…'; const g = b.dataset.newcode, old = G[g].code, code = newCode();
       await net.set(`glogin/${meRec.uname}/${code}`, g); await net.update('groups/' + g, {code}); if (old) await net.remove(`glogin/${meRec.uname}/${old}`).catch(() => {});
       note = '<div class="fb good">✓ New code made. Sending the email…</div>'; await draw(); mail(meRec.uname, code, (G[g].pub && G[g].pub.name) || '').then(showNote);});
-    gl.querySelectorAll('[data-mail]').forEach(b => b.onclick = async () => {if (b.disabled) return; const g = b.dataset.mail; b.disabled = true; b.textContent = 'Sending…';
+    gl.querySelectorAll('[data-mail]').forEach(b => b.onclick = async () => {if (b.disabled) return; const g = b.dataset.mail; b.disabled = true; b.innerHTML = '<span class="spin" aria-hidden="true"></span> Sending…';
       await mail(meRec.uname, G[g].code, (G[g].pub && G[g].pub.name) || ''); showNote(); b.disabled = false; b.textContent = 'Email me these';});
     gl.querySelectorAll('[data-gdel]').forEach(b => b.onclick = async () => {const g = b.dataset.gdel; if (!confirm('Delete this class? Students will be signed out.')) return;
       if (G[g].code) await net.remove(`glogin/${meRec.uname}/${G[g].code}`).catch(() => {}); await net.remove('groups/' + g); await net.remove(`users/${uid}/groups/${g}`); draw();});
@@ -6628,12 +6706,14 @@ async function groupsPanel(net, me, host, kind) {
           <label class="chk"><input type="radio" name="uw" value="all"${(k.f || []).length || (k.s || []).length ? '' : ' checked'}> Everything</label>
           <label class="chk"><input type="radio" name="uw" value="some"${(k.f || []).length || (k.s || []).length ? ' checked' : ''}> Only some subjects or units</label></fieldset>
         <div class="uallow"></div>
-        <details class="ufocus"${(k.focus || []).length ? ' open' : ''}><summary>⭐ Focus: what to practice first <small>(optional)</small> <small class="ufn"></small></summary><p class="tip left">These show at the top of ${all ? 'their' : esc(k.name) + "'s"} home page.</p><div class="ufo"></div></details>
+        <details class="ufocus"${(k.focus || []).length ? ' open' : ''}><summary>⭐ Focus: what to practice first <small>(optional)</small> <small class="ufn"></small></summary><p class="tip left">These show at the top of ${all ? 'their' : esc(k.name) + "'s"} home page, and are added to what ${all ? 'they' : esc(k.name)} can practice.</p><p class="fb good ufadd" hidden role="status">✓ Also added to what they can practice</p><div class="ufo"></div></details>
         <div class="bar left"><button class="primary">Save</button><button type="button" class="gcancel">Close</button></div><p class="gsaved tip left" role="status"></p></form>`;
       let av = k.av; ed.querySelectorAll('[data-av]').forEach(x => x.onclick = () => {av = x.dataset.av; ed.querySelectorAll('[data-av]').forEach(y => y.setAttribute('aria-pressed', y === x));});
-      let fp = null; const ua = ed.querySelector('.uallow'), sp = unitTree(ua, k.s || [], k.f || []), fcount = () => {const n = fp ? fp.count() : 0; ed.querySelector('.ufn').textContent = n ? `· ${n} unit${n > 1 ? 's' : ''}` : '';};
+      /* a focus unit is always something they're allowed to practice: picking it here ticks it above too */
+      let fp = null; const ua = ed.querySelector('.uallow'), sp = unitTree(ua, k.s || [], k.f || []), fcount = () => {const n = fp ? fp.count() : 0; ed.querySelector('.ufn').textContent = n ? `· ${n} unit${n > 1 ? 's' : ''}` : '';
+        if (fp && mode() === 'some' && sp.add(fp.keys())) {const t = ed.querySelector('.ufadd'); if (t) {t.hidden = false; clearTimeout(t._t); t._t = setTimeout(() => {t.hidden = true;}, 3500);}}};
+      const mode = () => ed.querySelector('[name=uw]:checked').value, showA = () => {ua.hidden = mode() === 'all'; if (mode() === 'some' && fp) sp.add(fp.keys());};
       fp = unitTree(ed.querySelector('.ufo'), k.focus || [], [], fcount); fcount();
-      const mode = () => ed.querySelector('[name=uw]:checked').value, showA = () => {ua.hidden = mode() === 'all';};
       ed.querySelectorAll('[name=uw]').forEach(r => r.onchange = showA); showA();
       ed.querySelector('.gcancel').onclick = () => {ed.innerHTML = '';};
       ed.querySelector('form').onsubmit = async e => {e.preventDefault();
@@ -8350,7 +8430,7 @@ const PICS = {
 function paint(set, st) {
   if (!needs(set, st, 2)) return;
   gameShell(set, st, {id: 'paint', name: 'Paint by answers', img: 'palette', lower: true, music: 'zen',
-    how: ['Tap a numbered part of the picture to see its question.', 'Tap the paint pot with the right answer to <b>load your brush</b>.', '<b>Paint the part</b> by dragging your brush over it. Fill it in!', 'Relax and enjoy the music. Wrong pots add 3 seconds.'],
+    how: set.spell ? ['Tap a numbered part of the picture. You will <b>hear a word</b>.', '<b>Type the word</b> to load your brush. Tap 🔊 to hear it again.', '<b>Paint the part</b> by dragging your brush over it. Fill it in!', 'Relax and enjoy the music. A wrong spelling adds 3 seconds.'] : ['Tap a numbered part of the picture to see its question.', 'Tap the paint pot with the right answer to <b>load your brush</b>.', '<b>Paint the part</b> by dragging your brush over it. Fill it in!', 'Relax and enjoy the music. Wrong pots add 3 seconds.'],
     levels: [['Easy', '6 parts to paint'], ['Medium', '10 parts'], ['Hard', 'The whole picture']],
     picks: {label: 'Picture', opts: [['sail', '⛵ Sailboat'], ['house', '🏡 Cottage'], ['sea', '🐠 Under the sea'], ['rocket', '🚀 Rocket']]},
     run: ({box, level, pick, end}) => {
@@ -8382,6 +8462,7 @@ function paint(set, st) {
       let sel = null, brush = null, done = 0, painting = false;
       const pots = shuffle(todo.map(i => ({v: qs[i].right, i})));
       const drawPots = () => {
+        if (set.spell) {$('#pots').innerHTML = ''; return;}
         $('#pots').innerHTML = pots.map((p, j) => p.used ? '' : `<button class="pot" data-j="${j}"><i style="--pc:${sel != null ? pic.parts[sel][2] : '#ccc'}"></i><span>${esc(p.v)}</span></button>`).join('');
         box.querySelectorAll('.pot').forEach(b => b.onclick = () => usePot(+b.dataset.j));
       };
@@ -8389,12 +8470,27 @@ function paint(set, st) {
         if (!todo.includes(i) || svg.querySelector(`[data-p="${i}"]`).classList.contains('done')) return;
         sel = i; brush = null; bc.classList.remove('on');
         svg.querySelectorAll('.pp').forEach(p => p.classList.toggle('sel', +p.dataset.p === i));
+        if (set.spell) {
+          const k = qs[i].k;
+          $('#pq').innerHTML = `<div class="label">Part ${todo.indexOf(i) + 1}: listen and spell</div>
+            <div class="bar left" style="margin:6px 0"><button type="button" class="primary" id="phw">🔊 Hear the word</button><button type="button" id="phs">💬 Hear it in a sentence</button></div>
+            <form id="pspf" class="bar left" style="margin:6px 0" autocomplete="off"><input id="psp" type="text" aria-label="Type the word you heard" autocomplete="off" autocapitalize="off" spellcheck="false" style="font-size:22px;max-width:240px"><button>Load my brush</button></form><div id="pfb"></div>`;
+          $('#phw').onclick = () => sayWord(set, k); $('#phs').onclick = () => saySentence(set, k);
+          $('#pspf').onsubmit = e => {e.preventDefault(); const v = $('#psp').value; if (!v.trim()) return;
+            if (sameSpelling(v, qs[i].right)) return loadBrush();
+            t.add(3); if (!missed.includes(k)) missed.push(k); $('#psp').value = ''; $('#psp').focus();
+            $('#pfb').innerHTML = '<div class="fb bad">Not quite. Listen again and try. (+3 seconds)</div>'; sayWord(set, k);};
+          $('#psp').focus(); sayWord(set, k); return;
+        }
         $('#pq').innerHTML = `<div class="label">Part ${todo.indexOf(i) + 1}</div><div class="prompt">${esc(qs[i].prompt)}</div><p class="tip left" style="margin:6px 0 0">Tap the pot with the answer.</p><div id="pfb"></div>`;
         drawPots();
       };
       const usePot = j => {
         if (sel == null) {$('#pq').innerHTML = '<div class="fb bad">First tap a numbered part of the picture.</div>'; return;}
         if (pots[j].v !== qs[sel].right) {t.add(3); missed.push(qs[sel].k); $('#pfb').innerHTML = '<div class="fb bad">Not that one. Try another pot. (+3 seconds)</div>'; return;}
+        loadBrush();
+      };
+      const loadBrush = () => {
         brush = {i: sel, c: pic.parts[sel][2]};
         $('#pq').innerHTML = `<div class="fb good">Brush loaded! <span>Now paint part ${todo.indexOf(sel) + 1} by dragging over it.</span></div><div class="meterp"><i id="cov"></i></div>`;
         bc.classList.add('on'); drawPots();
@@ -8412,7 +8508,7 @@ function paint(set, st) {
       const finishPart = i => {
         const el = svg.querySelector(`[data-p="${i}"]`); el.style.fill = pic.parts[i][2]; el.classList.add('done'); el.classList.remove('sel');
         svg.querySelector(`[data-g="${i}"]`).classList.add('fade'); svg.querySelector(`[data-t="${i}"]`).remove();
-        pots.find(p => p.i === i && !p.used) ? pots.find(p => p.v === qs[i].right && !p.used).used = true : 0;
+        const pu = pots.find(p => p.v === qs[i].right && !p.used); if (pu) pu.used = true;
         brush = null; sel = null; painting = false; bc.classList.remove('on'); done++; $('#pd').textContent = `${done} / ${N}`;
         const sp = document.createElement('img'); sp.src = IMG.sparkles; sp.className = 'snapfx'; box.querySelector('.easel').appendChild(sp); setTimeout(() => sp.remove(), 900);
         $('#pq').innerHTML = done < N ? '<p><b>Beautiful!</b> Tap another numbered part.</p>' : '<p><b>Masterpiece!</b></p>'; drawPots();
@@ -8573,7 +8669,8 @@ const playSeq = list => {
   go();
 };
 const playVoice = (set, k) => {const v = VOICE[set.id] && VOICE[set.id][vKey(voiceText(set, k))]; return !!(v && v.a && playClip(v.a));};
-const sayWord = (set, k) => {if (playVoice(set, k)) return; if (canSay) say(set.homo ? set.cards[k][0].replace('___', set.cards[k][1]) + '. ' + set.cards[k][1] : set.cards[k][1], 'en-US');};
+const sayWord = (set, k) => {if (playVoice(set, k)) return; if (canSay) say(set.homo ? set.cards[k][0].replace('___', set.cards[k][1]) + '. ' + set.cards[k][1] + '.' : set.cards[k][1] + '.', 'en-US');};
+const saySentence = (set, k) => {const sn = set.sent && set.sent[k]; if (!sn) return sayWord(set, k); const cs = (VOICE[set.id] || {})[vKey(sn)]; if (cs) return playSeq([cs.a]); if (canSay) say(sn, 'en-US');};
 /* spelling test dictation: word, sentence, word (like a real Friday test) */
 const dictate = (set, k) => {
   const w = set.cards[k][1], sn = set.sent && set.sent[k];
@@ -8684,7 +8781,7 @@ function fix(set, st) {
         if (!wrong) return after(false, `That one was actually right! “${esc(word)}” means ${esc(set.cards[k][1])}.`);
         const opts = shuffle([word, ...shuffle(keys(n).filter(x => x !== k && x !== j)).slice(0, 2).map(x => set.cards[x][0])]);
         $('#fb').innerHTML = `<div class="fb good">Good catch! Now fix it: which word belongs there?</div><div class="opts">${opts.map(v => `<button class="opt" data-v="${esc(v)}"><span dir="auto">${esc(v)}</span></button>`).join('')}</div>`;
-        st.querySelectorAll('[data-v]').forEach(b => b.onclick = () => after(b.dataset.v === word, b.dataset.v === word ? 'You caught it and fixed it!' : `You caught it, but the right word is “${esc(word)}”.`));
+        st.querySelectorAll('[data-v]').forEach(b => b.onclick = () => after(b.dataset.v === word, b.dataset.v === word ? 'You caught it and fixed it!' : `<span class="fix2">✓ You caught the mistake!<br>✗ But <s>${esc(b.dataset.v)}</s> isn't right either.</span>The right spelling is:`));
       };
     };
     ask();
@@ -8705,11 +8802,11 @@ function listen(set, st) {
       st.innerHTML = `<div class="progress"><i style="width:${(total - queue.length - 1) / total * 100}%"></i></div>
         <form class="q center" id="lf"><div class="label">${canSay ? 'Listen, then type the word' : 'Fill in the missing letters'}</div>
         ${set.homo ? `<div class="prompt">${esc(set.cards[k][0]).replace('___', '<span class="blank">______</span>')}</div>` : canSay ? '' : `<div class="prompt">${esc(set.cards[k][0])}</div>`}
-        <div class="bar">${canSay ? '<button type="button" class="primary" id="hear">🔊 Hear the word</button>' : ''}</div>
+        <div class="bar">${canSay ? `<button type="button" class="primary" id="hear">🔊 Hear the word</button>${set.sent && set.sent[k] && !set.homo ? '<button type="button" id="hears">💬 Hear it in a sentence</button>' : ''}` : ''}</div>
         <label class="label" for="la">Type it here</label><input id="la" class="ansin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
         <div class="bar" id="lb"><button class="primary">Check</button><button type="button" id="skip">Show me</button></div><div id="fb"></div></form>
         <p class="tip">Word ${total - queue.length} of ${total}</p>`;
-      if (canSay) {$('#hear').onclick = () => {sayWord(set, k); $('#la').focus();}; later(() => sayWord(set, k), 250);}
+      if (canSay) {$('#hear').onclick = () => {sayWord(set, k); $('#la').focus();}; if ($('#hears')) $('#hears').onclick = () => {saySentence(set, k); $('#la').focus();}; later(() => dictate(set, k), 250);}
       const inp = $('#la'); inp.focus();
       let done = false;
       const show = ok => {
@@ -8753,7 +8850,7 @@ function spot(set, st) {
         if (!wrong) return after(false, 'That one was actually spelled right:');
         $('#fb').innerHTML = `<form id="ff"><div class="fb good">Good catch! Now type it the right way.</div><input id="fa" class="ansin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Correct spelling"><div class="bar"><button class="primary">Fix it</button></div></form>`;
         $('#fa').focus();
-        $('#ff').onsubmit = e => {e.preventDefault(); const v = $('#fa').value; if (!v.trim()) return; after(sameSpelling(v, word), sameSpelling(v, word) ? 'You caught it and fixed it!' : 'You caught it! The right spelling is:');};
+        $('#ff').onsubmit = e => {e.preventDefault(); const v = $('#fa').value; if (!v.trim()) return; after(sameSpelling(v, word), sameSpelling(v, word) ? 'You caught it and fixed it!' : `<span class="fix2">✓ You caught the mistake!<br>✗ But your fix <s>${esc(v.trim())}</s> isn't right either.</span>The right spelling is:`);};
       };
     };
     ask();
@@ -8775,10 +8872,10 @@ function scramble(set, st) {
       st.innerHTML = `<div class="hud"><span>Word <b>${total - queue.length}</b> of ${total}</span><span>Score <b>${right}</b></span></div>
         <div class="q center"><div class="label">Tap the letters in the right order</div>
         ${set.homo ? `<div class="prompt">${esc(set.cards[k][0]).replace('___', '<span class="blank">______</span>')}</div>` : ''}
-        <div class="slots" id="slots"></div><div class="letters" id="lt"></div>
+        <div class="slots" id="slots" style="--n:${letters.length}"></div><div class="letters" id="lt"></div>
         <div class="bar" id="ub"><button type="button" id="undo">⌫ Undo</button><button type="button" id="giveup">Show me</button></div><div id="fb"></div></div>`;
       const draw = () => {
-        $('#slots').innerHTML = letters.map((_, i) => `<span class="slot">${built[i] ? esc(mix[built[i] - 1].c) : ''}</span>`).join('');
+        $('#slots').innerHTML = letters.map((_, i) => `<span class="uslot">${built[i] ? esc(mix[built[i] - 1].c) : ''}</span>`).join('');
         $('#lt').innerHTML = mix.map((x, i) => `<button class="ltile" data-i="${i}"${built.includes(i + 1) ? ' disabled' : ''}>${esc(x.c)}</button>`).join('');
         st.querySelectorAll('.ltile').forEach(b => b.onclick = () => {built.push(+b.dataset.i + 1); draw(); if (built.length === letters.length) check();});
       };
@@ -9006,7 +9103,11 @@ const askCard = (host, q, {label = 'Answer to continue', quick = 600, slow = 150
   if (timer) {const bar = $('#qti'); const iv = setInterval(() => {if (done || !bar.isConnected) return clearInterval(iv); const f = 1 - (performance.now() - t0) / 1000 / timer; bar.style.width = Math.max(0, f * 100) + '%'; if (f <= 0) {clearInterval(iv); pick(-1);}}, 80); timers.push(iv);}
 });
 const icon = im => IMG[im] ? `<img src="${IMG[im]}" alt="">` : `<span class="emo">${im}</span>`;
-const float = (host, txt, cls = '') => {const d = document.createElement('div'); d.className = 'floaty ' + cls; d.textContent = txt; host.appendChild(d); setTimeout(() => d.remove(), 1200);};
+/* game popups stay up long enough to read: longer messages stay longer, and a new one stacks under the last instead of covering it */
+const float = (host, txt, cls = '') => {const d = document.createElement('div'); d.className = 'floaty ' + cls; d.textContent = txt;
+  const ms = Math.min(5000, 2800 + String(txt).length * 60), n = host.querySelectorAll(':scope > .floaty').length;
+  d.style.animationDuration = ms + 'ms'; if (n) d.style.marginTop = Math.min(n, 3) * 44 + 'px';
+  host.appendChild(d); setTimeout(() => d.remove(), ms);};
 
 /* ===== GAME: Brain Race ===== */
 function gRace(set, st) {
@@ -9430,7 +9531,7 @@ function games(set, st) {
   const list = GAMES.filter(g => !g[5] || g[5](set));
   const draw = () => {
     st.innerHTML = `<div class="gtop"><a class="gback" href="#${esc(set.id)}">← Practice</a><b class="gname">🎮 Games · ${esc(set.title)}</b><span class="gsp"></span></div>
-      <div class="arcade2">${list.map(([k, t, d, c, im, , nw]) => `<a class="gcard2" href="#${esc(set.id)}--${k}" style="--gc:${c}">${icon(im)}${nw ? '<i class="newtag">NEW</i>' : ''}<b>${t}</b><span>${d}</span><em class="gcost"><img src="${IMG.coin}" alt="">${GAME_COST} coins</em></a>`).join('')}
+      <div class="arcade2">${list.map(([k, t, d, c, im, , nw]) => `<a class="gcard2" href="#${esc(set.id)}--${k}" style="--gc:${c}">${icon(im)}${nw ? '<i class="newtag">NEW</i>' : ''}<b>${t}</b><span>${d}</span><em class="gcost"><small>Costs</small><img src="${IMG.coin}" alt=""><span>${GAME_COST} coins</span></em></a>`).join('')}
 </div>
       <p class="tip">Each game costs <b>${GAME_COST} coins</b>. Earn coins by practicing: every right answer = 1 coin.</p>${shopHTML()}`;
     st.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => {const u = UPG.find(x => x.id === b.dataset.buy), lv = upLv(u.id), nx = u.lv[lv]; if (nx && spend(nx[1])) {store.set('up-' + u.id, lv + 1); draw();}});
@@ -9618,9 +9719,10 @@ function sheetHTML0(set, fmt, count, withKey) {
 /* ===== Challenge a friend: two students race on the same set, no teacher needed ===== */
 const seeded = seed => () => {seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296;};
 const duelShell = (title, body) => {
-  app.innerHTML = `<header class="band slim" style="--band:#1b1f3b;--bandink:#fff"><div class="wrap"><a class="brand" href="#" aria-label="MindSET home">${LOGO}</a><a class="homelink" href="#">Home</a><h1>${title}</h1></div></header>
+  app.innerHTML = `<header class="band slim" style="--band:#1b1f3b;--bandink:#fff"><div class="wrap"><a class="brand" href="#" aria-label="MindSET home">${LOGO}</a><a class="homelink" href="#" id="dback">← Back</a><h1>${title}</h1></div></header>
   <main class="wrap"><section id="stage" class="stage duel">${body}</section></main>`;
   document.body.classList.add('gm');
+  $('#dback').onclick = e => {e.preventDefault(); if (window.__hops > 0) history.back(); else location.hash = '';};
 };
 async function duelHost(setId) {
   const set = SETS.find(s => s.id === setId);
@@ -9913,7 +10015,7 @@ function openPlayers(mustPick) {
   document.querySelectorAll('.qmodal.players').forEach(m => m.remove());
   const m = document.createElement('div'); m.className = 'qmodal players' + (mustPick ? ' locked' : ''); m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', "Who's playing?");
   const close = () => {if (!mustPick) m.remove();};
-  const done = id => {PLAYER.use(id); m.remove(); try {sessionStorage.setItem('fc-picked', '1');} catch (e) {} coinsShow(); route();};
+  const done = id => {PLAYER.use(id); m.remove(); try {sessionStorage.setItem('fc-picked', '1');} catch (e) {} coinsShow(); cur = null; route();};
   const coinsOf = id => {try {return JSON.parse(localStorage.getItem(id === 'main' ? 'fc-coins' : 'fc-' + id + '-coins')) || 0;} catch (e) {return 0;}};
   const list = () => {
     const L = PLAYER.list(), a = PLAYER.act();
@@ -9966,8 +10068,8 @@ lockApply(); document.body.classList.toggle('locked', !!LOCK.get());
   bar.innerHTML = `<span>👁 Previewing as: <b>${esc(pv.label || pv.as)}</b>${pv.as === 'parent' ? ' (this uses your own account, so any family you make here is a test family)' : ''}</span><button type="button" id="vexit">Exit preview</button>`;
   document.body.prepend(bar); document.body.classList.add('viewing');
   $('#vexit').onclick = () => {VIEW.set(null); location.hash = 'teach'; location.reload();};})();
-addEventListener('hashchange', route);
-if (window.TEST_HOOK) window.__T = {SETS, misspell, wrongs, grade, printKind, PRINT_FMTS, sheetHTML, builtinPanel, applyRemote, getNet, worldBoard, picOf, upSrc};
+window.__hops = 0; addEventListener('hashchange', () => window.__hops++); addEventListener('hashchange', route);
+if (window.TEST_HOOK) window.__T = {contactBox, SETS, misspell, wrongs, grade, printKind, PRINT_FMTS, sheetHTML, builtinPanel, applyRemote, getNet, worldBoard, picOf, upSrc};
 const start = d => {
   if (d && d.dir) Object.assign(S.dir, d.dir); if (d && d.sprint) S.sprint = d.sprint; route(); dailyUI(); if (LOCK.get()) {lockRefresh(); KS.start();} else askPlayer();
   /* teacher-made sets arrive from Firebase a moment later */
