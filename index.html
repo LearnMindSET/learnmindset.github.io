@@ -897,6 +897,10 @@ body.hebset .stage .opt span,body.hebset .stage .prompt{font-family:"SBL Hebrew"
 .uchip{border:2px solid var(--line);background:var(--zone,#f4f6fb);color:var(--ink);border-radius:999px;padding:5px 12px;font:600 14px Nunito,sans-serif;cursor:pointer}
 .uchip[aria-pressed=true]{background:#7c3aed;border-color:#7c3aed;color:#fff}.uchip[aria-pressed=true]::before{content:'✓ '}
 .uwhat{border:0;padding:0;margin:8px 0}.uwhat .chk{display:block;font-size:16px;margin:4px 0}.ufocus{margin:10px 0}.ufocus summary{cursor:pointer;font-weight:800}
+.viewbar{position:sticky;top:0;z-index:980;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;background:#ffd43b;color:#3b2a00;padding:8px 14px;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.viewbar button{background:#1b1f3b;color:#fff;border:0;border-radius:999px;padding:6px 14px;font:800 14px Nunito,sans-serif;cursor:pointer}
+body.viewing .ttabs{top:46px}
+.viewas{border:2px dashed #7c3aed;border-radius:16px;padding:12px 16px;margin-bottom:22px}.viewas h2{margin-top:0}
 .addkids{margin-top:12px}.addkids textarea{width:100%;max-width:420px;display:block;padding:10px;border:2px solid var(--line);border-radius:12px;font:inherit;color:var(--ink);background:var(--card,#fff);margin:4px 0 8px}
 .namerow{display:flex;gap:14px;flex-wrap:wrap}.namerow p{flex:1;min-width:180px;margin:0 0 10px}
 .focusbox{color:var(--ink);margin:8px 0 22px;padding:16px 20px;border-radius:18px;background:var(--zone);border:2px solid var(--line)}.focusbox h2{margin:0 0 8px}
@@ -2372,7 +2376,10 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const keys = n => [...Array(n).keys()];
 const shuffle = a => {a = a.slice(); for (let i = a.length - 1; i > 0; i--) {const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]];} return a;};
 const rnd = n => Math.random() * n | 0;
-const LOCK = {get() {try {return JSON.parse(localStorage.getItem('fc-lock')) || null;} catch (e) {return null;}}, set(v) {try {v ? localStorage.setItem('fc-lock', JSON.stringify(v)) : localStorage.removeItem('fc-lock');} catch (e) {}}};
+/* the owner's "view the site as…" preview: lives only in this tab (sessionStorage), never touches real accounts */
+const VIEW = {get() {try {return JSON.parse(sessionStorage.getItem('fc-view')) || null;} catch (e) {return null;}}, set(v) {try {v ? sessionStorage.setItem('fc-view', JSON.stringify(v)) : sessionStorage.removeItem('fc-view');} catch (e) {}}};
+const LOCK = {get() {const pv = VIEW.get(); if (pv && pv.lock) return pv.lock; try {return JSON.parse(localStorage.getItem('fc-lock')) || null;} catch (e) {return null;}},
+  set(v) {const pv = VIEW.get(); if (pv && pv.lock) {VIEW.set(v ? {...pv, lock: {...v, code: '', preview: true}} : null); return;} try {v ? localStorage.setItem('fc-lock', JSON.stringify(v)) : localStorage.removeItem('fc-lock');} catch (e) {}}};
 const PLAYER = {
   list() {const L = LOCK.get(); if (L) return [{id: 'k' + L.g.slice(1, 7) + L.pid, name: L.name, av: L.av, pin: ''}];try {return JSON.parse(localStorage.getItem('fc-profiles')) || [{id: 'main', name: 'Player 1', av: '🦊', pin: ''}];} catch (e) {return [{id: 'main', name: 'Player 1', av: '🦊', pin: ''}];}},
   save(l) {try {localStorage.setItem('fc-profiles', JSON.stringify(l));} catch (e) {}},
@@ -5330,7 +5337,7 @@ function home() {
   app.innerHTML = `<header class="hero">
     <div class="wrap herow"><div class="herol"><div class="toprow"><div class="logopill">${LOGO}</div>${profChip()}${LOCK.get() ? '' : `<nav class="toplinks" aria-label="For grown-ups">${footLinks(1)}</nav>`}</div><p class="hi">${hi}!</p><h1 class="bigh">Ready to <span>grow your brain</span> today?</h1>
     <div class="bar left"><a class="btnlink hot" href="#join">Join a live game</a><a class="herolink" href="#duel">Battle a friend</a><a class="herolink" href="#signin">Have a code?</a></div><div class="find herofind"><input id="q" type="search" placeholder="Search all sets, like “7 times” or “spelling”" aria-label="Search sets" autocomplete="off"></div></div>
-    <div class="heror"><div class="mecard"><div class="mecoinrow"><span class="mecoin"><img src="${IMG.coin}" alt=""><b class="coinv">${fmtN(coins())}</b> coins</span><button type="button" class="shopbtn" id="shopbtn">Coin shop</button></div><button class="todayq" id="todayq"><img src="${BRAIN}" alt=""><span><small>Today's MindSET</small>${esc(dailyQ()[0])}</span></button></div></div></div></header>
+    <div class="heror"><div class="mecard"><div class="mecoinrow"><span class="mecoin"><img src="${IMG.coin}" alt=""><b class="coinv">${fmtN(coins())}</b> coins</span><button type="button" class="shopbtn" id="shopbtn">Coin shop</button></div><button class="todayq" id="todayq"><img src="${BRAIN}" alt=""><span><small>Today's MindSET</small>${esc(dailyQ()[0])}<em class="tqch"><b>${store.get('qdone', 0) === today() ? 'Challenge done!' : 'Today\'s challenge:'}</b> ${esc(dailyQ()[3] || '')}</em></span></button></div></div></div></header>
   <main class="wrap"><div id="results" hidden></div>
   <div id="main"><div class="folders top">${fs.map(f => {const n = SETS.filter(s => folderOf(s).id === f.id).length; return `<a class="folder" href="#f-${f.id}" style="--fc:${f.color}"><span class="tab"></span><i class="femo"${f.id === 'kriya' ? ' dir="rtl"' : ''}>${EMO[f.id] || '📁'}</i><h2 class="fh">${esc(f.title)}</h2><span>${esc(f.blurb || '')}</span><b>${n} set${n === 1 ? '' : 's'} →</b></a>`;}).join('')}</div></div>
   ${focusHTML()}<section id="mates" class="matesbox" aria-label="Classmates online" hidden></section>${progHTML()}
@@ -5928,8 +5935,9 @@ const getNet = () => netP || (netP = (async () => {
     tx: (p, fn) => d.ref(p).transaction(c => fn(c)),
     top: async (p, asc) => {const r = d.ref(p).orderByChild('s'), snap = await (asc ? r.limitToFirst(300) : r.limitToLast(300)).get(), out = []; snap.forEach(c => {out.push(c.val());}); return out;},
     listen: (p, cb) => {const r = d.ref(p), h = s => cb(s.val()); r.on('value', h, () => cb(null)); return () => r.off('value', h);},
-    user: async () => {await ready; return au.currentUser;},
+    user: async () => {await ready; const pv = VIEW.get(); return pv && pv.as === 'out' ? null : au.currentUser;},
     teacherSignIn: async () => {
+      if ((VIEW.get() || {}).as === 'out') {VIEW.set(null); location.reload(); return new Promise(() => {});}
       await au.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
       if (window.TEST_GOOGLE_TOKEN) return au.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(window.TEST_GOOGLE_TOKEN));
       const pr = new firebase.auth.GoogleAuthProvider(); pr.setCustomParameters({prompt: 'select_account'});
@@ -5982,9 +5990,10 @@ const whoAmI = async net => {
   const key = emailKey(u.email);
   let teacher = !!(await net.get('teachers/' + key).catch(() => null));
   const list = await net.get('teachers').catch(() => undefined), owner = list !== undefined;
-  if (owner && !teacher) {try {await net.set('teachers/' + key, u.email.toLowerCase()); list[key] = u.email.toLowerCase(); teacher = true;} catch (e) {}}
+  if (owner && !teacher) {try {await net.set('teachers/' + key, u.email.toLowerCase()); teacher = true;} catch (e) {}}
   const maker = teacher && (owner || !(await net.get('nosets/' + key).catch(() => null)));
-  return {user: u, teacher, owner, maker, list: list || {}};
+  const pv = VIEW.get(); if (owner && pv && pv.as === 'teacher') return {user: u, teacher: true, owner: false, maker: !!pv.maker, list: {}, preview: true};
+  return {user: u, teacher, owner, maker, list: teacher && owner ? {...(list || {}), [key]: u.email.toLowerCase()} : list || {}};
 };
 
 const contactBox = (email = '') => `<div class="contact"><img src="${SKADINA}" alt="Skadina logo"><div class="cbody"><h3>Request a teacher account</h3>
@@ -6056,13 +6065,14 @@ const newSetEmail = (d, id) => {try {
 } catch (e) {}};
 const welcomeTeacher = async email => {
   try {
-    const r = await fetch('https://formsubmit.co/ajax/' + CONTACT_EMAIL, {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+    const ac = new AbortController(); setTimeout(() => ac.abort(), 15000); welcomeTeacher.why = '';
+    const r = await fetch('https://formsubmit.co/ajax/' + CONTACT_EMAIL, {method: 'POST', signal: ac.signal, headers: {'Content-Type': 'application/json', Accept: 'application/json'},
       body: JSON.stringify({_subject: 'MindSET: teacher added (' + email + ')', email, message: 'You added ' + email + ' as a MindSET teacher. A welcome email was sent to them.', _autoresponse: welcomeText(email), _template: 'box', _captcha: 'false'})});
-    const j = await r.json().catch(() => ({})); return r.ok && String(j.success) !== 'false';
-  } catch (e) {return false;}
+    const j = await r.json().catch(() => ({})); if (r.ok && String(j.success) !== 'false') return true; welcomeTeacher.why = String(j.message || ('error ' + r.status)).slice(0, 160); return false;
+  } catch (e) {welcomeTeacher.why = e && e.name === 'AbortError' ? 'the email service took too long' : 'no internet connection'; return false;}
 };
-const welcomeNote = (el, email, ok) => {el.innerHTML = `<div class="fb ${ok ? 'good' : 'bad'}">${ok ? `✓ Added <b>${esc(email)}</b>. A welcome email is on its way to them.` : `Added <b>${esc(email)}</b>, but the welcome email didn't send.`}
-  <div class="bar left" style="margin-top:6px"><a class="btnlink" href="mailto:${esc(email)}?subject=${encodeURIComponent('Welcome to MindSET!')}&body=${encodeURIComponent(welcomeText(email))}">✉️ ${ok ? 'Also send' : 'Send'} it from my email</a></div></div>`;};
+const welcomeNote = (el, email, ok) => {el.innerHTML = `<div class="fb ${ok ? 'good' : 'bad'}">${ok ? `✓ Added <b>${esc(email)}</b>. A welcome email is on its way to them.` : `Added <b>${esc(email)}</b>, but the automatic welcome email didn't send${welcomeTeacher.why ? ` (${esc(welcomeTeacher.why)})` : ''}. Send it yourself in one click:`}
+  <div class="bar left" style="margin-top:6px"><a class="btnlink" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent('Welcome to MindSET!')}&body=${encodeURIComponent(welcomeText(email))}">${ok ? 'Also send it' : 'Open in Gmail'}</a><a class="btnlink" href="mailto:${esc(email)}?subject=${encodeURIComponent('Welcome to MindSET!')}&body=${encodeURIComponent(welcomeText(email))}">Other email app</a><button type="button" class="btnlink" data-copytxt="${esc(welcomeText(email))}">Copy the text</button></div></div>`;};
 /* ----- Teacher page (#teach): sign in, manage teachers, create a game ----- */
 /* teacher skill picker: tick one or more skills from any folder */
 const skillPicker = (host, pre = []) => {
@@ -6136,7 +6146,10 @@ async function teachPage(pre) {
   }
   const who = `<p class="tip left">Signed in as <b>${esc(me.user.email)}</b> · <button class="linkbtn" id="out">Sign out</button></p>`;
   const bindOut = () => $('#out').onclick = async () => {await net.signOut(); PRINT_TEACHER = null; teachPage(pre);};
-  const ownerPanel = () => !me.owner ? '' : `<div class="q wide" style="margin-top:24px"><div id="reqs"></div><h2>Teachers who can host</h2>
+  const ownerPanel = () => !me.owner ? '' : `<div class="q wide" style="margin-top:24px"><div class="viewas"><h2>👁 See the site as…</h2><p class="tip left">A preview just for you, in this tab only. Nothing real changes for students. A bar at the top lets you exit.</p>
+      <div class="bar left"><button type="button" data-view="out">Logged-out visitor</button><button type="button" data-view="teacher" data-mk="1">Teacher (can make sets)</button><button type="button" data-view="teacher" data-mk="0">Teacher (can't make sets)</button><button type="button" data-view="parent">Parent</button></div>
+      <div class="bar left" style="margin-top:8px"><label class="label" for="vkid" style="margin:0">Student or child:</label><select id="vkid" class="hsel" style="max-width:320px"><option value="">Loading…</option></select><button type="button" class="primary" data-view="kid">View as them</button></div><div id="verr" role="alert"></div></div>
+    <div id="reqs"></div><h2>Teachers who can host</h2>
     <p>Only you can see and change this list. Untick “Can make sets” for a teacher who should only run live games and classes. Add a teacher's school email, then send them the teacher page link: <b>${esc(siteURL().replace(/index\.html$/, ''))}#teach</b></p>
     <ul class="tlist" id="tl"></ul>
     <form id="addt" class="bar left"><input id="te" type="email" placeholder="teacher@school.org" aria-label="Teacher email" autocomplete="off" style="max-width:340px"><button class="primary">Add teacher</button></form><div id="terr"></div>
@@ -6147,6 +6160,22 @@ async function teachPage(pre) {
       <ul class="tlist">${items.map(([id, q]) => `<li><span><b>${esc(q.name)}</b> · ${esc(q.email)}${q.msg ? `<br><small>${esc(q.msg)}</small>` : ''}</span><span class="bar" style="margin:0"><button class="primary" data-ap="${esc(id)}">Approve</button><button data-dx="${esc(id)}">Dismiss</button></span></li>`).join('')}</ul>` : '';
     el.querySelectorAll('[data-ap]').forEach(b => b.onclick = async () => {const q = r[b.dataset.ap]; b.disabled = true; await net.set('teachers/' + emailKey(q.email), q.email); await net.remove('requests/' + b.dataset.ap); drawReqs(); drawList(); welcomeNote($('#terr'), q.email, await welcomeTeacher(q.email)); $('#terr').scrollIntoView({block: 'center'});});
     el.querySelectorAll('[data-dx]').forEach(b => b.onclick = async () => {await net.remove('requests/' + b.dataset.dx); drawReqs();});
+  };
+  const drawView = async () => {const sel = $('#vkid'); if (!sel) return; window.__drawView = drawView;
+    if (!window.__dvHook) {window.__dvHook = 1; document.addEventListener('click', e => {const tb = e.target.closest('.ttabs [role=tab]'); if (tb && tb.textContent.trim() === 'Teachers' && window.__drawView && document.getElementById('vkid')) window.__drawView();});}
+    const all = (await net.get('groups').catch(() => null)) || {}, mine = (await net.user()).uid, opts = {cl: [], fa: []};
+    Object.entries(all).forEach(([g, r]) => {if (!r || !r.pub) return; Object.entries(r.pub.kids || {}).forEach(([pid, k]) => (r.kind === 'class' ? opts.cl : opts.fa).push({g, pid, r, k, mine: r.owner === mine}));});
+    const lab = o => o.r.kind === 'class' ? `${o.r.pub.name || 'Class'} — ${o.k.name}${o.mine ? '' : ' (another teacher)'}` : `${(o.r.who && o.r.who.name) || 'A family'} — ${o.k.name}`;
+    opts.cl.sort((a, b) => (b.mine - a.mine) || lab(a).localeCompare(lab(b))); opts.fa.sort((a, b) => lab(a).localeCompare(lab(b)));
+    const L = [...opts.cl, ...opts.fa];
+    sel.innerHTML = L.length ? `${opts.cl.length ? `<optgroup label="Students (classes)">${opts.cl.map(o => `<option value="${L.indexOf(o)}">${esc(lab(o))}</option>`).join('')}</optgroup>` : ''}${opts.fa.length ? `<optgroup label="Children (families)">${opts.fa.map(o => `<option value="${L.indexOf(o)}">${esc(lab(o))}</option>`).join('')}</optgroup>` : ''}<option value="demo">A demo student who can practice everything</option>`
+      : '<option value="demo">A demo student who can practice everything</option>';
+    document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => {const v = b.dataset.view;
+      if (v === 'kid') {const o = L[+sel.value], k = o ? o.k : {name: 'Demo student', av: '🦊'}, pub = o ? o.r.pub : {name: 'Demo class', kind: 'class'};
+        VIEW.set({as: 'kid', label: o ? lab(o) : 'Demo student', lock: {g: o ? o.g : 'gdemo000000000000', pid: o ? o.pid : 'kdemo', uname: '', code: '', name: k.name, av: k.av || '🙂', f: k.f || [], s: k.s || [], focus: k.focus || [], gname: pub.name || '', kind: pub.kind || 'class', pinH: '', preview: true}});
+        location.hash = ''; location.reload(); return;}
+      VIEW.set(v === 'teacher' ? {as: 'teacher', maker: b.dataset.mk === '1', label: b.textContent} : {as: v, label: b.textContent});
+      location.hash = v === 'out' ? '' : v === 'parent' ? 'family' : 'teach'; location.reload();});
   };
   let drawN = 0;
   const drawParents = async () => {
@@ -6200,7 +6229,7 @@ async function teachPage(pre) {
   };
   const bindOwner = () => {
     if (!me.owner) return;
-    drawList(); drawReqs(); drawParents();
+    drawList(); drawReqs(); drawParents(); drawView();
     $('#addt').onsubmit = async e => {
       e.preventDefault(); const v = $('#te').value.trim().toLowerCase();
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) {$('#terr').innerHTML = '<div class="fb bad">Type a full email address.</div>'; return;}
@@ -6276,7 +6305,7 @@ const lockOK = s => {const L = LOCK.get(); if (!L) return true; const f = L.f ||
 const lockApply = () => {ALLSETS = SETS.slice(); if (!LOCK.get()) return; for (let i = SETS.length - 1; i >= 0; i--) if (!lockOK(SETS[i])) SETS.splice(i, 1);};
 /* pull the grown-up's latest choices; reload once if they changed */
 const lockRefresh = async () => {
-  const L = LOCK.get(); if (!L || !liveReady()) return;
+  const L = LOCK.get(); if (!L || L.preview || !liveReady()) return;
   try {const net = await getNet(), pub = await net.get('groups/' + L.g + '/pub'); const k = pub && pub.kids && pub.kids[L.pid];
     if (!k) {LOCK.set(null); location.hash = ''; location.reload(); return;}
     const nx = {...L, name: k.name, av: k.av, f: k.f || [], s: k.s || [], focus: k.focus || [], gname: pub.name || '', pinH: pub.pinH || L.pinH};
@@ -6425,10 +6454,11 @@ To change what ${kind === 'class' ? 'students' : 'your children'} can practice, 
 
 Questions? Email ${CONTACT_EMAIL} any time.`;
 const emailSignin = async (to, uname, code, kind, gname, first, who = '') => {
-  try {const r = await fetch('https://formsubmit.co/ajax/' + CONTACT_EMAIL, {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+  try {const ac = new AbortController(); setTimeout(() => ac.abort(), 15000);
+    const r = await fetch('https://formsubmit.co/ajax/' + CONTACT_EMAIL, {method: 'POST', signal: ac.signal, headers: {'Content-Type': 'application/json', Accept: 'application/json'},
       body: JSON.stringify({_subject: first ? (kind === 'family' ? 'MindSET: new parent signed up: ' + (who || to) : 'MindSET: new class "' + gname + '" (' + to + ')') : 'MindSET: sign-in details re-sent (' + to + ')',
         message: first ? (kind === 'family' ? `A new parent signed up.\n\nName: ${who}\nEmail: ${to}\nUsername: ${uname}\n\nTheir sign-in details were emailed to them.` : `${to} made a new class: ${gname}\nUsername: ${uname}`) : `Sign-in details for a ${kind} account were emailed again to ${to}.`, _autoresponse: signinText(uname, code, kind, gname), _template: 'box', _captcha: 'false'})});
-    const j = await r.json().catch(() => ({})); if (r.ok && String(j.success) !== 'false') return true; emailSignin.why = String(j.message || ('error ' + r.status)).slice(0, 160); return false;} catch (e) {emailSignin.why = 'no internet connection'; return false;}
+    const j = await r.json().catch(() => ({})); if (r.ok && String(j.success) !== 'false') return true; emailSignin.why = String(j.message || ('error ' + r.status)).slice(0, 160); return false;} catch (e) {emailSignin.why = e && e.name === 'AbortError' ? 'the email service took too long' : 'no internet connection'; return false;}
 };
 /* the grown-up's side: one panel per group (a family, or each class) */
 async function groupsPanel(net, me, host, kind) {
@@ -6463,12 +6493,15 @@ async function groupsPanel(net, me, host, kind) {
     }
     if (meRec.email) toEmail = meRec.email; who = [meRec.first, meRec.last].filter(Boolean).join(' ');
     const gids = Object.keys(meRec.groups || {}), groups = [];
-    for (const g of gids) {const r = await net.get('groups/' + g).catch(() => null); if (r && r.kind === kind) groups.push([g, r]);}
+    (await Promise.all(gids.map(async g => [g, await net.get('groups/' + g).catch(() => null)]))).forEach(([g, r]) => {if (r && r.kind === kind) groups.push([g, r]);});
+    groups.sort((a, b) => (a[1].t || 0) - (b[1].t || 0));
     /* repair: make sure each username + code still leads to its group */
     try {const un = await net.get('unames/' + meRec.uname); if (!un) await net.set('unames/' + meRec.uname, uid);
-      for (const [g, r] of groups) if (r.code && (await net.get(`glogin/${meRec.uname}/${r.code}`)) !== g) await net.set(`glogin/${meRec.uname}/${r.code}`, g);}
+      await Promise.all(groups.map(async ([g, r]) => {if (r.code && (await net.get(`glogin/${meRec.uname}/${r.code}`)) !== g) await net.set(`glogin/${meRec.uname}/${r.code}`, g);}));}
     catch (x) {note = note || '<div class="fb bad">Your sign-in code may not work: the username is held by another account. Press Change username and pick a new one.</div>';}
-    wrap.innerHTML = `<div class="q wide"><h2>${kind === 'class' ? 'My classes' : 'My children'}</h2>
+    const seenN = new Set(), dups = []; groups.forEach(([g, r]) => {const n = ((r.pub && r.pub.name) || '').trim().toLowerCase(), empty = !Object.keys((r.pub && r.pub.kids) || {}).length;
+      if (seenN.has(n) && empty) dups.push([g, r]); else seenN.add(n);});
+    wrap.innerHTML = `<div class="q wide"><h2>${kind === 'class' ? 'My classes' : 'My children'}</h2>${dups.length ? `<div class="fb bad">You have ${dups.length} empty extra ${dups.length === 1 ? 'copy' : 'copies'} of the same class. <button type="button" class="primary" id="gdups">Remove the ${dups.length} empty copies</button></div>` : ''}
       <p class="tip left">Your username: <b class="mono">${esc(meRec.uname)}</b> · <button type="button" class="linkbtn" id="unch">Change username</button></p><div id="unbox"></div>
       <p>Choose what each ${kind === 'class' ? 'student' : 'child'} may practice and what to focus on. ${kind === 'class' ? 'Students' : 'Children'} can't make sets and can't see anything you didn't allow.</p>
       <div id="glist"></div>${kind === 'class' || !groups.length ? `<form id="gnew" class="bar left" style="margin-top:14px">${kind === 'class' ? '<input type="text" id="gname" maxlength="40" placeholder="Class name, like Grade 4 Math" aria-label="Class name" style="max-width:300px">' : ''}
@@ -6486,6 +6519,10 @@ async function groupsPanel(net, me, host, kind) {
         <textarea id="ak${g}" rows="${kids.length ? 2 : 4}" placeholder="Avi&#10;Dina&#10;Moshe"></textarea><div class="bar left"><button class="primary">Add</button><span class="tip addmsg" role="status"></span></div></form>
         ${kind === 'class' ? `<p><button type="button" class="linkbtn danger" data-gdel="${g}">Delete this class</button></p>` : ''}<div class="gedit"></div></div>`;}).join('');
     const G = Object.fromEntries(groups);
+    const showNote = () => {const el = $('#gerr'); if (el) {el.innerHTML = note; note = ''; el.scrollIntoView({block: 'nearest'});}};
+    if ($('#gdups')) $('#gdups').onclick = async () => {const b = $('#gdups'); b.disabled = true; b.textContent = 'Removing…';
+      await Promise.all(dups.map(async ([g, r]) => {if (r.code) await net.remove(`glogin/${meRec.uname}/${r.code}`).catch(() => {}); await net.remove('groups/' + g).catch(() => {}); await net.remove(`users/${uid}/groups/${g}`).catch(() => {});}));
+      note = `<div class="fb good">✓ Removed ${dups.length} empty ${dups.length === 1 ? 'copy' : 'copies'}.</div>`; draw();};
     /* change the username: claim the new one, move every sign-in code over, then let the old one go */
     $('#unch').onclick = () => {const bx = $('#unbox');
       bx.innerHTML = `<form class="bar left" id="unf2"><label class="label" for="unv2">New username</label><input type="text" id="unv2" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" style="max-width:220px" value="${esc(meRec.uname)}"><button class="primary">Save</button><button type="button" id="unx">Cancel</button></form><div id="unerr2" role="alert"></div>
@@ -6505,13 +6542,19 @@ async function groupsPanel(net, me, host, kind) {
     };
     if ($('#gnew')) $('#gnew').onsubmit = async e => {e.preventDefault(); const pin = $('#gpin').value.trim(), name = kind === 'class' ? $('#gname').value.trim() : 'My family';
       if (!name) return $('#gname').focus(); if (!/^\d{4}$/.test(pin)) {$('#gerr').innerHTML = '<div class="fb bad">Pick a 4-digit grown-up PIN.</div>'; return;}
+      const fm = $('#gnew'), btn = fm.querySelector('button'); if (fm.dataset.busy) return; fm.dataset.busy = '1'; btn.disabled = true; const bt = btn.textContent; btn.textContent = kind === 'class' ? 'Making your class…' : 'Setting up…';
       const g = newGid(), code = newCode();
-      try {await net.set('groups/' + g, {owner: uid, kind, code, t: Date.now(), who: {name: who, email: toEmail, uname: meRec.uname}, pub: {name, kind, pinH: await sha(g + ':' + pin)}}); await net.set(`glogin/${meRec.uname}/${code}`, g); await net.set(`users/${uid}/groups/${g}`, true); await mail(meRec.uname, code, name, true); draw();}
-      catch (x) {const no = /permission/i.test(String(x && (x.code || x.message)));
+      try {await net.set('groups/' + g, {owner: uid, kind, code, t: Date.now(), who: {name: who, email: toEmail, uname: meRec.uname}, pub: {name, kind, pinH: await sha(g + ':' + pin)}});
+        await Promise.all([net.set(`glogin/${meRec.uname}/${code}`, g), net.set(`users/${uid}/groups/${g}`, true)]);
+        meRec.groups = {...(meRec.groups || {}), [g]: true}; note = `<div class="fb good">✓ ${kind === 'class' ? 'Class made' : 'Done'}! Sending the sign-in email…</div>`; await draw();
+        mail(meRec.uname, code, name, true).then(showNote);}
+      catch (x) {delete fm.dataset.busy; btn.disabled = false; btn.textContent = bt;const no = /permission/i.test(String(x && (x.code || x.message)));
         $('#gerr').innerHTML = no ? `<div class="fb bad">MindSET's database said no. Check two things: (1) the newest rules are pasted into Firebase and <b>Publish</b> was pressed; (2) you are signed in as <b>${esc(me.user.email)}</b>${kind === 'class' ? ' and that email is on the teacher list' : ''}.</div>` : `<div class="fb bad">Could not save (${esc(String(x && (x.code || x.message) || 'no internet?')).slice(0, 80)}). Try again.</div>`;}};
-    gl.querySelectorAll('[data-newcode]').forEach(b => b.onclick = async () => {const g = b.dataset.newcode, old = G[g].code, code = newCode();
-      await net.set(`glogin/${meRec.uname}/${code}`, g); await net.update('groups/' + g, {code}); if (old) await net.remove(`glogin/${meRec.uname}/${old}`).catch(() => {}); await mail(meRec.uname, code, (G[g].pub && G[g].pub.name) || ''); draw();});
-    gl.querySelectorAll('[data-mail]').forEach(b => b.onclick = async () => {const g = b.dataset.mail; b.disabled = true; b.textContent = 'Sending…'; await mail(meRec.uname, G[g].code, (G[g].pub && G[g].pub.name) || ''); draw();});
+    gl.querySelectorAll('[data-newcode]').forEach(b => b.onclick = async () => {if (b.disabled) return; b.disabled = true; b.textContent = 'Making a new code…'; const g = b.dataset.newcode, old = G[g].code, code = newCode();
+      await net.set(`glogin/${meRec.uname}/${code}`, g); await net.update('groups/' + g, {code}); if (old) await net.remove(`glogin/${meRec.uname}/${old}`).catch(() => {});
+      note = '<div class="fb good">✓ New code made. Sending the email…</div>'; await draw(); mail(meRec.uname, code, (G[g].pub && G[g].pub.name) || '').then(showNote);});
+    gl.querySelectorAll('[data-mail]').forEach(b => b.onclick = async () => {if (b.disabled) return; const g = b.dataset.mail; b.disabled = true; b.textContent = 'Sending…';
+      await mail(meRec.uname, G[g].code, (G[g].pub && G[g].pub.name) || ''); showNote(); b.disabled = false; b.textContent = 'Email me these';});
     gl.querySelectorAll('[data-gdel]').forEach(b => b.onclick = async () => {const g = b.dataset.gdel; if (!confirm('Delete this class? Students will be signed out.')) return;
       if (G[g].code) await net.remove(`glogin/${meRec.uname}/${G[g].code}`).catch(() => {}); await net.remove('groups/' + g); await net.remove(`users/${uid}/groups/${g}`); draw();});
     gl.querySelectorAll('[data-add]').forEach(f => {const ta = f.querySelector('textarea');
@@ -9869,6 +9912,10 @@ document.addEventListener('click', e => {if (e.target.closest('#profchip')) LOCK
 /* with more than one player on this device, ask who is playing when the site opens */
 const askPlayer = () => {try {if ((PLAYER.list().length > 1 || PLAYER.act() === '__locked') && !sessionStorage.getItem('fc-picked') && !/^(teach|host|print)/.test(location.hash.slice(1))) openPlayers(true);} catch (e) {}};
 lockApply(); document.body.classList.toggle('locked', !!LOCK.get());
+(() => {const pv = VIEW.get(); if (!pv) return; const bar = document.createElement('div'); bar.className = 'viewbar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Preview');
+  bar.innerHTML = `<span>👁 Previewing as: <b>${esc(pv.label || pv.as)}</b>${pv.as === 'parent' ? ' (this uses your own account, so any family you make here is a test family)' : ''}</span><button type="button" id="vexit">Exit preview</button>`;
+  document.body.prepend(bar); document.body.classList.add('viewing');
+  $('#vexit').onclick = () => {VIEW.set(null); location.hash = 'teach'; location.reload();};})();
 addEventListener('hashchange', route);
 if (window.TEST_HOOK) window.__T = {SETS, misspell, wrongs, grade, printKind, PRINT_FMTS, sheetHTML, builtinPanel, applyRemote, getNet, worldBoard, picOf, upSrc};
 const start = d => {
