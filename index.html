@@ -878,7 +878,7 @@ body.hebset .stage .opt{text-align:right}body.hebset .stage .progress i{margin-l
 body.hebset .stage .opt span,body.hebset .stage .prompt{font-family:"SBL Hebrew","Taamey Frank CLM","Arial Hebrew","David","Noto Sans Hebrew",Nunito,sans-serif}
 #hkb{position:fixed;left:50%;bottom:8px;transform:translate(-50%,140%);z-index:90;background:#1f2430;padding:8px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:6px;transition:transform .25s;width:min(640px,98vw)}
 #hkb:not(.on){visibility:hidden;pointer-events:none}
-.teachfoot{display:flex;justify-content:center;gap:8px;margin:28px 0 18px}.teachfoot .teachlink,.toplinks .teachlink{position:static}.toplinks{display:flex;gap:6px;flex-wrap:wrap}
+.teachfoot{display:flex;justify-content:center;gap:8px;margin:28px 0 18px}.teachfoot .teachlink,.toplinks .teachlink{position:static}.toplinks{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}.toplinks .teachlink{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;font-size:13px;font-weight:700;padding:3px 10px 3px 4px;backdrop-filter:blur(4px)}.toplinks .teachlink:hover{background:rgba(255,255,255,.28)}.toplinks .teachlink img{width:22px;height:22px}
 .ttabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px;padding:6px;border-radius:16px;background:var(--zone);position:sticky;top:0;z-index:5}
 .ttabs button{border-radius:12px;padding:9px 16px;font-weight:800;border:2px solid transparent;background:transparent;color:inherit;min-height:0}
 .ttabs button[aria-selected=true]{background:var(--card,#fff);border-color:currentColor;box-shadow:0 2px 0 rgba(0,0,0,.12)}
@@ -886,6 +886,11 @@ body.hebset .stage .opt span,body.hebset .stage .prompt{font-family:"SBL Hebrew"
 .tthint{flex-basis:100%;margin:2px 8px 0;font-size:14px;opacity:.8}
 .pcontact{margin-top:14px;padding:10px 14px;border-radius:12px;background:var(--zone)}
 #unf .label{display:block}
+.matesbox{margin:18px 0}.matesbox .mh{font:700 22px Fredoka,sans-serif;margin:0 0 10px}.matesbox .mh small{font:600 14px Nunito,sans-serif;color:var(--soft);margin-left:8px}
+.mates{display:flex;flex-wrap:wrap;gap:10px}.mate{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:96px;padding:10px 12px;border:2px solid var(--line);border-radius:16px;background:var(--card,#fff);color:var(--ink);cursor:pointer;font:inherit}
+.mate:hover,.mate:focus-visible{border-color:#7c3aed;transform:translateY(-2px)}.mate .dot{position:absolute;top:8px;right:8px;width:12px;height:12px;border-radius:50%;background:#2f9e44;box-shadow:0 0 0 3px light-dark(#fff,#222)}
+.kscard{text-align:center;max-width:420px}.kscard select{width:100%;padding:10px;border-radius:10px;border:2px solid var(--line);font:inherit}.kscard .pav.big{font-size:52px;margin:0}
+.kstoast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:960;background:#1b1f3b;color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .namerow{display:flex;gap:14px;flex-wrap:wrap}.namerow p{flex:1;min-width:180px;margin:0 0 10px}
 .focusbox{color:var(--ink);margin:8px 0 22px;padding:16px 20px;border-radius:18px;background:var(--zone);border:2px solid var(--line)}.focusbox h2{margin:0 0 8px}
 .gcard{color:var(--ink);background:var(--card,#fff);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}.gcard h3{margin:0 0 6px}.gsign{margin:4px 0 10px}.mono{font-family:ui-monospace,Menlo,monospace;letter-spacing:.08em}
@@ -2377,7 +2382,7 @@ const store = {
   /* each player profile keeps its own coins and progress; device settings (sound, music, keyboard) are shared */
   key(k) {const a = PLAYER.act(); return a === 'main' || /^(sfx|music|hkb|kstyle|wbuid|pfmt|profiles|prof|qseen)$/.test(k) ? 'fc-' + k : 'fc-' + a + '-' + k;},
   get(k, d) {try {const v = localStorage.getItem(this.key(k)); return v == null ? d : JSON.parse(v);} catch (e) {return d;}},
-  set(k, v) {try {localStorage.setItem(this.key(k), JSON.stringify(v));} catch (e) {}}
+  set(k, v) {try {localStorage.setItem(this.key(k), JSON.stringify(v));} catch (e) {} if (window.__KS) window.__KS.dirty();}
 };
 const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f\u0591-\u05C7]/g, '').toLowerCase().replace(/(^|[^\w])[−–-]\s*(?=\d)/g, '$1 neg ').replace(/(\d),(?=\d)/g, '$1').replace(/(\d)\s*r\s*(\d)/g, '$1 r $2')
   .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
@@ -2469,7 +2474,7 @@ const dirCtl = (set, D) => set.math || set.spell || set.heb || set.fixed ? '' : 
   <button type="button" data-d="def" aria-pressed="${S.dir[D] === 'def'}">Definition</button>
   <button type="button" data-d="term" aria-pressed="${S.dir[D] === 'term'}">Term</button></div>`;
 const bindDir = (set, st, D) => st.querySelectorAll('[data-d]').forEach(b => b.onclick = () => {S.dir[D] = b.dataset.d; mode(set);});
-const footLinks = () => `<a class="teachlink" href="#teach" title="Teacher sign-in"><img src="${IMG.glove}" alt="">For teachers</a><a class="teachlink parlink" href="#family" title="Parent sign-in"><img src="${IMG.family}" alt="">For parents</a>`;
+const footLinks = (short) => `<a class="teachlink" href="#teach" title="Teacher sign-in"><img src="${IMG.glove}" alt="">${short ? 'Teachers' : 'For teachers'}</a><a class="teachlink parlink" href="#family" title="Parent sign-in"><img src="${IMG.family}" alt="">${short ? 'Parents' : 'For parents'}</a>`;
 const foot = () => LOCK.get() ? '' : `<footer class="teachfoot">${footLinks()}</footer>`;
 const missedList = (set, ks) => {
   const u = [...new Set(ks)];
@@ -5316,15 +5321,15 @@ function home() {
   const hr = new Date().getHours(), hi = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
   const EMO = {little: '🧸', math: '➗', ela: '📚', chumash: '📜', kriya: 'אָ', science: '🔬', 'social-studies': '🌎'};
   app.innerHTML = `<header class="hero">
-    <div class="wrap herow"><div class="herol"><div class="toprow"><div class="logopill">${LOGO}</div>${profChip()}</div><p class="hi">${hi}!</p><h1 class="bigh">Ready to <span>grow your brain</span> today?</h1>
-    <div class="bar left"><a class="btnlink hot" href="#join">Join a live game</a><a class="herolink" href="#signin">Have a code?</a></div><div class="find herofind"><input id="q" type="search" placeholder="Search all sets, like “7 times” or “spelling”" aria-label="Search sets" autocomplete="off"></div></div>
+    <div class="wrap herow"><div class="herol"><div class="toprow"><div class="logopill">${LOGO}</div>${profChip()}${LOCK.get() ? '' : `<nav class="toplinks" aria-label="For grown-ups">${footLinks(1)}</nav>`}</div><p class="hi">${hi}!</p><h1 class="bigh">Ready to <span>grow your brain</span> today?</h1>
+    <div class="bar left"><a class="btnlink hot" href="#join">Join a live game</a><a class="herolink" href="#duel">Battle a friend</a><a class="herolink" href="#signin">Have a code?</a></div><div class="find herofind"><input id="q" type="search" placeholder="Search all sets, like “7 times” or “spelling”" aria-label="Search sets" autocomplete="off"></div></div>
     <div class="heror"><div class="mecard"><div class="mecoinrow"><span class="mecoin"><img src="${IMG.coin}" alt=""><b class="coinv">${fmtN(coins())}</b> coins</span><button type="button" class="shopbtn" id="shopbtn">Coin shop</button></div><button class="todayq" id="todayq"><img src="${BRAIN}" alt=""><span><small>Today's MindSET</small>${esc(dailyQ()[0])}</span></button></div></div></div></header>
   <main class="wrap"><div id="results" hidden></div>
   <div id="main"><div class="folders top">${fs.map(f => {const n = SETS.filter(s => folderOf(s).id === f.id).length; return `<a class="folder" href="#f-${f.id}" style="--fc:${f.color}"><span class="tab"></span><i class="femo"${f.id === 'kriya' ? ' dir="rtl"' : ''}>${EMO[f.id] || '📁'}</i><h2 class="fh">${esc(f.title)}</h2><span>${esc(f.blurb || '')}</span><b>${n} set${n === 1 ? '' : 's'} →</b></a>`;}).join('')}</div></div>
-  ${focusHTML()}${progHTML()}
-  <div id="filtered"></div>${foot()}
+  ${focusHTML()}<section id="mates" class="matesbox" aria-label="Classmates online" hidden></section>${progHTML()}
+  <div id="filtered"></div>
   </main>`;
-  $('#todayq').onclick = () => dailyCard();
+  $('#todayq').onclick = () => dailyCard(); KS.paint();
   $('#shopbtn').onclick = () => openShop();
   store.set('fsj', 'all'); const redo = searchUI($('#main'));
   const apply = () => {
@@ -5936,6 +5941,15 @@ const getNet = () => netP || (netP = (async () => {
       c.on('value', h);
       return (write = true) => {if (done) return; done = true; c.off('value', h); r.onDisconnect().cancel().catch(() => {}); if (write) r.set(false).catch(() => {});};
     },
+    /* put a value at a path while this page is open; the server removes it when the page closes or goes offline */
+    here: (p, val) => {
+      const r = d.ref(p), c = d.ref('.info/connected'); let done = false;
+      const h = s => {if (s.val() === true && !done) r.set(typeof val === 'function' ? val() : val).then(() => {if (!done) return r.onDisconnect().remove();}).catch(() => {});};
+      c.on('value', h); const iv = setInterval(() => {if (!done) r.set(typeof val === 'function' ? val() : val).catch(() => {});}, 60000);
+      /* if another tab or device on the same profile closes and clears it, put it back */
+      const mine = v => {if (!v.exists() && !done) setTimeout(() => {if (!done) r.set(typeof val === 'function' ? val() : val).then(() => r.onDisconnect().remove()).catch(() => {});}, 1500);}; r.on('value', mine);
+      return () => {if (done) return; done = true; clearInterval(iv); r.off('value', mine); c.off('value', h); r.onDisconnect().cancel().catch(() => {}); r.remove().catch(() => {});};
+    },
     signOut: () => au.signOut()
   };
 })().catch(e => {netP = null; throw e;}));
@@ -6108,7 +6122,7 @@ async function teachPage(pre) {
       if (!confirm(`Remove ${nm(g)}? Their children are signed out and the account is closed.`)) return; b.disabled = true;
       try {const un = g.who && g.who.uname; if (un && g.code) await net.remove(`glogin/${un}/${g.code}`).catch(() => {});
         await net.set('blocked/' + g.owner, {name: nm(g), email: em(g), t: Date.now()});
-        await net.remove('groups/' + id); await net.remove(`users/${g.owner}/groups/${id}`).catch(() => {});
+        await net.remove('groups/' + id); await net.remove(`users/${g.owner}/groups/${id}`).catch(() => {}); for (const n of ['kprog', 'kon', 'kinv']) await net.remove(`${n}/${id}`).catch(() => {});
       } catch (e) {alert('Could not remove it. Check that the new Firebase rules are published.');} drawParents();});
     const mine = (await net.user()).uid, others = Object.keys(us).filter(k => k !== mine);
     el.insertAdjacentHTML('beforeend', `<p style="margin-top:18px"><button type="button" class="danger" id="wipe"${others.length ? '' : ' disabled'}>Delete all accounts except mine (${others.length})</button></p><div id="wipem" role="status"></div>`);
@@ -6116,7 +6130,7 @@ async function teachPage(pre) {
       const btn = $('#wipe'); btn.disabled = true; $('#wipem').textContent = 'Deleting…'; let n = 0;
       try {for (const [id, g] of Object.entries(all)) {if (!g || g.owner === mine) continue;
           if (g.who.uname && g.code) await net.remove(`glogin/${g.who.uname}/${g.code}`).catch(() => {});
-          await net.remove('groups/' + id);}
+          await net.remove('groups/' + id); for (const n of ['kprog', 'kon', 'kinv']) await net.remove(`${n}/${id}`).catch(() => {});}
         for (const k of others) {const r = us[k] || {}; if (r.uname) await net.remove('unames/' + r.uname).catch(() => {}); await net.remove('users/' + k); n++;}
         $('#wipem').textContent = `Done. Deleted ${n} accounts.`;}
       catch (e) {$('#wipem').textContent = 'Could not finish. Check that the new Firebase rules are published, then try again.';}
@@ -6215,9 +6229,85 @@ const lockRefresh = async () => {
   } catch (e) {}
 };
 const kidsGrid = (kids, cur) => `<div class="plgrid">${Object.entries(kids || {}).sort((a, b) => String(a[1].name).localeCompare(b[1].name)).map(([id, k]) => `<button type="button" class="pl${id === cur ? ' on' : ''}" data-kid="${esc(id)}"><span class="pav big">${esc(k.av || '🙂')}</span><b>${esc(k.name)}</b></button>`).join('')}</div>`;
-const lockIn = (g, pub, pid, uname) => {const k = pub.kids[pid];
-  LOCK.set({g, pid, uname, name: k.name, av: k.av || '🙂', f: k.f || [], s: k.s || [], focus: k.focus || [], gname: pub.name || '', kind: pub.kind, pinH: pub.pinH || ''});
+const lockIn = (g, pub, pid, uname, code) => {const k = pub.kids[pid];
+  LOCK.set({g, pid, uname, code: code || '', name: k.name, av: k.av || '🙂', f: k.f || [], s: k.s || [], focus: k.focus || [], gname: pub.name || '', kind: pub.kind, pinH: pub.pinH || ''});
   try {sessionStorage.setItem('fc-picked', '1');} catch (e) {} location.hash = ''; location.reload();};
+/* ===== Class and family profiles: progress follows the child, classmates online, tap to battle =====
+   No student accounts. The device signs in anonymously and proves it belongs to the group with the group's code.
+   kprog/$g/$kid {c, t, d}: this child's coins and progress (d = JSON of their fc-<player>- keys)
+   kon/$g/$kid {c, u, n, av, t}: here right now (class groups only); removed by the server when the page closes
+   kinv/$g/$kid {c, from, n, av, code, set, t} or {c, no:1, n, t}: a battle invite or a "not now" */
+const KS = (() => {
+  let net = null, uid = '', pub = null, timer = 0, busy = false, on = {}, stops = [], started = false;
+  const L = () => LOCK.get(), pre = () => 'fc-' + PLAYER.act() + '-', ok = () => {const l = L(); return !!(l && l.code && liveReady());};
+  const isClass = () => {const l = L(); return !!(l && l.kind === 'class');};
+  const local = () => {const o = {}, p = pre(); try {Object.keys(localStorage).forEach(k => {if (k.startsWith(p) && k !== p + 'synct') o[k.slice(p.length)] = localStorage.getItem(k);});} catch (e) {} return o;};
+  const stamp = t => {try {if (t == null) return +localStorage.getItem(pre() + 'synct') || 0; localStorage.setItem(pre() + 'synct', String(t));} catch (e) {return 0;}};
+  const push = async () => {const l = L(); if (!net || !ok() || busy) return; busy = true;
+    try {const t = net.now(); await net.set(`kprog/${l.g}/${l.pid}`, {c: l.code, t, d: JSON.stringify(local())}); stamp(t);} catch (e) {} busy = false;};
+  const pull = async () => {const l = L();
+    try {const r = await net.get(`kprog/${l.g}/${l.pid}`), lt = stamp();
+      if (r && r.t > lt && r.d) {const d = JSON.parse(r.d), p = pre();
+        Object.keys(localStorage).filter(k => k.startsWith(p)).forEach(k => localStorage.removeItem(k));
+        Object.entries(d).forEach(([k, v]) => localStorage.setItem(p + k, v)); stamp(r.t);
+        if (!location.hash.slice(1)) route(); else if (typeof coinsShow === 'function') coinsShow();}
+      else if (!r || lt > r.t || (!lt && Object.keys(local()).length)) push();
+    } catch (e) {}};
+  const okFor = (set, k) => {const f = (k && k.f) || [], ss = (k && k.s) || []; return (!f.length && !ss.length) || f.includes(folderOf(set).id) || ss.includes(set.id);};
+  const toast = (msg) => {const d = document.createElement('div'); d.className = 'kstoast'; d.setAttribute('role', 'status'); d.textContent = msg; document.body.appendChild(d); setTimeout(() => d.remove(), 5000);};
+  const modal = (label, html) => {const m = document.createElement('div'); m.className = 'qmodal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', label);
+    m.innerHTML = `<div class="qcard kscard"><button class="qx" aria-label="Close">✕</button>${html}</div>`; document.body.appendChild(m);
+    const close = () => {m.remove(); document.removeEventListener('keydown', esc1);}, esc1 = e => {if (e.key === 'Escape') close();};
+    document.addEventListener('keydown', esc1); m.onclick = e => {if (e.target === m) close();}; m.querySelector('.qx').onclick = close; return [m, close];};
+  /* challenger: pick a set both children may practice */
+  const challenge = id => {const l = L(), k = (pub && pub.kids && pub.kids[id]) || {}, mate = on[id] || {};
+    const both = SETS.filter(x => x.cards && x.cards.length >= 4 && okFor(x, k)), fo = l.focus || [];
+    if (!both.length) {toast('You and ' + (mate.n || 'your classmate') + ' have no sets in common yet.'); return;}
+    let ps = {}; try {ps = PROG.today().sets || {};} catch (e) {}
+    const rank = x => fo.includes(x.id) ? 0 : ps[x.id] ? 1 : 2;
+    both.sort((a, b) => (rank(a) - rank(b)) || ((ps[b.id] || 0) - (ps[a.id] || 0)) || folderOf(a).title.localeCompare(folderOf(b).title));
+    const groups = {}; both.forEach(x => {const g = rank(x) === 0 ? '⭐ Focus' : rank(x) === 1 ? 'Practiced lately' : folderOf(x).title; (groups[g] = groups[g] || []).push(x);});
+    const [m, close] = modal('Battle a classmate', `<p class="pav big" aria-hidden="true">${esc(mate.av || '🙂')}</p><h2>Battle ${esc(mate.n || '')}</h2>
+      <form id="ksf"><p><label class="label" for="kss">Pick a set</label><select id="kss">${Object.entries(groups).map(([g, xs]) => `<optgroup label="${esc(g)}">${xs.map(x => `<option value="${esc(x.id)}">${esc(x.title)}</option>`).join('')}</optgroup>`).join('')}</select></p>
+      <div class="bar"><button class="primary">Send challenge</button></div></form>`);
+    m.querySelector('#kss').focus();
+    m.querySelector('#ksf').onsubmit = e => {e.preventDefault(); const sid = m.querySelector('#kss').value; close();
+      try {sessionStorage.setItem('fc-inv', JSON.stringify({to: id, n: mate.n || ''}));} catch (x) {} location.hash = 'duel-' + sid;};
+  };
+  /* called by duelHost once the challenge code exists */
+  const invite = async (code, set) => {let v = null; try {v = JSON.parse(sessionStorage.getItem('fc-inv')); sessionStorage.removeItem('fc-inv');} catch (e) {}
+    const l = L(); if (!v || !net || !isClass()) return null;
+    try {await net.set(`kinv/${l.g}/${v.to}`, {c: l.code, from: l.pid, n: l.name, av: l.av || '🙂', code, set: set.title, t: net.now()});} catch (e) {return null;}
+    return v.n;};
+  const answer = v => {const l = L(); if (!v || !v.t || net.now() - v.t > 120000) return;
+    net.remove(`kinv/${l.g}/${l.pid}`).catch(() => {});
+    if (v.no) {toast(`${v.n || 'Your classmate'} can't play right now.`); return;}
+    if (document.body.classList.contains('gm') && /^duel/.test(location.hash.slice(1))) return;
+    const [m, close] = modal('Battle invite', `<p class="pav big" aria-hidden="true">${esc(v.av || '🙂')}</p><h2>${esc(v.n)} wants to battle you!</h2><p>Set: <b>${esc(v.set || '')}</b></p>
+      <div class="bar"><button class="primary" id="ksy">Let's go!</button><button id="ksn">Not now</button></div>`);
+    m.querySelector('#ksy').focus();
+    m.querySelector('#ksy').onclick = () => {close(); try {sessionStorage.setItem('fc-acc', v.code);} catch (e) {} location.hash = 'duel-' + v.code;};
+    m.querySelector('#ksn').onclick = () => {close(); net.set(`kinv/${l.g}/${v.from}`, {c: l.code, no: 1, n: l.name, t: net.now()}).catch(() => {});};
+  };
+  const paint = () => {const el = document.getElementById('mates'), l = L(); if (!el) return;
+    const ids = Object.keys(on).filter(id => id !== (l && l.pid) && on[id] && on[id].n);
+    el.hidden = !isClass();
+    el.innerHTML = `<h2 class="mh">Classmates online <small>Tap a friend to battle</small></h2>${ids.length ? `<div class="mates">${ids.sort((a, b) => on[a].n.localeCompare(on[b].n)).map(id => `<button type="button" class="mate" data-mate="${esc(id)}"><span class="pav big">${esc(on[id].av || '🙂')}</span><b>${esc(on[id].n)}</b><i class="dot" aria-hidden="true"></i><span class="srt">online, tap to battle</span></button>`).join('')}</div>` : '<p class="tip left">No classmates are online right now.</p>'}`;
+    el.querySelectorAll('[data-mate]').forEach(b => b.onclick = () => challenge(b.dataset.mate));};
+  const start = async () => {if (started || !ok()) return; started = true; const l = L();
+    try {net = await getNet(); uid = (await net.studentSignIn()).uid;} catch (e) {started = false; return;}
+    await pull();
+    window.addEventListener('pagehide', () => {if (timer) {clearTimeout(timer); timer = 0; push();}});
+    document.addEventListener('visibilitychange', () => {if (document.visibilityState === 'hidden' && timer) {clearTimeout(timer); timer = 0; push();}});
+    if (!isClass()) return;
+    try {pub = await net.get('groups/' + l.g + '/pub');} catch (e) {}
+    stops.push(net.here(`kon/${l.g}/${l.pid}`, () => ({c: l.code, u: uid, n: l.name, av: l.av || '🙂', t: net.now()})));
+    stops.push(net.listen('kon/' + l.g, v => {on = v || {}; paint();}));
+    stops.push(net.listen(`kinv/${l.g}/${l.pid}`, answer));
+  };
+  return {start, paint, invite, isClass, dirty() {if (!started || !ok()) return; clearTimeout(timer); timer = setTimeout(() => {timer = 0; push();}, 4000);}};
+})();
+window.__KS = KS;
 /* the child's sign-in page */
 async function signinPage() {
   const box = livePage('Have a code?', 'Sign in with the username and code from your teacher or parent.');
@@ -6227,7 +6317,7 @@ async function signinPage() {
     <p><label class="label" for="siu">Username</label><input type="text" id="siu" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20"></p>
     <p><label class="label" for="sic">Code</label><input type="text" id="sic" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="6" style="text-transform:uppercase;letter-spacing:.2em"></p>
     <div id="sierr" role="alert"></div><div class="bar left"><button class="primary">Next</button></div></form>
-    <p class="tip left">Got a battle code from a friend? <a href="#duel">Join their battle</a></p>`;
+    `;
   $('#siu').focus();
   $('#sif').onsubmit = async e => {e.preventDefault();
     const u = $('#siu').value.trim().toLowerCase().replace(/[^a-z0-9]/g, ''), c = $('#sic').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, ''), er = $('#sierr');
@@ -6235,7 +6325,7 @@ async function signinPage() {
     let g = null, pub = null; try {g = await net.get(`glogin/${u}/${c}`); if (g) pub = await net.get('groups/' + g + '/pub');} catch (x) {}
     if (!g || !pub || !pub.kids) {er.innerHTML = '<div class="fb bad">That username and code don\'t match. Check them with your teacher or parent.</div>'; return;}
     box.innerHTML = `<div class="q"><h2>${esc(pub.name || 'Who are you?')}</h2><p>Tap your name.</p>${kidsGrid(pub.kids)}<div class="bar left"><button type="button" id="siback">Back</button></div></div>`;
-    box.querySelectorAll('[data-kid]').forEach(b => b.onclick = () => lockIn(g, pub, b.dataset.kid, u));
+    box.querySelectorAll('[data-kid]').forEach(b => b.onclick = () => lockIn(g, pub, b.dataset.kid, u, c));
     $('#siback').onclick = signinPage; (box.querySelector('[data-kid]') || $('#siback')).focus();
   };
 }
@@ -6248,7 +6338,7 @@ function lockedPlayers() {
     m.querySelector('.qx').onclick = () => m.remove(); m.querySelector('#lleave').onclick = leave;
     try {const pub = await (await getNet()).get('groups/' + L.g + '/pub'); if (pub && pub.kids && Object.keys(pub.kids).length > 1) {
       m.querySelector('#lkids').innerHTML = '<p class="tip">Not you? Tap your name.</p>' + kidsGrid(pub.kids, L.pid);
-      m.querySelectorAll('[data-kid]').forEach(b => b.onclick = () => b.dataset.kid === L.pid ? m.remove() : lockIn(L.g, pub, b.dataset.kid, L.uname));}} catch (e) {}
+      m.querySelectorAll('[data-kid]').forEach(b => b.onclick = () => b.dataset.kid === L.pid ? m.remove() : lockIn(L.g, pub, b.dataset.kid, L.uname, L.code));}} catch (e) {}
     m.querySelector('.qx').focus();
   };
   const leave = () => {
@@ -7320,6 +7410,7 @@ const musicBtn = () => `<button type="button" class="mbtn" data-music aria-press
 /* ===== WORLD LEADERBOARD (no names: everyone gets a fun animal nickname) ===== */
 const NICK_A = ['Blue', 'Swift', 'Clever', 'Brave', 'Happy', 'Mighty', 'Sunny', 'Lucky', 'Cosmic', 'Golden', 'Silver', 'Speedy', 'Jolly', 'Bright', 'Super', 'Turbo'];
 const NICK_B = ['Fox', 'Owl', 'Tiger', 'Panda', 'Koala', 'Otter', 'Falcon', 'Dolphin', 'Lion', 'Bear', 'Rabbit', 'Eagle', 'Penguin', 'Zebra', 'Turtle', 'Wolf'];
+const myNick = uid => {const l = LOCK.get(); return l ? String(l.name).slice(0, 30) : nick(uid);};
 const nick = uid => {let h = 7; for (const c of String(uid)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return NICK_A[h % 16] + ' ' + NICK_B[(h >>> 4) % 16];};
 const weekStart = () => {const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - d.getDay()); return d.getTime();};
 const fmtScore = (lower, s, unit) => lower ? Number(s).toFixed(1) + 's' : fmtN(s) + (unit ? ' ' + unit : '');
@@ -9362,10 +9453,12 @@ async function duelHost(setId) {
     const net = await getNet(), u = await net.studentSignIn();
     let code;
     for (let t = 0; t < 6; t++) {code = String(10000 + Math.floor(Math.random() * 90000)); if (!(await net.get('duels/' + code))) break;}
-    await net.set('duels/' + code, {set: set.id, c: net.now(), seed: Math.floor(Math.random() * 1e9), a: {u: u.uid, n: nick(u.uid), s: 0}});
+    await net.set('duels/' + code, {set: set.id, c: net.now(), seed: Math.floor(Math.random() * 1e9), a: {u: u.uid, n: myNick(u.uid), s: 0}});
     $('#stage').innerHTML = `<div class="q center vsbox"><img src="${IMG.swords}" alt="" style="width:90px"><h2>Your challenge code</h2><div class="vscode">${code}</div>
       <p>Tell your friend: go to MindSET, press <b>Join a friend's challenge</b> and type <b>${code}</b>.</p><p class="tip">Set: ${esc(set.title)}</p>
       <p class="vswait"><span class="dots"><i></i><i></i><i></i></span> Waiting for your friend to join…</p><div class="bar"><a class="btnlink" href="#${esc(set.id)}--games">Cancel</a></div></div>`;
+    const invN = await KS.invite(code, set);
+    if (invN != null) {const w = $('#stage .vsbox'); if (w) {w.querySelector('h2').textContent = 'Challenge sent!'; w.querySelector('.vscode').remove(); w.querySelector('p').innerHTML = `We asked <b>${esc(invN)}</b> to battle you.`; w.querySelector('.vswait').lastChild.textContent = ` Waiting for ${invN} to say yes…`; const cn = w.querySelector('.bar a'); if (cn) cn.href = '#';}}
     duelRun(net, u, code, 'a', set);
   } catch (e) {$('#stage').innerHTML = '<div class="q center"><div class="fb bad">Could not make a challenge. Check the internet and try again.</div></div>';}
 }
@@ -9374,6 +9467,8 @@ function duelJoin(code) {
     <input id="vc" class="ansin" inputmode="numeric" maxlength="5" autocomplete="off" value="${esc(code || '')}" aria-label="Challenge code" style="max-width:240px;text-align:center;font-size:34px;letter-spacing:.2em">
     <div class="bar"><button class="primary">Join</button></div><div id="vfb"></div><p class="tip">Want to start one? Open any set, press <b>Games</b>, then <b>Challenge a friend</b>.</p></form>`);
   $('#vc').focus();
+  let acc = ''; try {acc = sessionStorage.getItem('fc-acc') || '';} catch (e) {}
+  if (code && acc === code) {try {sessionStorage.removeItem('fc-acc');} catch (e) {} setTimeout(() => $('#vj') && $('#vj').requestSubmit(), 0);}
   $('#vj').onsubmit = async e => {
     e.preventDefault();
     const c = $('#vc').value.trim(), err = m => {$('#vfb').innerHTML = `<div class="fb bad">${m}</div>`;};
@@ -9386,7 +9481,7 @@ function duelJoin(code) {
       if (d.b && d.b.u !== u.uid) return err('Two players are already in that challenge.');
       const set = SETS.find(s => s.id === d.set);
       if (!set) return err('That set is not available.');
-      if (!d.b) {await net.set(`duels/${c}/b`, {u: u.uid, n: nick(u.uid), s: 0}); await net.set(`duels/${c}/go`, net.now() + 4000);}
+      if (!d.b) {await net.set(`duels/${c}/b`, {u: u.uid, n: myNick(u.uid), s: 0}); await net.set(`duels/${c}/go`, net.now() + 4000);}
       duelRun(net, u, c, 'b', set);
     } catch (e2) {err('Could not join. Check the internet and try again.');}
   };
@@ -9450,7 +9545,10 @@ function route() {
   liveStop(); document.body.classList.remove('gm', 'hebset', 'home'); MUSIC.set(/^(teach|host|print)/.test(h) ? null : 'focus');
   document.body.classList.toggle('noq', /^(teach|host|live|join|play|duel|print|family|signin)/.test(h));
   let x;
-  if (LOCK.get() && /^(teach|host|duel|print|family|signin)/.test(h)) {location.hash = ''; return;}
+  if (LOCK.get() && /^(teach|host|duel|print|family|signin)/.test(h)) {
+    let acc = '', inv = ''; try {acc = sessionStorage.getItem('fc-acc') || ''; inv = sessionStorage.getItem('fc-inv') || '';} catch (e) {}
+    const okDuel = KS.isClass() && ((acc && h === 'duel-' + acc) || (inv && /^duel-(?!\d{5}$)/.test(h)));
+    if (!okDuel) {location.hash = ''; return;}}
   if (h === 'signin') {cur = null; clear(); signinPage(); window.scrollTo(0, 0); return;}
   if (h === 'family') {cur = null; clear(); familyPage(); window.scrollTo(0, 0); return;}
   if (id === 'teach' || id === 'host') {cur = null; clear(); teachPage(m); window.scrollTo(0, 0); return;}
@@ -9689,7 +9787,7 @@ lockApply(); document.body.classList.toggle('locked', !!LOCK.get());
 addEventListener('hashchange', route);
 if (window.TEST_HOOK) window.__T = {SETS, misspell, wrongs, grade, printKind, PRINT_FMTS, sheetHTML, builtinPanel, applyRemote, getNet, worldBoard, picOf, upSrc};
 const start = d => {
-  if (d && d.dir) Object.assign(S.dir, d.dir); if (d && d.sprint) S.sprint = d.sprint; route(); dailyUI(); if (LOCK.get()) lockRefresh(); else askPlayer();
+  if (d && d.dir) Object.assign(S.dir, d.dir); if (d && d.sprint) S.sprint = d.sprint; route(); dailyUI(); if (LOCK.get()) {lockRefresh(); KS.start();} else askPlayer();
   /* teacher-made sets arrive from Firebase a moment later */
   loadRemote().then(ok => {const h = location.hash.slice(1); if (ok && (!h || /^f-/.test(h) || missedHash)) {missedHash = false; route();}});
 };
