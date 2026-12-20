@@ -352,7 +352,7 @@ body.gm main.wrap{max-width:1240px}
 .gscreen .primary{background:#ffd23f;color:#17181c;border-color:#17181c}
 .gs-side{background:rgba(0,0,0,.28);border-radius:18px;padding:14px;align-self:start;backdrop-filter:blur(2px)}
 .gs-side:empty{display:none}
-.wbhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.wbhead img{width:34px;height:34px}.wbhead h3{font-size:22px;flex:1}
+.wbme{margin:8px 0 4px;font-size:16px}.wbme b{font-size:20px}.wbhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.wbhead img{width:34px;height:34px}.wbhead h3{font-size:22px;flex:1}
 .seg{display:inline-flex;border:2px solid rgba(255,255,255,.6);border-radius:99px;overflow:hidden}
 .seg button{border:0;border-radius:0;background:transparent;color:#fff;min-height:32px;padding:2px 10px;font-size:13px}
 .seg button[aria-pressed=true]{background:#fff;color:#17181c}
@@ -900,6 +900,82 @@ details.book.stretchbook{border:3px solid #7048e8;background:linear-gradient(135
 .fcard .fmark{left:14px;right:auto;bottom:12px;width:22px}
 .femo2{position:relative;display:block;font-style:normal;font-size:40px;line-height:1;margin-bottom:4px}
 .fcard{height:150px;min-height:0!important;box-sizing:border-box;overflow:hidden}.fcard.fimg{padding:4px}.fcard.fimg::before{display:none}.fpic{max-width:100%;max-height:140px;display:block;margin:auto}
+
+/* ===== calmer, simpler layout ===== */
+.hero .sub{display:none}
+.herolink{color:#fff;opacity:.9;font-weight:600;text-decoration:underline;text-underline-offset:3px;align-self:center;font-size:16px}
+.herolink:hover{opacity:1}
+.mecard .shopbtn{padding:8px 16px}
+#gmusic,#gsfx{width:44px;height:44px;min-height:0;padding:0;justify-content:center;border-radius:50%;font-size:20px;border:1px solid #d0d4da;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+#gmusic .ml{display:none}#gmusic img{width:24px;height:24px}
+#gsfx{bottom:66px}body:has(.mbtn:not(#gmusic):not(#gsfx)) #gsfx{bottom:66px}body:has(.mbtn:not(#gmusic):not(#gsfx)) #gmusic{display:inline-flex}
+body.home .qbubble{display:none}
+.modes{align-items:center}
+.modes .grp{display:none}
+.modes .more{position:relative}
+.modes .more summary{list-style:none;cursor:pointer;border:2px solid var(--bandink);color:var(--bandink);border-radius:99px;padding:6px 16px;min-height:38px;display:inline-flex;align-items:center;font-weight:700;font-size:16px}
+.modes .more summary::-webkit-details-marker{display:none}
+.modes .more summary::after{content:'';border:solid currentColor;border-width:0 2px 2px 0;padding:3px;transform:rotate(45deg);margin:-4px 0 0 10px}
+.modes .more.on summary{background:var(--bandink);color:var(--band)}
+.modes .morelist{position:absolute;z-index:70;top:calc(100% + 6px);left:0;min-width:220px;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:6px;display:flex;flex-direction:column;gap:2px}
+.modes .morelist button,.modes .morelist .btnlink{all:unset;box-sizing:border-box;display:block;width:100%;padding:10px 14px;line-height:1.3;min-height:0;border-radius:10px;color:#17181c;font-weight:600;font-size:16px;cursor:pointer}
+.modes .morelist button:hover,.modes .morelist .btnlink:hover,.modes .morelist button:focus-visible,.modes .morelist .btnlink:focus-visible{background:#f1f3f5}
+.modes .morelist button[aria-pressed=true]{background:#17181c;color:#fff}
+.modes .gamesbtn{font-size:16px}
+
+.e3{display:inline-block!important;width:1.25em!important;height:1.25em!important;line-height:1.25em!important;font-size:inherit!important;padding:0!important;margin:0 .04em!important;border:0!important;border-radius:0!important;box-shadow:none!important;position:static!important;opacity:1!important;background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important;background-color:transparent!important;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;overflow:hidden;vertical-align:-.25em;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-style:normal}
+
+/* printed flashcards: same size as the class cards (A4 page, 2 across x 4 down, 105 x 74 mm each) */
+.fcsheet{width:min(100%,794px);max-width:794px;margin-left:auto;margin-right:auto;padding:0}
+.fcgrid{grid-auto-rows:auto!important;border:0!important}
+.fcard{height:auto!important;aspect-ratio:105/74.25;padding:22px 22px 30px}
+.fcard.fimg{padding:0}.fcard.fimg .fpic{width:100%;height:100%;max-height:none;object-fit:contain}
+.femo2{font-size:64px}
+.fcard .fmark{width:30px;left:18px;bottom:16px}
+.fcard .fnum{bottom:14px}
+@page fccards{size:A4;margin:0}
+@media print{
+  .fcsheet{page:fccards;width:210mm;height:297mm;margin:0;padding:0;box-shadow:none;border:0}
+  .fcgrid{grid-template-columns:105mm 105mm;grid-template-rows:repeat(4,74.25mm);grid-auto-rows:74.25mm!important;width:210mm;height:297mm}
+  .fcard{width:105mm;height:74.25mm!important;aspect-ratio:auto}
+  .fcsheet{break-after:auto!important}.fcsheet~.fcsheet{break-before:page}
+  body{padding-bottom:0!important;min-height:0!important}
+}
+
+.progrow.two{grid-template-columns:1fr 1fr;margin-top:14px}
+@media (max-width:760px){.progrow.two{grid-template-columns:1fr}}
+.pbox{background:var(--card,#fff);border:2px solid var(--line,#e3e5ea);border-radius:18px;padding:16px 18px}
+.pbox h3{font-size:19px;margin:0 0 10px;display:flex;align-items:center;gap:6px}.pbox h3 small{font-weight:600;font-size:13px;opacity:.65;margin-left:auto}
+.bonus{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.bonus li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.bonus li i{width:22px;height:22px;border-radius:50%;border:2px solid #b8bcc8;display:grid;place-items:center;font-style:normal;font-size:13px;flex:none}
+.bonus li.done i{background:#2f9e44;border-color:#2f9e44;color:#fff}.bonus li.done span{text-decoration:line-through;opacity:.6}
+.bonus li em{margin-left:auto;font-style:normal;font-size:13px;display:flex;align-items:center;gap:3px;opacity:.8}.bonus li em img{width:16px;height:16px}
+.nextlist{display:grid;gap:8px}
+.nextlist a{display:block;padding:10px 14px;border-radius:12px;background:#f3f0ff;color:#2b2370;text-decoration:none;border:1px solid #e0d9ff}
+.nextlist a:hover{background:#e9e3ff}.nextlist a b{display:block;font-size:16px}.nextlist a small{font-size:13px;opacity:.8}
+@media (prefers-color-scheme:dark){.nextlist a{background:#2a2550;color:#e9e6ff;border-color:#3d3770}.nextlist a:hover{background:#342e63}}
+.tip.left{text-align:left}
+
+.toprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.profchip{display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 6px;min-height:0;border-radius:99px;background:rgba(255,255,255,.95);color:#17181c;border:0;font-weight:700;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.profchip small{font-weight:600;opacity:.6;font-size:12px}
+.band .profchip{border:2px solid var(--bandink)}
+.pav{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#f1efff;font-size:20px}
+.pav.big{width:64px;height:64px;font-size:40px}
+.plcard{max-width:560px}.plcard h2{display:flex;align-items:center;gap:10px;justify-content:center}
+.plgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin:14px 0}
+.pl{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 10px;border-radius:18px;border:2px solid #e3e5ea;background:#fff;color:#17181c;min-height:0}
+.pl.on{border-color:#7048e8;box-shadow:0 0 0 3px #e5dbff}.pl:hover{border-color:#7048e8}
+.pl b{font-size:17px}.pl small{display:flex;align-items:center;gap:3px;font-size:13px;opacity:.75}.pl small img{width:15px;height:15px}
+.pl.add{border-style:dashed}.pl.add .pav{background:#f1f3f5;color:#555}
+.avgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-bottom:12px}
+.avgrid button{font-size:26px;padding:6px;min-height:0;border-radius:12px;border:2px solid #e3e5ea;background:#fff}
+.avgrid button[aria-pressed=true]{border-color:#7048e8;background:#f1efff}
+.plcard input{width:100%;font-size:18px;padding:10px 12px;border-radius:12px;border:2px solid #d0d4da;margin-bottom:12px;box-sizing:border-box}
+.pinbox{letter-spacing:.4em;max-width:180px;text-align:center}
+.linkbtn{all:unset;cursor:pointer;text-decoration:underline;font-weight:600;color:inherit}
+.danger{background:#fff;color:#c92a2a;border-color:#c92a2a}
 </style>
 </head>
 <body>
@@ -2189,9 +2265,23 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const keys = n => [...Array(n).keys()];
 const shuffle = a => {a = a.slice(); for (let i = a.length - 1; i > 0; i--) {const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]];} return a;};
 const rnd = n => Math.random() * n | 0;
+const PLAYER = {
+  list() {try {return JSON.parse(localStorage.getItem('fc-profiles')) || [{id: 'main', name: 'Player 1', av: '🦊', pin: ''}];} catch (e) {return [{id: 'main', name: 'Player 1', av: '🦊', pin: ''}];}},
+  save(l) {try {localStorage.setItem('fc-profiles', JSON.stringify(l));} catch (e) {}},
+  act() {try {const L = this.list(), ss = sessionStorage.getItem('fc-prof');
+    if (ss && L.some(p => p.id === ss)) return ss;
+    /* a new window never opens straight into a PIN-locked player */
+    const ls = L.find(p => p.id === localStorage.getItem('fc-prof'));
+    if (ls && !ls.pin) return ls.id; const free = L.find(p => !p.pin); return free ? free.id : '__locked';} catch (e) {return 'main';}},
+  cur() {return this.list().find(p => p.id === this.act()) || {id: '__locked', name: 'Pick a player', av: '🔒', pin: ''};},
+  use(id) {try {sessionStorage.setItem('fc-prof', id); localStorage.setItem('fc-prof', id);} catch (e) {}},
+  wipe(id) {try {Object.keys(localStorage).filter(k => k.startsWith('fc-' + id + '-')).forEach(k => localStorage.removeItem(k));} catch (e) {}}
+};
 const store = {
-  get(k, d) {try {const v = localStorage.getItem('fc-' + k); return v == null ? d : JSON.parse(v);} catch (e) {return d;}},
-  set(k, v) {try {localStorage.setItem('fc-' + k, JSON.stringify(v));} catch (e) {}}
+  /* each player profile keeps its own coins and progress; device settings (sound, music, keyboard) are shared */
+  key(k) {const a = PLAYER.act(); return a === 'main' || /^(sfx|music|hkb|kstyle|wbuid|pfmt|profiles|prof|qseen)$/.test(k) ? 'fc-' + k : 'fc-' + a + '-' + k;},
+  get(k, d) {try {const v = localStorage.getItem(this.key(k)); return v == null ? d : JSON.parse(v);} catch (e) {return d;}},
+  set(k, v) {try {localStorage.setItem(this.key(k), JSON.stringify(v));} catch (e) {}}
 };
 const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f\u0591-\u05C7]/g, '').toLowerCase().replace(/(^|[^\w])[−–-]\s*(?=\d)/g, '$1 neg ').replace(/(\d),(?=\d)/g, '$1').replace(/(\d)\s*r\s*(\d)/g, '$1 r $2')
   .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
@@ -2202,14 +2292,15 @@ const FINALS = {'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ'};
 const hebV = v => /[\u05d0-\u05ea]/.test(v) ? v.replace(/\s+/g, '').replace(/[ךםןףץ]/g, c => FINALS[c]) : '';
 const forms = (s, split) => {const out = new Set(); const base = String(s).replace(/\([^)]*\)/g, ' ');
   (split ? [s, base, ...base.split(/(?<!\d)[\/,]|[\/,](?!\s*\d)|;| or /)] : [s]).forEach(x => {const v = norm(x); if (v) {out.add(v); out.add(v.replace(ART, '')); const h = hebV(v); if (h) out.add(h);}}); return [...out].filter(Boolean);};
-let STRICT = false; /* spelling sets: exact spelling only */
+let STRICT = false, CASE = false; /* spelling sets: exact spelling only; capital-letter sets: capitals must match */
 const otherForm = (x, y) => {const [s, l] = x.length < y.length ? [x, y] : [y, x]; return l.startsWith(s) && /^(e|s|es|d|ed|r|er|ing|ly|y|n)$/.test(l.slice(s.length));};
 const grade = (typed, ans) => {
   if (STRICT) return sameSpelling(typed, ans) ? 'yes' : 'no';
+  if (CASE) {const L = x => String(x).replace(/[^\p{L}]/gu, ''), tl = L(typed), al = L(ans); if (tl.toLowerCase() === al.toLowerCase() && tl !== al) return 'no';}
   const t = forms(typed, false), a = forms(ans, true);
   if (!t.length) return 'no';
   if (t.some(x => a.includes(x))) return 'yes';
-  if (/^\d+$/.test(norm(ans))) return 'no';
+  if (/\d/.test(ans)) return 'no'; /* numbers must be exact: 7 8/10 is not 7 7/10 */
   /* typo forgiveness, but a different word (refuge vs refugee, plan vs plans) is not a typo */
   if (t.some(x => a.some(y => y.length >= 5 && !otherForm(x, y) && lev(x, y) <= Math.max(1, Math.floor(y.length / 8))))) return 'close';
   return 'no';
@@ -2241,7 +2332,7 @@ let key = null, timers = [], stops = [], cur = null;
 const later = (f, ms) => timers.push(setTimeout(f, ms));
 const clear = () => {timers.forEach(clearTimeout); timers = []; stops.forEach(f => f()); stops = []; key = null; if (canSay) try {speechSynthesis.cancel();} catch (e) {} if (typeof stopVoice === 'function') stopVoice();};
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') {const pops = [...document.querySelectorAll('.qmodal, .fxpep, [role=dialog]')]; if (pops.length) {pops[pops.length - 1].remove(); e.preventDefault(); return;}}
+  if (e.key === 'Escape') {const pops = [...document.querySelectorAll('.qmodal, .fxpep, [role=dialog]')].filter(x => !x.classList.contains('locked')); if (pops.length) {pops[pops.length - 1].remove(); e.preventDefault(); return;}}
   if (key && !e.target.matches('input,textarea,select')) key(e);});
 
 /* direction: 'def' = show term, answer definition; 'term' = show definition, answer term. Math sets always ask the fact. */
@@ -3927,7 +4018,7 @@ A narrator's voice in a video explains what you are seeing.|narration`);
   const NAMES = ['Chaya', 'Moshe', 'Rivka', 'Dovid', 'Leah', 'Eli', 'Sara', 'Yehuda', 'Miriam', 'Avi', 'Tova', 'Shmuel', 'Batya', 'Ari'];
   const CH = {1: 'Place value and rounding', 2: 'Add and subtract', 3: 'Multiply by 1-digit numbers', 4: 'Multiply 2-digit numbers', 5: 'Divide: remainders and strategies', 6: 'Divide by 1-digit numbers', 7: 'Perimeter and area', 8: 'Factors, multiples and patterns', 9: 'Equivalent fractions', 10: 'Compare fractions', 11: 'Add and subtract fractions', 12: 'Multiply fractions by whole numbers', 13: 'Decimals', 14: 'Lines, angles and shapes', 15: 'Angles', 16: 'Measurement', 17: 'Temperature and time', 18: 'Data'};
   /* a card may carry its own wrong choices as a third item: [question, answer, [wrong, wrong, wrong]] */
-  const G = (ch, ln, title, subject, cards, math = true) => SETS.push({id: `gm-${ch}-${ln}`, title: `${ch}.${ln} ${title}`, short: `${ch}.${ln} ${title}`, subject, folder: 'math', group: `Grade 4 · ${CH[ch]}`, grade: 4, math, fixed: true,
+  const G = (ch, ln, title, subject, cards, math = true) => SETS.push({id: `gm-${ch}-${ln}`, title, short: title, subject, folder: 'math', group: `Grade 4 · ${CH[ch]}`, grade: 4, math, fixed: true,
     cards: cards.map(([q, a, w]) => w ? [q, String(a), [...new Set(w.map(String))].filter(x => x !== String(a) && x !== '' && !/^-|NaN/.test(x))] : [q, String(a)])});
 
   /* ---------- Chapter 1 ---------- */
@@ -4624,7 +4715,7 @@ What rhymes with star?|car|stop, sun, bell`).map(([q, a, w]) => [q, a, w.split('
   AS('mix', 'Mixed + and −', 'Addition and subtraction within 20', 2, [...pairs(10, (a, b) => a + b > 5 && (a * 7 + b) % 3 === 0 ? [`${a} + ${b}`, String(a + b)] : null), ...pairs(20, (a, b) => a > 5 && b > 0 && b <= a && a - b <= 10 && (a * 5 + b) % 4 === 0 ? [`${a} − ${b}`, String(a - b)] : null)]);
 
   /* grammar */
-  const GR = (id, title, subject, text) => SETS.push({id: 'gr-' + id, title, short: title, subject, folder: 'ela', group: 'Grammar', fixed: true, cards: lines(text)});
+  const GR = (id, title, subject, text) => SETS.push({id: 'gr-' + id, title, short: title, subject, folder: 'ela', group: 'Grammar', fixed: true, caseSens: id === 'caps', cards: lines(text)});
   GR('pos', 'Nouns, verbs and adjectives', 'What part of speech is the word in CAPITALS?', `
 The DOG barked at the mailman.|noun
 Chaya RAN to the bus.|verb
@@ -4880,26 +4971,29 @@ function read(set, st) {
 }
 
 const progHTML = () => {
-  const p = PROG.get(), d = today(), todayN = p.day === d ? p.today : 0, live = p.last === d || p.last === d - 1 ? p.streak : 0;
-  const rec = store.get('recent', []).map(id => SETS.find(s => s.id === id)).filter(Boolean).slice(0, 4);
-  const goal = 20, pct = Math.min(100, Math.round(todayN / goal * 100));
-  return `<section class="prog" aria-label="Your progress"><h2 class="sec">📈 Your progress</h2><div class="progrow">
-    <div class="pstat"><b>${fmtN(todayN)}</b><span>right today</span><div class="pbar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Daily goal"><i style="width:${pct}%"></i></div><small>${todayN >= goal ? '🎉 Daily goal reached!' : `Goal: ${goal} right answers`}</small></div>
+  const p = PROG.today(), live = p.last === p.day || p.last === p.day - 1 ? p.streak : 0;
+  const goal = 20, pct = Math.min(100, Math.round(p.today / goal * 100)), nx = PROG.next();
+  return `<section class="prog" aria-label="Your progress"><div class="progrow">
+    <div class="pstat"><b>${fmtN(p.today)}</b><span>right today</span><div class="pbar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Daily goal"><i style="width:${pct}%"></i></div><small>${p.today >= goal ? 'Daily goal reached!' : `Goal: ${goal} right answers`}</small></div>
     <div class="pstat"><b>${live ? '🔥 ' + live : '0'}</b><span>day${live === 1 ? '' : 's'} in a row</span><small>${live ? 'Come back tomorrow to keep it going!' : 'Answer one right to start a streak'}</small></div>
-    <div class="pstat"><b>${fmtN(p.total)}</b><span>right answers in all</span><small>${fmtN(Object.keys(p.sets).length)} set${Object.keys(p.sets).length === 1 ? '' : 's'} practiced</small></div>
-    ${rec.length ? `<div class="pstat precent"><span>Keep going</span>${rec.map(s => `<a href="#${esc(s.id)}">${esc(s.short || s.title)}${p.sets[s.id] ? ` <em>${p.sets[s.id]} ✓</em>` : ''}</a>`).join('')}</div>` : ''}
+    <div class="pstat"><b>${fmtN(p.total)}</b><span>right answers in all</span><small>${fmtN(Object.keys(p.sets).length)} set${Object.keys(p.sets).length === 1 ? "" : "s"} practiced</small></div>
+  </div>
+  <div class="progrow two">
+    <div class="pbox"><h3>⭐ Bonus goals <small>new every day</small></h3><ul class="bonus">${PROG.BONUS.map(g => {const d = p.bonus.includes(g.id); return `<li class="${d ? 'done' : ''}"><i aria-hidden="true">${d ? '✓' : ''}</i><span>${esc(g.t)}</span><em><img src="${IMG.coin}" alt="">+${g.c}</em></li>`;}).join('')}</ul></div>
+    <div class="pbox"><h3>🎯 Practice next</h3>${nx.length ? `<div class="nextlist">${nx.map(x => `<a href="#${esc(x.s.id)}" data-fix="${esc(x.s.id)}"><b>${esc(x.s.title)}</b><small>${esc(x.why)}</small></a>`).join('')}</div>` : '<p class="tip left">Practice a few sets and MindSET will show what to work on next.</p>'}</div>
   </div></section>`;
 };
+document.addEventListener('click', e => {const a = e.target.closest('[data-fix]'); if (a) store.set('fixid', a.dataset.fix);});
 function home() {
-  clear(); cur = null; document.title = SITE; if (typeof HKB !== 'undefined') HKB.set(null);
+  clear(); cur = null; document.title = SITE; document.body.classList.add('home'); if (typeof HKB !== 'undefined') HKB.set(null);
   const fs = usedFolders();
   const hr = new Date().getHours(), hi = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
   const EMO = {little: '🧸', math: '➗', ela: '📚', chumash: '📜', kriya: 'אָ', science: '🔬', 'social-studies': '🌎'};
   const bits = ['🧠', '✏️', '⭐', '🚀', '🏆', '📚', '🎮', '💡', '🔢', '✨', 'א', '🎯'];
-  app.innerHTML = `<header class="hero"><div class="floaters" aria-hidden="true">${bits.map((b, i) => `<span style="left:${(i * 8.3 + 3) % 100}%;animation-delay:${-i * 1.7}s;animation-duration:${14 + i % 5 * 3}s">${b}</span>`).join('')}</div>
-    <div class="wrap herow"><div class="herol"><div class="logopill">${LOGO}</div><p class="hi">${hi}! 👋</p><h1 class="bigh">Ready to <span>grow your brain</span> today?</h1><p class="sub">${esc(TAGLINE)}</p>
-    <div class="bar left"><a class="btnlink hot" href="#join">🎮 Join a live game</a><a class="btnlink glass" href="#duel">⚔️ Join a friend's challenge</a></div><div class="find herofind"><input id="q" type="search" placeholder="🔎 Search all sets, like “7 times” or “spelling”" aria-label="Search sets" autocomplete="off"></div></div>
-    <div class="heror"><div class="mecard"><div class="mecoinrow"><span class="mecoin"><img src="${IMG.coin}" alt=""><b class="coinv">${fmtN(coins())}</b> coins</span><button type="button" class="shopbtn" id="shopbtn"><img src="${IMG.shop}" alt=""> Coin shop</button></div><button class="todayq" id="todayq"><img src="${BRAIN}" alt=""><span><small>Today's MindSET</small>${esc(dailyQ()[0])}<em class="tqch"><b>${store.get('qdone', 0) === today() ? '✅ Challenge done!' : '🎯 Today\'s challenge:'}</b> ${esc(dailyQ()[3] || '')}</em></span></button></div></div></div></header>
+  app.innerHTML = `<header class="hero">
+    <div class="wrap herow"><div class="herol"><div class="toprow"><div class="logopill">${LOGO}</div>${profChip()}</div><p class="hi">${hi}!</p><h1 class="bigh">Ready to <span>grow your brain</span> today?</h1>
+    <div class="bar left"><a class="btnlink hot" href="#join">Join a live game</a><a class="herolink" href="#duel">Have a code from a friend?</a></div><div class="find herofind"><input id="q" type="search" placeholder="Search all sets, like “7 times” or “spelling”" aria-label="Search sets" autocomplete="off"></div></div>
+    <div class="heror"><div class="mecard"><div class="mecoinrow"><span class="mecoin"><img src="${IMG.coin}" alt=""><b class="coinv">${fmtN(coins())}</b> coins</span><button type="button" class="shopbtn" id="shopbtn">Coin shop</button></div><button class="todayq" id="todayq"><img src="${BRAIN}" alt=""><span><small>Today's MindSET</small>${esc(dailyQ()[0])}<em class="tqch"><b>${store.get('qdone', 0) === today() ? 'Challenge done!' : 'Today\'s challenge:'}</b> ${esc(dailyQ()[3] || '')}</em></span></button></div></div></div></header>
   <main class="wrap"><div id="results" hidden></div>
   <div id="main"><div class="folders top">${fs.map(f => {const n = SETS.filter(s => folderOf(s).id === f.id).length; return `<a class="folder" href="#f-${f.id}" style="--fc:${f.color}"><span class="tab"></span><i class="femo"${f.id === 'kriya' ? ' dir="rtl"' : ''}>${EMO[f.id] || '📁'}</i><h3>${esc(f.title)}</h3><span>${esc(f.blurb || '')}</span><b>${n} set${n === 1 ? '' : 's'} →</b></a>`;}).join('')}</div></div>
   ${progHTML()}
@@ -4960,7 +5054,7 @@ const GAME_IDS = ['chef','race','spin','trail','show','match','meteor','maze','w
 const MODES = [['cards','Cards'],['learn','Learn'],['write','Write'],['quiz','Quiz'],['timed','Timed test'],['games','Games'],['context','In context'],['fix','Catch the mistake'],['listen','Listen & spell'],['spot','Catch the mistake'],['scramble','Unscramble'],['test','Practice test'],['build','Build words'],['read','Read aloud'],['hpuz','Letter puzzles'],['boss','🔥 Challenge'], ...GAME_IDS.map(g => [g])];
 const practiceModes = set => set.kriya ? [['cards', 'Cards'], ['learn', 'Learn'], ['read', 'Read aloud'], ['quiz', 'Quiz']]
   : set.build ? [['build', 'Build words'], ['cards', 'Cards'], ['learn', 'Learn'], ['quiz', 'Quiz']]
-  : set.heb ? [['cards', 'Cards'], ['learn', 'Learn'], ...(set.noPuz ? [] : [['hpuz', '🧩 Letter puzzles']]), ['write', 'Write'], ['quiz', 'Quiz'], ['timed', 'Timed test']]
+  : set.heb ? [['cards', 'Cards'], ['learn', 'Learn'], ...(set.noPuz ? [] : [['hpuz', 'Letter puzzles']]), ['write', 'Write'], ['quiz', 'Quiz'], ['timed', 'Timed test']]
   : set.spell ? [['cards', 'Study'], ['listen', 'Listen & spell'], ['spot', 'Catch the mistake'], ['scramble', 'Unscramble'], ['write', 'Fill in letters'], ['test', 'Practice test']]
   : set.vocab ? [['cards', 'Cards'], ['learn', 'Learn'], ['context', 'In context'], ['fix', 'Catch the mistake'], ['write', 'Write'], ['quiz', 'Quiz'], ['timed', 'Timed test']] : MODES.slice(0, 5);
 
@@ -5004,7 +5098,11 @@ function setPage(set) {
   const btn = ([k, l]) => `<button data-m="${k}">${l}</button>`;
   app.innerHTML = `<header class="band slim"><div class="wrap"><a class="brand" href="#" aria-label="MindSET home">${LOGO}</a><a class="homelink" href="${folderHref(folderOf(set).id, dispGroup(set) ? dispGroup(set).split(' · ') : [])}">${esc(folderOf(set).title)}${set.group ? ' · ' + esc(set.group) : ''}</a><h1>${esc(set.title)}</h1>
   <p>${set.cards.length} ${set.math ? 'facts' : set.spell || set.vocab ? 'words' : 'cards'}${set.subject ? ' · ' + esc(set.subject) : ''}</p>
-  <nav class="modes" aria-label="Ways to practice"><span class="grp">Practice</span>${practiceModes(set).map(m => btn(m) + (m[0] === 'learn' && !set.kriya && set.cards.length >= 4 ? `<a class="btnlink duelbtn" href="#duel-${esc(set.id)}">⚔️ Challenge a friend</a>` : '')).join('')}${set.kriya || set.cards.length < 4 ? '' : '<button data-m="boss" class="bossbtn">🔥 Challenge</button>'}<button data-m="games" class="gamesbtn">🎮 Games</button><a class="btnlink ghost" href="#print-${esc(set.id)}">🖨️ Print</a></nav><div class="hdrtools">${set.kriya ? krToggle() : ''}${coinBadge()}${musicBtn()}</div></div></header>
+  <nav class="modes" aria-label="Ways to practice">${(() => {
+    const pm = practiceModes(set), main = pm.slice(0, 4), rest = pm.slice(4);
+    const extra = rest.map(btn).join('') + (set.kriya || set.cards.length < 4 ? '' : '<button data-m="boss">Challenge mode</button>' + `<a class="btnlink" href="#duel-${esc(set.id)}">Challenge a friend</a>`) + `<a class="btnlink" href="#print-${esc(set.id)}">Print</a>`;
+    return main.map(btn).join('') + '<button data-m="games" class="gamesbtn">Games</button>' + `<details class="more"><summary>More</summary><div class="morelist">${extra}</div></details>`;
+  })()}</nav><div class="hdrtools">${set.kriya ? krToggle() : ''}${profChip()}${coinBadge()}</div></div></header>
   <main class="wrap"><section id="stage" class="stage" aria-live="polite"></section></main>${foot()}`;
   app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => {
     const h = set.id + (b.dataset.m === 'cards' ? '' : '--' + b.dataset.m);
@@ -5013,10 +5111,11 @@ function setPage(set) {
   mode(set); loadVoice(set);
 }
 function mode(set) {
-  clear(); STRICT = !!set.spell;
+  clear(); STRICT = !!set.spell; CASE = !!set.caseSens;
   const gm = GAME_IDS.includes(S.mode) || S.mode === 'games';
   document.body.classList.toggle('gm', gm); MUSIC.set('focus'); coinsShow(); MUSIC.sync();
   app.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === S.mode || (b.dataset.m === 'games' && GAME_IDS.includes(S.mode))));
+  const mo = app.querySelector('.modes .more'); if (mo) {mo.open = false; mo.classList.toggle('on', !!mo.querySelector('[aria-pressed=true]'));}
   const st = $('#stage');
   ({cards, learn, write, quiz, games, context, fix, listen, spot, scramble, test, timed, build, read, hpuz, boss, match, meteor, maze, whack, balloon, soccer, hockey, baseball, football, hoops, paint, memory, pilot, factfib, wsearch, chef: gChef, race: gRace, spin: gSpin, trail: gTrail, show: gShow})[S.mode](set, st);
 }
@@ -5213,7 +5312,7 @@ function write(set, st) {
       <form class="q" id="wf"><div class="label">${lab[0]}</div><div class="prompt">${esc(Q(set, k, D))}</div>
       <label class="label" for="ans">${lab[1]}</label><input id="ans" type="text" ${numAttr(set)} autocomplete="off" autocapitalize="off" spellcheck="false">
       <div class="bar left" id="btns"><button class="primary">Check</button><button type="button" id="idk">I don't know</button></div><div id="fb"></div></form>
-      <p class="tip">${done} of ${total} correct${set.math || set.spell ? '' : ' · Capitals and accents don\'t count.'}</p>`;
+      <p class="tip">${done} of ${total} correct${set.math || set.spell ? '' : set.caseSens ? ' · Capital letters count!' : ' · Capitals and accents don\'t count.'}</p>`;
     bindDir(set, st, D);
     const inp = $('#ans'); inp.focus();
     if (set.vocab && dirOf(set, D) === 'term') wordBank($('#wf'), set, inp);
@@ -5462,7 +5561,7 @@ const getNet = () => netP || (netP = (async () => {
     studentSignIn: async () => {
       await ready;
       if (au.currentUser) return au.currentUser;
-      await au.setPersistence(firebase.auth.Auth.Persistence.SESSION);
+      await au.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
       return (await au.signInAnonymously()).user;
     },
     /* mark a player as here (on: true) and let the server flip it to false if they close the page or lose the internet */
@@ -6443,7 +6542,7 @@ const MUSIC = (() => {
     sched(); timer = setInterval(sched, 400);
   };
   const apply = () => {if (!unlocked) return; if (want && on()) start(want); else stopAll(); sync();};
-  const sync = () => document.querySelectorAll('[data-music]').forEach(b => {b.setAttribute('aria-pressed', on()); b.innerHTML = `<img src="${IMG.headphones}" alt=""> Music ${on() ? 'on' : 'off'}`;});
+  const sync = () => document.querySelectorAll('[data-music]').forEach(b => {b.setAttribute('aria-pressed', on()); b.innerHTML = `<img src="${IMG.headphones}" alt=""><span class="ml"> Music ${on() ? 'on' : 'off'}</span>`; b.title = 'Music ' + (on() ? 'on' : 'off'); b.setAttribute('aria-label', 'Music ' + (on() ? 'on' : 'off'));});
   const unlock = () => {if (unlocked) return; unlocked = true; if (ensure()) ac.resume(); apply();};
   addEventListener('pointerdown', unlock, {capture: true}); addEventListener('keydown', unlock, {capture: true});
   document.addEventListener('visibilitychange', () => {if (!ac) return; document.hidden ? ac.suspend() : ac.resume();});
@@ -6453,7 +6552,7 @@ document.addEventListener('click', e => {if (e.target.closest('[data-music]')) M
 /* a music button on every page (hidden where the page header already has one) */
 setTimeout(() => {const b = document.createElement('button'); b.type = 'button'; b.id = 'gmusic'; b.className = 'mbtn'; b.setAttribute('data-music', ''); document.body.appendChild(b); MUSIC.sync();
   const s = document.createElement('button'); s.type = 'button'; s.id = 'gsfx'; s.className = 'mbtn';
-  const show = () => {const on = store.get('sfx', true); s.setAttribute('aria-pressed', on); s.textContent = on ? '🔊 Sounds on' : '🔇 Sounds off';};
+  const show = () => {const on = store.get('sfx', true); s.setAttribute('aria-pressed', on); s.innerHTML = on ? '🔊' : '🔇'; s.title = s.ariaLabel = on ? 'Sounds on' : 'Sounds off'; s.setAttribute('aria-label', s.title);};
   s.onclick = () => {store.set('sfx', !store.get('sfx', true)); show();}; show(); document.body.appendChild(s);}, 0);
 const musicBtn = () => `<button type="button" class="mbtn" data-music aria-pressed="${MUSIC.on()}"><img src="${IMG.headphones}" alt=""> Music ${MUSIC.on() ? 'on' : 'off'}</button>`;
 
@@ -6465,24 +6564,35 @@ const weekStart = () => {const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate
 const fmtScore = (lower, s, unit) => lower ? Number(s).toFixed(1) + 's' : fmtN(s) + (unit ? ' ' + unit : '');
 async function worldBoard(box, set, key, score, lower) {
   if (!box) return;
-  if (!liveReady()) {box.innerHTML = ''; return;}
-  box.innerHTML = '<p class="tip">Loading the world leaderboard…</p>';
+  key = String(key).toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12).padEnd(2, '0');
+  const sid = String(set.id).toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 60), path = `board/${sid}/${key}`;
+  const mine = store.get('wb-' + sid + '-' + key, null), better = (a, b) => lower ? a < b : a > b;
+  if (score != null && score > 0 && (mine == null || better(score, mine))) store.set('wb-' + sid + '-' + key, score);
+  const myBest = store.get('wb-' + sid + '-' + key, null);
+  const head = '<div class="wbhead"><img src="' + IMG.trophy + '" alt=""><h3>Leaderboard</h3></div>';
+  const meLine = myBest != null ? `<p class="wbme">Your best: <b>${fmtScore(lower, myBest)}</b></p>` : '';
+  if (!liveReady()) {box.innerHTML = head + meLine + '<p class="tip">Scores from other players show up when you are online.</p>'; return;}
+  box.innerHTML = head + meLine + '<p class="tip">Loading scores…</p>';
+  let net, all = [], uid = store.get('wbuid', null);
+  const draw = week => {
+    if (!box.isConnected) return;
+    const ws = weekStart(), best = {};
+    all.filter(e => e && (!week || e.t >= ws)).forEach(e => {const b = best[e.u]; if (!b || better(e.s, b.s)) best[e.u] = e;});
+    const rows = Object.values(best).sort((a, b) => lower ? a.s - b.s : b.s - a.s), me = uid ? rows.findIndex(e => e.u === uid) + 1 : 0;
+    box.innerHTML = `<div class="wbhead"><img src="${IMG.trophy}" alt=""><h3>Leaderboard</h3><span class="seg"><button data-w="1" aria-pressed="${week}">This week</button><button data-w="0" aria-pressed="${!week}">All time</button></span></div>${meLine}
+      ${rows.length ? `<ol class="wb">${rows.slice(0, 10).map((e, i) => `<li${e.u === uid ? ' class="me"' : ''}><span class="rk">${i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</span><span class="nk">${e.u === uid ? 'You · ' + nick(e.u) : nick(e.u)}</span><b>${fmtScore(lower, e.s)}</b></li>`).join('')}</ol>` : `<p class="tip">No scores ${week ? 'this week' : ''} yet. Be the first!</p>`}
+      ${me > 10 ? `<p class="tip">You're number ${me} of ${rows.length}.</p>` : ''}`;
+    box.querySelectorAll('[data-w]').forEach(b => b.onclick = () => draw(b.dataset.w === '1'));
+  };
+  /* reading scores needs no sign-in, so the board shows even if saving fails */
+  try {net = await getNet(); all = (await net.top(path, lower)).filter(Boolean);} catch (e) {box.innerHTML = head + meLine + '<p class="tip">Could not load other players\' scores right now.</p>'; return;}
+  const anyWeek = all.some(e => e && e.t >= weekStart());
+  draw(anyWeek || !all.length);
   try {
-    const net = await getNet(), u = await net.studentSignIn(), path = `board/${set.id}/${key}`;
-    if (score != null && score > 0) await net.push(path, {s: lower ? +score.toFixed(1) : score, t: net.now(), u: u.uid}).catch(() => {});
-    const all = (await net.top(path, lower)).filter(Boolean);
-    const draw = week => {
-      if (!box.isConnected) return;
-      const ws = weekStart(), best = {};
-      all.filter(e => !week || e.t >= ws).forEach(e => {const b = best[e.u]; if (!b || (lower ? e.s < b.s : e.s > b.s)) best[e.u] = e;});
-      const rows = Object.values(best).sort((a, b) => lower ? a.s - b.s : b.s - a.s), me = rows.findIndex(e => e.u === u.uid) + 1;
-      box.innerHTML = `<div class="wbhead"><img src="${IMG.trophy}" alt=""><h3>World leaderboard</h3><span class="seg"><button data-w="1" aria-pressed="${week}">This week</button><button data-w="0" aria-pressed="${!week}">All time</button></span></div>
-        ${rows.length ? `<ol class="wb">${rows.slice(0, 10).map((e, i) => `<li${e.u === u.uid ? ' class="me"' : ''}><span class="rk">${i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</span><span class="nk">${e.u === u.uid ? 'You · ' + nick(e.u) : nick(e.u)}</span><b>${fmtScore(lower, e.s)}</b></li>`).join('')}</ol>` : '<p class="tip">No scores yet. Be the first!</p>'}
-        ${me > 10 ? `<p class="tip">You're number ${me} of ${rows.length}.</p>` : ''}`;
-      box.querySelectorAll('[data-w]').forEach(b => b.onclick = () => draw(b.dataset.w === '1'));
-    };
+    const u = await net.studentSignIn(); uid = u.uid; store.set('wbuid', uid);
+    if (score != null && score > 0) {const e = {s: lower ? +score.toFixed(1) : Math.round(score), t: net.now(), u: uid}; await net.push(path, e); all.push(e);}
     draw(true);
-  } catch (e) {box.innerHTML = '';}
+  } catch (e) {draw(anyWeek || !all.length);}
 }
 
 /* ===== GAME SHELL: themed start screen, coins, end screen with personality ===== */
@@ -6490,6 +6600,7 @@ const localBest = (set, key, score, lower) => {
   const k = `g2-${key}-${set.id}`, best = store.get(k, null);
   const rec = score != null && score > 0 && (best == null || (lower ? score < best : score > best));
   if (rec) store.set(k, score);
+  if (rec && best != null) PROG.flag('pb');
   return {best, rec};
 };
 const CHEERS = [
@@ -6518,7 +6629,7 @@ function gameShell(set, st, cfg) {
   if (cfg.levels && lvl >= cfg.levels.length) lvl = 0;
   const bkey = () => cfg.id.slice(0, 9) + (cfg.levels ? lvl : '') + (pick ? String(pick)[0] : '');
   const low = () => typeof cfg.lower === 'function' ? !!cfg.lower(pick) : !!cfg.lower;
-  const top = () => `<div class="gtop"><a class="gback" href="#${esc(set.id)}--games">← All games</a><b class="gname">${icon(cfg.img)}${esc(cfg.name)}</b><span class="gsp"></span>${coinBadge()}${musicBtn()}</div>`;
+  const top = () => `<div class="gtop"><a class="gback" href="#${esc(set.id)}--games">← All games</a><b class="gname">${icon(cfg.img)}${esc(cfg.name)}</b><span class="gsp"></span></div>`;
   const intro = () => {
     clear(); MUSIC.set('focus');
     const best = store.get(`g2-${bkey()}-${set.id}`, null);
@@ -7720,13 +7831,42 @@ new MutationObserver(ms => setTimeout(() => {for (const m of ms) for (const n of
 document.addEventListener('keydown', e => {const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t.getAttribute && t.getAttribute('role') === 'button' && !t.matches('a,button,input,select,textarea')) {e.preventDefault(); t.click();}});
 /* ===== PROGRESS: right answers today and in all, days in a row, sets practiced ===== */
 const PROG = (() => {
-  const get = () => store.get('prog', {day: 0, today: 0, tries: 0, total: 0, streak: 0, last: 0, sets: {}});
-  const hit = ok => {const p = get(), d = today(); if (p.day !== d) {p.day = d; p.today = 0; p.tries = 0;} p.tries++;
-    if (ok) {p.today++; p.total++; if (p.last !== d) {p.streak = p.last === d - 1 ? p.streak + 1 : 1; p.last = d;}
-      if (cur && cur.id) p.sets[cur.id] = (p.sets[cur.id] || 0) + 1;}
-    store.set('prog', p);};
+  const get = () => {const p = store.get('prog', {}); return Object.assign({day: 0, today: 0, tries: 0, total: 0, streak: 0, last: 0, sets: {}, st: {}, row: 0, rowMax: 0, subj: [], bonus: []}, p);};
+  /* bonus goals: new every day, coins paid out the moment one is reached */
+  const BONUS = [
+    {id: 'row10', t: 'Get 10 right in a row', c: 10, ok: p => p.rowMax >= 10},
+    {id: 'r50', t: 'Answer 50 right today', c: 15, ok: p => p.today >= 50},
+    {id: 'subj2', t: 'Practice 2 different subjects', c: 10, ok: p => p.subj.length >= 2},
+    {id: 'pb', t: 'Beat your own best score in a game', c: 10, ok: p => !!p.pb},
+    {id: 'fix', t: 'Practice a set from "Practice next"', c: 10, ok: p => !!p.fixed}
+  ];
+  const cheer = g => {try {const l = document.getElementById('fxl') || document.body, d = document.createElement('div'); d.className = 'fxpep hype'; d.setAttribute('role', 'status');
+    d.innerHTML = `<img src="${BRAIN}" alt=""><div><b>⭐ Bonus goal done!</b><span>${esc(g.t)}: +${g.c} coins</span></div><button type="button" aria-label="Close">✕</button>`;
+    l.appendChild(d); d.querySelector('button').onclick = () => d.remove(); setTimeout(() => d.classList.add('out'), 5000); setTimeout(() => d.remove(), 5600); SFX.win();} catch (e) {}};
+  const newDay = p => {const d = today(); if (p.day !== d) {p.day = d; p.today = 0; p.tries = 0; p.rowMax = 0; p.row = 0; p.subj = []; p.bonus = []; p.pb = false; p.fixed = false;}};
+  const check = p => {BONUS.forEach(g => {if (!p.bonus.includes(g.id) && g.ok(p)) {p.bonus.push(g.id); store.set('coins', coins() + g.c); coinsShow(); cheer(g);}});};
+  const hit = ok => {const p = get(), d = today(); newDay(p); p.tries++;
+    if (cur && cur.id) {const r = p.st[cur.id] || (p.st[cur.id] = {r: 0, w: 0, d: 0}); ok ? r.r++ : r.w++; r.d = d;
+      const f = folderOf(cur).id; if (!p.subj.includes(f)) p.subj.push(f);
+      if (ok && store.get('fixid', null) === cur.id) p.fixed = true;}
+    if (ok) {p.today++; p.total++; p.row++; p.rowMax = Math.max(p.rowMax, p.row); if (p.last !== d) {p.streak = p.last === d - 1 ? p.streak + 1 : 1; p.last = d;}
+      if (cur && cur.id) p.sets[cur.id] = (p.sets[cur.id] || 0) + 1;} else p.row = 0;
+    check(p); store.set('prog', p);};
+  const flag = k => {const p = get(); newDay(p); p[k] = true; check(p); store.set('prog', p);};
   const seen = id => {const r = store.get('recent', []).filter(x => x !== id); r.unshift(id); store.set('recent', r.slice(0, 6));};
-  return {get, hit, seen};
+  /* what to practice next: sets with the most mistakes first, then ones not visited for a while, then the next set after the last one */
+  const next = () => {
+    const p = get(), d = today(), out = [];
+    const st = Object.entries(p.st).map(([id, r]) => ({s: SETS.find(x => x.id === id), r})).filter(x => x.s);
+    st.filter(x => x.r.r + x.r.w >= 4 && x.r.w / (x.r.r + x.r.w) > .2).sort((a, b) => b.r.w / (b.r.r + b.r.w) - a.r.w / (a.r.r + a.r.w))
+      .forEach(x => out.push({s: x.s, why: `${Math.round(x.r.r / (x.r.r + x.r.w) * 100)}% right so far`}));
+    st.filter(x => d - x.r.d >= 3 && !out.some(o => o.s === x.s)).sort((a, b) => a.r.d - b.r.d).forEach(x => out.push({s: x.s, why: `Last practiced ${d - x.r.d} days ago`}));
+    const lastId = store.get('recent', [])[0], last = SETS.find(x => x.id === lastId);
+    if (last) {const sib = SETS.filter(x => x.group === last.group && x.folder === last.folder), i = sib.indexOf(last), nx = sib[i + 1];
+      if (nx && !out.some(o => o.s === nx) && !p.st[nx.id]) out.push({s: nx, why: 'Next set after ' + (last.short || last.title)});}
+    return out.slice(0, 3);
+  };
+  return {get, hit, seen, flag, next, BONUS, today: () => {const p = get(); newDay(p); return p;}};
 })();
 /* ===== FX: full-screen pops, answer sounds, and a pep talk when a kid rushes or gets stuck ===== */
 const FX = (() => {
@@ -8403,7 +8543,7 @@ function sheetHTML0(set, fmt, count, withKey) {
       /* double-sided cards like the class flashcards: 8 per page, the back page is mirrored so each answer prints behind its card */
       const front = k => set.spell ? Ans(k) : set.math ? P(k) : term(k);
       const back = k => set.spell ? (set.sent && set.sent[k] ? set.sent[k] : spellClue(Ans(k))) : set.math ? Ans(k) : def(k);
-      const fs = (t, big) => {const n = String(t).replace(/[\u0591-\u05C7]/g, '').length; return big ? (n <= 4 ? 72 : n <= 7 ? 58 : n <= 12 ? 44 : n <= 22 ? 32 : 24) : (n <= 10 ? 30 : n <= 22 ? 24 : n <= 50 ? 19 : 16);};
+      const fs = (t, big) => {const n = String(t).replace(/[\u0591-\u05C7]/g, '').length; return big ? (n <= 4 ? 104 : n <= 7 ? 80 : n <= 12 ? 58 : n <= 22 ? 42 : 30) : (n <= 3 ? 96 : n <= 10 ? 46 : n <= 22 ? 34 : n <= 50 ? 26 : n <= 90 ? 20 : 16);};
       const isHeb = t => /[\u05D0-\u05EA]/.test(t);
       const card = (t, num, big, k) => {const pic = k != null && t === set.cards[k][1] ? picOf(set, k) : null;
         if (pic && pic.img) return `<div class="fcard bk fimg"><img class="fpic" src="${pic.img}" alt="${esc(t)}"></div>`;
@@ -8523,7 +8663,7 @@ function duelRun(net, u, code, me, set) {
 /* ===== routing: #set-id, #set-id--mode, #host, #live-code, #join, #play ===== */
 function route() {
   const h = location.hash.slice(1), [id, m] = h.split('--');
-  liveStop(); document.body.classList.remove('gm', 'hebset'); MUSIC.set(/^(teach|host|print)/.test(h) ? null : 'focus');
+  liveStop(); document.body.classList.remove('gm', 'hebset', 'home'); MUSIC.set(/^(teach|host|print)/.test(h) ? null : 'focus');
   document.body.classList.toggle('noq', /^(teach|host|live|join|play|duel|print)/.test(h));
   let x;
   if (id === 'teach' || id === 'host') {cur = null; clear(); teachPage(m); window.scrollTo(0, 0); return;}
@@ -8659,14 +8799,108 @@ const dailyUI = () => {
     const b = document.createElement('button'); b.className = 'qbubble'; b.setAttribute('aria-label', "Today's mindset");
     b.innerHTML = `<img src="${BRAIN}" alt=""><span class="qsay">${esc(dailyQ()[0].length > 70 ? dailyQ()[0].slice(0, 67).replace(/\s\S*$/, '') + '…' : dailyQ()[0])}</span>`;
     b.onclick = dailyCard; document.body.appendChild(b);
-    setTimeout(() => b.classList.add('mini'), 9000); /* shrink to just the brain so it never covers buttons; hover to peek */
+    b.classList.add('mini'); /* shrink to just the brain so it never covers buttons; hover to peek */
   }
-  if (!window.TEST_HOOK && !window.FB_EMU && store.get('qseen', 0) !== today() && !/^(teach|host|play|join|live|duel)/.test(location.hash.slice(1))) {store.set('qseen', today()); dailyCard();}
+  if (false && store.get('qseen', 0) !== today() && !/^(teach|host|play|join|live|duel)/.test(location.hash.slice(1))) {store.set('qseen', today()); dailyCard();}
 };
+
+/* ===== 3D pictures for every emoji: pictures.js (uploaded next to index.html) turns each emoji into a
+   Microsoft Fluent 3D picture. The emoji text stays in the page (just invisible), so answers still match. ===== */
+const EMO3 = (() => {
+  const RE = /[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B00-\u2BFF\u2300-\u23FF][\uFE0F\u200D\u{1F3FB}-\u{1F3FF}\u{1F000}-\u{1FAFF}\u2600-\u27BF]*/u;
+  const REG = new RegExp(RE.source, 'gu'), SKIP = /^(SCRIPT|STYLE|TEXTAREA|INPUT|OPTION|TITLE|SELECT|CANVAS)$/;
+  const seg = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter('en', {granularity: 'grapheme'}) : null;
+  const made = new Set(); let sheet = null;
+  const cls = i => {if (!made.has(i)) {made.add(i); if (!sheet) {sheet = document.createElement('style'); document.head.appendChild(sheet);} sheet.appendChild(document.createTextNode(`.e3-${i}{background-image:url(${window.EMO3D_IMG[i]})}`));} return 'e3 e3-' + i;};
+  const find = g => {const m = window.EMO3D; if (!m) return null; const k = g.replace(/\uFE0F/g, ''); return k in m ? m[k] : null;};
+  const parts = tok => seg ? [...seg.segment(tok)].map(x => x.segment) : [tok];
+  const fix = node => {
+    const t = node.nodeValue; if (!t || !RE.test(t)) return;
+    const par = node.parentNode; if (!par || par.nodeType !== 1 || SKIP.test(par.nodeName) || par.closest('svg,.e3,[contenteditable],.noe3')) return;
+    let last = 0, hit = false; const frag = document.createDocumentFragment();
+    t.replace(REG, (tok, at) => {
+      if (at > last) frag.appendChild(document.createTextNode(t.slice(last, at)));
+      for (const g of parts(tok)) {const i = find(g); if (i == null) {frag.appendChild(document.createTextNode(g)); continue;} hit = true; const sp = document.createElement('span'); sp.className = cls(i); sp.textContent = g; frag.appendChild(sp);}
+      last = at + tok.length; return tok;
+    });
+    if (!hit) return; if (last < t.length) frag.appendChild(document.createTextNode(t.slice(last)));
+    par.replaceChild(frag, node);
+  };
+  const scan = root => {
+    if (!window.EMO3D || !root) return;
+    if (root.nodeType === 3) return fix(root);
+    if (root.nodeType !== 1 || SKIP.test(root.nodeName)) return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), list = []; let n; while ((n = w.nextNode())) if (RE.test(n.nodeValue)) list.push(n);
+    list.forEach(fix);
+  };
+  const start = () => {
+    if (!window.EMO3D || start.on) return; start.on = true; scan(document.body);
+    new MutationObserver(ms => {for (const m of ms) {if (m.type === 'characterData') fix(m.target); else m.addedNodes.forEach(scan);}}).observe(document.body, {childList: true, subtree: true, characterData: true});
+  };
+  addEventListener('emo3d', start);
+  const sc = document.createElement('script'); sc.src = 'pictures.js'; sc.async = true; sc.onload = start; document.head.appendChild(sc);
+  return {scan, start};
+})();
+
+/* ===== Player profiles: brothers and sisters share a device without sharing coins ===== */
+const AVS = ['🦊', '🐼', '🦁', '🐯', '🐨', '🐸', '🐙', '🦄', '🐧', '🐢', '🦋', '🐬', '🦉', '🐝', '🐳', '🦒'];
+const profChip = () => {const p = PLAYER.cur(); return `<button type="button" class="profchip" id="profchip" aria-label="Switch player"><span class="pav">${p.av}</span><span>${esc(p.name)}</span><small>Switch</small></button>`;};
+function openPlayers(mustPick) {
+  document.querySelectorAll('.qmodal.players').forEach(m => m.remove());
+  const m = document.createElement('div'); m.className = 'qmodal players' + (mustPick ? ' locked' : ''); m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', "Who's playing?");
+  const close = () => {if (!mustPick) m.remove();};
+  const done = id => {PLAYER.use(id); m.remove(); try {sessionStorage.setItem('fc-picked', '1');} catch (e) {} coinsShow(); route();};
+  const coinsOf = id => {try {return JSON.parse(localStorage.getItem(id === 'main' ? 'fc-coins' : 'fc-' + id + '-coins')) || 0;} catch (e) {return 0;}};
+  const list = () => {
+    const L = PLAYER.list(), a = PLAYER.act();
+    m.innerHTML = `<div class="qcard plcard">${mustPick ? '' : '<button class="qx" aria-label="Close">✕</button>'}<h2>Who's playing?</h2>
+      <div class="plgrid">${L.map(p => `<button type="button" class="pl${p.id === a ? ' on' : ''}" data-id="${p.id}"><span class="pav big">${p.av}</span><b>${esc(p.name)}</b><small>${p.pin ? '🔒 ' : ''}<img src="${IMG.coin}" alt="">${fmtN(coinsOf(p.id))}</small></button>`).join('')}
+      ${L.length < 8 ? '<button type="button" class="pl add" id="pladd"><span class="pav big">+</span><b>Add a player</b><small>For a brother, sister or friend</small></button>' : ''}</div>
+      ${mustPick ? '' : `<p class="tip"><button type="button" class="linkbtn" id="pledit">Change ${esc(PLAYER.cur().name)}'s name, picture or PIN</button></p>`}
+      <p class="tip">Players are saved only on this device. No names go online.</p></div>`;
+    if (m.querySelector('.qx')) m.querySelector('.qx').onclick = close;
+    m.querySelectorAll('.pl[data-id]').forEach(b => b.onclick = () => {const p = PLAYER.list().find(x => x.id === b.dataset.id); if (p.id === a && !mustPick) return m.remove(); p.pin ? pin(p) : done(p.id);});
+    m.querySelector('#pladd') && (m.querySelector('#pladd').onclick = () => form(null));
+    m.querySelector('#pledit') && (m.querySelector('#pledit').onclick = () => form(PLAYER.cur()));
+    (m.querySelector('.pl.on') || m.querySelector('.pl')).focus();
+  };
+  const pin = p => {
+    m.innerHTML = `<div class="qcard plcard"><h2><span class="pav">${p.av}</span> ${esc(p.name)}</h2><form id="pinf"><label class="label" for="pinb">Type your 4-digit PIN</label>
+      <input id="pinb" class="pinbox" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" type="password"><p id="pinmsg" class="tip"></p>
+      <div class="bar"><button class="primary">Go</button><button type="button" id="pback">Back</button></div></form></div>`;
+    const i = m.querySelector('#pinb'); i.focus();
+    m.querySelector('#pback').onclick = list;
+    m.querySelector('#pinf').onsubmit = e => {e.preventDefault(); if (i.value === p.pin) done(p.id); else {m.querySelector('#pinmsg').textContent = 'That PIN is not right. Try again.'; i.value = ''; i.focus();}};
+  };
+  const form = p => {
+    const isNew = !p; let av = p ? p.av : AVS.find(x => !PLAYER.list().some(q => q.av === x)) || AVS[0];
+    m.innerHTML = `<div class="qcard plcard"><h2>${isNew ? 'Add a player' : 'Edit ' + esc(p.name)}</h2><form id="plf">
+      <label class="label" for="pln">First name or nickname</label><input id="pln" maxlength="16" autocomplete="off" value="${p ? esc(p.name) : ''}" required>
+      <div class="label">Pick a picture</div><div class="avgrid">${AVS.map(x => `<button type="button" data-av="${x}" aria-pressed="${x === av}">${x}</button>`).join('')}</div>
+      <label class="label" for="plp">PIN (optional, 4 digits) so no one else can use your coins</label><input id="plp" class="pinbox" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" value="${p ? esc(p.pin || '') : ''}" placeholder="No PIN">
+      <div class="bar"><button class="primary">${isNew ? 'Add player' : 'Save'}</button><button type="button" id="plcancel">Back</button>${!isNew && p.id !== 'main' ? '<button type="button" id="pldel" class="danger">Delete player</button>' : ''}</div></form></div>`;
+    m.querySelectorAll('[data-av]').forEach(b => b.onclick = () => {av = b.dataset.av; m.querySelectorAll('[data-av]').forEach(x => x.setAttribute('aria-pressed', x === b));});
+    m.querySelector('#plcancel').onclick = list; m.querySelector('#pln').focus();
+    if (m.querySelector('#pldel')) m.querySelector('#pldel').onclick = () => {if (!confirm(`Delete ${p.name}? Their coins and progress will be gone.`)) return; PLAYER.wipe(p.id); PLAYER.save(PLAYER.list().filter(x => x.id !== p.id)); done('main');};
+    m.querySelector('#plf').onsubmit = e => {e.preventDefault();
+      const name = m.querySelector('#pln').value.trim().slice(0, 16), pn = m.querySelector('#plp').value.trim();
+      if (!name) return; if (pn && !/^\d{4}$/.test(pn)) {m.querySelector('#plp').focus(); m.querySelector('#plp').setCustomValidity('Use exactly 4 numbers'); m.querySelector('#plp').reportValidity(); return;}
+      const L = PLAYER.list();
+      if (isNew) {const id = 'p' + Date.now().toString(36); L.push({id, name, av, pin: pn}); PLAYER.save(L); try {localStorage.setItem('fc-' + id + '-coins', '20');} catch (er) {} done(id);}
+      else {Object.assign(L.find(x => x.id === p.id), {name, av, pin: pn}); PLAYER.save(L); list(); route();}
+    };
+    m.querySelector('#plp').oninput = e => e.target.setCustomValidity('');
+  };
+  m.onclick = e => {if (e.target === m) close();};
+  document.body.appendChild(m); list();
+}
+document.addEventListener('click', e => {if (e.target.closest('#profchip')) openPlayers(false);});
+/* with more than one player on this device, ask who is playing when the site opens */
+const askPlayer = () => {try {if ((PLAYER.list().length > 1 || PLAYER.act() === '__locked') && !sessionStorage.getItem('fc-picked') && !/^(teach|host|print)/.test(location.hash.slice(1))) openPlayers(true);} catch (e) {}};
 addEventListener('hashchange', route);
-if (window.TEST_HOOK) window.__T = {SETS, misspell, wrongs, grade, printKind, PRINT_FMTS, sheetHTML, builtinPanel, applyRemote};
+if (window.TEST_HOOK) window.__T = {SETS, misspell, wrongs, grade, printKind, PRINT_FMTS, sheetHTML, builtinPanel, applyRemote, getNet, worldBoard};
 const start = d => {
-  if (d && d.dir) Object.assign(S.dir, d.dir); if (d && d.sprint) S.sprint = d.sprint; route(); dailyUI();
+  if (d && d.dir) Object.assign(S.dir, d.dir); if (d && d.sprint) S.sprint = d.sprint; route(); dailyUI(); askPlayer();
   /* teacher-made sets arrive from Firebase a moment later */
   loadRemote().then(ok => {const h = location.hash.slice(1); if (ok && (!h || /^f-/.test(h) || missedHash)) {missedHash = false; route();}});
 };
