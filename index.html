@@ -2353,7 +2353,7 @@ const spellClue = w => w[0] + w.slice(1).replace(/[aeiou]/gi, '_');
   VOCAB.trim().split(/^## /m).filter(Boolean).forEach(block => {
     const [head, ...lines] = block.trim().split('\n'), [m, w] = head.split('-').map(Number);
     const rows = lines.map(l => l.split('|'));
-    SETS.push({id: `v${m}-${w}`, title: `Week ${w} vocabulary`, short: `Week ${w}`, subject: `Grade 4 · Module ${m}, week ${w}`, folder: 'vocab', grade: 4, group: `Vocabulary · Grade 4 · Module ${m}`,
+    SETS.push({id: `v${m}-${w}`, title: `Module ${m} · Week ${w} vocabulary`, short: `Week ${w}`, subject: `Grade 4 · Module ${m}, week ${w}`, folder: 'vocab', grade: 4, group: `Vocabulary · Grade 4 · Module ${m}`,
       vocab: true, cards: rows.map(r => [r[0], r[1]]), ctx: rows.map(r => r.slice(2))});
   });
   const sents = {}; let sc = null;
@@ -2361,7 +2361,7 @@ const spellClue = w => w[0] + w.slice(1).replace(/[aeiou]/gi, '_');
   SPELLING.trim().split('\n').forEach(l => {
     const [head, ...rest] = l.trim().split(' '), [m, w] = head.split('-').map(Number), [main, ch] = rest.join(' ').split(' | ');
     const words = [...main.split(' '), ...ch.split(' ')], hs = homo[head];
-    SETS.push({id: `s${m}-${w}`, title: `Week ${w} spelling words`, short: `Week ${w}`, subject: `Grade 4 · Module ${m}, week ${w} · ${ch.split(' ').length} challenge words`, folder: 'spelling', grade: 4, group: `Spelling · Grade 4 · Module ${m}`,
+    SETS.push({id: `s${m}-${w}`, title: `Module ${m} · Week ${w} spelling words`, short: `Week ${w}`, subject: `Grade 4 · Module ${m}, week ${w} · ${ch.split(' ').length} challenge words`, folder: 'spelling', grade: 4, group: `Spelling · Grade 4 · Module ${m}`,
       spell: true, homo: !!hs, challenge: ch.split(' '), cards: words.map(x => [hs && hs[x] ? hs[x] : spellClue(x), x]), sent: words.map(x => (sents[head] || {})[x] || '')});
   });
 }
@@ -8816,7 +8816,7 @@ const PROG = (() => {
     st.filter(x => d - x.r.d >= 3 && !out.some(o => o.s === x.s)).sort((a, b) => a.r.d - b.r.d).forEach(x => out.push({s: x.s, why: `Last practiced ${d - x.r.d} days ago`}));
     const lastId = store.get('recent', [])[0], last = SETS.find(x => x.id === lastId);
     if (last) {const sib = SETS.filter(x => x.group === last.group && x.folder === last.folder), i = sib.indexOf(last), nx = sib[i + 1];
-      if (nx && !out.some(o => o.s === nx) && !p.st[nx.id]) out.push({s: nx, why: 'Next set after ' + (last.short || last.title)});}
+      if (nx && !out.some(o => o.s === nx) && !p.st[nx.id]) out.push({s: nx, why: 'Next set after ' + last.title});}
     return out.slice(0, 3);
   };
   return {get, hit, seen, flag, next, BONUS, today: () => {const p = get(); newDay(p); return p;}};
