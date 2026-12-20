@@ -891,6 +891,12 @@ body.hebset .stage .opt span,body.hebset .stage .prompt{font-family:"SBL Hebrew"
 .mate:hover,.mate:focus-visible{border-color:#7c3aed;transform:translateY(-2px)}.mate .dot{position:absolute;top:8px;right:8px;width:12px;height:12px;border-radius:50%;background:#2f9e44;box-shadow:0 0 0 3px light-dark(#fff,#222)}
 .kscard{text-align:center;max-width:420px}.kscard select{width:100%;padding:10px;border-radius:10px;border:2px solid var(--line);font:inherit}.kscard .pav.big{font-size:52px;margin:0}
 .kstoast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:960;background:#1b1f3b;color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.utree{display:grid;gap:8px;margin:6px 0 12px}.utree .uq{max-width:420px}.usub{border:2px solid var(--line);border-radius:14px;padding:8px 12px;background:var(--card,#fff)}
+.usubh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.ubig{font-weight:800;font-size:17px}.ubig i{display:inline-block;width:12px;height:12px;border-radius:4px;margin:0 6px 0 2px}.ucount{color:var(--soft)}.usubh [data-open]{margin-left:auto}
+.ubody{margin-top:8px}.usec{margin:6px 0 10px}.usech{font-size:14px;margin-bottom:4px}.uchips{display:flex;flex-wrap:wrap;gap:6px}
+.uchip{border:2px solid var(--line);background:var(--zone,#f4f6fb);color:var(--ink);border-radius:999px;padding:5px 12px;font:600 14px Nunito,sans-serif;cursor:pointer}
+.uchip[aria-pressed=true]{background:#7c3aed;border-color:#7c3aed;color:#fff}.uchip[aria-pressed=true]::before{content:'✓ '}
+.uwhat{border:0;padding:0;margin:8px 0}.uwhat .chk{display:block;font-size:16px;margin:4px 0}.ufocus{margin:10px 0}.ufocus summary{cursor:pointer;font-weight:800}
 .addkids{margin-top:12px}.addkids textarea{width:100%;max-width:420px;display:block;padding:10px;border:2px solid var(--line);border-radius:12px;font:inherit;color:var(--ink);background:var(--card,#fff);margin:4px 0 8px}
 .namerow{display:flex;gap:14px;flex-wrap:wrap}.namerow p{flex:1;min-width:180px;margin:0 0 10px}
 .focusbox{color:var(--ink);margin:8px 0 22px;padding:16px 20px;border-radius:18px;background:var(--zone);border:2px solid var(--line)}.focusbox h2{margin:0 0 8px}
@@ -6081,6 +6087,37 @@ const skillPicker = (host, pre = []) => {
       g.style.display = gAny ? '' : 'none'; any = any || gAny;}); d.style.display = any ? '' : 'none'; if (q) d.open = any;});};
   sync(); return {get};
 };
+/* pick whole subjects or units (a unit = a set group), never one set at a time */
+const unitTree = (host, preSets = [], preFolders = [], onChange = () => {}) => {
+  const fs = usedFolders().map(f => {const ss = SETS.filter(x => folderOf(x).id === f.id && x.cards.length >= 2), units = [];
+    ss.forEach(x => {const g = x.group || f.title, key = f.id + '|' + g; let u = units.find(v => v.key === key); if (!u) units.push(u = {key, g, ids: []}); u.ids.push(x.id);});
+    const secs = []; units.forEach(u => {const pa = u.g.split(' · '), sec = pa.length > 1 ? pa[0] : '', lab = pa.length > 1 ? pa.slice(1).join(' · ') : u.g; u.lab = lab;
+      let sc = secs.find(v => v.name === sec); if (!sc) secs.push(sc = {name: sec, units: []}); sc.units.push(u);});
+    secs.sort((a, b) => (a.name ? 1 : 0) - (b.name ? 1 : 0)); return {f, units, secs};}).filter(x => x.units.length);
+  const on = new Set(); fs.forEach(({f, units}) => units.forEach(u => {if (preFolders.includes(f.id) || u.ids.some(id => preSets.includes(id))) on.add(u.key);}));
+  host.innerHTML = `<div class="utree"><input type="search" class="uq" placeholder="Search units, like fractions, Bereishis, sight words" aria-label="Search units">
+    ${fs.map(({f, secs}) => `<div class="usub" data-f="${esc(f.id)}"><div class="usubh"><label class="chk ubig"><input type="checkbox" data-fall> <i style="background:${f.color}"></i>${esc(f.title)}</label><small class="ucount"></small>
+      <button type="button" class="linkbtn" data-open aria-expanded="false">Pick units ▾</button></div>
+      <div class="ubody" hidden>${secs.map(sc => `<div class="usec">${sc.name ? `<div class="usech"><b>${esc(sc.name)}</b> <button type="button" class="linkbtn" data-sall>all</button></div>` : ''}
+        <div class="uchips">${sc.units.map(u => `<button type="button" class="uchip" data-u="${esc(u.key)}" aria-pressed="false">${esc(u.lab)}</button>`).join('')}</div></div>`).join('')}</div></div>`).join('')}</div>`;
+  const U = {}; fs.forEach(x => x.units.forEach(u => U[u.key] = u));
+  const paint = () => {host.querySelectorAll('[data-u]').forEach(b => b.setAttribute('aria-pressed', on.has(b.dataset.u)));
+    host.querySelectorAll('.usub').forEach(d => {const ks = [...d.querySelectorAll('[data-u]')].map(b => b.dataset.u), n = ks.filter(k => on.has(k)).length, cb = d.querySelector('[data-fall]');
+      cb.checked = n === ks.length; cb.indeterminate = n > 0 && n < ks.length; d.querySelector('.ucount').textContent = n && n < ks.length ? `${n} of ${ks.length} units` : n ? 'all' : '';});
+    onChange();};
+  host.querySelectorAll('[data-u]').forEach(b => b.onclick = () => {on.has(b.dataset.u) ? on.delete(b.dataset.u) : on.add(b.dataset.u); paint();});
+  host.querySelectorAll('[data-fall]').forEach(cb => cb.onchange = () => {cb.closest('.usub').querySelectorAll('[data-u]').forEach(b => cb.checked ? on.add(b.dataset.u) : on.delete(b.dataset.u)); paint();});
+  host.querySelectorAll('[data-sall]').forEach(b => b.onclick = () => {const ks = [...b.closest('.usec').querySelectorAll('[data-u]')].map(x => x.dataset.u), all = ks.every(k => on.has(k)); ks.forEach(k => all ? on.delete(k) : on.add(k)); paint();});
+  host.querySelectorAll('[data-open]').forEach(b => b.onclick = () => {const bd = b.closest('.usub').querySelector('.ubody'); bd.hidden = !bd.hidden; b.setAttribute('aria-expanded', !bd.hidden); b.textContent = bd.hidden ? 'Pick units ▾' : 'Hide units ▴';});
+  host.querySelector('.uq').oninput = e => {const q = e.target.value.trim().toLowerCase();
+    host.querySelectorAll('.usub').forEach(d => {let any = false; d.querySelectorAll('.usec').forEach(sc => {const sn = ((sc.querySelector('.usech b') || {}).textContent || '').toLowerCase(); let sa = false;
+      sc.querySelectorAll('[data-u]').forEach(b => {const hit = !q || (b.textContent + ' ' + sn + ' ' + d.querySelector('label').textContent).toLowerCase().includes(q); b.hidden = !hit; sa = sa || hit;}); sc.hidden = !sa; any = any || sa;});
+      d.hidden = !any; if (q) {d.querySelector('.ubody').hidden = false;}});};
+  paint();
+  return {count: () => on.size,
+    get() {const folders = [], sets = []; fs.forEach(({f, units}) => {const sel = units.filter(u => on.has(u.key)); if (!sel.length) return; if (sel.length === units.length) folders.push(f.id); else sel.forEach(u => sets.push(...u.ids));}); return {folders, sets};},
+    ids() {const out = []; on.forEach(k => out.push(...U[k].ids)); return out;}};
+};
 const setSelect = (id, sel) => `<select class="hsel"${id ? ` id="${id}"` : ''}>${usedFolders().map(f => `<optgroup label="${esc(f.title)}">${SETS.filter(s => folderOf(s).id === f.id).map(s => `<option value="${esc(s.id)}"${s.id === sel ? ' selected' : ''}>${esc(s.title)}${s.group ? ' · ' + esc(s.group) : ''}</option>`).join('')}</optgroup>`).join('')}</select>`;
 async function teachPage(pre) {
   const box = livePage('For teachers', 'Live games, flashcard sets and teacher accounts.');
@@ -6399,7 +6436,10 @@ async function groupsPanel(net, me, host, kind) {
   let toEmail = me.user.email, who = '';
   const mail = async (uname, code, gname, first) => {const ok = await emailSignin(toEmail, uname, code, kind, gname, first, who);
     note = ok ? `<div class="fb good">✓ We emailed the username and code to <b>${esc(toEmail)}</b>. If you don't see it, check your spam folder.</div>`
-      : `<div class="fb bad">The email didn't send${emailSignin.why ? ` (${esc(emailSignin.why)})` : ''}. <a href="mailto:${esc(toEmail)}?subject=${encodeURIComponent('My MindSET sign-in')}&body=${encodeURIComponent(signinText(uname, code, kind, gname))}">Send it to myself from my email</a></div>`;};
+      : `<div class="fb bad">The automatic email didn't send${emailSignin.why ? ` (${esc(emailSignin.why)})` : ''}. Send it yourself in one click:
+        <span class="bar left" style="margin:8px 0 0"><a class="btnlink" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(toEmail)}&su=${encodeURIComponent('My MindSET sign-in')}&body=${encodeURIComponent(signinText(uname, code, kind, gname))}">Open in Gmail</a>
+        <a class="btnlink" href="mailto:${esc(toEmail)}?subject=${encodeURIComponent('My MindSET sign-in')}&body=${encodeURIComponent(signinText(uname, code, kind, gname))}">Other email app</a>
+        <button type="button" class="btnlink" data-copytxt="${esc(signinText(uname, code, kind, gname))}">Copy the text</button></span></div>`;};
   const draw = async () => {
     const meRec = (await net.get('users/' + uid).catch(() => null)) || {};
     const fam = kind === 'family';
@@ -6439,7 +6479,7 @@ async function groupsPanel(net, me, host, kind) {
       return `<div class="gcard" data-g="${g}"><h3>${esc((r.pub && r.pub.name) || 'My family')}</h3>
         <p class="gsign">Sign in at <b>${esc(siteURL().replace(/index\.html$/, ''))}#signin</b> · Username <b class="mono">${esc(meRec.uname)}</b> · Code <b class="mono">${esc(r.code || '—')}</b>
         <button type="button" class="linkbtn" data-newcode="${g}">Make a new code</button> · <button type="button" class="linkbtn" data-mail="${g}">Email me these</button></p>
-        <ul class="tlist">${kids.map(([pid, k]) => `<li><span><span class="pav">${esc(k.av || '🙂')}</span> <b>${esc(k.name)}</b> <small>${(k.f || []).length ? usedFolders().filter(x => k.f.includes(x.id)).map(x => x.title).join(', ') + ((k.s || []).length ? ` + ${k.s.length} skills` : '') : (k.s || []).length ? `${k.s.length} skill${k.s.length > 1 ? 's' : ''}` : 'Everything'}${(k.focus || []).length ? ` · ${k.focus.length} focus skill${k.focus.length > 1 ? 's' : ''}` : ''}</small></span>
+        <ul class="tlist">${kids.map(([pid, k]) => `<li><span><span class="pav">${esc(k.av || '🙂')}</span> <b>${esc(k.name)}</b> <small>${(k.f || []).length || (k.s || []).length ? usedFolders().map(x => (k.f || []).includes(x.id) ? x.title : (k.s || []).some(id => {const st = SETS.find(y => y.id === id); return st && folderOf(st).id === x.id;}) ? 'some ' + x.title : '').filter(Boolean).join(', ') : 'Everything'}${(k.focus || []).length ? ' · ⭐ focus chosen' : ''}</small></span>
           <span class="bar" style="margin:0"><button type="button" data-edit="${pid}">Choose topics</button><button type="button" data-del="${pid}" aria-label="Remove ${esc(k.name)}">Remove</button></span></li>`).join('') || '<li>No one yet.</li>'}</ul>
         ${kids.length > 1 ? `<p><button type="button" data-editall="${g}">Choose topics for everyone at once</button></p>` : ''}
         <form class="addkids" data-add="${g}"><label class="label" for="ak${g}">Add ${kind === 'class' ? 'students' : 'children'}: type or paste first names, one per line</label>
@@ -6491,23 +6531,31 @@ async function groupsPanel(net, me, host, kind) {
       const k = all ? {...(Object.values(kids0)[0] || {}), name: 'Everyone' } : kids0[pid], ed = card.querySelector('.gedit');
       ed.innerHTML = `<form class="q" style="margin-top:12px"><h3>${esc(k.name)}</h3>
         ${all ? `<p class="tip left">This sets the same topics for all ${Object.keys(kids0).length}. You can still change one child afterward.</p>` : ''}<div class="label"${all ? ' hidden' : ''}>Picture</div><div class="avgrid"${all ? ' hidden' : ''}>${AVS.map(x => `<button type="button" data-av="${x}" aria-pressed="${x === k.av}">${x}</button>`).join('')}</div>
-        <fieldset><legend class="label">Subjects ${esc(k.name)} may practice (none checked = everything)</legend><div class="bar left">${usedFolders().map(f => `<label class="chk"><input type="checkbox" value="${f.id}"${(k.f || []).includes(f.id) ? ' checked' : ''}> ${esc(f.title)}</label>`).join('')}</div></fieldset>
-        <div class="label">Or allow only these skills</div><div class="gsk"></div>
-        <div class="label">Focus: practice these first</div><div class="gfo"></div>
+        <fieldset class="uwhat"><legend class="label">What can ${all ? 'they' : esc(k.name)} practice?</legend>
+          <label class="chk"><input type="radio" name="uw" value="all"${(k.f || []).length || (k.s || []).length ? '' : ' checked'}> Everything</label>
+          <label class="chk"><input type="radio" name="uw" value="some"${(k.f || []).length || (k.s || []).length ? ' checked' : ''}> Only some subjects or units</label></fieldset>
+        <div class="uallow"></div>
+        <details class="ufocus"${(k.focus || []).length ? ' open' : ''}><summary>⭐ Focus: what to practice first <small>(optional)</small> <small class="ufn"></small></summary><p class="tip left">These show at the top of ${all ? 'their' : esc(k.name) + "'s"} home page.</p><div class="ufo"></div></details>
         <div class="bar left"><button class="primary">Save</button><button type="button" class="gcancel">Close</button></div><p class="gsaved tip left" role="status"></p></form>`;
       let av = k.av; ed.querySelectorAll('[data-av]').forEach(x => x.onclick = () => {av = x.dataset.av; ed.querySelectorAll('[data-av]').forEach(y => y.setAttribute('aria-pressed', y === x));});
-      const sp = skillPicker(ed.querySelector('.gsk'), k.s || []), fp = skillPicker(ed.querySelector('.gfo'), k.focus || []);
+      let fp = null; const ua = ed.querySelector('.uallow'), sp = unitTree(ua, k.s || [], k.f || []), fcount = () => {const n = fp ? fp.count() : 0; ed.querySelector('.ufn').textContent = n ? `· ${n} unit${n > 1 ? 's' : ''}` : '';};
+      fp = unitTree(ed.querySelector('.ufo'), k.focus || [], [], fcount); fcount();
+      const mode = () => ed.querySelector('[name=uw]:checked').value, showA = () => {ua.hidden = mode() === 'all';};
+      ed.querySelectorAll('[name=uw]').forEach(r => r.onchange = showA); showA();
       ed.querySelector('.gcancel').onclick = () => {ed.innerHTML = '';};
       ed.querySelector('form').onsubmit = async e => {e.preventDefault();
-        const f = [...ed.querySelectorAll('fieldset input:checked')].map(x => x.value), s = sp.get().slice(0, 200), focus = fp.get().slice(0, 40);
+        const pick = sp.get(), some = mode() === 'some';
+        if (some && !pick.folders.length && !pick.sets.length) {ed.querySelector('.gsaved').textContent = 'Pick at least one subject or unit, or choose Everything.'; return;}
+        const f = some ? pick.folders : [], s = some ? pick.sets.slice(0, 400) : [], focus = fp.ids().slice(0, 80);
         if (all) {const up = {}; Object.keys(kids0).forEach(id => {up[id + '/f'] = f; up[id + '/s'] = s; up[id + '/focus'] = focus;}); await net.update(`groups/${g}/pub/kids`, up);}
         else await net.set(`groups/${g}/pub/kids/${pid}`, {name: k.name, av, f, s, focus});
         ed.querySelector('.gsaved').textContent = 'Saved. It shows up next time they open the site.'; setTimeout(draw, 900);};
-      (all ? ed.querySelector('fieldset input') : ed.querySelector('[data-av]')).focus();
+      (all ? ed.querySelector('[name=uw]:checked') : ed.querySelector('[data-av]')).focus();
     });
   };
   draw();
 }
+document.addEventListener('click', e => {const b = e.target.closest('[data-copytxt]'); if (!b) return; navigator.clipboard.writeText(b.dataset.copytxt).then(() => {b.textContent = '✓ Copied';}, () => {b.textContent = 'Could not copy';});});
 /* parents' page */
 async function familyPage() {
   const box = livePage('For parents', 'Choose what your children can practice.');
