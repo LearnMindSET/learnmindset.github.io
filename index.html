@@ -901,6 +901,13 @@ body.hebset .stage .opt span,body.hebset .stage .prompt{font-family:"SBL Hebrew"
 .viewbar button{background:#1b1f3b;color:#fff;border:0;border-radius:999px;padding:6px 14px;font:800 14px Nunito,sans-serif;cursor:pointer}
 body.viewing .ttabs{top:46px}
 .viewas{border:2px dashed #7c3aed;border-radius:16px;padding:12px 16px;margin-bottom:22px}.viewas h2{margin-top:0}
+.welcome{margin:22px 0;padding:22px 24px;border-radius:22px;background:linear-gradient(135deg,light-dark(#f3e8ff,#2a1f45),light-dark(#fff4e6,#3a2a1a));border:2px solid light-dark(#e9d8fd,#4c3a72);color:var(--ink)}
+.wtop{display:flex;gap:16px;align-items:center}.wav{font-size:58px;line-height:1;background:light-dark(#fff,#1e1e2a);border-radius:50%;width:84px;height:84px;display:grid;place-items:center;flex:none;box-shadow:0 4px 14px rgba(124,58,237,.18)}
+.wname .label{display:block;margin:0 0 6px}.wname .bar{margin-top:0}.welcome h2{font:700 26px Fredoka,sans-serif;margin:0 0 4px}.welcome p{margin:0}.wname{margin:16px 0 4px}.wavs{display:flex;gap:8px;flex-wrap:wrap}
+.wavs button{font-size:28px;width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:light-dark(#fff,#1e1e2a);cursor:pointer}.wavs button[aria-pressed=true]{border-color:#7c3aed;box-shadow:0 0 0 3px #c4b5fd}
+.wsteps{list-style:none;padding:0;margin:18px 0 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;counter-reset:w}.wsteps li{background:light-dark(#fff,#1e1e2a);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.wsteps b{font:700 17px Fredoka,sans-serif}.wsteps span{color:var(--soft);font-size:14px}.wtip{color:var(--soft);font-size:15px;margin-top:6px!important}.wtip a{color:#7c3aed;font-weight:700}
+@media (max-width:700px){.wsteps{grid-template-columns:1fr}.wtop{align-items:flex-start}.wav{width:64px;height:64px;font-size:42px}}
 .addkids{margin-top:12px}.addkids textarea{width:100%;max-width:420px;display:block;padding:10px;border:2px solid var(--line);border-radius:12px;font:inherit;color:var(--ink);background:var(--card,#fff);margin:4px 0 8px}
 .namerow{display:flex;gap:14px;flex-wrap:wrap}.namerow p{flex:1;min-width:180px;margin:0 0 10px}
 .focusbox{color:var(--ink);margin:8px 0 22px;padding:16px 20px;border-radius:18px;background:var(--zone);border:2px solid var(--line)}.focusbox h2{margin:0 0 8px}
@@ -5315,6 +5322,27 @@ function read(set, st) {
   draw();
 }
 
+/* first visit: a warm welcome instead of a row of zeros */
+const isFresh = () => !PROG.today().total;
+const welcomeHTML = () => {const me = PLAYER.cur(), named = LOCK.get() || (me.name && !/^Player \d+$/.test(me.name)), L = LOCK.get();
+  return `<section class="welcome" aria-label="Welcome">
+    <div class="wtop"><span class="wav" aria-hidden="true">${esc(me.av || '🦊')}</span><div>
+      <h2>${named ? `Welcome, ${esc(me.name)}! 👋` : 'Welcome! 👋 We\'re so glad you\'re here.'}</h2>
+      <p>MindSET is your place to practice, play and grow. No pressure, no rush: a little bit every day adds up to a lot.</p></div></div>
+    ${named ? '' : `<form id="wname" class="wname"><label class="label" for="wnv">What should we call you?</label>
+      <div class="bar left"><input type="text" id="wnv" maxlength="16" placeholder="Your first name" autocomplete="off" style="max-width:220px"><button class="primary">That's me!</button></div>
+      <div class="label" style="margin-top:6px">Pick your buddy</div><div class="wavs">${AVS.slice(0, 8).map((a, i) => `<button type="button" data-wav="${a}" aria-pressed="${a === (me.av || '🦊')}" aria-label="Buddy ${i + 1}">${a}</button>`).join('')}</div></form>`}
+    <ol class="wsteps">
+      <li><b>📚 Pick a subject</b><span>${L && (L.focus || []).length ? 'Start with the sets your teacher picked above' : 'Tap any folder above'}</span></li>
+      <li><b>🎮 Practice or play</b><span>Flashcards, quizzes and lots of games</span></li>
+      <li><b>🪙 Earn coins</b><span>Spend them on upgrades in the coin shop</span></li></ol>
+    <p class="wtip">${coins() ? `🎁 You already have <b>${fmtN(coins())} coins</b>, a welcome gift! ` : ''}Your streaks, goals and progress will show up right here after your first right answer.</p>
+    ${L ? '' : `<p class="wtip">Not sure where to start? Try <a href="#x2">2 times tables</a>, <a href="#f-little">Little Learners</a> or <a href="#f-ela">ELA</a>.</p>`}
+  </section>`;};
+const welcomeBind = () => {const f = document.getElementById('wname'); if (!f) return; let av = PLAYER.cur().av || '🦊';
+  f.querySelectorAll('[data-wav]').forEach(b => b.onclick = () => {av = b.dataset.wav; f.querySelectorAll('[data-wav]').forEach(x => x.setAttribute('aria-pressed', x === b));});
+  f.onsubmit = e => {e.preventDefault(); const n = f.querySelector('#wnv').value.trim().slice(0, 16); if (!n) {f.querySelector('#wnv').focus(); return;}
+    const list = PLAYER.list(), id = PLAYER.act(), p = list.find(x => x.id === id) || list[0]; if (p) {p.name = n; p.av = av; PLAYER.save(list);} route();};};
 const progHTML = () => {
   const p = PROG.today(), live = p.last === p.day || p.last === p.day - 1 ? p.streak : 0;
   const goal = 20, pct = Math.min(100, Math.round(p.today / goal * 100)), nx = PROG.next();
@@ -5335,15 +5363,15 @@ function home() {
   const hr = new Date().getHours(), hi = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
   const EMO = {little: '🧸', math: '➗', ela: '📚', chumash: '📜', kriya: 'אָ', science: '🔬', 'social-studies': '🌎'};
   app.innerHTML = `<header class="hero">
-    <div class="wrap herow"><div class="herol"><div class="toprow"><div class="logopill">${LOGO}</div>${profChip()}${LOCK.get() ? '' : `<nav class="toplinks" aria-label="For grown-ups">${footLinks(1)}</nav>`}</div><p class="hi">${hi}!</p><h1 class="bigh">Ready to <span>grow your brain</span> today?</h1>
+    <div class="wrap herow"><div class="herol"><div class="toprow"><div class="logopill">${LOGO}</div>${profChip()}${LOCK.get() ? '' : `<nav class="toplinks" aria-label="For grown-ups">${footLinks(1)}</nav>`}</div><p class="hi">${isFresh() ? 'Welcome to MindSET!' : hi + '!'}</p><h1 class="bigh">${isFresh() ? 'Let\'s <span>grow your brain</span>!' : 'Ready to <span>grow your brain</span> today?'}</h1>
     <div class="bar left"><a class="btnlink hot" href="#join">Join a live game</a><a class="herolink" href="#duel">Battle a friend</a><a class="herolink" href="#signin">Have a code?</a></div><div class="find herofind"><input id="q" type="search" placeholder="Search all sets, like “7 times” or “spelling”" aria-label="Search sets" autocomplete="off"></div></div>
     <div class="heror"><div class="mecard"><div class="mecoinrow"><span class="mecoin"><img src="${IMG.coin}" alt=""><b class="coinv">${fmtN(coins())}</b> coins</span><button type="button" class="shopbtn" id="shopbtn">Coin shop</button></div><button class="todayq" id="todayq"><img src="${BRAIN}" alt=""><span><small>Today's MindSET</small>${esc(dailyQ()[0])}<em class="tqch"><b>${store.get('qdone', 0) === today() ? 'Challenge done!' : 'Today\'s challenge:'}</b> ${esc(dailyQ()[3] || '')}</em></span></button></div></div></div></header>
   <main class="wrap"><div id="results" hidden></div>
   <div id="main"><div class="folders top">${fs.map(f => {const n = SETS.filter(s => folderOf(s).id === f.id).length; return `<a class="folder" href="#f-${f.id}" style="--fc:${f.color}"><span class="tab"></span><i class="femo"${f.id === 'kriya' ? ' dir="rtl"' : ''}>${EMO[f.id] || '📁'}</i><h2 class="fh">${esc(f.title)}</h2><span>${esc(f.blurb || '')}</span><b>${n} set${n === 1 ? '' : 's'} →</b></a>`;}).join('')}</div></div>
-  ${focusHTML()}<section id="mates" class="matesbox" aria-label="Classmates online" hidden></section>${progHTML()}
+  ${focusHTML()}<section id="mates" class="matesbox" aria-label="Classmates online" hidden></section>${isFresh() ? welcomeHTML() : progHTML()}
   <div id="filtered"></div>
   </main>`;
-  $('#todayq').onclick = () => dailyCard(); KS.paint();
+  $('#todayq').onclick = () => dailyCard(); KS.paint(); welcomeBind();
   $('#shopbtn').onclick = () => openShop();
   store.set('fsj', 'all'); const redo = searchUI($('#main'));
   const apply = () => {
@@ -6028,35 +6056,46 @@ document.addEventListener('submit', async e => {
   }
 });
 /* when the owner adds a teacher, email them a welcome note (FormSubmit auto-reply) + a ready-to-send backup */
-const welcomeText = email => `Hi!
+const MAILHEAD = `🧠 MindSET
+Grow your brain, one card at a time.
+━━━━━━━━━━━━━━━━━━━━━━━━`;
+const welcomeText = email => `${MAILHEAD}
 
-You've been added as a teacher on MindSET.
+Welcome to the MindSET team! 🎉
 
-TO GET STARTED
-1. Go to ${siteURL()}#teach
-2. Press "Sign in with Google"
-3. Use this email address: ${email}
+We're so glad you're here. MindSET is where children practice on their own, safely, with only material their teachers trust. Now you're one of those teachers.
 
-You can host live games, set up classes so students practice only what you choose, print worksheets, and make flashcard sets.
+━━ GETTING STARTED ━━
+  1. Go to ${siteURL().replace(/index\.html$/, '')}#teach
+  2. Press "Sign in with Google"
+  3. Use this email: ${email}
 
-RULES FOR MAKING SETS
-MindSET is used by children on their own, so every set must be safe for them.
-- Everything must be clean and appropriate for a Torah school: no inappropriate words, pictures, names or topics.
-- No school names, student names or other personal information on any card.
-- One clear question or word per card, with one correct answer. Check your spelling and your answers.
-- Use American spelling and Ashkenazi pronunciation (for example: Shabbos, Bereishis).
-- Only use material you wrote yourself or are allowed to share. Don't copy pages from workbooks.
-- To add cards, type one per line: word - meaning (or question - answer).
-- Every new set is sent to me to check. I may edit it, move it to another folder, or remove it.
+━━ WHAT YOU CAN DO ━━
+  🎮  Host live games for your class
+  👩‍🏫  Set up a class: students sign in with your username and a code, and practice only what you choose
+  🖨️  Print tests, worksheets and flashcards
+  ✏️  Make your own flashcard sets (every game is made for you automatically)
 
-PREFER NOT TO MAKE SETS YOURSELF?
-Just email your material (a word list, a worksheet you made, a study guide) to ${CONTACT_EMAIL} and I'll turn it into sets for you.
+━━ RULES FOR MAKING SETS ━━
+Children use MindSET on their own, so every set must be safe for them.
+  • Clean and appropriate for a Torah school: no inappropriate words, pictures, names or topics.
+  • No school names, student names or other personal information on any card.
+  • One clear question or word per card, with one correct answer. Double-check spelling and answers.
+  • American spelling and Ashkenazi pronunciation (for example: Shabbos, Bereishis).
+  • Only material you wrote yourself or may share. Please don't copy workbook pages.
+  • Type one card per line:  word - meaning  (or  question - answer)
+  • Every new set comes to me to check. I may edit it, move it, or remove it.
 
-QUESTIONS?
-Email me any time at ${CONTACT_EMAIL}.
+━━ RATHER NOT MAKE SETS YOURSELF? ━━
+Email me your material (a word list, a worksheet you made, a study guide) at ${CONTACT_EMAIL} and I'll turn it into sets for you.
 
-Welcome aboard!
-MindSET`;
+━━ QUESTIONS? ━━
+I'm happy to help any time: ${CONTACT_EMAIL}
+
+"Every right answer is a step forward. Every mistake is a chance to grow."
+
+B'hatzlacha, and welcome aboard!
+The MindSET team`;
 /* tell the site owner when a teacher adds a set, so she can check it and move it */
 const newSetEmail = (d, id) => {try {
   const f = FOLDERS.find(x => x.id === d.folder), link = location.href.split('#')[0] + '#' + id;
@@ -6067,12 +6106,12 @@ const welcomeTeacher = async email => {
   try {
     const ac = new AbortController(); setTimeout(() => ac.abort(), 15000); welcomeTeacher.why = '';
     const r = await fetch('https://formsubmit.co/ajax/' + CONTACT_EMAIL, {method: 'POST', signal: ac.signal, headers: {'Content-Type': 'application/json', Accept: 'application/json'},
-      body: JSON.stringify({_subject: 'MindSET: teacher added (' + email + ')', email, message: 'You added ' + email + ' as a MindSET teacher. A welcome email was sent to them.', _autoresponse: welcomeText(email), _template: 'box', _captcha: 'false'})});
+      body: JSON.stringify({_subject: '🧠 Welcome to the MindSET team!', email, message: 'You added ' + email + ' as a MindSET teacher. A welcome email was sent to them.', _autoresponse: welcomeText(email), _template: 'box', _captcha: 'false'})});
     const j = await r.json().catch(() => ({})); if (r.ok && String(j.success) !== 'false') return true; welcomeTeacher.why = String(j.message || ('error ' + r.status)).slice(0, 160); return false;
   } catch (e) {welcomeTeacher.why = e && e.name === 'AbortError' ? 'the email service took too long' : 'no internet connection'; return false;}
 };
 const welcomeNote = (el, email, ok) => {el.innerHTML = `<div class="fb ${ok ? 'good' : 'bad'}">${ok ? `✓ Added <b>${esc(email)}</b>. A welcome email is on its way to them.` : `Added <b>${esc(email)}</b>, but the automatic welcome email didn't send${welcomeTeacher.why ? ` (${esc(welcomeTeacher.why)})` : ''}. Send it yourself in one click:`}
-  <div class="bar left" style="margin-top:6px"><a class="btnlink" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent('Welcome to MindSET!')}&body=${encodeURIComponent(welcomeText(email))}">${ok ? 'Also send it' : 'Open in Gmail'}</a><a class="btnlink" href="mailto:${esc(email)}?subject=${encodeURIComponent('Welcome to MindSET!')}&body=${encodeURIComponent(welcomeText(email))}">Other email app</a><button type="button" class="btnlink" data-copytxt="${esc(welcomeText(email))}">Copy the text</button></div></div>`;};
+  <div class="bar left" style="margin-top:6px"><a class="btnlink" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent('🧠 Welcome to the MindSET team!')}&body=${encodeURIComponent(welcomeText(email))}">${ok ? 'Also send it' : 'Open in Gmail'}</a><a class="btnlink" href="mailto:${esc(email)}?subject=${encodeURIComponent('🧠 Welcome to the MindSET team!')}&body=${encodeURIComponent(welcomeText(email))}">Other email app</a><button type="button" class="btnlink" data-copytxt="${esc(welcomeText(email))}">Copy the text</button></div></div>`;};
 /* ----- Teacher page (#teach): sign in, manage teachers, create a game ----- */
 /* teacher skill picker: tick one or more skills from any folder */
 const skillPicker = (host, pre = []) => {
@@ -6437,26 +6476,37 @@ function lockedPlayers() {
   document.body.appendChild(m); main();
 }
 /* email the sign-in details to the grown-up, so they can find them later (sent through FormSubmit, like the teacher welcome) */
-const signinText = (uname, code, kind, gname) => `Here are your MindSET sign-in details${kind === 'class' ? ' for ' + gname : ''}.
+const signinText = (uname, code, kind, gname) => {const cl = kind === 'class', site = siteURL().replace(/index\.html$/, '');
+  return `${MAILHEAD}
 
-Username: ${uname}
-Code: ${code}
+${cl ? `Your class "${gname}" is ready! 🎉` : 'Your family is all set up! 🎉'}
 
-On ${kind === 'class' ? "each student's" : "your child's"} device:
-1. Open ${siteURL().replace(/index\.html$/, '')}#signin
-2. Type the username and the code.
-3. ${kind === 'class' ? 'Each student taps' : 'Your child taps'} their name.
+Here's how ${cl ? 'your students' : 'your children'} get into MindSET.
 
-To sign out on that device, use the 4-digit grown-up PIN you chose. We never email the PIN.
-If you make a new code, the old one stops working and we'll email you the new one.
+     👤  Username:   ${uname}
+     🔑  Code:       ${code}
 
-To change what ${kind === 'class' ? 'students' : 'your children'} can practice, go to ${siteURL().replace(/index\.html$/, '')}${kind === 'class' ? '#teach' : '#family'}
+━━ HOW TO SIGN IN ━━
+On ${cl ? "each student's" : "your child's"} device:
+  1. Open ${site}#signin
+  2. Type the username and the code
+  3. Tap your name, and start growing! 🌱
 
-Questions? Email ${CONTACT_EMAIL} any time.`;
+━━ GOOD TO KNOW ━━
+  • Signing out on that device needs your 4-digit grown-up PIN. We never email the PIN.
+  • Coins and progress follow each ${cl ? 'student' : 'child'} from school to home.
+  • Made a new code? The old one stops working, and we'll email you the new one.
+  • To choose what ${cl ? 'students' : 'your children'} practice: ${site}${cl ? '#teach' : '#family'}
+
+"Every right answer is a step forward. Every mistake is a chance to grow."
+
+Questions? Email ${CONTACT_EMAIL} any time.
+B'hatzlacha!
+The MindSET team`;};
 const emailSignin = async (to, uname, code, kind, gname, first, who = '') => {
   try {const ac = new AbortController(); setTimeout(() => ac.abort(), 15000);
     const r = await fetch('https://formsubmit.co/ajax/' + CONTACT_EMAIL, {method: 'POST', signal: ac.signal, headers: {'Content-Type': 'application/json', Accept: 'application/json'},
-      body: JSON.stringify({_subject: first ? (kind === 'family' ? 'MindSET: new parent signed up: ' + (who || to) : 'MindSET: new class "' + gname + '" (' + to + ')') : 'MindSET: sign-in details re-sent (' + to + ')',
+      body: JSON.stringify({_subject: first ? (kind === 'family' ? '🧠 Welcome to MindSET! Your family sign-in (' + (who || to) + ')' : '🧠 Your MindSET class is ready: ' + gname) : '🧠 Your MindSET sign-in details',
         message: first ? (kind === 'family' ? `A new parent signed up.\n\nName: ${who}\nEmail: ${to}\nUsername: ${uname}\n\nTheir sign-in details were emailed to them.` : `${to} made a new class: ${gname}\nUsername: ${uname}`) : `Sign-in details for a ${kind} account were emailed again to ${to}.`, _autoresponse: signinText(uname, code, kind, gname), _template: 'box', _captcha: 'false'})});
     const j = await r.json().catch(() => ({})); if (r.ok && String(j.success) !== 'false') return true; emailSignin.why = String(j.message || ('error ' + r.status)).slice(0, 160); return false;} catch (e) {emailSignin.why = e && e.name === 'AbortError' ? 'the email service took too long' : 'no internet connection'; return false;}
 };
@@ -6467,8 +6517,8 @@ async function groupsPanel(net, me, host, kind) {
   const mail = async (uname, code, gname, first) => {const ok = await emailSignin(toEmail, uname, code, kind, gname, first, who);
     note = ok ? `<div class="fb good">✓ We emailed the username and code to <b>${esc(toEmail)}</b>. If you don't see it, check your spam folder.</div>`
       : `<div class="fb bad">The automatic email didn't send${emailSignin.why ? ` (${esc(emailSignin.why)})` : ''}. Send it yourself in one click:
-        <span class="bar left" style="margin:8px 0 0"><a class="btnlink" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(toEmail)}&su=${encodeURIComponent('My MindSET sign-in')}&body=${encodeURIComponent(signinText(uname, code, kind, gname))}">Open in Gmail</a>
-        <a class="btnlink" href="mailto:${esc(toEmail)}?subject=${encodeURIComponent('My MindSET sign-in')}&body=${encodeURIComponent(signinText(uname, code, kind, gname))}">Other email app</a>
+        <span class="bar left" style="margin:8px 0 0"><a class="btnlink" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(toEmail)}&su=${encodeURIComponent('🧠 Your MindSET sign-in details')}&body=${encodeURIComponent(signinText(uname, code, kind, gname))}">Open in Gmail</a>
+        <a class="btnlink" href="mailto:${esc(toEmail)}?subject=${encodeURIComponent('🧠 Your MindSET sign-in details')}&body=${encodeURIComponent(signinText(uname, code, kind, gname))}">Other email app</a>
         <button type="button" class="btnlink" data-copytxt="${esc(signinText(uname, code, kind, gname))}">Copy the text</button></span></div>`;};
   const draw = async () => {
     const meRec = (await net.get('users/' + uid).catch(() => null)) || {};
