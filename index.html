@@ -923,6 +923,14 @@ body.hebset .stage .opt span,body.hebset .stage .prompt{font-family:"SBL Hebrew"
 .ownwrap .reqbox{margin:0 0 18px}
 .gsign{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin:6px 0 6px}.gsi{background:var(--zone);border-radius:12px;padding:8px 12px;min-width:0}.gsi small{display:block;font-size:12px;font-weight:700;color:var(--soft)}.gsi b{display:block;font-size:17px;overflow-wrap:anywhere}
 .glinks{margin:0 0 12px;font-size:14px}
+.gprog{margin:6px 0 14px;padding:12px;border:2px solid var(--line);border-radius:14px;background:var(--card,#fff)}.gpsum{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.gptab{display:grid;gap:4px}.gpr{display:grid;grid-template-columns:1.6fr 1.6fr 1fr 1fr 1.2fr .8fr;gap:8px;align-items:center;padding:8px 10px;background:var(--zone);border-radius:10px;font-size:15px}
+.gpr.gph,.gps.gph{background:none;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);padding-block:2px}.gpn{font-weight:800;text-align:left}.gpmut{color:var(--soft)}
+.gpon{color:var(--ok);font-weight:700}.gpflag{display:inline-block;font-size:12px;font-weight:800;color:var(--red);background:var(--badbg);border-radius:999px;padding:1px 8px}
+.gpdet{margin:-2px 0 6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}.gpdet p{margin:4px 0 8px}.gpchip{display:inline-block;margin:2px 4px 2px 0;padding:2px 10px;border-radius:999px;background:var(--zone);font-size:14px;font-weight:600}
+.gpchip.ok{background:var(--okbg);color:var(--ok)}.gpchip.bad{background:var(--badbg);color:var(--red)}.gpsets{display:grid;gap:2px}.gplog{margin:6px 0 10px}.gplog summary{cursor:pointer;padding:4px 0}.gplday{margin:10px 0 4px;font:700 14px Nunito,sans-serif;color:var(--soft)}.gpl{display:grid;grid-template-columns:130px 1fr auto;gap:10px;padding:5px 6px;border-bottom:1px solid var(--line);font-size:14px}.gpl b,.gpdet p b{font:700 15px Nunito,sans-serif}.gplt{font-variant-numeric:tabular-nums;font-weight:700}
+@media(max-width:760px){.gpl{grid-template-columns:1fr}}.gps{display:grid;grid-template-columns:2.4fr .6fr .6fr .8fr 1fr;gap:8px;padding:4px 6px;border-bottom:1px solid var(--line);font-size:14px}.gps b{font:700 15px Nunito,sans-serif}
+@media(max-width:760px){.gpr{grid-template-columns:1fr 1fr}.gpr.gph{display:none}.gpr>span:nth-child(n+3)::before{content:attr(data-l);color:var(--soft);font-size:13px}.gps{grid-template-columns:1fr 1fr 1fr 1fr}.gps>span:first-child{grid-column:1/-1}.gps.gph>span:first-child{display:none}}
 @media(max-width:600px){.gsign{grid-template-columns:1fr 1fr}.gsi:first-child{grid-column:1/-1}}
 .ownwrap .viewas{border:0;padding:0;margin:0}.ownwrap #reqs>p{margin:0 0 18px;padding:12px 16px;border-radius:14px;background:var(--zone);font-weight:600}
 .tdash .gcard{border-radius:16px}.gnewbox{margin-top:16px;padding:4px 16px 12px;border-radius:16px;background:var(--zone)}.gnewbox .tstep{margin-top:10px}.gnewbox .tip{margin-bottom:0}
@@ -6901,6 +6909,7 @@ async function groupsPanel(net, me, host, kind) {
       return `<div class="gcard" data-g="${g}"><h3>${esc((r.pub && r.pub.name) || 'My family')}</h3>
         <div class="gsign"><div class="gsi"><small>${kind === 'class' ? 'Students' : 'Children'} sign in at</small> <b>${esc(siteURL().replace(/index\.html$/, ''))}#signin</b></div> <div class="gsi"><small>Username</small> <b class="mono">${esc(meRec.uname)}</b></div> <div class="gsi"><small>Code</small> <b class="mono">${esc(r.code || '—')}</b></div></div>
         <p class="glinks"><button type="button" class="linkbtn" data-newcode="${g}">Make a new code</button> · <button type="button" class="linkbtn" data-mail="${g}">Email me these</button> · <button type="button" class="linkbtn" data-pin="${g}">Change Teacher PIN</button></p><div class="pinedit"></div>
+        ${kids.length ? `<p style="margin:4px 0 8px"><button type="button" class="primary" data-prog="${g}" aria-expanded="false">📊 See progress</button></p><div class="gprog" hidden></div>` : ''}
         <ul class="tlist">${kids.map(([pid, k]) => `<li><span><span class="pav">${esc(k.av || '🙂')}</span> <b>${esc(k.name)}</b> <small>${(k.f || []).length || (k.s || []).length ? usedFolders().map(x => (k.f || []).includes(x.id) ? x.title : (k.s || []).some(id => {const st = SETS.find(y => y.id === id); return st && folderOf(st).id === x.id;}) ? 'some ' + x.title : '').filter(Boolean).join(', ') : 'Everything'}${(k.focus || []).length ? ' · ⭐ focus chosen' : ''}</small></span>
           <span class="bar" style="margin:0"><button type="button" data-edit="${pid}">Choose topics</button><button type="button" data-del="${pid}" aria-label="Remove ${esc(k.name)}">Remove</button></span></li>`).join('') || '<li>No one yet.</li>'}</ul>
         ${kids.length > 1 ? `<p><button type="button" data-editall="${g}">Choose topics for everyone at once</button></p>` : ''}
@@ -6949,6 +6958,61 @@ async function groupsPanel(net, me, host, kind) {
     gl.querySelectorAll('[data-newcode]').forEach(b => b.onclick = async () => {if (b.disabled) return; b.disabled = true; b.textContent = 'Making a new code…'; const g = b.dataset.newcode, old = G[g].code, code = newCode();
       await net.set(`glogin/${meRec.uname}/${code}`, g); await net.update('groups/' + g, {code}); if (old) await net.remove(`glogin/${meRec.uname}/${old}`).catch(() => {});
       note = '<div class="fb good">✓ New code made. Sending the email…</div>'; await draw(); mail(meRec.uname, code, (G[g].pub && G[g].pub.name) || '').then(showNote);});
+    /* 📊 progress: what each student practiced, how it went, and who is practicing right now (read from kprog + kon) */
+    gl.querySelectorAll('[data-prog]').forEach(b => b.onclick = () => {
+      const g = b.dataset.prog, card = b.closest('.gcard'), box = card.querySelector('.gprog'), open = box.hidden;
+      clearInterval(box._iv); box.hidden = !open; b.setAttribute('aria-expanded', open); b.textContent = open ? '📊 Hide progress' : '📊 See progress';
+      if (open) {progDraw(g, box); box._iv = setInterval(() => {if (!document.body.contains(box) || box.hidden) return clearInterval(box._iv); progDraw(g, box, true);}, 30000);}
+    });
+    const progDraw = async (g, box, quiet) => {
+      const r = G[g] || {}, kids = Object.entries((r.pub && r.pub.kids) || {}).sort((a, b) => String(a[1].name).localeCompare(b[1].name));
+      if (!quiet) box.innerHTML = '<p class="tip"><span class="spin" aria-hidden="true"></span> Loading progress…</p>';
+      const [on, recs] = await Promise.all([net.get('kon/' + g).catch(() => null), Promise.all(kids.map(([pid]) => net.get(`kprog/${g}/${pid}`).catch(() => null)))]);
+      const td = today(), title = id => {const st = SETS.find(x => x.id === id); return st ? st.title : null;}, fold = id => {const st = SETS.find(x => x.id === id); return st ? folderOf(st).title : '';};
+      const ago = d => d == null ? '—' : td - d <= 0 ? 'Today' : td - d === 1 ? 'Yesterday' : td - d < 7 ? (td - d) + ' days ago' : td - d < 14 ? 'Last week' : Math.round((td - d) / 7) + ' weeks ago';
+      const pc = (a, n) => n ? Math.round(100 * a / n) + '%' : '—';
+      const modeName = (id, m) => {const st = SETS.find(x => x.id === id), pm = st ? practiceModes(st) : [], gm = GAMES.find(g => g[0] === m);
+        return (pm.find(x => x[0] === m) || [])[1] || (gm && gm[1]) || {cards: 'Cards', games: 'Games menu', boss: 'Challenge mode', duel: 'Battle a friend', play: 'Practice'}[m] || String(m).replace(/[-_]/g, ' ').replace(/^./, c => c.toUpperCase());};
+      const tm = t => new Date(t).toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'});
+      const dayName = t => {const d = new Date(t), n = new Date(), y = new Date(); y.setDate(n.getDate() - 1);
+        return d.toDateString() === n.toDateString() ? 'Today' : d.toDateString() === y.toDateString() ? 'Yesterday' : d.toLocaleDateString([], {weekday: 'long', month: 'short', day: 'numeric'});};
+      const dur = (a, b) => {const mn = Math.round((b - a) / 6e4); return mn < 1 ? 'under a minute' : mn < 60 ? mn + ' min' : Math.floor(mn / 60) + ' h ' + (mn % 60) + ' min';};
+      const logHTML = L => {let out = '', lastDay = '';
+        L.slice(0, 150).forEach(e => {const dn = dayName(e.t); if (dn !== lastDay) {out += `<h4 class="gplday">${esc(dn)}</h4>`; lastDay = dn;}
+          out += `<div class="gpl"><span class="gplt">${tm(e.t)}${e.e - e.t >= 6e4 ? '–' + tm(e.e) : ''}</span><span><b>${esc(title(e.s))}</b> · ${esc(modeName(e.s, e.m))}</span><span class="gpmut">${e.r || e.w ? `${e.r} right, ${e.w} wrong · ` : 'looked, no answers · '}${dur(e.t, e.e)}</span></div>`;});
+        return out + (L.length > 150 ? `<p class="gpmut">Showing the newest 150 of ${L.length}.</p>` : '');};
+      const rows = kids.map(([pid, k], i) => {
+        let d = {}; try {d = JSON.parse((recs[i] && recs[i].d) || '{}');} catch (e) {}
+        const J = key => {try {return JSON.parse(d[key]);} catch (e) {return null;}};
+        const p = J('prog') || {}, st = p.st || {}, recent = J('recent') || [], here = on && on[pid];
+        const sets = Object.entries(st).map(([id, x]) => ({id, r: +x.r || 0, w: +x.w || 0, d: x.d})).filter(x => title(x.id)).sort((a, b) => (b.d || 0) - (a.d || 0) || (b.r + b.w) - (a.r + a.w));
+        const R = sets.reduce((n, x) => n + x.r, 0), W = sets.reduce((n, x) => n + x.w, 0), isToday = p.day === td;
+        const last = sets.length ? sets[0].d : null, nowSet = here && recent[0] && title(recent[0]);
+        const help = sets.filter(x => x.w >= 3 && x.r / (x.r + x.w) < .7), focus = (k.focus || []).filter(title);
+        const log = (J('alog') || []).filter(e => e && e.s && title(e.s)).reverse();
+        return {pid, k, p, log, sets, R, W, isToday, last, here, nowSet, help, focus, streak: p.last >= td - 1 ? p.streak || 0 : 0};
+      });
+      const nOn = rows.filter(x => x.here).length, nToday = rows.filter(x => x.last === td).length;
+      box.innerHTML = `<div class="gpsum"><span class="thchip"><b>🟢 ${nOn}</b> on now</span><span class="thchip"><b>📚 ${nToday} of ${rows.length}</b> practiced today</span><button type="button" class="linkbtn" data-pre>Refresh</button></div>
+        <div class="gptab" role="table" aria-label="Student progress"><div class="gpr gph" role="row"><span role="columnheader">Student</span><span role="columnheader">Right now</span><span role="columnheader">Last practiced</span><span role="columnheader">Today</span><span role="columnheader">All-time accuracy</span><span role="columnheader">Streak</span></div>
+        ${rows.map(x => `<div class="gpr" role="row"><span role="cell"><button type="button" class="linkbtn gpn" data-pk="${esc(x.pid)}" aria-expanded="false"><span class="pav">${esc(x.k.av || '🙂')}</span> ${esc(x.k.name)}</button>${x.help.length ? ' <span class="gpflag" title="Sets with many mistakes">needs help</span>' : ''}</span>
+          <span role="cell">${x.here ? `<span class="gpon">🟢 ${x.nowSet ? esc(x.nowSet) : 'On MindSET'}</span>` : '<span class="gpmut">—</span>'}</span>
+          <span role="cell" data-l="Last: ">${x.last == null ? '<span class="gpmut">Not yet</span>' : ago(x.last)}</span>
+          <span role="cell" data-l="Today: ">${x.isToday && x.p.tries ? `${x.p.today || 0} right of ${x.p.tries}` : '<span class="gpmut">—</span>'}</span>
+          <span role="cell" data-l="Accuracy: ">${pc(x.R, x.R + x.W)}${x.R + x.W ? ` <small class="gpmut">(${x.R + x.W} answers)</small>` : ''}</span>
+          <span role="cell" data-l="Streak: ">${x.streak ? '🔥 ' + x.streak + ' day' + (x.streak > 1 ? 's' : '') : '<span class="gpmut">—</span>'}</span></div>
+          <div class="gpdet" data-pd="${esc(x.pid)}" hidden>
+            ${x.focus.length ? `<p><b>Focus you gave:</b> ${x.focus.map(id => {const s2 = x.sets.find(y => y.id === id); return `<span class="gpchip${s2 ? ' ok' : ''}">${s2 ? '✓' : '○'} ${esc(title(id))}</span>`;}).join(' ')}</p>` : ''}
+            ${x.help.length ? `<p><b>Needs help with:</b> ${x.help.map(h => `<span class="gpchip bad">${esc(title(h.id))} · ${pc(h.r, h.r + h.w)}</span>`).join(' ')}</p>` : ''}
+            ${x.sets.length ? `<div class="gpsets"><div class="gps gph"><span>Set</span><span>Right</span><span>Wrong</span><span>Accuracy</span><span>Last</span></div>${x.sets.map(y => `<div class="gps"><span><b>${esc(title(y.id))}</b> <small class="gpmut">${esc(fold(y.id))}</small></span><span>${y.r}</span><span>${y.w}</span><span>${pc(y.r, y.r + y.w)}</span><span>${ago(y.d)}</span></div>`).join('')}</div>` : `<p class="gpmut">${esc(x.k.name)} hasn't practiced yet.</p>`}
+            ${x.log.length ? `<details class="gplog" open><summary><b>Activity log</b> <span class="gpmut">· everything ${esc(x.k.name)} opened, newest first</span></summary>${logHTML(x.log)}</details>` : ''}
+          </div>`).join('')}</div>
+        <p class="tip left">Practice saves a few seconds after each answer. This updates every 30 seconds while open. Students only show here when they practice on a device signed in to this class.</p>`;
+      box.querySelector('[data-pre]').onclick = () => progDraw(g, box);
+      box.querySelectorAll('[data-pk]').forEach(n => n.onclick = () => {const dt = box.querySelector(`[data-pd="${CSS.escape(n.dataset.pk)}"]`); dt.hidden = !dt.hidden; n.setAttribute('aria-expanded', !dt.hidden);});
+      if (box._openPk) box._openPk.forEach(pk => {const n = box.querySelector(`[data-pk="${CSS.escape(pk)}"]`); if (n) n.click();});
+      box.onclick = () => {box._openPk = [...box.querySelectorAll('[data-pk][aria-expanded=true]')].map(n => n.dataset.pk);};
+    };
     gl.querySelectorAll('[data-mail]').forEach(b => b.onclick = async () => {if (b.disabled) return; const g = b.dataset.mail; b.disabled = true; b.innerHTML = '<span class="spin" aria-hidden="true"></span> Sending…';
       await mail(meRec.uname, G[g].code, (G[g].pub && G[g].pub.name) || ''); showNote(); b.disabled = false; b.textContent = 'Email me these';});
     gl.querySelectorAll('[data-gdel]').forEach(b => b.onclick = async () => {const g = b.dataset.gdel; if (!confirm('Delete this class? Students will be signed out.')) return;
@@ -9281,13 +9345,20 @@ const PROG = (() => {
     l.appendChild(d); d.querySelector('button').onclick = () => d.remove(); setTimeout(() => d.classList.add('out'), 5000); setTimeout(() => d.remove(), 5600); SFX.win();} catch (e) {}};
   const newDay = p => {const d = today(); if (p.day !== d) {p.day = d; p.today = 0; p.tries = 0; p.rowMax = 0; p.row = 0; p.subj = []; p.bonus = []; p.pb = false; p.fixed = false;}};
   const check = p => {BONUS.forEach(g => {if (!p.bonus.includes(g.id) && g.ok(p)) {p.bonus.push(g.id); store.set('coins', coins() + g.c); coinsShow(); cheer(g);}});};
-  const hit = ok => {const p = get(), d = today(); newDay(p); p.tries++;
+  /* activity log for the teacher: one line per set + way of practicing, with start/end times and right/wrong counts (kept to the last 400) */
+  const logAt = (id, m, ok) => {try {const L = store.get('alog', []), now = Date.now(), last = L[L.length - 1];
+    let e = last && last.s === id && last.m === m && now - last.e < 15 * 6e4 ? last : null;
+    if (!e) {e = {t: now, e: now, s: id, m, r: 0, w: 0}; L.push(e);} e.e = now; if (ok === true) e.r++; else if (ok === false) e.w++;
+    store.set('alog', L.slice(-400));} catch (x) {}};
+  const curMode = () => {const [id, m] = location.hash.slice(1).split('--'); return cur && id === cur.id ? (m || 'cards') : 'play';};
+  const hit = ok => {const p = get(), d = today(); newDay(p); p.tries++; if (cur && cur.id) logAt(cur.id, curMode(), !!ok);
     if (cur && cur.id) {const r = p.st[cur.id] || (p.st[cur.id] = {r: 0, w: 0, d: 0}); ok ? r.r++ : r.w++; r.d = d;
       const f = folderOf(cur).id; if (!p.subj.includes(f)) p.subj.push(f);
       if (ok && store.get('fixid', null) === cur.id) p.fixed = true;}
     if (ok) {p.today++; p.total++; p.row++; p.rowMax = Math.max(p.rowMax, p.row); if (p.last !== d) {p.streak = p.last === d - 1 ? p.streak + 1 : 1; p.last = d;}
       if (cur && cur.id) p.sets[cur.id] = (p.sets[cur.id] || 0) + 1;} else p.row = 0;
     check(p); store.set('prog', p);};
+  const visit = (id, m) => logAt(id, m || 'cards', null);
   const flag = k => {const p = get(); newDay(p); p[k] = true; check(p); store.set('prog', p);};
   const seen = id => {const r = store.get('recent', []).filter(x => x !== id); r.unshift(id); store.set('recent', r.slice(0, 6));};
   /* what to practice next: sets with the most mistakes first, then ones not visited for a while, then the next set after the last one */
@@ -9302,7 +9373,7 @@ const PROG = (() => {
       if (nx && !out.some(o => o.s === nx) && !p.st[nx.id]) out.push({s: nx, why: 'Next set after ' + last.title});}
     return out.slice(0, 3);
   };
-  return {get, hit, seen, flag, next, BONUS, today: () => {const p = get(); newDay(p); return p;}};
+  return {get, hit, seen, flag, visit, next, BONUS, today: () => {const p = get(); newDay(p); return p;}};
 })();
 /* ===== FX: full-screen pops, answer sounds, and a pep talk when a kid rushes or gets stuck ===== */
 const FX = (() => {
@@ -10157,6 +10228,7 @@ function duelRun(net, u, code, me, set) {
 /* ===== routing: #set-id, #set-id--mode, #host, #live-code, #join, #play ===== */
 function route() {
   const h = location.hash.slice(1), [id, m] = h.split('--');
+  try {if (id && SETS.some(st => st.id === id)) PROG.visit(id, m || 'cards'); else if (/^duel-/.test(h)) {const ds = h.slice(5); if (SETS.some(st => st.id === ds)) PROG.visit(ds, 'duel');}} catch (e) {}
   liveStop(); document.body.classList.remove('gm', 'hebset', 'home'); MUSIC.set(/^(teach|host|print)/.test(h) ? null : 'focus');
   document.body.classList.toggle('noq', /^(teach|host|live|join|play|duel|print|family|signin)/.test(h));
   let x;
@@ -10416,7 +10488,7 @@ lockApply(); document.body.classList.toggle('locked', !!LOCK.get());
   document.body.prepend(bar); document.body.classList.add('viewing');
   $('#vexit').onclick = () => {VIEW.set(null); location.hash = 'teach'; location.reload();};})();
 window.__hops = 0; addEventListener('hashchange', () => window.__hops++); addEventListener('hashchange', route);
-if (window.TEST_HOOK) window.__T = {SMART, contactBox, SETS, misspell, wrongs, grade, printKind, PRINT_FMTS, sheetHTML, builtinPanel, applyRemote, getNet, worldBoard, picOf, upSrc};
+if (window.TEST_HOOK) window.__T = {SMART, contactBox, SETS, misspell, wrongs, grade, printKind, PRINT_FMTS, sheetHTML, builtinPanel, applyRemote, getNet, worldBoard, picOf, upSrc, PROG};
 const start = d => {
   if (d && d.dir) Object.assign(S.dir, d.dir); if (d && d.sprint) S.sprint = d.sprint; route(); dailyUI(); if (LOCK.get()) {lockRefresh(); KS.start();} else askPlayer();
   /* teacher-made sets arrive from Firebase a moment later */
