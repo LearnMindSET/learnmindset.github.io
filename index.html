@@ -6463,10 +6463,12 @@ async function teachPage(pre) {
   const ownerPanel = () => !me.owner ? '' : `<div class="ownwrap"><div id="reqs"></div><div class="q wide"><div class="viewas"><h2>👁 See the site as…</h2><p class="tip left">A preview just for you, in this tab only. Nothing real changes for students. A bar at the top lets you exit.</p>
       <div class="bar left"><button type="button" data-view="out">Logged-out visitor</button><button type="button" data-view="teacher" data-mk="1">Teacher (can make sets)</button><button type="button" data-view="teacher" data-mk="0">Teacher (can't make sets)</button>${PARENTS ? '<button type="button" data-view="parent">Parent</button>' : ''}</div>
       <div class="bar left" style="margin-top:8px"><label class="label" for="vkid" style="margin:0">Student or child:</label><select id="vkid" class="hsel" style="max-width:320px"><option value="">Loading…</option></select><button type="button" class="primary" data-view="kid">View as them</button></div><div id="verr" role="alert"></div></div></div>
-    <div class="q wide"><h2>⚙️ Site settings</h2><p class="tip left">These change the site for every student.</p>
+    <div class="q wide" id="sitecard"><h2>⚙️ Site settings</h2><p class="tip left">These change the whole site for every student.</p>
+    <h3 style="margin:14px 0 4px">Subjects students can see</h3><p class="tip left">Untick a subject to take it away for everyone, with all its sets. Tick it again to bring it back. Nothing is deleted.</p>
+    <div id="sfold" class="sfold">${[...FOLDERS, {id: 'other', title: 'More sets'}].filter(f => hiddenFolders()[f.id] || usedFolders().some(u => u.id === f.id)).map(f => `<label class="chk"><input type="checkbox" data-hf="${esc(f.id)}"${hiddenFolders()[f.id] ? '' : ' checked'}> ${esc(f.title)}</label>`).join('')}</div><div id="sferr" role="alert"></div>
+    <h3 style="margin:18px 0 4px">Home page</h3>
     <label class="chk"><input type="checkbox" id="sdaily"${dailyChOn() ? ' checked' : ''}> Show “Today's challenge” with the daily Torah thought</label><div id="serr" role="alert"></div>
-    <h3 style="margin:16px 0 4px">Folders students can see</h3><p class="tip left">Untick a folder to take it away for everyone, with all its sets. Tick it again to bring it back.</p>
-    <div id="sfold" class="sfold">${[...FOLDERS, {id: 'other', title: 'More sets'}].filter(f => hiddenFolders()[f.id] || usedFolders().some(u => u.id === f.id)).map(f => `<label class="chk"><input type="checkbox" data-hf="${esc(f.id)}"${hiddenFolders()[f.id] ? '' : ' checked'}> ${esc(f.title)}</label>`).join('')}</div><div id="sferr" role="alert"></div></div>
+    </div>
     <div class="q wide"><h2>Teachers who can host</h2>
     <p>Only you can see and change this list. Untick “Can make sets” for a teacher who should only run live games and classes. Add a teacher's school email, then send them the teacher page link: <b>${esc(siteURL().replace(/index\.html$/, ''))}#teach</b></p>
     <ul class="tlist" id="tl"></ul>
@@ -6556,7 +6558,7 @@ async function teachPage(pre) {
       sd.disabled = false;};
     document.querySelectorAll('#sfold [data-hf]').forEach(cb => cb.onchange = async () => {
       const id = cb.dataset.hf, name = cb.parentElement.textContent.trim();
-      if (!cb.checked && !confirm(`Take away “${name}” for everyone? Students won't see the folder or any of its sets. You can bring it back here anytime.`)) {cb.checked = true; return;}
+      if (!cb.checked && !confirm(`Take away “${name}” for everyone? No one will see this subject or any of its sets. You can bring it back here anytime.`)) {cb.checked = true; return;}
       cb.disabled = true; $('#sferr').innerHTML = '';
       try {const net = await getNet(); const c = {...SITECFG()}, hf = {...hiddenFolders()}; if (cb.checked) delete hf[id]; else hf[id] = true;
         if (Object.keys(hf).length) c.hf = hf; else delete c.hf;
@@ -6603,12 +6605,13 @@ async function teachPage(pre) {
   /* one section at a time, picked from a row of tabs */
   const mark = (t, fn) => {const was = new Set(box.children); fn(); [...box.children].filter(e => !was.has(e)).forEach(e => e.dataset.tab = t);};
   $('#hs').dataset.tab = 'live'; $('#wsmk').dataset.tab = 'print'; const own = $('#reqs'); if (own) own.closest('.ownwrap').dataset.tab = 'admin';
+  {const sc = $('#sitecard'); if (sc) {box.appendChild(sc); sc.dataset.tab = 'site';}}
   mark('class', () => groupsPanel(net, me, box, 'class'));
   mark('sets', () => {if (me.maker) setsPanel(net, me, box); if (me.owner) {builtinPanel(net, box); foldersPanel(net, box);}});
   mark('voice', () => voicePanel(net, me, box));
   const TABS = [['live', 'Live game', 'Play together as a class', '🎮'], ['class', 'My classes', 'Sign-in codes and what to practice', '🏫'], ['print', 'Tests & worksheets', 'Print from any skills', '🖨️'],
     ...(me.maker || me.owner ? [['sets', me.owner ? 'Sets & folders' : 'My sets', me.owner ? 'Teachers\' sets and site folders' : 'Make your own flashcard sets', '🗂️']] : []),
-    ['voice', 'My voice', 'Record words for your students', '🎙️'], ...(me.owner ? [['admin', 'Teachers & accounts', 'Requests, teachers and accounts', '🛠️']] : [])];
+    ['voice', 'My voice', 'Record words for your students', '🎙️'], ...(me.owner ? [['site', 'Site settings', 'Hide subjects for everyone', '⚙️'], ['admin', 'Teachers & accounts', 'Requests, teachers and accounts', '🛠️']] : [])];
   const nav = document.createElement('div'); nav.className = 'ttabs'; nav.setAttribute('role', 'tablist'); nav.setAttribute('aria-label', 'Teacher tools');
   nav.innerHTML = TABS.map(([k, l, h, ic]) => `<button type="button" role="tab" data-tt="${k}" id="tt-${k}"><span class="tti" aria-hidden="true">${ic}</span><span class="ttl"><b>${l}</b><small>${h}</small></span></button>`).join('');
   box.classList.add('tdash');
