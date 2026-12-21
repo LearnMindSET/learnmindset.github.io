@@ -928,7 +928,7 @@ body.hebset .stage .opt span,body.hebset .stage .prompt{font-family:"SBL Hebrew"
 .gpr.gph,.gps.gph{background:none;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);padding-block:2px}.gpn{font-weight:800;text-align:left}.gpmut{color:var(--soft)}
 .gpon{color:var(--ok);font-weight:700}.gpflag{display:inline-block;font-size:12px;font-weight:800;color:var(--red);background:var(--badbg);border-radius:999px;padding:1px 8px}
 .gpdet{margin:-2px 0 6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}.gpdet p{margin:4px 0 8px}.gpchip{display:inline-block;margin:2px 4px 2px 0;padding:2px 10px;border-radius:999px;background:var(--zone);font-size:14px;font-weight:600}
-.gpchip.ok{background:var(--okbg);color:var(--ok)}.gpchip.bad{background:var(--badbg);color:var(--red)}.gpsets{display:grid;gap:2px}.gplog{margin:6px 0 10px}.gplog summary{cursor:pointer;padding:4px 0}.gplday{margin:10px 0 4px;font:700 14px Nunito,sans-serif;color:var(--soft)}.gpl{display:grid;grid-template-columns:130px 1fr auto;gap:10px;padding:5px 6px;border-bottom:1px solid var(--line);font-size:14px}.gpl b,.gpdet p b{font:700 15px Nunito,sans-serif}.gplt{font-variant-numeric:tabular-nums;font-weight:700}
+.gpchip.ok{background:var(--okbg);color:var(--ok)}.gpchip.bad{background:var(--badbg);color:var(--red)}.gpsets{display:grid;gap:2px}.gplog{margin:6px 0 10px}.gpnote{background:var(--selbg);border-radius:12px;padding:10px 14px;margin-bottom:10px}.gpnote h4{margin:0 0 6px;font:700 17px Fredoka,sans-serif}.gpnote p{margin:3px 0;font-size:15px}.gpflag.amb{color:#9a5b00;background:light-dark(#fff3dc,#3a2c12)}.gpins{display:grid;gap:6px;margin-bottom:10px}.gpi{margin:0!important;padding:8px 12px;border-radius:10px;font-size:15px;font-weight:600;border-left:5px solid}.gpi.red{background:var(--badbg);border-color:var(--red)}.gpi.amber{background:light-dark(#fff3dc,#3a2c12);border-color:#e0a030}.gpi.green{background:var(--okbg);border-color:var(--ok)}.gpcan{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 10px}.gpcan>div{display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start;align-items:center}.gpcan b{width:100%;font:700 15px Nunito,sans-serif}.gphab{font-size:14px;color:var(--soft)}@media(max-width:760px){.gpcan{grid-template-columns:1fr}}.gplog summary{cursor:pointer;padding:4px 0}.gplday{margin:10px 0 4px;font:700 14px Nunito,sans-serif;color:var(--soft)}.gpl{display:grid;grid-template-columns:130px 1fr auto;gap:10px;padding:5px 6px;border-bottom:1px solid var(--line);font-size:14px}.gpl b,.gpdet p b{font:700 15px Nunito,sans-serif}.gplt{font-variant-numeric:tabular-nums;font-weight:700}
 @media(max-width:760px){.gpl{grid-template-columns:1fr}}.gps{display:grid;grid-template-columns:2.4fr .6fr .6fr .8fr 1fr;gap:8px;padding:4px 6px;border-bottom:1px solid var(--line);font-size:14px}.gps b{font:700 15px Nunito,sans-serif}
 @media(max-width:760px){.gpr{grid-template-columns:1fr 1fr}.gpr.gph{display:none}.gpr>span:nth-child(n+3)::before{content:attr(data-l);color:var(--soft);font-size:13px}.gps{grid-template-columns:1fr 1fr 1fr 1fr}.gps>span:first-child{grid-column:1/-1}.gps.gph>span:first-child{display:none}}
 @media(max-width:600px){.gsign{grid-template-columns:1fr 1fr}.gsi:first-child{grid-column:1/-1}}
@@ -5721,7 +5721,7 @@ function hpuz(set, st) {
   const AB = 'אבגדהוזחטיכלמנסעפצקרשת'.split('');
   let deck = [], score = 0, n = 0;
   const next = () => {
-    clear(); if (!deck.length) deck = shuffle(pool); const k = deck.pop(), word = hLetters(set.cards[k][0]), clue = set.cards[k][1]; n++;
+    clear(); if (!deck.length) deck = shuffle(pool); const k = deck.pop(), word = hLetters(set.cards[k][0]), clue = set.cards[k][1]; n++; qMark(set, k);
     const kind = n % 2 ? 'tiles' : 'miss';
     const head = `<div class="hud hudc"><span>Solved <b>${score}</b></span><span>${kind === 'tiles' ? '🧩 Build the word' : '🔍 Missing letter'}</span><span></span></div>`;
     const done = ok => {if (ok) score++; earn(ok); FX.answer(ok); later(next, ok ? 900 : 1800);}; /* coin and saved progress, once, here */
@@ -6036,7 +6036,7 @@ function quiz(set, st) {
         if (ty === 'mc') {const c = fs.querySelector('input:checked'); ok = !!c && c.value === ans; fix = ans;}
         else if (ty === 'tf') {const c = fs.querySelector('input:checked'), truth = q.shown === ans; ok = !!c && (c.value === '1') === truth; fix = truth ? 'True' : `False — the answer is ${ans}`;}
         else {const r = grade($('#w' + i).value, wA(k), wQ(k) + ' · ' + (set.subject || '')); ok = r === 'yes' || r === 'close'; fix = wA(k) + (r === 'form' ? ' (' + grade.why + ')' : '');}
-        if (ok) right++; if (!blank[i]) {earn(ok); PROG.hit(ok);} /* every answered question counts toward today's goal; skipped ones don't */
+        if (ok) right++; if (!blank[i]) {qMark(set, k); earn(ok); PROG.hit(ok);} /* every answered question counts toward today's goal; skipped ones don't */
         fs.classList.add(ok ? 'right' : 'wrong'); fs.disabled = true;
         fs.insertAdjacentHTML('beforeend', `<p class="fix">${ok ? 'Correct' : 'Answer: ' + esc(fix)}</p>`);
       });
@@ -6073,8 +6073,8 @@ function timed(set, st) {
       <label class="label" for="sa">Your answer</label><input id="sa" class="ansin" type="text" ${numAttr(set)} autocomplete="off" autocapitalize="off" spellcheck="false">
       <div class="bar"><button type="button" id="skip">Skip</button><button type="button" id="quit">Stop</button></div></form>`;
     const inp = $('#sa'), pr = $('#pr');
-    const next = () => {if (!deck.length) deck = shuffle(keys(n)); k = deck.pop(); pr.textContent = gq(set, k)[0] + (set.math ? ' =' : ''); inp.value = ''; inp.focus();};
-    const bad = () => {missed.push(k); tries++; inp.classList.remove('flash-bad'); void inp.offsetWidth; inp.classList.add('flash-bad'); next();};
+    const next = () => {if (!deck.length) deck = shuffle(keys(n)); k = deck.pop(); qMark(set, k); pr.textContent = gq(set, k)[0] + (set.math ? ' =' : ''); inp.value = ''; inp.focus();};
+    const bad = () => {missed.push(k); tries++; PROG.card(false); inp.classList.remove('flash-bad'); void inp.offsetWidth; inp.classList.add('flash-bad'); next();};
     inp.oninput = () => {if (grade(inp.value, gq(set, k)[1]) === 'yes') {right++; tries++; earn(true); PROG.hit(true); $('#sc').textContent = right; next();}};
     if (set.vocab) {const wb = document.createElement('div'); wb.className = 'wordbank'; wb.innerHTML = '<span class="label">Word bank</span>' + set.cards.map(c => `<button type="button">${esc(c[0])}</button>`).join(''); $('#sf').appendChild(wb); wb.querySelectorAll('button').forEach(b => b.onclick = () => {inp.value = b.textContent; inp.oninput(); inp.focus();});}
     $('#sf').onsubmit = e => e.preventDefault(); /* Enter does nothing: right answers move on by themselves */
@@ -6981,6 +6981,51 @@ async function groupsPanel(net, me, host, kind) {
         L.slice(0, 150).forEach(e => {const dn = dayName(e.t); if (dn !== lastDay) {out += `<h4 class="gplday">${esc(dn)}</h4>`; lastDay = dn;}
           out += `<div class="gpl"><span class="gplt">${tm(e.t)}${e.e - e.t >= 6e4 ? '–' + tm(e.e) : ''}</span><span><b>${esc(title(e.s))}</b> · ${esc(modeName(e.s, e.m))}</span><span class="gpmut">${e.r || e.w ? `${e.r} right, ${e.w} wrong · ` : 'looked, no answers · '}${dur(e.t, e.e)}</span></div>`;});
         return out + (L.length > 150 ? `<p class="gpmut">Showing the newest 150 of ${L.length}.</p>` : '');};
+      /* ---- patterns: what the numbers say about each student ---- */
+      const GAMEK = new Set([...GAMES.map(x => x[0]), 'games', 'duel']);
+      const analyze = ({k, p, st, sets, log, focus}) => {
+        const F = [], now = Date.now(), DAY = 864e5, nm = k.name, acc = x => x.r + x.w ? x.r / (x.r + x.w) : 0;
+        const can = sets.filter(x => x.r + x.w >= 15 && acc(x) >= .9), hard = sets.filter(x => x.r + x.w >= 8 && acc(x) < .6), working = sets.filter(x => !can.includes(x) && !hard.includes(x) && x.r + x.w >= 5);
+        /* questions missed again and again */
+        const misses = []; Object.entries(st).forEach(([id, r]) => Object.entries((r && r.c) || {}).forEach(([q, c]) => {if (c[1] >= 2 && c[1] > c[0]) misses.push({id, q, r: c[0], w: c[1]});}));
+        misses.sort((a, b) => b.w - a.w || a.r - b.r);
+        const recent = log.filter(e => now - e.t < 14 * DAY), wk = log.filter(e => now - e.t < 7 * DAY);
+        const ans = e => (e.r || 0) + (e.w || 0);
+        /* rushing / guessing / stuck */
+        const rush = wk.reduce((n, e) => n + (e.rush || 0), 0), stuck = wk.reduce((n, e) => n + (e.stuck || 0), 0);
+        const timed = recent.filter(e => ans(e) >= 5), secs = timed.length ? timed.reduce((n, e) => n + (e.e - e.t) / 1000, 0) / timed.reduce((n, e) => n + ans(e), 0) : 0;
+        const tAcc = timed.length ? timed.reduce((n, e) => n + e.r, 0) / timed.reduce((n, e) => n + ans(e), 0) : 1;
+        if (rush >= 2 || (secs && secs < 2.5 && tAcc < .6)) F.push(['red', `⚡ Rushing or guessing: ${rush ? `fast wrong answers ${rush} time${rush > 1 ? 's' : ''} this week` : `about ${secs.toFixed(1)} seconds an answer with ${Math.round(tAcc * 100)}% right`}. ${nm} may be clicking to get through.`]);
+        if (stuck >= 2) F.push(['amber', `😓 Got stuck ${stuck} times this week (4 wrong in a row). Could use a hand or an easier set.`]);
+        if (hard.length) F.push(['red', `🧱 Finding it hard: ${hard.map(x => `${title(x.id)} (${pc(x.r, x.r + x.w)})`).join(', ')}.`]);
+        if (misses.length) F.push(['amber', `🎯 Keeps missing the same ones: ${misses.slice(0, 5).map(m => `“${m.q}” (${m.w}× wrong)`).join(', ')}${misses.length > 5 ? ` and ${misses.length - 5} more` : ''}.`]);
+        /* slipping or improving: early answers vs late answers in the same set */
+        sets.forEach(x => {const es = log.filter(e => e.s === x.id && ans(e)).sort((a, b) => a.t - b.t); const tot = es.reduce((n, e) => n + ans(e), 0); if (tot < 16) return;
+          let a = {r: 0, n: 0}, b = {r: 0, n: 0}, run = 0; es.forEach(e => {(run < tot / 2 ? a : b).r += e.r; (run < tot / 2 ? a : b).n += ans(e); run += ans(e);});
+          if (a.n >= 8 && b.n >= 8) {const d = b.r / b.n - a.r / a.n; if (d <= -.2) F.push(['red', `📉 Slipping in ${title(x.id)}: from ${Math.round(100 * a.r / a.n)}% to ${Math.round(100 * b.r / b.n)}% right.`]);
+            else if (d >= .2) F.push(['green', `📈 Improving in ${title(x.id)}: from ${Math.round(100 * a.r / a.n)}% to ${Math.round(100 * b.r / b.n)}% right.`]);}});
+        /* what they avoid */
+        const skipped = focus.filter(id => !log.some(e => e.s === id && now - e.t < 7 * DAY && (ans(e) || !GAMEK.has(e.m))));
+        if (focus.length && skipped.length) F.push(['amber', `🙈 Hasn't practiced ${skipped.length === focus.length ? 'any of the focus you gave' : 'some of the focus you gave'} this week: ${skipped.map(title).join(', ')}.`]);
+        const gT = recent.filter(e => GAMEK.has(e.m)).reduce((n, e) => n + (e.e - e.t), 0), aT = recent.reduce((n, e) => n + (e.e - e.t), 0);
+        if (aT > 10 * 6e4 && gT / aT > .7) F.push(['amber', `🎮 Mostly plays games: ${Math.round(100 * gT / aT)}% of their time. Fine for review, but they may be skipping real practice.`]);
+        const easy = can.length >= 2 && !hard.length && !working.length && recent.length >= 4;
+        if (easy) F.push(['green', `🚀 Ready for more: everything ${nm} practices is above 90%. Try giving harder sets.`]);
+        else if (can.length) F.push(['green', `⭐ Mastered: ${can.map(x => title(x.id)).join(', ')}.`]);
+        /* habits */
+        const H = [], lastT = log.length ? log[0].e : 0;
+        if (!log.length && !sets.length) F.unshift(['amber', `💤 ${nm} hasn't practiced yet.`]);
+        else if (lastT && now - lastT > 5 * DAY) F.unshift(['amber', `💤 No practice for ${Math.floor((now - lastT) / DAY)} days.`]);
+        const days = new Set(recent.map(e => new Date(e.t).toDateString())).size; if (log.length) H.push(`Practiced on ${days} of the last 14 days.`);
+        const ses = []; [...log].sort((a, b) => a.t - b.t).forEach(e => {const l = ses[ses.length - 1]; if (l && e.t - l.e < 20 * 6e4) {l.e = Math.max(l.e, e.e); l.n += ans(e);} else ses.push({t: e.t, e: e.e, n: ans(e)});});
+        const rs = ses.filter(x => now - x.t < 30 * DAY); if (rs.length >= 2) H.push(`Usually practices about ${Math.max(1, Math.round(rs.reduce((n, x) => n + (x.e - x.t), 0) / rs.length / 6e4))} minutes at a time (${rs.length} sessions this month).`);
+        if (rs.length >= 4) {const hrs = {}; rs.forEach(x => {const h = new Date(x.t).getHours(); hrs[h] = (hrs[h] || 0) + 1;}); const top = Object.entries(hrs).sort((a, b) => b[1] - a[1])[0]; if (top[1] >= 3) H.push(`Most often practices around ${new Date(2000, 0, 1, +top[0]).toLocaleTimeString([], {hour: 'numeric'})}.`);}
+        if (secs) H.push(`Takes about ${secs < 10 ? secs.toFixed(1) : Math.round(secs)} seconds an answer.`);
+        const subj = {}; sets.forEach(x => {const f = fold(x.id); (subj[f] = subj[f] || {r: 0, n: 0}); subj[f].r += x.r; subj[f].n += x.r + x.w;});
+        const sl = Object.entries(subj).filter(([, v]) => v.n >= 10).sort((a, b) => b[1].r / b[1].n - a[1].r / a[1].n); if (sl.length >= 2) H.push(`Strongest in ${sl[0][0]} (${pc(sl[0][1].r, sl[0][1].n)}), weakest in ${sl[sl.length - 1][0]} (${pc(sl[sl.length - 1][1].r, sl[sl.length - 1][1].n)}).`);
+        const red = F.filter(f => f[0] === 'red').length, amb = F.filter(f => f[0] === 'amber').length;
+        return {F, H, can, working, hard, misses, red, amb};
+      };
       const rows = kids.map(([pid, k], i) => {
         let d = {}; try {d = JSON.parse((recs[i] && recs[i].d) || '{}');} catch (e) {}
         const J = key => {try {return JSON.parse(d[key]);} catch (e) {return null;}};
@@ -6990,20 +7035,32 @@ async function groupsPanel(net, me, host, kind) {
         const last = sets.length ? sets[0].d : null, nowSet = here && recent[0] && title(recent[0]);
         const help = sets.filter(x => x.w >= 3 && x.r / (x.r + x.w) < .7), focus = (k.focus || []).filter(title);
         const log = (J('alog') || []).filter(e => e && e.s && title(e.s)).reverse();
-        return {pid, k, p, log, sets, R, W, isToday, last, here, nowSet, help, focus, streak: p.last >= td - 1 ? p.streak || 0 : 0};
+        const ins = analyze({k, p, st, sets, log, focus: (k.focus || []).filter(title)});
+        return {pid, k, p, log, ins, sets, R, W, isToday, last, here, nowSet, help, focus, streak: p.last >= td - 1 ? p.streak || 0 : 0};
       });
       const nOn = rows.filter(x => x.here).length, nToday = rows.filter(x => x.last === td).length;
-      box.innerHTML = `<div class="gpsum"><span class="thchip"><b>🟢 ${nOn}</b> on now</span><span class="thchip"><b>📚 ${nToday} of ${rows.length}</b> practiced today</span><button type="button" class="linkbtn" data-pre>Refresh</button></div>
+      /* class-wide: the same set or question tripping up several students */
+      const bySet = {}, byQ = {};
+      rows.forEach(x => {x.ins.hard.forEach(y => (bySet[y.id] = bySet[y.id] || []).push(x.k.name)); x.ins.misses.forEach(m => {const key = m.id + '\u0000' + m.q; (byQ[key] = byQ[key] || {id: m.id, q: m.q, who: []}).who.push(x.k.name);});});
+      const CW = [...Object.entries(bySet).filter(([, w]) => w.length >= 2).map(([id, w]) => `🧱 ${w.length} students find ${title(id)} hard: ${w.join(', ')}. Maybe reteach it to the class.`),
+        ...Object.values(byQ).filter(v => v.who.length >= 2).sort((a, b) => b.who.length - a.who.length).slice(0, 6).map(v => `🎯 ${v.who.length} students keep missing “${v.q}” (${title(v.id)}): ${v.who.join(', ')}.`)];
+      const flagged = rows.filter(x => x.ins.red).map(x => x.k.name), idle = rows.filter(x => x.ins.F.some(f => f[1].startsWith("💤"))).map(x => x.k.name), ready = rows.filter(x => x.ins.F.some(f => f[1].startsWith('🚀'))).map(x => x.k.name);
+      if (flagged.length) CW.unshift(`🚩 Worth a look: ${flagged.join(', ')}. Click a name to see why.`);
+      if (idle.length) CW.push(`💤 Not practicing lately: ${idle.join(', ')}.`);
+      if (ready.length) CW.push(`🚀 Ready for harder work: ${ready.join(', ')}.`);
+      box.innerHTML = `${CW.length ? `<div class="gpnote"><h4>🔎 What to notice</h4>${CW.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : ''}<div class="gpsum"><span class="thchip"><b>🟢 ${nOn}</b> on now</span><span class="thchip"><b>📚 ${nToday} of ${rows.length}</b> practiced today</span><button type="button" class="linkbtn" data-pre>Refresh</button></div>
         <div class="gptab" role="table" aria-label="Student progress"><div class="gpr gph" role="row"><span role="columnheader">Student</span><span role="columnheader">Right now</span><span role="columnheader">Last practiced</span><span role="columnheader">Today</span><span role="columnheader">All-time accuracy</span><span role="columnheader">Streak</span></div>
-        ${rows.map(x => `<div class="gpr" role="row"><span role="cell"><button type="button" class="linkbtn gpn" data-pk="${esc(x.pid)}" aria-expanded="false"><span class="pav">${esc(x.k.av || '🙂')}</span> ${esc(x.k.name)}</button>${x.help.length ? ' <span class="gpflag" title="Sets with many mistakes">needs help</span>' : ''}</span>
+        ${rows.map(x => `<div class="gpr" role="row"><span role="cell"><button type="button" class="linkbtn gpn" data-pk="${esc(x.pid)}" aria-expanded="false"><span class="pav">${esc(x.k.av || '🙂')}</span> ${esc(x.k.name)}</button>${x.ins.red ? ` <span class="gpflag">${x.ins.red} to look at</span>` : x.ins.amb ? ` <span class="gpflag amb">${x.ins.amb} to notice</span>` : ''}</span>
           <span role="cell">${x.here ? `<span class="gpon">🟢 ${x.nowSet ? esc(x.nowSet) : 'On MindSET'}</span>` : '<span class="gpmut">—</span>'}</span>
           <span role="cell" data-l="Last: ">${x.last == null ? '<span class="gpmut">Not yet</span>' : ago(x.last)}</span>
           <span role="cell" data-l="Today: ">${x.isToday && x.p.tries ? `${x.p.today || 0} right of ${x.p.tries}` : '<span class="gpmut">—</span>'}</span>
           <span role="cell" data-l="Accuracy: ">${pc(x.R, x.R + x.W)}${x.R + x.W ? ` <small class="gpmut">(${x.R + x.W} answers)</small>` : ''}</span>
           <span role="cell" data-l="Streak: ">${x.streak ? '🔥 ' + x.streak + ' day' + (x.streak > 1 ? 's' : '') : '<span class="gpmut">—</span>'}</span></div>
           <div class="gpdet" data-pd="${esc(x.pid)}" hidden>
+            ${x.ins.F.length ? `<div class="gpins">${x.ins.F.map(f => `<p class="gpi ${f[0]}">${esc(f[1])}</p>`).join('')}</div>` : `<p class="gpmut">Nothing to flag yet. Flags show up as ${esc(x.k.name)} practices more.</p>`}
+            ${x.ins.can.length || x.ins.working.length || x.ins.hard.length ? `<div class="gpcan"><div><b>✅ Can do</b>${x.ins.can.map(y => `<span class="gpchip ok">${esc(title(y.id))} · ${pc(y.r, y.r + y.w)}</span>`).join('') || '<span class="gpmut">Not yet</span>'}</div><div><b>🔧 Working on</b>${x.ins.working.map(y => `<span class="gpchip">${esc(title(y.id))} · ${pc(y.r, y.r + y.w)}</span>`).join('') || '<span class="gpmut">—</span>'}</div><div><b>🧱 Hard for them</b>${x.ins.hard.map(y => `<span class="gpchip bad">${esc(title(y.id))} · ${pc(y.r, y.r + y.w)}</span>`).join('') || '<span class="gpmut">—</span>'}</div></div>` : ''}
+            ${x.ins.H.length ? `<p class="gphab"><b>Habits:</b> ${x.ins.H.map(esc).join(' ')}</p>` : ''}
             ${x.focus.length ? `<p><b>Focus you gave:</b> ${x.focus.map(id => {const s2 = x.sets.find(y => y.id === id); return `<span class="gpchip${s2 ? ' ok' : ''}">${s2 ? '✓' : '○'} ${esc(title(id))}</span>`;}).join(' ')}</p>` : ''}
-            ${x.help.length ? `<p><b>Needs help with:</b> ${x.help.map(h => `<span class="gpchip bad">${esc(title(h.id))} · ${pc(h.r, h.r + h.w)}</span>`).join(' ')}</p>` : ''}
             ${x.sets.length ? `<div class="gpsets"><div class="gps gph"><span>Set</span><span>Right</span><span>Wrong</span><span>Accuracy</span><span>Last</span></div>${x.sets.map(y => `<div class="gps"><span><b>${esc(title(y.id))}</b> <small class="gpmut">${esc(fold(y.id))}</small></span><span>${y.r}</span><span>${y.w}</span><span>${pc(y.r, y.r + y.w)}</span><span>${ago(y.d)}</span></div>`).join('')}</div>` : `<p class="gpmut">${esc(x.k.name)} hasn't practiced yet.</p>`}
             ${x.log.length ? `<details class="gplog" open><summary><b>Activity log</b> <span class="gpmut">· everything ${esc(x.k.name)} opened, newest first</span></summary>${logHTML(x.log)}</details>` : ''}
           </div>`).join('')}</div>
@@ -8132,7 +8189,7 @@ function gameShell(set, st, cfg) {
 /* questions for games: prompt, right answer, 4 choices */
 /* a sentence alone can fit more than one word (savor or relish?), so the stated meaning goes with it */
 const ctxBlank = (set, k) => pickCtx(set, k).replace(wordRe(set.cards[k][0]), '_____') + ' (' + set.cards[k][1] + ')';
-const qGen = set => {let deck = []; return () => {if (!deck.length) deck = shuffle(keys(set.cards.length)); const k = deck.pop(), right = A(set, k, 'learn');
+const qGen = set => {let deck = []; return () => {if (!deck.length) deck = shuffle(keys(set.cards.length)); const k = deck.pop(), right = A(set, k, 'learn'); qMark(set, k);
   if (set.vocab) {const w = set.cards[k][0]; return {k, prompt: ctxBlank(set, k), right: w, opts: shuffle([w, ...shuffle(keys(set.cards.length).filter(j => j !== k)).slice(0, 3).map(j => set.cards[j][0])])};}
   return {k, set, prompt: Q(set, k, 'learn') + (set.math ? ' = ?' : ''), right, opts: shuffle([right, ...wrongs(set, k, 'learn')])};};};
 const needs = (set, st, n) => {if (set.cards.length < n) {st.innerHTML = `<div class="q">This game needs a set with at least ${n} cards.</div>`; return false;} return true;};
@@ -9330,6 +9387,8 @@ new MutationObserver(ms => setTimeout(() => {for (const m of ms) for (const n of
   [n, ...n.querySelectorAll('div,span,li,img,i,td,svg')].forEach(el => {if (el.onclick && !el.closest('a,button,[data-nokb]') && !el.hasAttribute('tabindex')) {el.tabIndex = 0; if (!el.getAttribute('role')) el.setAttribute('role', 'button');}});}}, 0)).observe(document.documentElement, {childList: true, subtree: true});
 document.addEventListener('keydown', e => {const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t.getAttribute && t.getAttribute('role') === 'button' && !t.matches('a,button,input,select,textarea')) {e.preventDefault(); t.click();}});
 /* ===== PROGRESS: right answers today and in all, days in a row, sets practiced ===== */
+let QK = null; /* the question on screen right now, for per-question progress */
+const qMark = (set, k) => {QK = set && set.cards && set.cards[k] ? {s: set.id, q: String(set.cards[k][0]).slice(0, 80)} : null;};
 const PROG = (() => {
   const get = () => {const p = store.get('prog', {}); return Object.assign({day: 0, today: 0, tries: 0, total: 0, streak: 0, last: 0, sets: {}, st: {}, row: 0, rowMax: 0, subj: [], bonus: []}, p);};
   /* bonus goals: new every day, coins paid out the moment one is reached */
@@ -9350,6 +9409,13 @@ const PROG = (() => {
     let e = last && last.s === id && last.m === m && now - last.e < 15 * 6e4 ? last : null;
     if (!e) {e = {t: now, e: now, s: id, m, r: 0, w: 0}; L.push(e);} e.e = now; if (ok === true) e.r++; else if (ok === false) e.w++;
     store.set('alog', L.slice(-400));} catch (x) {}};
+  /* per question: st[set].c[question] = [right, wrong, day], from the question last put on screen (qMark) */
+  const card = ok => {try {if (!QK || !cur || QK.s !== cur.id) return; const p = get(), r = p.st[cur.id] || (p.st[cur.id] = {r: 0, w: 0, d: today()}), c = r.c || (r.c = {});
+    const x = c[QK.q] || (c[QK.q] = [0, 0, 0]); ok ? x[0]++ : x[1]++; x[2] = today();
+    const ks = Object.keys(c); if (ks.length > 120) ks.sort((a, b) => c[a][2] - c[b][2]).slice(0, ks.length - 120).forEach(q => delete c[q]);
+    store.set('prog', p);} catch (e) {}};
+  /* rushing / stuck moments go on the current log line */
+  const ev = kind => {try {const L = store.get('alog', []), e = L[L.length - 1]; if (e && Date.now() - e.e < 15 * 6e4) {e[kind] = (e[kind] || 0) + 1; store.set('alog', L);}} catch (x) {}};
   const curMode = () => {const [id, m] = location.hash.slice(1).split('--'); return cur && id === cur.id ? (m || 'cards') : 'play';};
   const hit = ok => {const p = get(), d = today(); newDay(p); p.tries++; if (cur && cur.id) logAt(cur.id, curMode(), !!ok);
     if (cur && cur.id) {const r = p.st[cur.id] || (p.st[cur.id] = {r: 0, w: 0, d: 0}); ok ? r.r++ : r.w++; r.d = d;
@@ -9357,7 +9423,7 @@ const PROG = (() => {
       if (ok && store.get('fixid', null) === cur.id) p.fixed = true;}
     if (ok) {p.today++; p.total++; p.row++; p.rowMax = Math.max(p.rowMax, p.row); if (p.last !== d) {p.streak = p.last === d - 1 ? p.streak + 1 : 1; p.last = d;}
       if (cur && cur.id) p.sets[cur.id] = (p.sets[cur.id] || 0) + 1;} else p.row = 0;
-    check(p); store.set('prog', p);};
+    check(p); store.set('prog', p); card(!!ok);};
   const visit = (id, m) => logAt(id, m || 'cards', null);
   const flag = k => {const p = get(); newDay(p); p[k] = true; check(p); store.set('prog', p);};
   const seen = id => {const r = store.get('recent', []).filter(x => x !== id); r.unshift(id); store.set('recent', r.slice(0, 6));};
@@ -9373,7 +9439,7 @@ const PROG = (() => {
       if (nx && !out.some(o => o.s === nx) && !p.st[nx.id]) out.push({s: nx, why: 'Next set after ' + last.title});}
     return out.slice(0, 3);
   };
-  return {get, hit, seen, flag, visit, next, BONUS, today: () => {const p = get(); newDay(p); return p;}};
+  return {get, hit, card, ev, seen, flag, visit, next, BONUS, today: () => {const p = get(); newDay(p); return p;}};
 })();
 /* ===== FX: full-screen pops, answer sounds, and a pep talk when a kid rushes or gets stuck ===== */
 const FX = (() => {
@@ -9420,8 +9486,8 @@ const FX = (() => {
     hist.push({t: now, ok}); if (hist.length > 12) hist.shift();
     const last = n => hist.slice(-n);
     const l3 = last(3), l4 = last(4), l10 = last(10);
-    if (!ok && l3.length === 3 && l3.every(x => !x.ok) && l3[2].t - l3[0].t < 4500) pep(RUSH, 'rush');
-    else if (!ok && l4.length === 4 && l4.every(x => !x.ok)) pep(STUCK, 'stuck');
+    if (!ok && l3.length === 3 && l3.every(x => !x.ok) && l3[2].t - l3[0].t < 4500) {PROG.ev('rush'); pep(RUSH, 'rush');}
+    else if (!ok && l4.length === 4 && l4.every(x => !x.ok)) {PROG.ev('stuck'); pep(STUCK, 'stuck');}
     else if (ok && l10.length === 10 && l10.every(x => x.ok) && hist.length % 10 === 0) pep(HYPE, 'hype');
   };
   /* games: watch every score (#sc) go up and every heart/shield (#lv) go away */
@@ -10488,7 +10554,7 @@ lockApply(); document.body.classList.toggle('locked', !!LOCK.get());
   document.body.prepend(bar); document.body.classList.add('viewing');
   $('#vexit').onclick = () => {VIEW.set(null); location.hash = 'teach'; location.reload();};})();
 window.__hops = 0; addEventListener('hashchange', () => window.__hops++); addEventListener('hashchange', route);
-if (window.TEST_HOOK) window.__T = {SMART, contactBox, SETS, misspell, wrongs, grade, printKind, PRINT_FMTS, sheetHTML, builtinPanel, applyRemote, getNet, worldBoard, picOf, upSrc, PROG};
+if (window.TEST_HOOK) window.__T = {SMART, contactBox, SETS, misspell, wrongs, grade, printKind, PRINT_FMTS, sheetHTML, builtinPanel, applyRemote, getNet, worldBoard, picOf, upSrc, PROG, qMark: (id, k) => qMark(SETS.find(s => s.id === id), k)};
 const start = d => {
   if (d && d.dir) Object.assign(S.dir, d.dir); if (d && d.sprint) S.sprint = d.sprint; route(); dailyUI(); if (LOCK.get()) {lockRefresh(); KS.start();} else askPlayer();
   /* teacher-made sets arrive from Firebase a moment later */
