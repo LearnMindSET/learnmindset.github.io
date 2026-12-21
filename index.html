@@ -958,7 +958,7 @@ body.viewing .ttabs{top:46px}
 .fix2{display:block;font-size:17px;line-height:1.5;margin-bottom:6px;color:var(--ink)}.fix2 s{color:#c92a2a;text-decoration-thickness:2px;font-weight:800}
 .addkids{margin-top:12px}.addkids textarea{width:100%;max-width:420px;display:block;padding:10px;border:2px solid var(--line);border-radius:12px;font:inherit;color:var(--ink);background:var(--card,#fff);margin:4px 0 8px}
 .namerow{display:flex;gap:14px;flex-wrap:wrap}.namerow p{flex:1;min-width:180px;margin:0 0 10px}
-.focusbox{color:var(--ink);margin:8px 0 22px;padding:16px 20px;border-radius:18px;background:var(--zone);border:2px solid var(--line)}.focusbox h2{margin:0 0 8px}
+.focusbox{color:var(--ink);margin:8px 0 22px;padding:16px 20px;border-radius:18px;background:var(--zone);border:2px solid var(--line)}.focusbox h2{margin:0 0 8px}.focusbox .srow{flex-direction:column;align-items:flex-start;gap:8px;border-bottom:0;padding-top:4px}.focusbox .srow h3{flex:none}
 .gcard{color:var(--ink);background:var(--card,#fff);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}.gcard h3{margin:0 0 6px}.gsign{margin:4px 0 10px}.mono{font-family:ui-monospace,Menlo,monospace;letter-spacing:.08em}
 body.locked .herolink,body.locked #shopbtn~.x{display:none!important}
 .srt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.wstype{margin-top:12px;gap:8px;flex-wrap:wrap;align-items:center}.wstype input{max-width:220px}#wsmsg{font-weight:700}#hkb.on{transform:translate(-50%,0)}.hkr{display:flex;gap:5px;justify-content:center}
@@ -5542,7 +5542,7 @@ const progHTML = () => {
   </div>
   <div class="progrow two">
     <div class="pbox"><h3>⭐ Bonus goals <small>new every day</small></h3><ul class="bonus">${PROG.BONUS.map(g => {const d = p.bonus.includes(g.id); const pr = !d && g.pr ? g.pr(p) : null, pc = pr ? Math.min(100, Math.round(pr[0] / pr[1] * 100)) : 0;
-      return `<li class="${d ? 'done' : ''}"><i aria-hidden="true">${d ? '✓' : ''}</i><div class="bgt"><span>${esc(g.t)}</span>${d ? '<small class="bdone">Done today! A new one tomorrow.</small>' : pr ? `<small class="bpr"><b style="--w:${pc}%"></b>${Math.min(pr[0], pr[1])} of ${pr[1]}${pr[1] - pr[0] > 0 ? ` · ${pr[1] - pr[0]} to go` : ''}${pr[2] ? ` · ${pr[2]}` : ''}</small>` : ''}</div><em><img src="${IMG.coin}" alt="">+${g.c}</em></li>`;}).join('')}</ul></div>
+      return `<li class="${d ? 'done' : ''}"><i aria-hidden="true">${d ? '✓' : ''}</i><div class="bgt"><span>${esc(g.t)}</span>${d ? '<small class="bdone">Done today! A new one tomorrow.</small>' : pr ? `<small class="bpr"><b style="--w:${pc}%"></b>${Math.min(pr[0], pr[1])} of ${pr[1]}${pr[2] ? ` · ${pr[2]}` : ''}</small>` : ''}</div><em><img src="${IMG.coin}" alt="">+${g.c}</em></li>`;}).join('')}</ul></div>
     <div class="pbox"><h3>🎯 Practice next</h3>${nx.length ? `<div class="nextlist">${nx.map(x => `<a href="#${esc(x.s.id)}" data-fix="${esc(x.s.id)}"><b>${esc(x.s.title)}</b><small>${esc(x.why)}</small></a>`).join('')}</div>` : '<p class="tip left">Practice a few sets and MindSET will show what to work on next.</p>'}</div>
   </div></section>`;
 };
@@ -6377,7 +6377,7 @@ const welcomeTeacher = async email => {
   const r = await ejsSend(EJS.teacher, email, '🧠 Welcome to the MindSET team!', welcomeText(email), {name: email.split('@')[0]});
   if (!r.ok) {welcomeTeacher.slow = !!r.slow; welcomeTeacher.why = r.why || '';} return r.ok;
 };
-const welcomeNote = (el, email, ok) => {el.innerHTML = `<div class="fb ${ok ? 'good' : 'bad'}">${ok ? `✓ Added <b>${esc(email)}</b>. A welcome email is on its way to them.` : (welcomeTeacher.slow ? `✓ Added <b>${esc(email)}</b>. The email service is being slow, so the welcome email may still arrive. To be sure, send it from your own email in one click:` : `✓ Added <b>${esc(email)}</b>, but the automatic welcome email didn't send${welcomeTeacher.why ? ` (${esc(welcomeTeacher.why)})` : ''}. Send it from your own email in one click:`)}
+const welcomeNote = (el, email, ok) => {el.innerHTML = `<div class="fb${ok ? ' good' : ''}">${ok ? `✓ Added <b>${esc(email)}</b>. A welcome email is on its way to them.` : (welcomeTeacher.slow ? `✓ Added <b>${esc(email)}</b>. They're all set. The welcome email didn't get through yet (some school networks block the email service), so it may or may not arrive. To be sure, send it from your own email in one click:` : `✓ Added <b>${esc(email)}</b>, but the automatic welcome email didn't send${welcomeTeacher.why ? ` (${esc(welcomeTeacher.why)})` : ''}. Send it from your own email in one click:`)}
   <div class="bar left" style="margin-top:6px"><a class="btnlink" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent('🧠 Welcome to the MindSET team!')}&body=${encodeURIComponent(welcomeText(email))}">${ok ? 'Also send it' : 'Open in Gmail'}</a><a class="btnlink" href="mailto:${esc(email)}?subject=${encodeURIComponent('🧠 Welcome to the MindSET team!')}&body=${encodeURIComponent(welcomeText(email))}">Other email app</a><button type="button" class="btnlink" data-copytxt="${esc(welcomeText(email))}">Copy the text</button></div></div>`;};
 /* ----- Teacher page (#teach): sign in, manage teachers, create a game ----- */
 /* teacher skill picker: tick one or more skills from any folder */
