@@ -289,7 +289,9 @@ h3{font-size:22px}
 .canvas{width:100%;border:4px solid var(--ink);border-radius:12px;background:#fff}
 .mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:760px;margin:0 auto}
 .mt{position:relative;min-height:110px;padding:0;border:0;background:none;perspective:800px}
-.mt span{position:absolute;inset:0;display:grid;place-items:center;padding:8px;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .35s;font-size:17px;overflow-wrap:anywhere}
+.mt span{position:absolute;inset:0;display:grid;place-items:center;padding:8px;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .35s;font-size:17px;overflow-wrap:break-word;word-break:normal;hyphens:manual;overflow:hidden;line-height:1.25}
+.mt.long .front{font-size:13px;place-items:start center;align-content:center}
+.mempeek{min-height:3.2em;max-width:900px;width:100%;margin:0 auto 8px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.92);color:#17181c;font-weight:700;font-size:17px;line-height:1.35;text-align:center}.mempeek:empty{visibility:hidden}
 .mt .front{background:var(--card);border:2px solid var(--line);transform:rotateY(180deg)}
 .mt.up .back{transform:rotateY(-180deg)}.mt.up .front{transform:rotateY(0)}
 .mt.got .front{border-color:var(--ok);background:var(--okbg)}
@@ -506,6 +508,7 @@ body.gm main.wrap{max-width:1240px}
 .mem.m6{grid-template-columns:repeat(4,1fr)}.mem.m8{grid-template-columns:repeat(4,1fr)}
 @media(min-width:900px){.mem.m6{grid-template-columns:repeat(6,1fr)}.mem.m8{grid-template-columns:repeat(8,1fr)}}
 .mem .mt{min-height:min(18vh,140px)}
+@media(max-width:600px){.gplay .mem,.mem.m6,.mem.m8{grid-template-columns:repeat(2,1fr)}.mem .mt{min-height:96px}.mt span{font-size:15px}.mt.long .front{font-size:12.5px}}
 .mt .back{background:linear-gradient(135deg,#ffd23f,#f08c00)!important;display:grid;place-items:center}.mt .back img{width:60%;opacity:.9}
 .mt .back{background:#fff var(--i-cardback) center/cover no-repeat!important;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.18)}.mt .back img{display:none}
 .mt.got .front{background:#b2f2bb!important;animation:pop .4s}
@@ -528,10 +531,11 @@ body.gm main.wrap{max-width:1240px}
 .ffbtns button{min-height:86px;font:700 30px Fredoka,sans-serif;border-radius:20px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 6px 0 rgba(0,0,0,.25)}
 .ffbtns img{width:44px}.ffbtns small{font-size:15px;opacity:.7}.ffyes{background:#40c057;color:#fff;border-color:#2b8a3e}.ffno{background:#fa5252;color:#fff;border-color:#c92a2a}
 /* word search */
-.wsbox{flex:1;display:grid;grid-template-columns:minmax(0,auto) minmax(220px,1fr);gap:14px;align-items:start}
-@media(max-width:760px){.wsbox{grid-template-columns:1fr}}
+.wsbox{flex:1;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start;justify-items:center}.wsbox>.wsside{width:100%}
+/* clues beside the grid only when both really fit; otherwise grid on top, clues below */
+@media(min-width:1020px){.wsbox{grid-template-columns:min(calc(100dvh - 150px),620px) minmax(220px,1fr);justify-items:stretch}}
 .wsside{display:grid;gap:8px;align-content:start}.wsnote{margin:0;font-size:13px;font-weight:700;color:#fffdf5;opacity:.9}
-.wsgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);width:min(calc(100dvh - 150px),92vw,620px);aspect-ratio:1;background:#fffdf5;border-radius:16px;padding:8px;touch-action:none;user-select:none;box-shadow:0 8px 0 rgba(0,0,0,.25)}
+.wsgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);width:min(max(calc(100dvh - 150px),300px),100%,620px);aspect-ratio:1;background:#fffdf5;border-radius:16px;padding:8px;touch-action:none;user-select:none;box-shadow:0 8px 0 rgba(0,0,0,.25)}
 .wsgrid span{display:grid;place-items:center;font:700 clamp(14px,2.6vh,26px) Fredoka,sans-serif;color:#3d2b1f;border-radius:50%;cursor:pointer}
 .wsgrid span.sel{background:#ffe066}.wsgrid span.got{color:#fff}.wsgrid .c0{background:#e64980}.wsgrid .c1{background:#2357d9}.wsgrid .c2{background:#2f9e44}.wsgrid .c3{background:#f76707}.wsgrid .c4{background:#7a3fb8}.wsgrid .c5{background:#0e7c86}
 .wsclues{list-style:none;margin:0;padding:12px;background:#fffdf5;color:#3d2b1f;border-radius:16px;display:grid;gap:6px;font-weight:700}
@@ -2497,7 +2501,13 @@ const grade = (typed, ans, q) => {
       if (/=/.test(w)) {const L = w.slice(0, w.indexOf('=')).trim().toLowerCase(), Qs = String(q || '').split(' · ')[0].toLowerCase();
         const nums = x => (x.match(/\d+(?:\.\d+)?/g) || []), words = x => (x.match(/\p{L}{2,}/gu) || []);
         const inner = (/^p\s*\((.*)\)$/.exec(L) || [])[1];
-        const okSide = /^\p{L}$/u.test(L) || inner != null && nums(inner).every(n => nums(Qs).includes(n)) && words(inner).every(x => Qs.includes(x)) && /\bnot\b/.test(inner) === /\bnot\b/.test(Qs.replace(/^.*?p\s*\(/, ''))
+        /* P(...) must name the question's own event: a piece of it in the same words, keeping every number and every qualifier
+           ("greater than 4", "not blue", "even", "at least"), so "P(rolling a 4)" doesn't pass for "greater than 4" */
+        const nz = x => ' ' + String(x).toLowerCase().replace(/≥/g, ' at least ').replace(/≤/g, ' at most ').replace(/>/g, ' greater than ').replace(/</g, ' less than ').replace(/[^\p{L}\p{N}.\/]+/gu, ' ').trim() + ' ';
+        const ev = nz((/p\s*\(([^)]*)\)/.exec(Qs) || [, Qs])[1]), QUAL = ['greater', 'less', 'more', 'fewer', 'least', 'most', 'than', 'not', 'no', 'even', 'odd', 'or', 'and', 'prime', 'multiple', 'both', 'either', 'neither', 'without', 'except', 'under', 'over', 'between'];
+        const evOk = x => {const t = nz(x); return t.trim() !== '' && ev.includes(t) && nums(ev).every(n => nums(t).includes(n)) && QUAL.every(w => !ev.includes(' ' + w + ' ') || t.includes(' ' + w + ' '));};
+        if (w.split('=').length > 2) return 'no'; /* one equation, not a chain like "P(3) = 1/5 = 1/6" */
+        const okSide = /^\p{L}$/u.test(L) || inner != null && evOk(inner)
           || inner == null && !/^\p{L}\s*\(/u.test(L) && nums(L).sort().join() === nums(Qs.replace(/=.*$/, '')).sort().join() && nums(L).length && words(L).every(x => Qs.includes(x));
         if (!okSide) return 'no';
         w = w.slice(w.lastIndexOf('=') + 1);} const pw = /^\s*p\s*\(\s*([^()]*)\s*\)\s*$/i.exec(w); if (pw) w = pw[1]; if (numV(w.trim())) typed = w.trim();}
@@ -5755,7 +5765,7 @@ function boss(set, st) {
     const ask = () => {
       clear(); q = next(); locked = false; t0 = performance.now();
       st.innerHTML = hud() + `<div class="q center bossq"><div class="qtime big"><i id="bt"></i></div><div class="prompt" dir="auto">${qP(q)}</div>
-        ${typedMode ? `<form id="bf"><input id="ba" class="ansin" type="text" inputmode="numeric" autocomplete="off" aria-label="Your answer"></form>` : `<div class="opts">${q.opts.map((v, i) => `<button class="opt" data-i="${i}"><b>${i + 1}</b><span dir="auto">${esc(v)}</span></button>`).join('')}</div>`}<div id="fb"></div></div>`;
+        ${typedMode ? `<form id="bf"><input id="ba" class="ansin" type="text" ${numAttr(set)} autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer"></form>` : `<div class="opts">${q.opts.map((v, i) => `<button class="opt" data-i="${i}"><b>${i + 1}</b><span dir="auto">${esc(v)}</span></button>`).join('')}</div>`}<div id="fb"></div></div>`;
       if (typedMode) {const inp = $('#ba'); inp.focus(); inp.oninput = () => {if (grade(inp.value, q.right) === 'yes') res(true);}; $('#bf').onsubmit = e => {e.preventDefault(); if (inp.value.trim()) res(false);};}
       else {st.querySelectorAll('.opt').forEach(b => b.onclick = () => res(q.opts[+b.dataset.i] === q.right, b)); key = e => {const x = +e.key; if (x >= 1 && x <= q.opts.length) res(q.opts[x - 1] === q.right, st.querySelector(`.opt[data-i="${x - 1}"]`));};}
       const bar = $('#bt');
@@ -8216,12 +8226,12 @@ function memory(set, st) {
       const tiles = shuffle(pick.flatMap(k => [[k, 0], [k, 1]]));
       let open = [], left = pick.length, moves = 0, lock = false;
       box.innerHTML = `<div class="hud"><span>Moves <b id="mv">0</b></span><span>Pairs left <b id="pl">${left}</b></span><span>Time <b id="tl">0.0</b></span></div>
-        <div class="mem m${P <= 4 ? 4 : P <= 6 ? 6 : 8}">${tiles.map(([k, s], i) => `<button class="mt" data-i="${i}" aria-label="Card ${i + 1}, hidden"><span class="back"><img src="${BRAIN}" alt=""></span><span class="front">${esc(gq(set, k)[s])}</span></button>`).join('')}</div>`;
+        <div class="mempeek" id="mpk" aria-live="polite"></div><div class="mem m${P <= 4 ? 4 : P <= 6 ? 6 : 8}">${tiles.map(([k, s], i) => `<button class="mt${String(gq(set, k)[s]).length > 38 ? ' long' : ''}" data-i="${i}" aria-label="Card ${i + 1}, hidden"><span class="back"><img src="${BRAIN}" alt=""></span><span class="front">${esc(gq(set, k)[s])}</span></button>`).join('')}</div>`;
       const els = [...box.querySelectorAll('.mt')], t = upClock($('#tl'));
       els.forEach(b => b.onclick = () => {
         const i = +b.dataset.i; if (lock || b.classList.contains('up')) return;
         const face = x => tiles[x] && gq(set, tiles[x][0])[tiles[x][1]];
-        b.classList.add('up'); b.setAttribute('aria-label', `Card ${i + 1}: ${face(i)}`); open.push(i); if (open.length < 2) return;
+        b.classList.add('up'); b.setAttribute('aria-label', `Card ${i + 1}: ${face(i)}`); $('#mpk').textContent = face(i); open.push(i); if (open.length < 2) return;
         moves++; $('#mv').textContent = moves;
         const [a, c] = open; open = [];
         if (tiles[a][0] === tiles[c][0]) {
