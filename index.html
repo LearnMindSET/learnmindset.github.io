@@ -998,6 +998,7 @@ body.hkbon{padding-bottom:260px}body.hkbon .qbubble,body.hkbon #qbub{display:non
 .mecard{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px}
 .mecoin{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:18px}.mecoin img{width:34px}.mecoin b{font:800 30px Fredoka,sans-serif}
 .todayq{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;color:#222;border:0;border-radius:16px;padding:12px;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .15s}
+.sfold{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.sfold .chk{margin:0}
 .tqch{display:block;margin-top:8px;padding-top:8px;border-top:2px dashed #e9d8fd;font-style:normal;font-weight:600;font-size:15px;color:#3b1f72}.tqch b{color:#7c3aed}.mecoinrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.shopbtn{display:inline-flex;align-items:center;gap:6px;background:#ffd43b;color:#3b2a00;border:0;border-radius:999px;padding:8px 16px;font:800 16px Nunito,sans-serif;box-shadow:0 4px 0 #e0a800;cursor:pointer}.shopbtn img{width:26px}.shopbtn:hover{transform:translateY(-2px)}.shopcard{max-width:760px;text-align:left;--ink:#17181c;--soft:#444;--zone:#f4f6fb;--line:#ddd;--card:#fff;color:#17181c}.mecoin.dark{color:var(--ink);font-weight:800;display:flex;align-items:center;gap:6px}.mecoin.dark img{width:28px}.todayq:hover{transform:translateY(-3px) rotate(-.5deg)}.todayq img{width:54px}.todayq small{display:block;color:#7c3aed;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:12px}.todayq span{font-weight:700;font-size:16px}
 .crumbs{font-weight:700;opacity:.95;margin-bottom:4px}.crumbs a{color:inherit}.folders.sub{margin:18px 0 32px}.folder.small{min-height:120px}.folder.small h3,.folder.small h2.fh{font-size:20px}.stretchf{background:linear-gradient(135deg,#6741d9,#e64980)!important;--fc:#6741d9!important}.stretchf .tab{background:#6741d9!important}.findtop{position:relative;z-index:3;margin:-30px 0 0}.findtop .find input{box-shadow:0 8px 22px rgba(0,0,0,.15)}.subjnav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 6px}.subjnav a{padding:8px 16px;border-radius:999px;border:2px solid var(--fc);color:var(--fc);font-weight:800;text-decoration:none;background:var(--card,#fff)}.subjnav a[aria-current]{background:var(--fc);color:#fff}.herofind{margin:12px 0 0;max-width:520px}.herofind input{box-shadow:0 6px 18px rgba(0,0,0,.2);border:0}.folders.top{margin:-22px 0 26px;position:relative;z-index:2}.jump{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:-22px 0 18px;position:relative;z-index:2}
 .jump a{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px 16px;border-radius:18px;background:var(--jc);color:#fff;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.18);transition:transform .15s}
@@ -6463,7 +6464,9 @@ async function teachPage(pre) {
       <div class="bar left"><button type="button" data-view="out">Logged-out visitor</button><button type="button" data-view="teacher" data-mk="1">Teacher (can make sets)</button><button type="button" data-view="teacher" data-mk="0">Teacher (can't make sets)</button>${PARENTS ? '<button type="button" data-view="parent">Parent</button>' : ''}</div>
       <div class="bar left" style="margin-top:8px"><label class="label" for="vkid" style="margin:0">Student or child:</label><select id="vkid" class="hsel" style="max-width:320px"><option value="">Loading…</option></select><button type="button" class="primary" data-view="kid">View as them</button></div><div id="verr" role="alert"></div></div></div>
     <div class="q wide"><h2>⚙️ Site settings</h2><p class="tip left">These change the site for every student.</p>
-    <label class="chk"><input type="checkbox" id="sdaily"${dailyChOn() ? ' checked' : ''}> Show “Today's challenge” with the daily Torah thought</label><div id="serr" role="alert"></div></div>
+    <label class="chk"><input type="checkbox" id="sdaily"${dailyChOn() ? ' checked' : ''}> Show “Today's challenge” with the daily Torah thought</label><div id="serr" role="alert"></div>
+    <h3 style="margin:16px 0 4px">Folders students can see</h3><p class="tip left">Untick a folder to take it away for everyone, with all its sets. Tick it again to bring it back.</p>
+    <div id="sfold" class="sfold">${[...FOLDERS, {id: 'other', title: 'More sets'}].filter(f => hiddenFolders()[f.id] || usedFolders().some(u => u.id === f.id)).map(f => `<label class="chk"><input type="checkbox" data-hf="${esc(f.id)}"${hiddenFolders()[f.id] ? '' : ' checked'}> ${esc(f.title)}</label>`).join('')}</div><div id="sferr" role="alert"></div></div>
     <div class="q wide"><h2>Teachers who can host</h2>
     <p>Only you can see and change this list. Untick “Can make sets” for a teacher who should only run live games and classes. Add a teacher's school email, then send them the teacher page link: <b>${esc(siteURL().replace(/index\.html$/, ''))}#teach</b></p>
     <ul class="tlist" id="tl"></ul>
@@ -6551,6 +6554,16 @@ async function teachPage(pre) {
         $('#serr').innerHTML = `<div class="fb good">✓ Saved. Today's challenge is ${sd.checked ? 'on' : 'off'} for everyone.</div>`;}
       catch (e) {sd.checked = !sd.checked; $('#serr').innerHTML = '<div class="fb bad">Could not save. Check the internet and try again.</div>';}
       sd.disabled = false;};
+    document.querySelectorAll('#sfold [data-hf]').forEach(cb => cb.onchange = async () => {
+      const id = cb.dataset.hf, name = cb.parentElement.textContent.trim();
+      if (!cb.checked && !confirm(`Take away “${name}” for everyone? Students won't see the folder or any of its sets. You can bring it back here anytime.`)) {cb.checked = true; return;}
+      cb.disabled = true; $('#sferr').innerHTML = '';
+      try {const net = await getNet(); const c = {...SITECFG()}, hf = {...hiddenFolders()}; if (cb.checked) delete hf[id]; else hf[id] = true;
+        if (Object.keys(hf).length) c.hf = hf; else delete c.hf;
+        await net.set('builtin/_site', Object.keys(c).length ? c : null); await pullRemote(net);
+        $('#sferr').innerHTML = `<div class="fb good">✓ Saved. “${esc(name)}” is ${cb.checked ? 'back' : 'hidden'} for everyone.</div>`;}
+      catch (e) {cb.checked = !cb.checked; $('#sferr').innerHTML = '<div class="fb bad">Could not save. Check the internet and try again.</div>';}
+      cb.disabled = false;});
     $('#addt').onsubmit = async e => {
       e.preventDefault(); const v = $('#te').value.trim().toLowerCase();
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) {$('#terr').innerHTML = '<div class="fb bad">Type a full email address.</div>'; return;}
@@ -7487,6 +7500,10 @@ let BI_CFG = {};
 /* site-wide switches the owner sets on the teacher page; stored at builtin/_site (public read, owner write), cached for offline */
 const SITECFG = () => BI_CFG._site || (() => {try {return JSON.parse(localStorage.getItem('fc-site')) || {};} catch (e) {return {};}})();
 const dailyChOn = () => !SITECFG().noDaily;
+/* folders the owner took away for everyone: their sets leave SETS, so the folder, its sets, search and links all disappear */
+const hiddenFolders = () => {const h = SITECFG().hf; return h && typeof h === 'object' ? h : {};};
+const applyHidden = () => {const h = hiddenFolders(); if (!Object.keys(h).length) return; for (let i = SETS.length - 1; i >= 0; i--) if (h[folderOf(SETS[i]).id]) SETS.splice(i, 1);};
+applyHidden();
 const BUILT_IN_FOLDERS = new Set(FOLDERS.map(f => f.id));
 let missedHash = false;
 const listOf = v => Array.isArray(v) ? v : Object.values(v || {});
@@ -7511,6 +7528,8 @@ const applyRemote = (sets, folders, bi) => {
     if (!cards.length) continue;
     SETS.push({id, title: String(s.title || 'Untitled set'), folder: String(s.folder || 'other'), group: s.group ? String(s.group) : '', grade: +s.grade || 0, math: !!s.math, cards, author: s.author || '', authorEmail: String(s.authorEmail || ''), remote: true});
   }
+  applyHidden();
+
   lockApply();
 };
 const pullRemote = async net => {const [sets, folders, bi] = await Promise.all([net.get('sets'), net.get('folders'), net.get('builtin').catch(() => null)]); applyRemote(sets, folders, bi);};
