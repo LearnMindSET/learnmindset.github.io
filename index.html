@@ -5554,7 +5554,7 @@ function home() {
   app.innerHTML = `<header class="hero">
     <div class="wrap herow"><div class="herol"><div class="toprow"><div class="logopill">${LOGO}</div>${profChip()}${LOCK.get() ? '' : `<nav class="toplinks" aria-label="For teachers and parents">${footLinks(1)}</nav>`}</div><p class="hi">${isFresh() ? 'Welcome to MindSET!' : hi + '!'}</p><h1 class="bigh">${isFresh() ? 'Let\'s <span>grow your brain</span>!' : 'Ready to <span>grow your brain</span> today?'}</h1>
     <div class="bar left"><a class="btnlink hot" href="#join">Join a live game</a><a class="herolink" href="#duel">Battle a friend</a><a class="herolink" href="#signin">Have a code?</a></div><div class="find herofind"><input id="q" type="search" placeholder="Search all sets, like “7 times” or “spelling”" aria-label="Search sets" autocomplete="off"></div></div>
-    <div class="heror"><div class="mecard"><div class="mecoinrow"><span class="mecoin"><img src="${IMG.coin}" alt=""><b class="coinv">${fmtN(coins())}</b> coins</span><button type="button" class="shopbtn" id="shopbtn">Coin shop</button></div><button class="todayq" id="todayq"><img src="${BRAIN}" alt=""><span><small>Today's MindSET</small>${esc(dailyQ()[0])}<em class="tqch"><b>${store.get('qdone', 0) === today() ? 'Challenge done!' : 'Today\'s challenge:'}</b> ${esc(dailyQ()[3] || '')}</em></span></button></div></div></div></header>
+    <div class="heror"><div class="mecard"><div class="mecoinrow"><span class="mecoin"><img src="${IMG.coin}" alt=""><b class="coinv">${fmtN(coins())}</b> coins</span><button type="button" class="shopbtn" id="shopbtn">Coin shop</button></div><button class="todayq" id="todayq"><img src="${BRAIN}" alt=""><span><small>Today's MindSET</small>${esc(dailyQ()[0])}${dailyChOn() ? `<em class="tqch"><b>${store.get('qdone', 0) === today() ? 'Challenge done!' : 'Today\'s challenge:'}</b> ${esc(dailyQ()[3] || '')}</em>` : ''}</span></button></div></div></div></header>
   <main class="wrap"><div id="results" hidden></div>
   <div id="main">${isFresh() ? welcomeHTML() : !LOCK.get() && /^Player \d+$/.test(PLAYER.cur().name || '') && !store.get('wskip') ? welcomeHTML(true) : ''}<div class="folders top">${fs.map(f => {const n = SETS.filter(s => folderOf(s).id === f.id).length; return `<a class="folder" href="#f-${f.id}" style="--fc:${f.color}"><span class="tab"></span><i class="femo"${f.id === 'kriya' ? ' dir="rtl"' : ''}>${EMO[f.id] || '📁'}</i><h2 class="fh">${esc(f.title)}</h2><span>${esc(f.blurb || '')}</span><b>${n} set${n === 1 ? '' : 's'} →</b></a>`;}).join('')}</div></div>
   ${focusHTML()}<section id="mates" class="matesbox" aria-label="Classmates online" hidden></section>${isFresh() ? '' : progHTML()}
@@ -6462,6 +6462,8 @@ async function teachPage(pre) {
   const ownerPanel = () => !me.owner ? '' : `<div class="ownwrap"><div id="reqs"></div><div class="q wide"><div class="viewas"><h2>👁 See the site as…</h2><p class="tip left">A preview just for you, in this tab only. Nothing real changes for students. A bar at the top lets you exit.</p>
       <div class="bar left"><button type="button" data-view="out">Logged-out visitor</button><button type="button" data-view="teacher" data-mk="1">Teacher (can make sets)</button><button type="button" data-view="teacher" data-mk="0">Teacher (can't make sets)</button>${PARENTS ? '<button type="button" data-view="parent">Parent</button>' : ''}</div>
       <div class="bar left" style="margin-top:8px"><label class="label" for="vkid" style="margin:0">Student or child:</label><select id="vkid" class="hsel" style="max-width:320px"><option value="">Loading…</option></select><button type="button" class="primary" data-view="kid">View as them</button></div><div id="verr" role="alert"></div></div></div>
+    <div class="q wide"><h2>⚙️ Site settings</h2><p class="tip left">These change the site for every student.</p>
+    <label class="chk"><input type="checkbox" id="sdaily"${dailyChOn() ? ' checked' : ''}> Show “Today's challenge” with the daily Torah thought</label><div id="serr" role="alert"></div></div>
     <div class="q wide"><h2>Teachers who can host</h2>
     <p>Only you can see and change this list. Untick “Can make sets” for a teacher who should only run live games and classes. Add a teacher's school email, then send them the teacher page link: <b>${esc(siteURL().replace(/index\.html$/, ''))}#teach</b></p>
     <ul class="tlist" id="tl"></ul>
@@ -6543,6 +6545,12 @@ async function teachPage(pre) {
   const bindOwner = () => {
     if (!me.owner) return;
     drawList(); drawReqs(); drawParents(); drawView();
+    const sd = $('#sdaily'); if (sd) sd.onchange = async () => {sd.disabled = true; $('#serr').innerHTML = '';
+      try {const net = await getNet(); const c = {...SITECFG()}; if (sd.checked) delete c.noDaily; else c.noDaily = true;
+        await net.set('builtin/_site', Object.keys(c).length ? c : null); await pullRemote(net);
+        $('#serr').innerHTML = `<div class="fb good">✓ Saved. Today's challenge is ${sd.checked ? 'on' : 'off'} for everyone.</div>`;}
+      catch (e) {sd.checked = !sd.checked; $('#serr').innerHTML = '<div class="fb bad">Could not save. Check the internet and try again.</div>';}
+      sd.disabled = false;};
     $('#addt').onsubmit = async e => {
       e.preventDefault(); const v = $('#te').value.trim().toLowerCase();
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) {$('#terr').innerHTML = '<div class="fb bad">Type a full email address.</div>'; return;}
@@ -7476,11 +7484,14 @@ const BUILT_IN = new Set(SETS.map(s => s.id));
 /* the owner can hide, move or rename built-in sets; the changes live in Firebase under builtin/<set id> */
 const BI_ALL = SETS.slice(), BI_ORIG = Object.fromEntries(SETS.map(s => [s.id, {folder: s.folder, group: s.group || '', title: s.title, short: s.short}]));
 let BI_CFG = {};
+/* site-wide switches the owner sets on the teacher page; stored at builtin/_site (public read, owner write), cached for offline */
+const SITECFG = () => BI_CFG._site || (() => {try {return JSON.parse(localStorage.getItem('fc-site')) || {};} catch (e) {return {};}})();
+const dailyChOn = () => !SITECFG().noDaily;
 const BUILT_IN_FOLDERS = new Set(FOLDERS.map(f => f.id));
 let missedHash = false;
 const listOf = v => Array.isArray(v) ? v : Object.values(v || {});
 const applyRemote = (sets, folders, bi) => {
-  BI_CFG = bi && typeof bi === 'object' ? bi : {};
+  BI_CFG = bi && typeof bi === 'object' ? bi : {}; try {localStorage.setItem('fc-site', JSON.stringify(BI_CFG._site || {}));} catch (e) {}
   SETS.length = 0;
   for (const st of BI_ALL) {
     const o = BI_ORIG[st.id], c = BI_CFG[st.id] || {};
@@ -10254,13 +10265,13 @@ const dailyCard = () => {
   const m = document.createElement('div'); m.className = 'qmodal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', "Today's mindset");
   m.innerHTML = `<div class="qcard"><button class="qx" aria-label="Close">✕</button><img src="${BRAIN}" alt="" class="qbrain"><p class="qkick">Today's MindSET</p>
     <blockquote>“${esc(q)}”</blockquote>
-    <div class="qch"><b>Today's challenge</b><p>${esc(ch)}</p></div>
-    <div class="bar"><button class="primary" id="qdid"${done ? ' disabled' : ''}>${done ? '✓ You did it today!' : `I did it! <span class="cost"><img src="${IMG.coin}" alt="">+5</span>`}</button><button id="qok">Close</button></div></div>`;
+    ${dailyChOn() ? `<div class="qch"><b>Today's challenge</b><p>${esc(ch)}</p></div>` : ''}
+    <div class="bar">${dailyChOn() ? `<button class="primary" id="qdid"${done ? ' disabled' : ''}>${done ? '✓ You did it today!' : `I did it! <span class="cost"><img src="${IMG.coin}" alt="">+5</span>`}</button>` : ''}<button id="qok">Close</button></div></div>`;
   document.body.appendChild(m);
   const close = () => m.remove();
   m.onclick = e => {if (e.target === m) close();};
   m.querySelector('.qx').onclick = close; m.querySelector('#qok').onclick = close;
-  m.querySelector('#qdid').onclick = () => {if (store.get('qdone', 0) === today()) return; store.set('qdone', today()); store.set('coins', coins() + 5); coinsShow(); confetti(m.querySelector('.qcard'), 50); m.querySelector('#qdid').textContent = '✓ You did it today!'; m.querySelector('#qdid').disabled = true;};
+  if (m.querySelector('#qdid')) m.querySelector('#qdid').onclick = () => {if (store.get('qdone', 0) === today()) return; store.set('qdone', today()); store.set('coins', coins() + 5); coinsShow(); confetti(m.querySelector('.qcard'), 50); m.querySelector('#qdid').textContent = '✓ You did it today!'; m.querySelector('#qdid').disabled = true;};
   m.querySelector('#qok').focus();
 };
 const dailyUI = () => {
