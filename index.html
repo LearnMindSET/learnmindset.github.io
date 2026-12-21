@@ -68,6 +68,7 @@ input[type=text],input[type=search],input[type=email],select{font:inherit;font-s
 .fb{margin-top:16px;padding:12px 16px;border-radius:12px;font-weight:700}
 .fb.good{background:var(--okbg);color:var(--ok)}
 .fb.bad{background:var(--badbg);color:var(--red)}
+.fb:not(.good):not(.bad){background:var(--zone);font-weight:600}
 .fb span{color:var(--ink);font-weight:600;display:block}
 .clock{font-family:Fredoka,sans-serif;font-size:40px;text-align:center;margin-bottom:16px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;max-width:900px;margin:0 auto}
@@ -2459,6 +2460,8 @@ const grade = (typed, ans, q) => {
   {const sq = x => {x = String(x).trim().replace(/\s+/g, ' '); return CASE ? x : x.toLowerCase();}; if (sq(typed) === sq(ans)) return 'yes';}
   {const alts = String(ans).replace(/[()]/g, ' ; ').split(/\s+or\s+|;/).map(x => x.trim()).filter(Boolean), av = alts.map(numV);
     const parts = String(ans).split(/,(?!\d{3}\b)/).map(x => x.trim());
+    /* a number answer written as a statement still counts: "P(3) = 1/6", "p(1/6)", "x = 5" -> the number */
+    if (av.some(Boolean) && !numV(typed)) {let w = String(typed); if (/=/.test(w)) w = w.slice(w.lastIndexOf('=') + 1); const pw = /^\s*p\s*\(\s*([^()]*)\s*\)\s*$/i.exec(w); if (pw) w = pw[1]; if (numV(w.trim())) typed = w.trim();}
     if (parts.length > 1 && parts.every(x => numV(x))) { /* number lists: every number, in order */
       const tp = String(typed).split(/,(?!\d{3}\b)|\s{2,}/).map(x => x.trim()).filter(Boolean);
       return tp.length === parts.length && parts.every((x, i) => {const a = numV(x), t = numV(tp[i]); return t && Math.abs(a.v - t.v) < 1e-9;}) ? 'yes' : 'no';}
@@ -2525,7 +2528,8 @@ const A = (set, k, D) => set.cards[k][dirOf(set, D) === 'term' ? 0 : 1];
 /* for typing games: [prompt, answer] */
 const gq = (set, k) => set.math || set.spell || set.heb || set.fixed ? set.cards[k] : [set.cards[k][1], set.cards[k][0]];
 /* sets with negative answers need a keyboard that has a minus sign */
-const numAttr = set => set.math && !set.cards.some(c => /^\s*[−–-]\s*\d/.test(c[1])) ? 'inputmode="numeric" pattern="[0-9]*"' : '';
+/* phone number pad only when every answer is a whole number; never a pattern rule (it blocked 7/10, 0.5, "12 or 6" with "match the requested format") */
+const numAttr = set => set.math && set.cards.every(c => /^\s*\d+\s*$/.test(c[1])) ? 'inputmode="numeric"' : '';
 /* three wrong choices */
 const wrongs = (set, k, D) => {
   const right = A(set, k, D); let pool;
@@ -5418,7 +5422,7 @@ function read(set, st) {
     $('#rgo').onclick = () => {
       const b = $('#rgo'); let left = 60; b.disabled = true; st.querySelector('.readgrid').classList.add('going');
       const t = setInterval(() => {left--; b.textContent = `⏱ ${left}s`; if (left <= 0 || !b.isConnected) {clearInterval(t); if (!b.isConnected) return;
-        b.textContent = 'Time!'; $('#rfb').innerHTML = `<div class="fb good">How far did you get? Tap the last one you read.<br>Hard ones: <b>${st.querySelectorAll('.rcell.hard').length}</b>. Practice those, then try again!</div>`;
+        b.textContent = 'Time!'; $('#rfb').innerHTML = `<div class="fb good nopay">How far did you get? Tap the last one you read.<br>Hard ones: <b>${st.querySelectorAll('.rcell.hard').length}</b>. Practice those, then try again!</div>`;
         st.querySelectorAll('.rcell').forEach(c => c.onclick = () => {const i = +c.dataset.i; st.querySelectorAll('.rcell').forEach(x => x.classList.toggle('read', +x.dataset.i <= i)); $('#rfb').innerHTML = `<div class="fb good">You read <b>${i + 1}</b> in one minute! ${i + 1 >= 30 ? 'Fantastic fluency!' : i + 1 >= 15 ? 'Great reading!' : 'Keep practicing. You will get faster!'}</div>`; earn(true);});}}, 1000);
       timers.push(t);
     };
@@ -5448,10 +5452,7 @@ const welcomeHTML = (back) => {const me = PLAYER.cur(), named = LOCK.get() || (m
     ${named ? '' : `<form id="wname" class="wname"><label class="label" for="wnv">What should we call you?</label>
       <div class="bar left"><input type="text" id="wnv" maxlength="16" placeholder="Your first name" autocomplete="off" style="max-width:220px"><button class="primary">That's me!</button></div>
       <div class="label" style="margin-top:6px">Pick your buddy</div><div class="wavs">${AVS.slice(0, 8).map((a, i) => `<button type="button" data-wav="${a}" aria-pressed="${a === (me.av || '🦊')}" aria-label="Buddy ${i + 1}">${a}</button>`).join('')}</div></form>`}
-    ${back ? '<p class="wtip"><button type="button" class="linkbtn" id="wskip">Not now</button></p>' : `<ol class="wsteps">
-      <li><b>📚 Pick a subject</b><span>${L && (L.focus || []).length ? 'Start with the sets your teacher picked above' : 'Tap any folder above'}</span></li>
-      <li><b>🎮 Practice or play</b><span>Flashcards, quizzes and lots of games</span></li>
-      <li><b>🪙 Earn coins</b><span>Spend them on upgrades in the coin shop</span></li></ol>
+    ${back ? '<p class="wtip"><button type="button" class="linkbtn" id="wskip">Not now</button></p>' : `
     <p class="wtip">${coins() ? `🎁 You already have <b>${fmtN(coins())} coins</b>, a welcome gift! ` : ''}Your streaks, goals and progress will show up right here after your first right answer.</p>
     ${L ? '' : `<p class="wtip">Not sure where to start? Try <a href="#x2">2 times tables</a>, <a href="#f-little">Little Learners</a> or <a href="#f-ela">ELA</a>.</p>`}`}
   </section>`;};
@@ -5869,7 +5870,7 @@ function write(set, st) {
         $('#cont').onclick = ask; $('#cont').focus(); return;
       }
       miss.add(k);
-      $('#fb').innerHTML = `<div class="fb bad">The answer is:<span>${esc(set.math ? Q(set, k, D) + ' = ' + ans : ans)}</span>${typed ? `<span>You wrote: ${esc(typed)}</span>` : ''}</div>`;
+      $('#fb').innerHTML = `<div class="fb bad">The answer is:<span>${esc(set.math && !/\p{L}{3}/u.test(Q(set, k, D)) ? Q(set, k, D) + ' = ' + ans : ans)}</span>${typed ? `<span>You wrote: ${esc(typed)}</span>` : ''}</div>`;
       btns.innerHTML = `<button type="button" class="primary" id="cont">Continue</button>`;
       $('#cont').onclick = () => {queue.splice(Math.min(3, queue.length), 0, k); ask();};
       if ($('#ok')) $('#ok').onclick = () => {miss.delete(k); done++; ask();};
@@ -5877,7 +5878,7 @@ function write(set, st) {
     };
     $('#wf').onsubmit = e => {e.preventDefault(); if (answered) return; const v = inp.value.trim(); if (!v) {inp.focus(); return;} const r = grade(v, ans, Q(set, k, D) + ' · ' + (set.subject || ''));
       /* right value, wrong form: say what to change and let them fix it (not a miss) */
-      if (r === 'form') {$('#fb').innerHTML = `<div class="fb good">${esc(grade.why)}</div>`; inp.focus(); inp.select(); return;}
+      if (r === 'form') {$('#fb').innerHTML = `<div class="fb good nopay">${esc(grade.why)}</div>`; inp.focus(); inp.select(); return;}
       show(r, v);};
     $('#idk').onclick = () => show('no', '');
   };
@@ -6169,14 +6170,14 @@ const whoAmI = async net => {
   return {user: u, teacher, owner, maker, list: teacher && owner ? {...(list || {}), [key]: u.email.toLowerCase()} : list || {}};
 };
 
-const contactBox = (email = '') => `<div class="contact"><img src="${SKADINA}" alt="Skadina logo"><div class="cbody"><h3>Request a teacher account</h3>
+const contactBox = (email = '', google = false) => `<div class="contact"><img src="${SKADINA}" alt="Skadina logo"><div class="cbody"><h3>Request a teacher account</h3>
   <p>Fill this in and it comes straight to my email. I'll set up your account and write back to you.</p>
-  <form id="cform"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+  <form id="cform"${google ? ' data-google="1"' : ''}><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
   <p><label class="label" for="cn">Your name</label><input id="cn" type="text" maxlength="60" autocomplete="name" required></p>
   <p><label class="label" for="ce">Your school email (the one you'll sign in with)</label><input id="ce" type="email" maxlength="100" autocomplete="email" required value="${esc(email)}"${email ? ' readonly' : ''}></p>
   <p><label class="label" for="cs">School and grade you teach</label><input id="cs" type="text" maxlength="100"></p>
   <p><label class="label" for="cm">Message (optional)</label><textarea id="cm" rows="3" maxlength="600"></textarea></p>
-  <div id="cmsg"></div><div class="bar left"><button class="primary" id="csend">Send request</button></div></form></div></div>`;
+  <div id="cmsg"></div><div class="bar left"><button class="primary" id="csend">Send request</button></div>${google ? '<p class="tip left">When you press Send, Google asks you to pick your school account. That is how we know the email is really yours.</p>' : ''}</form></div></div>`;
 /* the contact form goes through FormSubmit, which emails the site owner */
 document.addEventListener('submit', async e => {
   if (e.target.id !== 'cform') return;
@@ -6187,15 +6188,19 @@ document.addEventListener('submit', async e => {
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return msg('<div class="fb bad">Please type your full email address.</div>');
   $('#csend').disabled = true; $('#csend').innerHTML = '<span class="spin" aria-hidden="true"></span> Sending…';
   msg('<p class="tip left sendnote" role="status"><span class="spin big" aria-hidden="true"></span> Sending your request… this usually takes a few seconds.</p>');
+  /* the request form from "Request a teacher account": sign in with Google now, so the request is saved on the site for the owner to accept */
+  if (f.dataset.google && window.__reqNet) {try {const n = window.__reqNet, cu = await n.user(); if (!cu || cu.isAnonymous) await n.teacherSignIn();}
+    catch (x) {$('#csend').disabled = false; $('#csend').textContent = 'Send request'; return msg(`<div class="fb bad">The Google sign-in didn't finish${x && x.code === 'auth/popup-blocked' ? ' (pop-ups are blocked for this site)' : ''}. Press Send to try again.</div>`);}}
   const school = $('#cs').value.trim(), note = $('#cm').value.trim();
   const sendMail = sig => fetch('https://formsubmit.co/ajax/' + CONTACT_EMAIL, {method: 'POST', signal: sig, headers: {'Content-Type': 'application/json', Accept: 'application/json'},
     body: JSON.stringify({name, email, school, message: note, _subject: 'MindSET: teacher account request from ' + name, _replyto: email, _template: 'table', _captcha: 'false'})});
-  const done = () => {f.outerHTML = `<div class="fb good sentok"><b>✓ Request sent!</b><span>Thank you, ${esc(name)}. Your request is on its way. You'll get an email at <b>${esc(email)}</b> once your account is ready, usually within a day or two.</span></div>`;};
+  let sentTo = email;
+  const done = () => {f.outerHTML = `<div class="fb good sentok"><b>✓ Request sent!</b><span>Thank you, ${esc(name)}. Your request is on its way. You'll get an email at <b>${esc(sentTo)}</b> once your account is ready, usually within a day or two.</span></div>`;};
   /* signed in with Google: the request is saved on the site (it shows up in the owner's Teachers tab right away), and the email to her goes out in the background */
   if (liveReady()) try {
     const net = await getNet(), u = await net.user();
     if (u && !u.isAnonymous && u.email) {
-      const mine = u.email.toLowerCase(), msg2 = [school, note].filter(Boolean).join(' · ').slice(0, 300);
+      const mine = u.email.toLowerCase(), msg2 = [school, note, mine !== email.toLowerCase() ? 'typed email: ' + email : ''].filter(Boolean).join(' · ').slice(0, 300); sentTo = mine;
       try {await net.set('requests/' + u.uid, {name: name.slice(0, 60), email: mine, t: net.now(), ...(msg2 ? {msg: msg2} : {})});}
       catch (e) {if (await net.get('requests/' + u.uid).catch(() => null)) {sendMail().catch(() => {}); return done();} throw e;}
       sendMail().catch(() => {}); return done();
@@ -6347,13 +6352,15 @@ async function teachPage(pre) {
   if (!me.user) {
     box.innerHTML = `<div class="q"><h2>Teacher sign-in</h2><p>Sign in with your school Google account. Only teachers on the approved list can start live games.</p>
       <div id="err"></div><div class="bar left"><button class="primary" id="gin">Sign in with Google</button><button type="button" id="greq">🙋 Request a teacher account</button></div>
-      <div class="newt"><b>New teacher?</b> Press <b>Request a teacher account</b>. You'll sign in with Google, fill in a short form, and get an email once you're approved.</div>
-      <details class="cfold"><summary>Can't sign in with Google? Ask by email instead</summary>${contactBox()}</details></div>`;
+      <div class="newt"><b>New teacher?</b> Press <b>Request a teacher account</b>, fill in a short form, and you'll get an email once you're approved.</div></div>`;
     $('#gin').onclick = async () => {
       try {await net.teacherSignIn(); PRINT_TEACHER = null; teachPage(pre);}
       catch (e) {$('#err').innerHTML = `<div class="fb bad">Sign-in didn't finish. ${e && e.code === 'auth/popup-blocked' ? 'Allow pop-ups for this site and try again.' : 'Please try again.'}</div>`;}
     };
-    $('#greq').onclick = () => $('#gin').onclick();
+    /* new teachers see the form right away; Google sign-in comes only when they press Send (it proves the email is theirs) */
+    $('#greq').onclick = () => {window.__reqNet = net;
+      box.innerHTML = `<p class="tip left"><button type="button" class="linkbtn" id="rqback">← Back to sign-in</button></p>${contactBox('', true)}`;
+      $('#rqback').onclick = () => teachPage(pre); $('#cn').focus();};
     return;
   }
   const who = `<p class="tip left">Signed in as <b>${esc(me.user.email)}</b> · <button class="linkbtn" id="out">Sign out</button></p>`;
@@ -6491,7 +6498,7 @@ async function teachPage(pre) {
   /* a warm hello at the top: who's here, their classes at a glance, and the things teachers do most */
   {const nm = String((me.user.displayName || '').split(' ')[0] || me.user.email.split('@')[0]).replace(/^./, c => c.toUpperCase()), hr = new Date().getHours();
     const hi = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
-    const LINES = ['Every question your students answer is a step forward. Thank you for leading the way.', 'Small steps every day add up to big growth.', 'You plant the seeds. MindSET helps them grow.', 'A great teacher makes learning feel like an adventure.', 'Today is a great day to grow some brains!', 'Patience, practice and a little fun: that\'s how minds grow.', 'Thank you for all the care you put into your students.'];
+    const LINES = ['Every question your students answer is a step forward. Thank you for leading the way.', 'Small steps every day add up to big growth.', 'You plant the seeds. MindSET helps them grow.', 'A great teacher makes learning feel like an adventure.', 'Patience, practice and a little fun: that\'s how minds grow.', 'Thank you for all the care you put into your students.'];
     const line = LINES[Math.floor(Date.now() / 864e5) % LINES.length];
     const hero = document.createElement('div'); hero.className = 'thero';
     hero.innerHTML = `<img src="${BRAIN}" alt="" class="thbrain"><div class="thtxt"><h2>${hi}, ${esc(nm)}! 👋</h2><p>${esc(line)}</p><div class="thstats" id="thstats"><span class="thchip"><span class="spin" aria-hidden="true"></span> Loading your classes…</span></div></div>
@@ -6657,18 +6664,19 @@ function lockedPlayers() {
   const main = async () => {
     m.innerHTML = `<div class="qcard plcard"><button class="qx" aria-label="Close">✕</button><h2><span class="pav">${esc(L.av)}</span> ${esc(L.name)}</h2><p>${esc(L.gname || '')}</p><div id="lkids"></div>
       <div class="bar"><button type="button" id="lleave">Sign out (grown-up PIN)</button></div></div>`;
-    m.querySelector('.qx').onclick = () => m.remove(); m.querySelector('#lleave').onclick = leave;
+    m.querySelector('.qx').onclick = () => m.remove(); m.querySelector('#lleave').onclick = () => leave();
     try {const pub = await (await getNet()).get('groups/' + L.g + '/pub'); if (pub && pub.kids && Object.keys(pub.kids).length > 1) {
-      m.querySelector('#lkids').innerHTML = '<p class="tip">Not you? Tap your name.</p>' + kidsGrid(pub.kids, L.pid);
-      m.querySelectorAll('[data-kid]').forEach(b => b.onclick = () => b.dataset.kid === L.pid ? m.remove() : lockIn(L.g, pub, b.dataset.kid, L.uname, L.code));}} catch (e) {}
+      m.querySelector('#lkids').innerHTML = `<p class="tip">Switch to someone else? A grown-up types the PIN.</p>` + kidsGrid(pub.kids, L.pid);
+      /* switching to a classmate or sibling needs the grown-up PIN, so nobody can play as someone else */
+      m.querySelectorAll('[data-kid]').forEach(b => b.onclick = () => b.dataset.kid === L.pid ? m.remove() : leave(`Switch to ${pub.kids[b.dataset.kid] ? pub.kids[b.dataset.kid].name : 'them'}`, () => lockIn(L.g, pub, b.dataset.kid, L.uname, L.code), pub.pinH));}} catch (e) {}
     m.querySelector('.qx').focus();
   };
-  const leave = () => {
+  const leave = (label = 'Sign out', after = null, pinH = L.pinH) => {
     m.innerHTML = `<div class="qcard plcard"><h2>Grown-up PIN</h2><form id="lpf"><label class="label" for="lpb">Type the 4-digit grown-up PIN</label><input id="lpb" class="pinbox" inputmode="numeric" maxlength="4" type="password" autocomplete="off">
-      <p class="tip">This is the PIN your teacher or parent chose. Forgot it? They can set a new one from their class or family page.</p><p id="lpm" class="tip" role="alert"></p><div class="bar"><button class="primary">Sign out</button><button type="button" id="lpback">Back</button></div></form></div>`;
+      <p class="tip">This is the PIN your teacher or parent chose. Forgot it? They can set a new one from their class or family page.</p><p id="lpm" class="tip" role="alert"></p><div class="bar"><button class="primary">${esc(label)}</button><button type="button" id="lpback">Back</button></div></form></div>`;
     const i = m.querySelector('#lpb'); i.focus(); m.querySelector('#lpback').onclick = main;
-    m.querySelector('#lpf').onsubmit = async e => {e.preventDefault(); if (L.pinH && await sha(L.g + ':' + i.value) !== L.pinH) {m.querySelector('#lpm').textContent = 'That PIN is not right.'; i.value = ''; i.focus(); return;}
-      LOCK.set(null); location.hash = ''; location.reload();};
+    m.querySelector('#lpf').onsubmit = async e => {e.preventDefault(); if (pinH && await sha(L.g + ':' + i.value) !== pinH) {m.querySelector('#lpm').textContent = 'That PIN is not right.'; i.value = ''; i.focus(); return;}
+      if (after) {m.remove(); after(); return;} LOCK.set(null); location.hash = ''; location.reload();};
   };
   m.onclick = e => {if (e.target === m) m.remove();};
   document.body.appendChild(m); main();
@@ -6714,7 +6722,7 @@ async function groupsPanel(net, me, host, kind) {
   let toEmail = me.user.email, who = '', pendPin = '';
   const mail = async (uname, code, gname, first) => {const ok = await emailSignin(toEmail, uname, code, kind, gname, first, who);
     note = ok ? `<div class="fb good">✓ We emailed the username and code to <b>${esc(toEmail)}</b>. If you don't see it, check your spam folder.</div>`
-      : `<div class="fb bad">${emailSignin.slow ? 'The email service is being slow, so the email may still arrive. To be sure, send it from your own email in one click:' : `The automatic email didn't send${emailSignin.why ? ` (${esc(emailSignin.why)})` : ''}. Send it from your own email in one click:`}
+      : `<div class="fb">${emailSignin.slow ? `We're still trying to email you a copy of the sign-in (username and code). Nothing is lost: it's always shown on the ${kind === 'family' ? 'family' : 'class'} card above. Want a copy in your inbox now? Send it to yourself:` : `We couldn't email you a copy of the sign-in (username and code). Nothing is lost: it's always shown on the ${kind === 'family' ? 'family' : 'class'} card above. Want a copy in your inbox? Send it to yourself:`}
         <span class="bar left" style="margin:8px 0 0"><a class="btnlink" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(toEmail)}&su=${encodeURIComponent('🧠 Your MindSET sign-in details')}&body=${encodeURIComponent(signinText(uname, code, kind, gname))}">Open in Gmail</a>
         <a class="btnlink" href="mailto:${esc(toEmail)}?subject=${encodeURIComponent('🧠 Your MindSET sign-in details')}&body=${encodeURIComponent(signinText(uname, code, kind, gname))}">Other email app</a>
         <button type="button" class="btnlink" data-copytxt="${esc(signinText(uname, code, kind, gname))}">Copy the text</button></span></div>`;};
@@ -6761,7 +6769,7 @@ async function groupsPanel(net, me, host, kind) {
       <p${kind === 'family' && groups.length && !groups.some(([, r]) => Object.keys((r.pub && r.pub.kids) || {}).length) ? ' hidden' : ''}>Choose what each ${kind === 'class' ? 'student' : 'child'} may practice and what to focus on. ${kind === 'class' ? 'Students' : 'Children'} can't make sets and can't see anything you didn't allow.</p>
       <div id="glist"></div>${kind === 'class' || !groups.length ? `<form id="gnew" class="bar left" style="margin-top:14px">${kind === 'class' ? '<input type="text" id="gname" maxlength="40" placeholder="Class name, like Grade 4 Math" aria-label="Class name" style="max-width:300px">' : ''}
       <input type="text" id="gpin" class="pinbox" inputmode="numeric" maxlength="4" placeholder="PIN" aria-label="Grown-up PIN, 4 digits, needed to sign a child out" style="max-width:110px" autocomplete="off">
-      <button class="primary">${kind === 'class' ? 'Make a class' : 'Start my family'}</button></form><p class="tip left">The 4-digit grown-up PIN is needed to sign out on a ${kind === 'class' ? 'student\'s' : 'child\'s'} device. Don't share it with them.</p>` : ''}<div id="gerr" role="alert">${note}</div></div>`; note = '';
+      <button class="primary">${kind === 'class' ? 'Make a class' : 'Start my family'}</button></form><p class="tip left">The 4-digit grown-up PIN is needed to sign out, or to switch to another ${kind === 'class' ? 'student, on a student\'s' : 'child, on a child\'s'} device. Don't share it with them.</p>` : ''}<div id="gerr" role="alert">${note}</div></div>`; note = '';
     const gl = $('#glist', wrap) || wrap.querySelector('#glist');
     gl.innerHTML = groups.map(([g, r]) => {const kids = Object.entries((r.pub && r.pub.kids) || {}), bare = kind === 'family' && !kids.length;
       /* a brand-new family sees only the box to add children; sign-in details come once there is someone to sign in */
@@ -7680,7 +7688,7 @@ const coinPop = (n, txt) => {
   b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
 };
 let streakRun = 0;
-const earn = ok => {
+const earn = ok => {earn.tick = true; setTimeout(() => {earn.tick = false;}); /* a mode that pays for an answer itself; the green-box watcher below then stays out (no double coins) */
   if (!ok) {streakRun = 0; return;}
   streakRun++;
   let n = 1 + upLv('mult');
@@ -7694,6 +7702,7 @@ new MutationObserver(ms => {
   for (const m of ms) for (const n of m.addedNodes) {
     if (n.nodeType !== 1 || !n.closest('#stage')) continue;
     const f = n.matches('.fb') ? n : n.querySelector('.fb');
+    if (f && (f.classList.contains('nopay') || earn.tick)) return; /* hints in green ("Right value! Write it as a fraction.") are not a correct answer */
     if (f) {if (f.classList.contains('good')) {earn(true); FX.answer(true);} else if (f.classList.contains('bad')) {earn(false); FX.answer(false);} return;}
   }
 }).observe(document.body, {childList: true, subtree: true});
@@ -8127,28 +8136,33 @@ function match(set, st) {
 }
 
 /* ===== Memory flip ===== */
+/* how many pairs Memory can deal without two tiles that look the same ("proper noun" x 9 makes only 1 pair) */
+const memPairs = set => {const seen = new Set(); let n = 0; for (const c of set.cards) if (!seen.has(c[0]) && !seen.has(c[1])) {seen.add(c[0]); seen.add(c[1]); n++;} return n;};
 function memory(set, st) {
   if (!needs(set, st, 3)) return;
+  const M = memPairs(set); if (M < 3) {st.innerHTML = '<div class="q">Memory needs at least 3 different answers. Try another game for this set.</div>'; return;}
+  const LV = [['Easy', 4], ['Medium', 6], ['Hard', 8]].filter(([, n], i) => !i || n <= M).map(([l, n]) => [l, Math.min(n, M)]);
   gameShell(set, st, {id: 'memory', name: 'Memory flip', img: 'think', lower: true,
     how: ['Flip two cards at a time.', 'Find each question and its answer.', 'Remember where things are. Fewer seconds is better!'],
-    levels: [['Easy', '4 pairs'], ['Medium', '6 pairs'], ['Hard', '8 pairs']],
+    levels: LV.map(([l, n]) => [l, n + ' pairs']), /* only the levels this deck can really fill, so a best time is saved under the right level */
     run: ({box, level, end}) => {
-      const P = [4, 6, 8][level], pick = [], seen = new Set();
+      const P = LV[Math.min(level, LV.length - 1)][1], pick = [], seen = new Set();
       for (const k of shuffle(keys(set.cards.length))) if (pick.length < P && !seen.has(set.cards[k][1]) && !seen.has(set.cards[k][0])) {seen.add(set.cards[k][1]); seen.add(set.cards[k][0]); pick.push(k);}
       const tiles = shuffle(pick.flatMap(k => [[k, 0], [k, 1]]));
       let open = [], left = pick.length, moves = 0, lock = false;
       box.innerHTML = `<div class="hud"><span>Moves <b id="mv">0</b></span><span>Pairs left <b id="pl">${left}</b></span><span>Time <b id="tl">0.0</b></span></div>
-        <div class="mem m${P}">${tiles.map(([k, s], i) => `<button class="mt" data-i="${i}" aria-label="Hidden card"><span class="back"><img src="${BRAIN}" alt=""></span><span class="front">${esc(gq(set, k)[s])}</span></button>`).join('')}</div>`;
+        <div class="mem m${P <= 4 ? 4 : P <= 6 ? 6 : 8}">${tiles.map(([k, s], i) => `<button class="mt" data-i="${i}" aria-label="Card ${i + 1}, hidden"><span class="back"><img src="${BRAIN}" alt=""></span><span class="front">${esc(gq(set, k)[s])}</span></button>`).join('')}</div>`;
       const els = [...box.querySelectorAll('.mt')], t = upClock($('#tl'));
       els.forEach(b => b.onclick = () => {
         const i = +b.dataset.i; if (lock || b.classList.contains('up')) return;
-        b.classList.add('up'); open.push(i); if (open.length < 2) return;
+        const face = x => tiles[x] && gq(set, tiles[x][0])[tiles[x][1]];
+        b.classList.add('up'); b.setAttribute('aria-label', `Card ${i + 1}: ${face(i)}`); open.push(i); if (open.length < 2) return;
         moves++; $('#mv').textContent = moves;
         const [a, c] = open; open = [];
         if (tiles[a][0] === tiles[c][0]) {
-          [a, c].forEach(x => els[x].classList.add('got')); $('#pl').textContent = --left;
+          [a, c].forEach(x => {els[x].classList.add('got'); els[x].setAttribute('aria-label', `Card ${x + 1}: ${face(x)}, matched`);}); $('#pl').textContent = --left;
           if (!left) later(() => end(+t.t().toFixed(1), {title: 'All pairs found!', sub: `seconds · ${moves} moves`}), 700);
-        } else {lock = true; setTimeout(() => {[a, c].forEach(x => els[x].classList.remove('up')); lock = false;}, 1000);}
+        } else {lock = true; setTimeout(() => {[a, c].forEach(x => {els[x].classList.remove('up'); els[x].setAttribute('aria-label', `Card ${x + 1}, hidden`);}); lock = false;}, 1000);}
       });
     }});
 }
@@ -8240,9 +8254,10 @@ function wsearch(set, st) {
     how: [set.vocab ? 'Each clue is a word’s meaning.' : 'Each clue shows the word with its vowels missing. Tap 🔊 to hear it.', 'Find the word in the grid: <b>drag across it</b>, or tap its first and last letters.', 'Fastest time wins!'],
     levels: [['Easy', '→ ↓ only'], ['Medium', 'Diagonals too'], ['Hard', 'Backwards too']],
     run: ({box, level, end}) => {
-      const N = [9, 11, 12][level], W = [5, 7, 8][level];
-      const word = k => (set.spell ? set.cards[k][1] : set.cards[k][0]).toUpperCase();
-      const pool = shuffle(keys(set.cards.length)).filter(k => /^[A-Z]+$/.test(word(k)) && word(k).length <= N);
+      /* phrases ("margin of error") hide without their spaces, like in a printed word search; the grid grows to fit the longest word */
+      const word = k => (set.spell ? set.cards[k][1] : set.cards[k][0]).toUpperCase().replace(/[\s'’-]+/g, '');
+      const pool = shuffle(keys(set.cards.length)).filter(k => /^[A-Z]+$/.test(word(k)) && word(k).length <= 15);
+      const W = [5, 7, 8][level], N = Math.max([9, 11, 12][level], ...pool.slice(0, W).map(k => word(k).length));
       const DIRS = [[1, 0], [0, 1], [1, 1], [1, -1], [-1, 0], [0, -1], [-1, -1], [-1, 1]].slice(0, [2, 4, 8][level]);
       let grid, placed;
       for (let tries = 0; tries < 30; tries++) {
@@ -8291,8 +8306,8 @@ function wsearch(set, st) {
         if (d.moved) {tryLine(line(d.s, d.e)); a0 = null; return;}
         if (a0 == null) {a0 = d.s; hi([a0]);} else {const ok = tryLine(line(a0, d.s)); a0 = ok ? null : d.s; if (!ok) hi([d.s]);}
       };
-      $('#wsf').onsubmit = e => {e.preventDefault(); const v = $('#wsi').value.trim().toUpperCase(), p = placed.find(p => !p.got && p.w === v), m = $('#wsmsg');
-        if (p) {tryLine(p.cells); m.textContent = `Yes! ${v} found. ${found} of ${placed.length}.`; $('#wsi').value = '';} else m.textContent = placed.some(p => p.got && p.w === v) ? 'You already found that one.' : 'That word is not hiding here. Try again.';};
+      $('#wsf').onsubmit = e => {e.preventDefault(); const v = $('#wsi').value.trim().toUpperCase().replace(/[\s'’-]+/g, ''), p = placed.find(p => !p.got && p.w === v), m = $('#wsmsg');
+        if (p) {tryLine(p.cells); m.textContent = `Yes! ${set.spell ? set.cards[p.k][1] : set.cards[p.k][0]} found. ${found} of ${placed.length}.`; $('#wsi').value = '';} else m.textContent = placed.some(p => p.got && p.w === v) ? 'You already found that one.' : 'That word is not hiding here. Try again.';};
       $('#wg').onpointerup = up; $('#wg').onpointerleave = () => {if (drag && drag.moved) up();};
     }});
 }
@@ -9649,8 +9664,8 @@ const GAMES = [
   ['paint', 'Paint by answers', 'Relax and paint a picture.', '#b5487a', 'palette'],
   ['maze', 'Maze masters', 'Hearts, diamonds, dark mazes and keys.', '#14532d', 'maze'],
   ['match', 'Puzzle match', 'Snap puzzle pieces together.', '#7a3fb8', 'puzzle'],
-  ['memory', 'Memory flip', 'Find the matching pairs.', '#e8590c', 'think'],
-  ['wsearch', 'Word search', 'Find the hidden words.', '#6d4c41', 'search', s => s.spell || s.vocab]
+  ['memory', 'Memory flip', 'Find the matching pairs.', '#e8590c', 'think', s => memPairs(s) >= 3],
+  ['wsearch', 'Word search', 'Find the hidden words.', '#6d4c41', 'search', s => (s.spell || s.vocab) && s.cards.filter(c => /^[A-Z]{2,15}$/i.test(String(s.spell ? c[1] : c[0]).replace(/[\s'’-]+/g, ''))).length >= 3]
 ];
 const shopHTML = () => `<div class="shop"><div class="shophead"><img src="${IMG.shop}" alt=""><b>Coin shop</b><span class="tip" style="margin:0">Upgrades make practice earn more coins.</span></div><div class="shopitems">${UPG.map(u => {const lv = upLv(u.id), nx = u.lv[lv];
   return `<div class="upg${nx ? '' : ' owned'}"><img src="${IMG[u.icon]}" alt=""><div><b>${nx ? nx[0] : u.lv[u.lv.length - 1][0] + ' ✓'}</b><small>${nx ? nx[2] : 'You own this!'}</small></div>${nx ? `<button data-buy="${u.id}"${coins() < nx[1] ? ' disabled' : ''}><img src="${IMG.coin}" alt="">${nx[1]}</button>` : ''}</div>`;}).join('')}</div></div>`;
@@ -9709,7 +9724,7 @@ const PRINT_FMTS = [
   ['abc', 'ABC order', 'Write the words in alphabetical order.', 's'],
   ['define', 'Write the definition', 'Write what each word means.', 'v'],
   ['own', 'Use it in a sentence', 'Write your own sentence for each word.', 'vs'],
-  ['wsearch', 'Word search', 'Find and circle the words.', 'vsg', s => s.cards.filter(c => /^[A-Za-z'\-]{2,15}$/.test(String(s.vocab ? c[0] : c[1]).trim())).length >= 5],
+  ['wsearch', 'Word search', 'Find and circle the words.', 'vsg', s => s.cards.filter(c => /^[A-Za-z]{2,15}$/.test(String(s.vocab ? c[0] : c[1]).trim().replace(/[\s'’-]+/g, ''))).length >= 5],
   ['unscr', 'Unscramble', 'Unscramble each word.', 'vsg'],
   ['pyramid', 'Spelling pyramids', 'Build each word one letter at a time.', 's'],
   ['mixed', 'Mixed review test', 'Different kinds of questions in one test.', 'mvshg'],
@@ -9738,9 +9753,22 @@ const savePDF = async (btn, msg, name) => {
     /* one worksheet at a time, so even a big packet never makes one giant picture */
     const opt = {margin: fc ? 0 : [12, 12, 12, 12], filename: String(name || 'MindSET').replace(/[\\/:*?"<>|]+/g, ' ').trim() + '.pdf', image: {type: 'jpeg', quality: .92}, html2canvas: {scale: sheets.length > 20 ? 1.5 : 2, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0}, jsPDF: {unit: 'mm', format: 'a4', orientation: 'portrait'}, pagebreak: {mode: ['css', 'legacy'], avoid: ['li', 'tr', 'img']}};
     const say = i => {if (big && msg) msg.textContent = `Making your PDF: ${Math.round((i - 1) / sheets.length * 100)}% done. Keep this page open.`;};
-    const sy = scrollY; scrollTo(0, 0); say(1); let w = h().set(opt).from(sheets[0]).toPdf();
-    sheets.slice(1).forEach((sh, i) => {w = w.get('pdf').then(pdf => {say(i + 2); pdf.addPage();}).from(sh).toContainer().toCanvas().toPdf();});
-    try {await w.save();} finally {scrollTo(0, sy);}
+    /* we lay out the pages ourselves: each sheet becomes a picture; a sheet a little taller than its pages is shrunk to fit (no card
+       or last few questions stranded on a nearly empty page), and longer sheets are cut only along blank rows, never through a line */
+    const sy = scrollY; scrollTo(0, 0); const m = fc ? 0 : 12, PW = 210 - 2 * m, PH = 297 - 2 * m; let pdf = null;
+    try {for (let i = 0; i < sheets.length; i++) {say(i + 1);
+        const cv = await h().set(opt).from(sheets[i]).toCanvas().get('canvas'), W = cv.width, H = cv.height, hmm = H * PW / W;
+        if (!pdf) {pdf = await h().set(opt).from(document.createElement('div')).toPdf().get('pdf');} else pdf.addPage();
+        const pages = Math.max(1, Math.ceil(hmm / (PH * 1.25) - 1e-6)), sc = Math.min(1, pages * PH / hmm), pagePx = PH / sc * W / PW;
+        const cx = cv.getContext('2d'), blank = y => {const d = cx.getImageData(0, y, W, 1).data; for (let j = 0; j < d.length; j += 16) if (d[j] < 235 || d[j + 1] < 235 || d[j + 2] < 235) return false; return true;};
+        let top = 0;
+        for (let pg = 0; pg < pages; pg++) {let end = pg === pages - 1 ? H : Math.min(H, Math.round(top + pagePx));
+          if (end < H) {const lim = Math.round(end - pagePx * .25); let y = end; while (y > lim && !blank(y)) y--; if (y > lim) end = y;}
+          const part = document.createElement('canvas'); part.width = W; part.height = Math.max(1, end - top); part.getContext('2d').drawImage(cv, 0, top, W, end - top, 0, 0, W, end - top);
+          if (pg) pdf.addPage(); let wmm = PW * sc, hpart = (end - top) * PW / W * sc; if (hpart > PH) {wmm *= PH / hpart; hpart = PH;}
+          pdf.addImage(part.toDataURL('image/jpeg', .92), 'JPEG', m + (PW - wmm) / 2, m, wmm, hpart); top = end;}
+      }
+      pdf.save(opt.filename);} finally {scrollTo(0, sy);}
     if (msg) msg.textContent = '✓ Saved! Look in your Downloads folder.';}
   catch (e) {if (msg) msg.innerHTML = 'The PDF maker didn\'t load. Press <b>Print</b> and choose <b>Save as PDF</b> as the printer instead.';}
   finally {el.classList.remove('pdfmode', 'pdffc'); btn.disabled = false; btn.innerHTML = old;}
