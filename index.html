@@ -530,11 +530,13 @@ body.gm main.wrap{max-width:1240px}
 /* word search */
 .wsbox{flex:1;display:grid;grid-template-columns:minmax(0,auto) minmax(220px,1fr);gap:14px;align-items:start}
 @media(max-width:760px){.wsbox{grid-template-columns:1fr}}
+.wsside{display:grid;gap:8px;align-content:start}.wsnote{margin:0;font-size:13px;font-weight:700;color:#fffdf5;opacity:.9}
 .wsgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);width:min(calc(100dvh - 150px),92vw,620px);aspect-ratio:1;background:#fffdf5;border-radius:16px;padding:8px;touch-action:none;user-select:none;box-shadow:0 8px 0 rgba(0,0,0,.25)}
 .wsgrid span{display:grid;place-items:center;font:700 clamp(14px,2.6vh,26px) Fredoka,sans-serif;color:#3d2b1f;border-radius:50%;cursor:pointer}
 .wsgrid span.sel{background:#ffe066}.wsgrid span.got{color:#fff}.wsgrid .c0{background:#e64980}.wsgrid .c1{background:#2357d9}.wsgrid .c2{background:#2f9e44}.wsgrid .c3{background:#f76707}.wsgrid .c4{background:#7a3fb8}.wsgrid .c5{background:#0e7c86}
 .wsclues{list-style:none;margin:0;padding:12px;background:#fffdf5;color:#3d2b1f;border-radius:16px;display:grid;gap:6px;font-weight:700}
 .wsclues li{padding:6px 10px;border-radius:10px;background:#f3eadb}.wsclues li.done{text-decoration:line-through;opacity:.5}
+@media(max-width:560px){.wsbox .wsgrid{width:100%;padding:4px;border-radius:12px}.wsbox .wsgrid span{font-size:calc((100vw - 40px) / var(--n) * .76)}.wsbox{gap:10px}.th-wsearch.gplay,.gplay:has(.wsbox){padding-left:6px;padding-right:6px}}
 .hear{min-height:32px;padding:0 8px;font-size:16px}
 /* sports */
 .arena{flex:1;width:100%;display:grid;grid-template-columns:minmax(260px,.75fr) minmax(0,1.6fr);gap:12px;min-height:0;align-items:start}
@@ -586,6 +588,7 @@ body.gm main.wrap{max-width:1240px}
 .park .grass{position:absolute;inset:33% 0 0 0;background:repeating-linear-gradient(180deg,#3a9d3e 0 18px,#43ad46 18px 36px)}
 .park .dirt{position:absolute;left:18%;right:18%;bottom:-30%;height:80%;background:radial-gradient(ellipse at 50% 100%,#c8925a 60%,transparent 61%)}
 .park .mound{position:absolute;left:50%;top:42%;width:90px;height:22px;margin-left:-45px;border-radius:50%;background:#b07a45}
+.park .bases{position:absolute;right:16px;top:14px;width:74px;height:74px;background:rgba(0,0,0,.28);border-radius:12px;z-index:3}.park .bases i{position:absolute;width:16px;height:16px;transform:rotate(45deg);border:2px solid #fff;background:rgba(255,255,255,.15)}.park .bases i.on{background:#ffd23f;border-color:#ffd23f;box-shadow:0 0 8px #ffd23f}.park .bases i:nth-child(1){right:10px;top:29px}.park .bases i:nth-child(2){left:29px;top:9px}.park .bases i:nth-child(3){left:10px;top:29px}.park .bases b{position:absolute;left:31px;bottom:8px;width:12px;height:10px;background:#fff;clip-path:polygon(0 0,100% 0,100% 50%,50% 100%,0 50%)}
 .park .plate{position:absolute;left:50%;bottom:8%;width:60px;height:22px;margin-left:-30px;background:#fff;clip-path:polygon(0 0,100% 0,100% 50%,50% 100%,0 50%)}
 .hitzone{position:absolute;left:50%;bottom:12%;width:120px;height:120px;margin-left:-60px;border-radius:50%;border:4px dashed rgba(255,230,100,.9);box-shadow:0 0 24px rgba(255,230,100,.7)}
 .bb{position:absolute;left:50%;top:calc(43% + (100% - 43% - 26%) * var(--p,0));width:calc(14px + 70px * var(--p,0));transform:translate(-50%,-50%);opacity:0;z-index:4}
@@ -897,6 +900,33 @@ body.hebset .stage .opt span,body.hebset .stage .prompt{font-family:"SBL Hebrew"
 .ttabs button[aria-selected=true]{background:var(--card,#fff);border-color:currentColor;box-shadow:0 2px 0 rgba(0,0,0,.12)}
 [data-tab][hidden]{display:none!important}
 .tthint{flex-basis:100%;margin:2px 8px 0;font-size:14px;opacity:.8}
+.applink{cursor:pointer;font:inherit;font-weight:700}.applink[hidden]{display:none!important}
+.appcard{text-align:center;max-width:420px}.appicon{width:72px;height:72px;border-radius:18px;box-shadow:0 4px 10px rgba(0,0,0,.15)}.appsteps{text-align:left;margin:12px auto;padding-left:22px;line-height:1.6}.shareic{display:inline-block;border:2px solid currentColor;border-radius:6px;padding:0 5px;font-size:13px}
+.tdash{display:grid;grid-template-columns:260px minmax(0,1fr);gap:0 26px;align-items:start}
+.tdash>*{grid-column:2;min-width:0}.tdash>.thero{grid-column:1/-1}
+.tdash>.ttabs{grid-column:1;grid-row:2/span 40;position:sticky;top:12px;flex-direction:column;flex-wrap:nowrap;margin:0 0 18px;padding:8px;background:var(--card);border:2px solid var(--line);border-radius:20px;gap:4px}
+.ttabs button{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:9px 10px;border:0}
+.ttabs button:hover{background:var(--zone)}
+.ttabs button[aria-selected=true]{background:var(--selbg);border:0;box-shadow:none}
+.tti{flex:none;font-size:22px;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:var(--zone)}
+.ttabs button[aria-selected=true] .tti{background:#ffd23f}
+.ttl b{display:block;font-size:16px;line-height:1.2}.ttl small{display:block;font-weight:600;font-size:12.5px;color:var(--soft);line-height:1.3;margin-top:2px}
+.tdash .q,.tdash .q.wide{max-width:none;margin:0 0 18px;border-width:2px;box-shadow:0 4px 0 var(--line)}
+.tdash .q>h2:first-child{margin-top:0}.tsub{margin:-4px 0 16px;color:var(--soft);font-weight:600}
+.tstep{display:flex;align-items:center;gap:10px;font:600 18px Fredoka,sans-serif;margin:18px 0 10px;padding:0}.tstep span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#17181c;color:#fff;font-size:16px}
+#hs fieldset{border:0;padding:0;margin:0}
+.tsettings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:4px 16px;align-items:end;background:var(--zone);border-radius:14px;padding:12px 16px}.tsettings p{margin:6px 0}.tsettings .chk{grid-column:1/-1}
+.ownwrap .reqbox{margin:0 0 18px}
+.gsign{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin:6px 0 6px}.gsi{background:var(--zone);border-radius:12px;padding:8px 12px;min-width:0}.gsi small{display:block;font-size:12px;font-weight:700;color:var(--soft)}.gsi b{display:block;font-size:17px;overflow-wrap:anywhere}
+.glinks{margin:0 0 12px;font-size:14px}
+@media(max-width:600px){.gsign{grid-template-columns:1fr 1fr}.gsi:first-child{grid-column:1/-1}}
+.ownwrap .viewas{border:0;padding:0;margin:0}.ownwrap #reqs>p{margin:0 0 18px;padding:12px 16px;border-radius:14px;background:var(--zone);font-weight:600}
+.tdash .gcard{border-radius:16px}.gnewbox{margin-top:16px;padding:4px 16px 12px;border-radius:16px;background:var(--zone)}.gnewbox .tstep{margin-top:10px}.gnewbox .tip{margin-bottom:0}
+.thero{position:relative}.thwho{position:absolute;top:12px;right:18px;margin:0!important;font-size:13px}
+@media(max-width:900px){.tdash{display:block}.tdash>.ttabs{position:sticky;top:0;flex-direction:row;overflow-x:auto;padding:6px;gap:4px;margin:0 0 14px;border-radius:16px}
+  .ttabs button{width:auto;flex:none;padding:7px 10px;gap:8px}.ttl small{display:none}.tti{width:32px;height:32px;font-size:18px}.ttl b{font-size:14px;white-space:nowrap}
+  .thwho{position:static;grid-column:1/-1}}
+
 .pcontact{margin-top:14px;padding:10px 14px;border-radius:12px;background:var(--zone)}
 #unf .label{display:block}
 .matesbox{margin:18px 0}.matesbox .mh{font:700 22px Fredoka,sans-serif;margin:0 0 10px}.matesbox .mh small{font:600 14px Nunito,sans-serif;color:var(--soft);margin-left:8px}
@@ -2461,12 +2491,24 @@ const grade = (typed, ans, q) => {
   {const alts = String(ans).replace(/[()]/g, ' ; ').split(/\s+or\s+|;/).map(x => x.trim()).filter(Boolean), av = alts.map(numV);
     const parts = String(ans).split(/,(?!\d{3}\b)/).map(x => x.trim());
     /* a number answer written as a statement still counts: "P(3) = 1/6", "p(1/6)", "x = 5" -> the number */
-    if (av.some(Boolean) && !numV(typed)) {let w = String(typed); if (/=/.test(w)) w = w.slice(w.lastIndexOf('=') + 1); const pw = /^\s*p\s*\(\s*([^()]*)\s*\)\s*$/i.exec(w); if (pw) w = pw[1]; if (numV(w.trim())) typed = w.trim();}
+    if (av.some(Boolean) && !numV(typed)) {let w = String(typed);
+      /* the left side has to be about THIS question: "P = 1/6", "x = 5", "P(3) = 1/6", "P(rolling a 3) = 1/6" are fine;
+         "P(rolling a 6 on a 20-sided die) = 1/6" is not (numbers or words that aren't in the question) */
+      if (/=/.test(w)) {const L = w.slice(0, w.indexOf('=')).trim().toLowerCase(), Qs = String(q || '').split(' · ')[0].toLowerCase();
+        const nums = x => (x.match(/\d+(?:\.\d+)?/g) || []), words = x => (x.match(/\p{L}{2,}/gu) || []);
+        const inner = (/^p\s*\((.*)\)$/.exec(L) || [])[1];
+        const okSide = /^\p{L}$/u.test(L) || inner != null && nums(inner).every(n => nums(Qs).includes(n)) && words(inner).every(x => Qs.includes(x)) && /\bnot\b/.test(inner) === /\bnot\b/.test(Qs.replace(/^.*?p\s*\(/, ''))
+          || inner == null && !/^\p{L}\s*\(/u.test(L) && nums(L).sort().join() === nums(Qs.replace(/=.*$/, '')).sort().join() && nums(L).length && words(L).every(x => Qs.includes(x));
+        if (!okSide) return 'no';
+        w = w.slice(w.lastIndexOf('=') + 1);} const pw = /^\s*p\s*\(\s*([^()]*)\s*\)\s*$/i.exec(w); if (pw) w = pw[1]; if (numV(w.trim())) typed = w.trim();}
     if (parts.length > 1 && parts.every(x => numV(x))) { /* number lists: every number, in order */
       const tp = String(typed).split(/,(?!\d{3}\b)|\s{2,}/).map(x => x.trim()).filter(Boolean);
       return tp.length === parts.length && parts.every((x, i) => {const a = numV(x), t = numV(tp[i]); return t && Math.abs(a.v - t.v) < 1e-9;}) ? 'yes' : 'no';}
     if (av.some(Boolean) && (av.every(Boolean) || numV(typed))) {
       const t = numV(typed); if (!t) return 'no';
+      /* a unit counts only if the answer has it: "50%" for 50% is fine, "1/2%" for 1/2 is not */
+      const unitOf = x => {x = String(x).trim(); return /^\$/.test(x) ? '$' : ((/(°\s*[FC]?|%|¢)$/i.exec(x) || [''])[0]).replace(/\s+/g, '').toUpperCase();};
+      {const tu = unitOf(typed); if (tu && !alts.some(x => unitOf(x) === tu)) return 'no';}
       const hit = av.filter(a => a && Math.abs(a.v - t.v) < 1e-9); if (!hit.length) return 'no';
       if (hit.some(a => a.k === t.k && a.s === t.s)) return 'yes';
       const Qt = String(q || ''), frOk = /fraction or (a )?mixed/i.test(Qt), isF = x => x.k === 'f' || x.k === 'm' || x.k === 'i';
@@ -2550,7 +2592,25 @@ const dirCtl = (set, D) => set.math || set.spell || set.heb || set.fixed ? '' : 
   <button type="button" data-d="def" aria-pressed="${S.dir[D] === 'def'}">Definition</button>
   <button type="button" data-d="term" aria-pressed="${S.dir[D] === 'term'}">Term</button></div>`;
 const bindDir = (set, st, D) => st.querySelectorAll('[data-d]').forEach(b => b.onclick = () => {S.dir[D] = b.dataset.d; mode(set);});
-const footLinks = (short) => `<a class="teachlink" href="#teach" title="Teacher sign-in"><img src="${IMG.glove}" alt="">${short ? 'Teachers' : 'For teachers'}</a><a class="teachlink parlink" href="#family" title="Parent sign-in"><img src="${IMG.family}" alt="">${short ? 'Parents' : 'For parents'}</a>`;
+/* MindSET as an app: installable from the browser (no app store). The button shows only where installing is possible. */
+const APP = {evt: null, ios: /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1),
+  standalone: (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true};
+/* the app is on hold: set APP_ON = true (and add the manifest/icon links in <head>) to bring back the Get the app button */
+const APP_ON = false;
+APP.can = () => APP_ON && !APP.standalone && !!(APP.evt || APP.ios);
+APP.sync = () => document.querySelectorAll('.applink').forEach(b => {b.hidden = !APP.can();});
+addEventListener('beforeinstallprompt', e => {e.preventDefault(); APP.evt = e; APP.sync();});
+addEventListener('appinstalled', () => {APP.evt = null; APP.standalone = true; APP.sync();});
+if (APP_ON && 'serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+document.addEventListener('click', async e => {const b = e.target.closest && e.target.closest('.applink'); if (!b) return;
+  if (APP.evt) {APP.evt.prompt(); const r = await APP.evt.userChoice.catch(() => null); if (r && r.outcome === 'accepted') {APP.evt = null; APP.sync();} return;}
+  const m = document.createElement('div'); m.className = 'qmodal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', 'Get the app');
+  m.innerHTML = `<div class="qcard appcard"><button class="qx" aria-label="Close">✕</button><img src="apple-touch-icon.png" alt="" class="appicon"><h2>Get the MindSET app</h2>
+    <ol class="appsteps"><li>In <b>Safari</b>, tap the <b>Share</b> button <span class="shareic" aria-hidden="true">⬆︎</span> (the square with an arrow).</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol><p class="tip">MindSET gets its own icon and opens full screen, like any app.</p></div>`;
+  m.onclick = ev => {if (ev.target === m || ev.target.closest('.qx')) m.remove();}; document.body.appendChild(m); m.querySelector('.qx').focus();});
+/* parent sign-in is turned off for now; set to true to bring back the Parents link and the #family page */
+const PARENTS = false;
+const footLinks = (short) => `<a class="teachlink" href="#teach" title="Teacher sign-in"><img src="${IMG.glove}" alt="">${short ? 'Teachers' : 'For teachers'}</a>${PARENTS ? `<a class="teachlink parlink" href="#family" title="Parent sign-in"><img src="${IMG.family}" alt="">${short ? 'Parents' : 'For parents'}</a>` : ''}<button type="button" class="teachlink applink"${APP.can() ? '' : ' hidden'}>📲 ${short ? 'App' : 'Get the app'}</button>`;
 const foot = () => LOCK.get() ? '' : `<footer class="teachfoot">${footLinks()}</footer>`;
 const missedList = (set, ks) => {
   const u = [...new Set(ks)];
@@ -5645,7 +5705,7 @@ function hpuz(set, st) {
     clear(); if (!deck.length) deck = shuffle(pool); const k = deck.pop(), word = hLetters(set.cards[k][0]), clue = set.cards[k][1]; n++;
     const kind = n % 2 ? 'tiles' : 'miss';
     const head = `<div class="hud hudc"><span>Solved <b>${score}</b></span><span>${kind === 'tiles' ? '🧩 Build the word' : '🔍 Missing letter'}</span><span></span></div>`;
-    const done = ok => {if (ok) {score++; earn(true);} later(next, ok ? 900 : 1800);};
+    const done = ok => {if (ok) score++; earn(ok); FX.answer(ok); later(next, ok ? 900 : 1800);}; /* coin and saved progress, once, here */
     if (kind === 'tiles') {
       const tiles = shuffle(word.map((c, i) => ({c, i}))); let built = [];
       const draw = () => {
@@ -5704,7 +5764,9 @@ function boss(set, st) {
     const res = (ok, btn, timeout) => {
       if (locked) return; locked = true; key = null;
       if (!typedMode) st.querySelectorAll('.opt').forEach(b => {b.disabled = true; if (q.opts[+b.dataset.i] === q.right) b.classList.add('right'); else if (b === btn) b.classList.add('wrong');});
-      if (ok) {streak++; score += streak >= 5 ? 2 : 1; limit = Math.max(3.5, limit * .93); earn(true); typeof SFX !== 'undefined' && SFX.ok();}
+      /* Boss records each answer once, right here: the coin (earn) and saved practice progress (FX.answer -> PROG.hit) */
+      earn(ok); FX.answer(ok, {sound: false});
+      if (ok) {streak++; score += streak >= 5 ? 2 : 1; limit = Math.max(3.5, limit * .93); typeof SFX !== 'undefined' && SFX.ok();}
       else {lives--; streak = 0; missed.push(q.k); typeof SFX !== 'undefined' && SFX.bad();}
       $('#fb').innerHTML = ok ? `<div class="fb good">${streak >= 5 ? 'On fire! +2' : 'Yes!'}</div>` : `<div class="fb bad">${timeout ? "Time's up! " : ''}The answer is ${esc(q.right)}.</div>`;
       st.querySelector('.bosshud').outerHTML = hud();
@@ -6365,14 +6427,14 @@ async function teachPage(pre) {
   }
   const who = `<p class="tip left">Signed in as <b>${esc(me.user.email)}</b> · <button class="linkbtn" id="out">Sign out</button></p>`;
   const bindOut = () => $('#out').onclick = async () => {await net.signOut(); PRINT_TEACHER = null; teachPage(pre);};
-  const ownerPanel = () => !me.owner ? '' : `<div class="q wide" style="margin-top:24px"><div class="viewas"><h2>👁 See the site as…</h2><p class="tip left">A preview just for you, in this tab only. Nothing real changes for students. A bar at the top lets you exit.</p>
-      <div class="bar left"><button type="button" data-view="out">Logged-out visitor</button><button type="button" data-view="teacher" data-mk="1">Teacher (can make sets)</button><button type="button" data-view="teacher" data-mk="0">Teacher (can't make sets)</button><button type="button" data-view="parent">Parent</button></div>
-      <div class="bar left" style="margin-top:8px"><label class="label" for="vkid" style="margin:0">Student or child:</label><select id="vkid" class="hsel" style="max-width:320px"><option value="">Loading…</option></select><button type="button" class="primary" data-view="kid">View as them</button></div><div id="verr" role="alert"></div></div>
-    <div id="reqs"></div><h2>Teachers who can host</h2>
+  const ownerPanel = () => !me.owner ? '' : `<div class="ownwrap"><div id="reqs"></div><div class="q wide"><div class="viewas"><h2>👁 See the site as…</h2><p class="tip left">A preview just for you, in this tab only. Nothing real changes for students. A bar at the top lets you exit.</p>
+      <div class="bar left"><button type="button" data-view="out">Logged-out visitor</button><button type="button" data-view="teacher" data-mk="1">Teacher (can make sets)</button><button type="button" data-view="teacher" data-mk="0">Teacher (can't make sets)</button>${PARENTS ? '<button type="button" data-view="parent">Parent</button>' : ''}</div>
+      <div class="bar left" style="margin-top:8px"><label class="label" for="vkid" style="margin:0">Student or child:</label><select id="vkid" class="hsel" style="max-width:320px"><option value="">Loading…</option></select><button type="button" class="primary" data-view="kid">View as them</button></div><div id="verr" role="alert"></div></div></div>
+    <div class="q wide"><h2>Teachers who can host</h2>
     <p>Only you can see and change this list. Untick “Can make sets” for a teacher who should only run live games and classes. Add a teacher's school email, then send them the teacher page link: <b>${esc(siteURL().replace(/index\.html$/, ''))}#teach</b></p>
     <ul class="tlist" id="tl"></ul>
-    <form id="addt" class="bar left"><input id="te" type="email" placeholder="teacher@school.org" aria-label="Teacher email" autocomplete="off" style="max-width:340px"><button class="primary">Add teacher</button></form><div id="terr"></div>
-    <h2 style="margin-top:28px">Parent accounts</h2><p>Parents sign up on their own. Remove one to close the account: their children are signed out and they can't sign up again unless you let them back.</p><div id="parl"></div></div>`;
+    <form id="addt" class="bar left"><input id="te" type="email" placeholder="teacher@school.org" aria-label="Teacher email" autocomplete="off" style="max-width:340px"><button class="primary">Add teacher</button></form><div id="terr"></div></div>
+    <div class="q wide"><h2>${PARENTS ? 'Parent accounts' : 'Class accounts'}</h2>${PARENTS ? "<p>Parents sign up on their own. Remove one to close the account: their children are signed out and they can't sign up again unless you let them back.</p>" : ''}<div id="parl"></div></div></div>`;
   const drawReqs = async () => {
     const r = (await net.get('requests').catch(() => ({}))) || {}, el = $('#reqs'), items = Object.entries(r).sort((a, b) => (a[1].t || 0) - (b[1].t || 0));
     el.innerHTML = items.length ? `<div class="reqbox"><h2>🙋 New teacher requests <span class="pill">${items.length}</span></h2><p>Teachers who signed in and asked to join. <b>Accept</b> adds them to the teacher list and sends them a welcome email.</p>
@@ -6381,13 +6443,13 @@ async function teachPage(pre) {
     el.querySelectorAll('[data-dx]').forEach(b => b.onclick = async () => {if (!confirm('Decline this request? It will be removed from the list.')) return; await net.remove('requests/' + b.dataset.dx); drawReqs();});
   };
   const drawView = async () => {const sel = $('#vkid'); if (!sel) return; window.__drawView = drawView;
-    if (!window.__dvHook) {window.__dvHook = 1; document.addEventListener('click', e => {const tb = e.target.closest('.ttabs [role=tab]'); if (tb && tb.textContent.trim() === 'Teachers' && window.__drawView && document.getElementById('vkid')) window.__drawView();});}
+    if (!window.__dvHook) {window.__dvHook = 1; document.addEventListener('click', e => {const tb = e.target.closest('.ttabs [role=tab]'); if (tb && tb.dataset.tt === 'admin' && window.__drawView && document.getElementById('vkid')) window.__drawView();});}
     const all = (await net.get('groups').catch(() => null)) || {}, mine = (await net.user()).uid, opts = {cl: [], fa: []};
     Object.entries(all).forEach(([g, r]) => {if (!r || !r.pub) return; Object.entries(r.pub.kids || {}).forEach(([pid, k]) => (r.kind === 'class' ? opts.cl : opts.fa).push({g, pid, r, k, mine: r.owner === mine}));});
     const lab = o => o.r.kind === 'class' ? `${o.r.pub.name || 'Class'} — ${o.k.name}${o.mine ? '' : ' (another teacher)'}` : `${(o.r.who && o.r.who.name) || 'A family'} — ${o.k.name}`;
     opts.cl.sort((a, b) => (b.mine - a.mine) || lab(a).localeCompare(lab(b))); opts.fa.sort((a, b) => lab(a).localeCompare(lab(b)));
     const L = [...opts.cl, ...opts.fa];
-    sel.innerHTML = L.length ? `${opts.cl.length ? `<optgroup label="Students (classes)">${opts.cl.map(o => `<option value="${L.indexOf(o)}">${esc(lab(o))}</option>`).join('')}</optgroup>` : ''}${opts.fa.length ? `<optgroup label="Children (families)">${opts.fa.map(o => `<option value="${L.indexOf(o)}">${esc(lab(o))}</option>`).join('')}</optgroup>` : ''}<option value="demo">A demo student who can practice everything</option>`
+    sel.innerHTML = L.length ? `${opts.cl.length ? `<optgroup label="Students (classes)">${opts.cl.map(o => `<option value="${L.indexOf(o)}">${esc(lab(o))}</option>`).join('')}</optgroup>` : ''}${PARENTS && opts.fa.length ? `<optgroup label="Children (families)">${opts.fa.map(o => `<option value="${L.indexOf(o)}">${esc(lab(o))}</option>`).join('')}</optgroup>` : ''}<option value="demo">A demo student who can practice everything</option>`
       : '<option value="demo">A demo student who can practice everything</option>';
     document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => {const v = b.dataset.view;
       if (v === 'kid') {const o = L[+sel.value], k = o ? o.k : {name: 'Demo student', av: '🦊'}, pub = o ? o.r.pub : {name: 'Demo class', kind: 'class'};
@@ -6404,7 +6466,7 @@ async function teachPage(pre) {
     Object.values(all).forEach(g => {if (!g) return; const r = us[g.owner] || {}; g.who = {name: (g.who && g.who.name) || [r.first, r.last].filter(Boolean).join(' '), email: (g.who && g.who.email) || r.email || '', uname: (g.who && g.who.uname) || r.uname || ''};});
     const fams = Object.entries(all).filter(([, g]) => g && g.kind === 'family').sort((a, b) => (b[1].t || 0) - (a[1].t || 0));
     const nm = g => (g.who && g.who.name) || '(no name given)', em = g => (g.who && g.who.email) || '';
-    el.innerHTML = `<ul class="tlist">${fams.map(([id, g]) => `<li><span><b>${esc(nm(g))}</b>${em(g) ? ' · ' + esc(em(g)) : ''}<br><small>Username ${esc((g.who && g.who.uname) || '?')} · ${Object.keys((g.pub && g.pub.kids) || {}).length} children${g.t ? ' · joined ' + new Date(g.t).toLocaleDateString() : ''}</small></span><button type="button" class="danger" data-prm="${esc(id)}">Remove</button></li>`).join('') || '<li>No parent accounts yet.</li>'}</ul>
+    el.innerHTML = !PARENTS ? '' : `<ul class="tlist">${fams.map(([id, g]) => `<li><span><b>${esc(nm(g))}</b>${em(g) ? ' · ' + esc(em(g)) : ''}<br><small>Username ${esc((g.who && g.who.uname) || '?')} · ${Object.keys((g.pub && g.pub.kids) || {}).length} children${g.t ? ' · joined ' + new Date(g.t).toLocaleDateString() : ''}</small></span><button type="button" class="danger" data-prm="${esc(id)}">Remove</button></li>`).join('') || '<li>No parent accounts yet.</li>'}</ul>
       ${Object.keys(bl).length ? `<h3>Removed parents</h3><ul class="tlist">${Object.entries(bl).map(([uid, b]) => `<li><span>${esc((b && b.name) || '')} ${esc((b && b.email) || uid)}</span><button type="button" data-unb="${esc(uid)}">Let back in</button></li>`).join('')}</ul>` : ''}`;
     el.querySelectorAll('[data-prm]').forEach(b => b.onclick = async () => {const id = b.dataset.prm, g = all[id];
       if (!confirm(`Remove ${nm(g)}? Their children are signed out and the account is closed.`)) return; b.disabled = true;
@@ -6423,16 +6485,16 @@ async function teachPage(pre) {
       if (a.r.uname) await net.remove('unames/' + a.r.uname).catch(() => {});
       await net.remove('users/' + k); await net.remove('blocked/' + k).catch(() => {});};
     const ak = Object.keys(accts).sort((x, y) => (label(accts[x]).name || label(accts[x]).uname).localeCompare(label(accts[y]).name || label(accts[y]).uname));
-    el.insertAdjacentHTML('beforeend', `<h3 style="margin-top:22px">All accounts</h3><p class="tip left">Delete completely erases an account so that person can sign up again from scratch. (To stop a teacher from hosting, also press Remove in the teacher list above.)</p>
+    el.insertAdjacentHTML('beforeend', `${PARENTS ? '<h3 style="margin-top:22px">All accounts</h3>' : ''}<p class="tip left">Delete completely erases an account so that person can sign up again from scratch. (To stop a teacher from hosting, also press Remove in the teacher list above.)</p>
       <label class="label" for="accq">Find an account</label><input type="search" id="accq" placeholder="Name, email or username" autocomplete="off" style="max-width:340px">
       <ul class="tlist" id="accl">${ak.map(k => {const a = accts[k], l = label(a), kinds = a.gs.map(([, g]) => g.kind === 'class' ? 'class “' + ((g.pub && g.pub.name) || '') + '”' : 'family').join(', ');
         return `<li data-acc="${esc((l.name + ' ' + l.email + ' ' + l.uname).toLowerCase())}"><span><b>${esc(l.name || l.email || l.uname || 'Unnamed account')}</b>${l.email && l.name ? ' · ' + esc(l.email) : ''}<br><small>${l.uname ? 'Username ' + esc(l.uname) : 'No username yet'}${kinds ? ' · ' + esc(kinds) : ''}</small></span><button type="button" class="danger" data-del="${esc(k)}">Delete completely</button></li>`;}).join('') || '<li>No other accounts.</li>'}</ul>`);
     $('#accq').oninput = () => {const q = $('#accq').value.trim().toLowerCase(); el.querySelectorAll('[data-acc]').forEach(li => li.hidden = !!q && !li.dataset.acc.includes(q));};
     el.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {const l = label(accts[b.dataset.del]);
-      if (!confirm(`Delete ${l.name || l.email || l.uname || 'this account'} completely? Their username, codes and children's profiles are erased. They can sign up again from scratch.`)) return;
+      if (!confirm(`Delete ${l.name || l.email || l.uname || 'this account'} completely? Their username, codes and ${PARENTS ? "children's" : "students'"} profiles are erased. They can sign up again from scratch.`)) return;
       b.disabled = true; try {await delAcct(b.dataset.del);} catch (e) {alert('Could not delete it. Check that the newest Firebase rules are published.');} drawParents();});
     el.insertAdjacentHTML('beforeend', `<p style="margin-top:18px"><button type="button" class="danger" id="wipe"${ak.length ? '' : ' disabled'}>Delete all accounts except mine (${ak.length})</button></p><div id="wipem" role="status"></div>`);
-    $('#wipe').onclick = async () => {if (!confirm(`Delete all ${ak.length} parent and class accounts except yours? Their usernames, codes and children's profiles are erased. This can't be undone.`)) return;
+    $('#wipe').onclick = async () => {if (!confirm(`Delete all ${ak.length} ${PARENTS ? 'parent and class' : 'class'} accounts except yours? Their usernames, codes and ${PARENTS ? "children's" : "students'"} profiles are erased. This can't be undone.`)) return;
       const btn = $('#wipe'); btn.disabled = true; $('#wipem').textContent = 'Deleting…'; let n = 0;
       try {for (const k of Object.keys(accts)) {await delAcct(k); n++;}
         $('#wipem').textContent = `Done. Deleted ${n} accounts.`;}
@@ -6469,31 +6531,33 @@ async function teachPage(pre) {
     return;
   }
   const preSet = SETS.some(s => s.id === pre) ? pre : SETS[0].id;
-  box.innerHTML = `${who}<form class="q wide" id="hs"><h2>Start a live game</h2>
-    <div class="label">Questions from: pick one or more skills</div><div id="hsets"></div>
-    <fieldset><legend class="label">Game</legend><div class="modegrid">${Object.entries(LIVE).map(([k, m], i) => `<label class="modecard"><input type="radio" name="hm" value="${k}"${i === 0 ? ' checked' : ''}><b>${m.name}</b><span>${m.blurb}</span></label>`).join('')}</div></fieldset>
+  box.innerHTML = `${who}<form class="q wide" id="hs"><h2>Start a live game</h2><p class="tsub">Your class plays together on one screen. Students join with a code on their own devices.</p>
+    <div class="tstep"><span>1</span> Pick the skills</div><div id="hsets"></div>
+    <fieldset><legend class="tstep"><span>2</span> Pick a game</legend><div class="modegrid">${Object.entries(LIVE).map(([k, m], i) => `<label class="modecard"><input type="radio" name="hm" value="${k}"${i === 0 ? ' checked' : ''}><b>${m.name}</b><span>${m.blurb}</span></label>`).join('')}</div></fieldset>
+    <div class="tstep"><span>3</span> Settings</div><div class="tsettings">
     <p><label class="label" for="hnq">Quiz show: number of questions</label><select id="hnq">${[5, 10, 15, 20].map(n => `<option value="${n}"${n === 10 ? ' selected' : ''}>${n} questions</option>`).join('')}</select></p>
     <p><label class="label" for="hmin">Other games: game length</label><select id="hmin">${[3, 5, 8, 10].map(m => `<option value="${m}"${m === 5 ? ' selected' : ''}>${m} minutes</option>`).join('')}</select></p>
-    <label class="chk"><input type="checkbox" id="hsw" checked> Treasure dig: let students swipe coins from classmates</label>
+    <label class="chk"><input type="checkbox" id="hsw" checked> Treasure dig: let students swipe coins from classmates</label></div>
     <div id="err"></div><div class="bar left"><button class="primary" id="mk">Create game</button></div></form>${ownerPanel()}`;
   bindOut(); bindOwner();
   const hp = skillPicker($('#hsets'), [preSet]);
   hp.watch(n => {$('#mk').classList.toggle('off', !n); $('#mk').setAttribute('aria-disabled', !n); if (n) $('#err').innerHTML = '';});
   /* tests and worksheets from several skills at once (teachers only) */
-  $('#hs').insertAdjacentHTML('afterend', `<div class="q wide" id="wsmk"><h2>Make a test or worksheet</h2><p>Pick one or more skills. Their questions are mixed onto one sheet, and you can add an answer key.</p><div id="wsets"></div><div id="wserr"></div><div class="bar left"><button class="primary" id="wsgo">🖨️ Make the test or worksheet</button></div></div>`);
+  $('#hs').insertAdjacentHTML('afterend', `<div class="q wide" id="wsmk"><h2>Make a test or worksheet</h2><p class="tsub">Pick one or more skills. Their questions are mixed onto one sheet, and you can add an answer key.</p><div class="tstep"><span>1</span> Pick the skills</div><div id="wsets"></div><div class="tstep"><span>2</span> Choose the format on the next page</div><div id="wserr"></div><div class="bar left"><button class="primary" id="wsgo">🖨️ Make the test or worksheet</button></div></div>`);
   const wp = skillPicker($('#wsets'), []); wp.watch(n => {$('#wsgo').classList.toggle('off', !n); $('#wsgo').setAttribute('aria-disabled', !n); if (n) $('#wserr').innerHTML = '';});
   $('#wsgo').onclick = () => {const ids = wp.get(); if (!ids.length) {$('#wserr').innerHTML = '<div class="fb bad">Pick at least one skill.</div>'; return;} location.hash = 'print-' + ids.join(',');};
   /* one section at a time, picked from a row of tabs */
   const mark = (t, fn) => {const was = new Set(box.children); fn(); [...box.children].filter(e => !was.has(e)).forEach(e => e.dataset.tab = t);};
-  $('#hs').dataset.tab = 'live'; $('#wsmk').dataset.tab = 'print'; const own = $('#reqs'); if (own) own.closest('.q').dataset.tab = 'admin';
+  $('#hs').dataset.tab = 'live'; $('#wsmk').dataset.tab = 'print'; const own = $('#reqs'); if (own) own.closest('.ownwrap').dataset.tab = 'admin';
   mark('class', () => groupsPanel(net, me, box, 'class'));
   mark('sets', () => {if (me.maker) setsPanel(net, me, box); if (me.owner) {builtinPanel(net, box); foldersPanel(net, box);}});
   mark('voice', () => voicePanel(net, me, box));
-  const TABS = [['live', 'Live game', 'Start a game your class plays together.'], ['class', 'My classes', 'Student sign-in codes, and what each student may practice.'], ['print', 'Tests & worksheets', 'Print a test or worksheet from one or more skills.'],
-    ...(me.maker || me.owner ? [['sets', me.owner ? 'Sets & folders' : 'My sets', me.owner ? 'Check teachers\' sets, and arrange the site\'s sets and folders.' : 'Make and edit your own flashcard sets.']] : []),
-    ['voice', 'My voice', 'Record yourself reading words so students hear your voice.'], ...(me.owner ? [['admin', 'Teachers', 'Approve teacher requests and choose who can make sets.']] : [])];
+  const TABS = [['live', 'Live game', 'Play together as a class', '🎮'], ['class', 'My classes', 'Sign-in codes and what to practice', '🏫'], ['print', 'Tests & worksheets', 'Print from any skills', '🖨️'],
+    ...(me.maker || me.owner ? [['sets', me.owner ? 'Sets & folders' : 'My sets', me.owner ? 'Teachers\' sets and site folders' : 'Make your own flashcard sets', '🗂️']] : []),
+    ['voice', 'My voice', 'Record words for your students', '🎙️'], ...(me.owner ? [['admin', 'Teachers & accounts', 'Requests, teachers and accounts', '🛠️']] : [])];
   const nav = document.createElement('div'); nav.className = 'ttabs'; nav.setAttribute('role', 'tablist'); nav.setAttribute('aria-label', 'Teacher tools');
-  nav.innerHTML = TABS.map(([k, l]) => `<button type="button" role="tab" data-tt="${k}" id="tt-${k}">${l}</button>`).join('') + '<p class="tthint" id="tthint"></p>';
+  nav.innerHTML = TABS.map(([k, l, h, ic]) => `<button type="button" role="tab" data-tt="${k}" id="tt-${k}"><span class="tti" aria-hidden="true">${ic}</span><span class="ttl"><b>${l}</b><small>${h}</small></span></button>`).join('');
+  box.classList.add('tdash');
   box.querySelector('.tip.left').after(nav);
   /* a warm hello at the top: who's here, their classes at a glance, and the things teachers do most */
   {const nm = String((me.user.displayName || '').split(' ')[0] || me.user.email.split('@')[0]).replace(/^./, c => c.toUpperCase()), hr = new Date().getHours();
@@ -6503,7 +6567,7 @@ async function teachPage(pre) {
     const hero = document.createElement('div'); hero.className = 'thero';
     hero.innerHTML = `<img src="${BRAIN}" alt="" class="thbrain"><div class="thtxt"><h2>${hi}, ${esc(nm)}! 👋</h2><p>${esc(line)}</p><div class="thstats" id="thstats"><span class="thchip"><span class="spin" aria-hidden="true"></span> Loading your classes…</span></div></div>
 `;
-    nav.before(hero);
+    nav.before(hero); {const w = box.querySelector(':scope > .tip.left'); if (w) {w.classList.add('thwho'); hero.appendChild(w);}}
     (async () => {
       const meRec = (await net.get('users/' + me.user.uid).catch(() => null)) || {}, gs = (await Promise.all(Object.keys(meRec.groups || {}).map(g => net.get('groups/' + g).then(r => r && [g, r], () => null)))).filter(x => x && x[1].kind === 'class');
       const kids = gs.flatMap(([g, r]) => Object.keys((r.pub && r.pub.kids) || {}).map(k => [g, k]));
@@ -6520,7 +6584,7 @@ async function teachPage(pre) {
   const show = k => {if (!TABS.some(t => t[0] === k)) k = 'live'; try {sessionStorage.setItem('fc-tt', k);} catch (e) {}
     nav.querySelectorAll('[data-tt]').forEach(b => {const on = b.dataset.tt === k; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;});
     box.querySelectorAll('[data-tab]').forEach(el => {el.hidden = el.dataset.tab !== k; if (el.dataset.tab === k) {el.setAttribute('role', 'tabpanel'); el.setAttribute('aria-labelledby', 'tt-' + k);}});
-    $('#tthint').textContent = TABS.find(t => t[0] === k)[2];};
+    };
   nav.querySelectorAll('[data-tt]').forEach(b => b.onclick = () => show(b.dataset.tt));
   nav.addEventListener('keydown', e => {if (!/^Arrow(Left|Right)$/.test(e.key)) return; const bs = [...nav.querySelectorAll('[data-tt]')], i = bs.indexOf(document.activeElement); if (i < 0) return;
     const n = bs[(i + (e.key === 'ArrowRight' ? 1 : bs.length - 1)) % bs.length]; n.focus(); show(n.dataset.tt); e.preventDefault();});
@@ -6673,7 +6737,7 @@ function lockedPlayers() {
   };
   const leave = (label = 'Sign out', after = null, pinH = L.pinH) => {
     m.innerHTML = `<div class="qcard plcard"><h2>Grown-up PIN</h2><form id="lpf"><label class="label" for="lpb">Type the 4-digit grown-up PIN</label><input id="lpb" class="pinbox" inputmode="numeric" maxlength="4" type="password" autocomplete="off">
-      <p class="tip">This is the PIN your teacher or parent chose. Forgot it? They can set a new one from their class or family page.</p><p id="lpm" class="tip" role="alert"></p><div class="bar"><button class="primary">${esc(label)}</button><button type="button" id="lpback">Back</button></div></form></div>`;
+      <p class="tip">${PARENTS ? 'This is the PIN your teacher or parent chose. Forgot it? They can set a new one from their class or family page.' : 'This is the PIN your teacher chose. Forgot it? Your teacher can set a new one from their class page.'}</p><p id="lpm" class="tip" role="alert"></p><div class="bar"><button class="primary">${esc(label)}</button><button type="button" id="lpback">Back</button></div></form></div>`;
     const i = m.querySelector('#lpb'); i.focus(); m.querySelector('#lpback').onclick = main;
     m.querySelector('#lpf').onsubmit = async e => {e.preventDefault(); if (pinH && await sha(L.g + ':' + i.value) !== pinH) {m.querySelector('#lpm').textContent = 'That PIN is not right.'; i.value = ''; i.focus(); return;}
       if (after) {m.remove(); after(); return;} LOCK.set(null); location.hash = ''; location.reload();};
@@ -6712,7 +6776,8 @@ The MindSET team`;};
 const emailSignin = async (to, uname, code, kind, gname, first, who = '') => {
   try {const ac = new AbortController(); setTimeout(() => ac.abort(), 30000); emailSignin.slow = false;
     const r = await fetch('https://formsubmit.co/ajax/' + CONTACT_EMAIL, {method: 'POST', signal: ac.signal, headers: {'Content-Type': 'application/json', Accept: 'application/json'},
-      body: JSON.stringify({_subject: first ? (kind === 'family' ? '🧠 Welcome to MindSET! Your family sign-in (' + (who || to) + ')' : '🧠 Your MindSET class is ready: ' + gname) : '🧠 Your MindSET sign-in details',
+      /* FormSubmit sends the _autoresponse to the "email" field, so it must be the grown-up's address (without it, nothing reaches them) */
+      body: JSON.stringify({email: to, _subject: first ? (kind === 'family' ? '🧠 Welcome to MindSET! Your family sign-in (' + (who || to) + ')' : '🧠 Your MindSET class is ready: ' + gname) : '🧠 Your MindSET sign-in details',
         message: first ? (kind === 'family' ? `A new parent signed up.\n\nName: ${who}\nEmail: ${to}\nUsername: ${uname}\n\nTheir sign-in details were emailed to them.` : `${to} made a new class: ${gname}\nUsername: ${uname}`) : `Sign-in details for a ${kind} account were emailed again to ${to}.`, _autoresponse: signinText(uname, code, kind, gname), _template: 'box', _captcha: 'false'})});
     const j = await r.json().catch(() => ({})); if (r.ok && String(j.success) !== 'false') return true; emailSignin.why = String(j.message || ('error ' + r.status)).slice(0, 160); return false;} catch (e) {emailSignin.slow = !!(e && e.name === 'AbortError'); emailSignin.why = emailSignin.slow ? '' : 'no internet connection'; return false;}
 };
@@ -6767,17 +6832,17 @@ async function groupsPanel(net, me, host, kind) {
     wrap.innerHTML = `<div class="q wide"><h2>${kind === 'class' ? 'My classes' : 'My children'}</h2>${dups.length ? `<div class="fb bad">You have ${dups.length} empty extra ${dups.length === 1 ? 'copy' : 'copies'} of the same class. <button type="button" class="primary" id="gdups">Remove the ${dups.length} empty copies</button></div>` : ''}
       <p class="tip left">Your username: <b class="mono">${esc(meRec.uname)}</b> · <button type="button" class="linkbtn" id="unch">Change username</button></p><div id="unbox"></div>
       <p${kind === 'family' && groups.length && !groups.some(([, r]) => Object.keys((r.pub && r.pub.kids) || {}).length) ? ' hidden' : ''}>Choose what each ${kind === 'class' ? 'student' : 'child'} may practice and what to focus on. ${kind === 'class' ? 'Students' : 'Children'} can't make sets and can't see anything you didn't allow.</p>
-      <div id="glist"></div>${kind === 'class' || !groups.length ? `<form id="gnew" class="bar left" style="margin-top:14px">${kind === 'class' ? '<input type="text" id="gname" maxlength="40" placeholder="Class name, like Grade 4 Math" aria-label="Class name" style="max-width:300px">' : ''}
+      <div id="glist"></div>${kind === 'class' || !groups.length ? `<div class="gnewbox">${kind === 'class' ? '<div class="tstep"><span>+</span> Make a new class</div>' : ''}<form id="gnew" class="bar left" style="margin-top:14px">${kind === 'class' ? '<input type="text" id="gname" maxlength="40" placeholder="Class name, like Grade 4 Math" aria-label="Class name" style="max-width:300px">' : ''}
       <input type="text" id="gpin" class="pinbox" inputmode="numeric" maxlength="4" placeholder="PIN" aria-label="Grown-up PIN, 4 digits, needed to sign a child out" style="max-width:110px" autocomplete="off">
-      <button class="primary">${kind === 'class' ? 'Make a class' : 'Start my family'}</button></form><p class="tip left">The 4-digit grown-up PIN is needed to sign out, or to switch to another ${kind === 'class' ? 'student, on a student\'s' : 'child, on a child\'s'} device. Don't share it with them.</p>` : ''}<div id="gerr" role="alert">${note}</div></div>`; note = '';
+      <button class="primary">${kind === 'class' ? 'Make a class' : 'Start my family'}</button></form><p class="tip left">The 4-digit grown-up PIN is needed to sign out, or to switch to another ${kind === 'class' ? 'student, on a student\'s' : 'child, on a child\'s'} device. Don't share it with them.</p></div>` : ''}<div id="gerr" role="alert">${note}</div></div>`; note = '';
     const gl = $('#glist', wrap) || wrap.querySelector('#glist');
     gl.innerHTML = groups.map(([g, r]) => {const kids = Object.entries((r.pub && r.pub.kids) || {}), bare = kind === 'family' && !kids.length;
       /* a brand-new family sees only the box to add children; sign-in details come once there is someone to sign in */
       if (bare) return `<div class="gcard" data-g="${g}"><form class="addkids" data-add="${g}"><label class="label" for="ak${g}">Add your children: type their first names, one per line</label>
         <textarea id="ak${g}" rows="4" placeholder="Avi&#10;Dina&#10;Moshe"></textarea><div class="bar left"><button class="primary">Add</button><span class="tip addmsg" role="status"></span></div></form><div class="gedit"></div></div>`;
       return `<div class="gcard" data-g="${g}"><h3>${esc((r.pub && r.pub.name) || 'My family')}</h3>
-        <p class="gsign">Sign in at <b>${esc(siteURL().replace(/index\.html$/, ''))}#signin</b> · Username <b class="mono">${esc(meRec.uname)}</b> · Code <b class="mono">${esc(r.code || '—')}</b>
-        <button type="button" class="linkbtn" data-newcode="${g}">Make a new code</button> · <button type="button" class="linkbtn" data-mail="${g}">Email me these</button> · <button type="button" class="linkbtn" data-pin="${g}">Change grown-up PIN</button></p><div class="pinedit"></div>
+        <div class="gsign"><div class="gsi"><small>${kind === 'class' ? 'Students' : 'Children'} sign in at</small> <b>${esc(siteURL().replace(/index\.html$/, ''))}#signin</b></div> <div class="gsi"><small>Username</small> <b class="mono">${esc(meRec.uname)}</b></div> <div class="gsi"><small>Code</small> <b class="mono">${esc(r.code || '—')}</b></div></div>
+        <p class="glinks"><button type="button" class="linkbtn" data-newcode="${g}">Make a new code</button> · <button type="button" class="linkbtn" data-mail="${g}">Email me these</button> · <button type="button" class="linkbtn" data-pin="${g}">Change grown-up PIN</button></p><div class="pinedit"></div>
         <ul class="tlist">${kids.map(([pid, k]) => `<li><span><span class="pav">${esc(k.av || '🙂')}</span> <b>${esc(k.name)}</b> <small>${(k.f || []).length || (k.s || []).length ? usedFolders().map(x => (k.f || []).includes(x.id) ? x.title : (k.s || []).some(id => {const st = SETS.find(y => y.id === id); return st && folderOf(st).id === x.id;}) ? 'some ' + x.title : '').filter(Boolean).join(', ') : 'Everything'}${(k.focus || []).length ? ' · ⭐ focus chosen' : ''}</small></span>
           <span class="bar" style="margin:0"><button type="button" data-edit="${pid}">Choose topics</button><button type="button" data-del="${pid}" aria-label="Remove ${esc(k.name)}">Remove</button></span></li>`).join('') || '<li>No one yet.</li>'}</ul>
         ${kids.length > 1 ? `<p><button type="button" data-editall="${g}">Choose topics for everyone at once</button></p>` : ''}
@@ -8280,7 +8345,7 @@ function wsearch(set, st) {
       let found = 0, a0 = null;
       box.innerHTML = `<div class="hud"><span>Found <b id="fd">0 / ${placed.length}</b></span><span>Time <b id="tl">0.0</b></span></div>
         <div class="wsbox"><div class="wsgrid" id="wg" style="--n:${N}">${grid.map((c, i) => `<span data-i="${i}">${c}</span>`).join('')}</div>
-        <ul class="wsclues">${placed.map((p, i) => `<li data-c="${i}">${set.vocab ? esc(set.cards[p.k][1]) : `<b>${esc(spellClue(set.cards[p.k][1]))}</b> <button type="button" class="hear" data-say="${p.k}" aria-label="Hear the word">🔊</button>`}</li>`).join('')}</ul></div>
+        <div class="wsside">${placed.some(p => /[\s'’-]/.test(set.spell ? set.cards[p.k][1] : set.cards[p.k][0])) ? '<p class="wsnote">Spaces and hyphens are left out of the grid: "margin of error" hides as MARGINOFERROR.</p>' : ''}<ul class="wsclues">${placed.map((p, i) => `<li data-c="${i}">${set.vocab ? esc(set.cards[p.k][1]) : `<b>${esc(spellClue(set.cards[p.k][1]))}</b> <button type="button" class="hear" data-say="${p.k}" aria-label="Hear the word">🔊</button>`}</li>`).join('')}</ul></div></div>
         <form class="wstype bar left" id="wsf"><label for="wsi">Found a word? Type it:</label><input id="wsi" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"><button>Check</button><span id="wsmsg" role="status" aria-live="polite"></span></form>`;
       $('#wg').setAttribute('aria-label', 'Letter grid'); $('#wg').setAttribute('role', 'img');
       const t = upClock($('#tl')), cells = [...box.querySelectorAll('.wsgrid span')];
@@ -8323,7 +8388,7 @@ const tokenQuiz = (box, set, next, missed, onRight) => {
     const pick = i => {
       if (done) return; done = true; const ok = q.opts[i] === q.right;
       qb.querySelectorAll('.opt').forEach(b => {b.disabled = true; if (q.opts[+b.dataset.i] === q.right) b.classList.add('right'); else if (+b.dataset.i === i) b.classList.add('wrong');});
-      if (ok) onRight(); else missed.push(q.k);
+      if (ok) onRight(); else missed.push(q.k); FX.answer(ok); /* saved practice progress for sports games and duels */
       qb.querySelector('.tfb').innerHTML = ok ? '<div class="fb good">+1 shot!</div>' : `<div class="fb bad">The answer is ${esc(q.right)}.</div>`;
       later(ask, ok ? 600 : 1500);
     };
@@ -8453,13 +8518,22 @@ function hockey(set, st) {
 /* ===== Baseball: swing at just the right moment ===== */
 function baseball(set, st) {
   sportGame(set, st, {id: 'baseball', name: 'Home run derby', img: 'baseball', ball: 'baseball', unit: 'runs', unitLabel: 'Runs', title: 'Game over!', act: '⚾ Pitch!',
-    how: ['Answer questions to earn pitches.', 'Press <b>Pitch</b>. The ball flies toward you.', 'Press <b>Swing</b> (or Space) when the ball reaches the glowing zone.', 'Perfect timing = home run (4 runs). Early or late = foul or strike!'],
+    how: ['Answer questions to earn pitches.', 'Press <b>Pitch</b>. The ball flies toward you.', 'Press <b>Swing</b> (or Space) when the ball reaches the glowing zone.', 'Perfect timing = home run. A single or double puts you on base, and runners score when they cross home plate.', 'Early or late = foul or strike!'],
     levels: [['Rookie', 'Slow pitches'], ['Pro', 'Fastballs'], ['Legend', 'Fastballs and changeups']],
     scene: () => `<div class="park"><div class="wall"></div><div class="grass"></div><div class="dirt"></div><div class="mound"></div><div class="plate"></div><div class="hitzone" id="hz"></div>
-      <img class="bb" id="bb" src="${IMG.baseball}" alt=""><div class="bat" id="bat"></div></div>`,
+      <img class="bb" id="bb" src="${IMG.baseball}" alt=""><div class="bat" id="bat"></div>
+      <div class="bases" id="bss" role="img" aria-label="Bases empty"><i></i><i></i><i></i><b></b></div></div>`,
     setup: (api, L) => {
       const bb = api.fs.querySelector('#bb'), bat = api.fs.querySelector('#bat');
-      let phase = 0, t0 = 0, dur = 1, raf, on = false;
+      let phase = 0, t0 = 0, dur = 1, raf, on = false, bases = [false, false, false];
+      /* real base running: a hit moves every runner up; a run scores only when a runner crosses home */
+      const BN = ['first', 'second', 'third'], bss = api.fs.querySelector('#bss');
+      const showBases = () => {bss.querySelectorAll('i').forEach((el, i) => el.classList.toggle('on', bases[i])); const on = BN.filter((n, i) => bases[i]); bss.setAttribute('aria-label', on.length ? (on.length > 1 ? 'Runners on ' : 'Runner on ') + on.join(' and ') : 'Bases empty');};
+      const hit = (n, name) => {let runs = 0; const nb = [false, false, false];
+        bases.forEach((r, i) => {if (!r) return; if (i + n >= 3) runs++; else nb[i + n] = true;});
+        if (n >= 4) runs++; else nb[n - 1] = true; bases = nb; showBases();
+        const on0 = BN.filter((x, i) => bases[i]), on = on0.length > 2 ? ['first, second', 'third'] : on0;
+        api.result(runs, n >= 4 ? (runs === 4 ? 'GRAND SLAM! 4 runs' : `HOME RUN! ${runs} ${runs === 1 ? 'run' : 'runs'}`) : `${name}! ${runs ? `${runs} ${runs === 1 ? 'run scores' : 'runs score'}. ` : ''}Runner${on0.length > 1 ? 's' : ''} on ${on.join(' and ')}.`, true);};
       const fly = t => {if (!on) return; const p = (t - t0) / 1000 / dur; bb.style.setProperty('--p', Math.min(p, 1.3)); if (p > 1.3) {on = false; phase = 2; bat.classList.add('swing'); return api.result(0, 'Strike!', false);} raf = requestAnimationFrame(fly);};
       stops.push(() => {on = false; cancelAnimationFrame(raf);});
       return {
@@ -8473,9 +8547,9 @@ function baseball(set, st) {
           } else if (phase === 1) {
             on = false; cancelAnimationFrame(raf); phase = 2; bat.classList.add('swing');
             const p = (performance.now() - t0) / 1000 / dur, off = Math.abs(p - 1) * dur * 1000;
-            if (off < 45) {bb.classList.add('hr'); api.result(4, 'HOME RUN! 4 runs', true);}
-            else if (off < 95) {bb.classList.add('hit'); api.result(2, 'Double! 2 runs', true);}
-            else if (off < 150) {bb.classList.add('hit'); api.result(1, 'Single! 1 run', true);}
+            if (off < 45) {bb.classList.add('hr'); hit(4);}
+            else if (off < 95) {bb.classList.add('hit'); hit(2, 'Double');}
+            else if (off < 150) {bb.classList.add('hit'); hit(1, 'Single');}
             else if (off < 230) {bb.classList.add('foul'); api.result(0, p < 1 ? 'Foul ball: too early!' : 'Foul ball: too late!', false);}
             else api.result(0, p < 1 ? 'Strike! Way too early.' : 'Strike! Too late.', false);
           }
@@ -9866,7 +9940,15 @@ function sheetHTML0(set, fmt, count, withKey) {
     case 'abc': {const list = ks; return page(head(f[1], f[2]) + `<div class="sh-bank">${list.map(k => esc(Ans(k))).join(' &nbsp;·&nbsp; ')}</div>` + ol(list.map(() => '<span class="line"></span>')), keyList(list.map(Ans).sort((a, b) => a.localeCompare(b))));}
     case 'define': return page(head(f[1], f[2]) + ol(ks.map(k => `<b>${esc(term(k))}</b> <span class="line"></span><span class="line full"></span>`), 'roomy'), keyList(ks.map(def)));
     case 'own': return page(head(f[1], f[2]) + ol(ks.map(k => `<b>${esc(set.vocab ? term(k) : Ans(k))}</b><span class="line full"></span><span class="line full"></span>`), 'roomy'), '');
-    case 'wsearch': {const words = ks.map(k => set.vocab ? term(k) : Ans(k)).slice(0, 14), {grid, placed} = wsGrid(words, 15); return page(head(f[1], f[2]) + `<table class="sh-ws">${grid.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table><div class="sh-bank">${placed.map(w => w.toLowerCase()).join(' &nbsp;·&nbsp; ')}</div>`, '');}
+    case 'wsearch': {
+      /* the grid drops spaces and hyphens, the word bank keeps the real spelling; terms too long for the grid are swapped for ones that fit */
+      const want = Math.min(ks.length, 14), sq = w => String(w).toUpperCase().replace(/[^A-Z]/g, ''), fits = k => {const w = sq(set.vocab ? term(k) : Ans(k)); return w.length > 1 && w.length <= 15;};
+      const pickK = [...ks.filter(fits), ...shuffle(keys(set.cards.length)).filter(k => !ks.includes(k) && fits(k))].slice(0, want);
+      const real = {}; pickK.forEach(k => {const w = set.vocab ? term(k) : Ans(k); real[sq(w)] = String(w).trim();});
+      let best = null; for (let t = 0; t < 25; t++) {const r = wsGrid(pickK.map(k => set.vocab ? term(k) : Ans(k)), 15); if (!best || r.placed.length > best.placed.length) best = r; if (r.placed.length === pickK.length) break;}
+      const {grid, placed} = best, short = placed.length < ks.length;
+      return page(head(f[1], f[2]) + `<table class="sh-ws">${grid.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table><div class="sh-bank">${placed.map(w => esc(real[w] || w.toLowerCase())).join(' &nbsp;·&nbsp; ')}</div>`
+        + `<p class="sh-hint">${short ? `${placed.length} words are hidden (only ${placed.length} of this set's terms fit in the grid). ` : ''}Spaces and hyphens are left out of the grid.</p>`, '');}
     case 'unscr': return page(head(f[1], f[2]) + ol(ks.map(k => {const w = set.vocab ? term(k) : Ans(k); return `<span class="mono">${esc(scrambleW(w.toLowerCase()))}</span> <span class="line"></span>${set.vocab ? `<span class="sh-hint">Hint: ${esc(def(k))}</span>` : ''}`;})), keyList(ks.map(k => set.vocab ? term(k) : Ans(k))));
     case 'pyramid': {const list = ks.slice(0, 8).map(Ans);
       return page(head(f[1], 'Write the word one more letter on each row.') + `<div class="sh-pyr">${list.map(w => `<div class="pyr"><b>${esc(w)}</b>${[...w].map((_, i) => `<div class="prow">${keys(i + 1).map(() => '<i></i>').join('')}</div>`).join('')}</div>`).join('')}</div>`, '');}
@@ -10016,6 +10098,7 @@ function route() {
     const okDuel = KS.isClass() && ((acc && h === 'duel-' + acc) || (inv && /^duel-(?!\d{5}$)/.test(h)));
     if (!okDuel) {location.hash = ''; return;}}
   if (h === 'signin') {cur = null; clear(); signinPage(); window.scrollTo(0, 0); return;}
+  if (h === 'family' && !PARENTS) {location.replace('#'); return;}
   if (h === 'family') {cur = null; clear(); familyPage(); window.scrollTo(0, 0); return;}
   if (id === 'teach' || id === 'host') {cur = null; clear(); teachPage(m); window.scrollTo(0, 0); return;}
   if ((x = h.match(/^live-(\d{6})$/))) {cur = null; clear(); hostGame(x[1]); window.scrollTo(0, 0); return;}
