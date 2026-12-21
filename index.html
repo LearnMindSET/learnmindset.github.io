@@ -5552,7 +5552,7 @@ function home() {
   const hr = new Date().getHours(), hi = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
   const EMO = {little: '🧸', math: '➗', ela: '📚', chumash: '📜', kriya: 'אָ', science: '🔬', 'social-studies': '🌎'};
   app.innerHTML = `<header class="hero">
-    <div class="wrap herow"><div class="herol"><div class="toprow"><div class="logopill">${LOGO}</div>${profChip()}${LOCK.get() ? '' : `<nav class="toplinks" aria-label="For grown-ups">${footLinks(1)}</nav>`}</div><p class="hi">${isFresh() ? 'Welcome to MindSET!' : hi + '!'}</p><h1 class="bigh">${isFresh() ? 'Let\'s <span>grow your brain</span>!' : 'Ready to <span>grow your brain</span> today?'}</h1>
+    <div class="wrap herow"><div class="herol"><div class="toprow"><div class="logopill">${LOGO}</div>${profChip()}${LOCK.get() ? '' : `<nav class="toplinks" aria-label="For teachers and parents">${footLinks(1)}</nav>`}</div><p class="hi">${isFresh() ? 'Welcome to MindSET!' : hi + '!'}</p><h1 class="bigh">${isFresh() ? 'Let\'s <span>grow your brain</span>!' : 'Ready to <span>grow your brain</span> today?'}</h1>
     <div class="bar left"><a class="btnlink hot" href="#join">Join a live game</a><a class="herolink" href="#duel">Battle a friend</a><a class="herolink" href="#signin">Have a code?</a></div><div class="find herofind"><input id="q" type="search" placeholder="Search all sets, like “7 times” or “spelling”" aria-label="Search sets" autocomplete="off"></div></div>
     <div class="heror"><div class="mecard"><div class="mecoinrow"><span class="mecoin"><img src="${IMG.coin}" alt=""><b class="coinv">${fmtN(coins())}</b> coins</span><button type="button" class="shopbtn" id="shopbtn">Coin shop</button></div><button class="todayq" id="todayq"><img src="${BRAIN}" alt=""><span><small>Today's MindSET</small>${esc(dailyQ()[0])}<em class="tqch"><b>${store.get('qdone', 0) === today() ? 'Challenge done!' : 'Today\'s challenge:'}</b> ${esc(dailyQ()[3] || '')}</em></span></button></div></div></div></header>
   <main class="wrap"><div id="results" hidden></div>
@@ -6562,7 +6562,8 @@ async function teachPage(pre) {
     bindOut();
     return;
   }
-  const preSet = SETS.some(s => s.id === pre) ? pre : SETS[0].id;
+  /* nothing picked by default: a set the teacher came from, else the skills from her last live game */
+  const preSets = SETS.some(s => s.id === pre) ? [pre] : (store.get('livepick', []) || []).filter(id => SETS.some(s => s.id === id));
   box.innerHTML = `${who}<form class="q wide" id="hs"><h2>Start a live game</h2><p class="tsub">Your class plays together on one screen. Students join with a code on their own devices.</p>
     <div class="tstep"><span>1</span> Pick the skills</div><div id="hsets"></div>
     <fieldset><legend class="tstep"><span>2</span> Pick a game</legend><div class="modegrid">${Object.entries(LIVE).map(([k, m], i) => `<label class="modecard"><input type="radio" name="hm" value="${k}"${i === 0 ? ' checked' : ''}><b>${m.name}</b><span>${m.blurb}</span></label>`).join('')}</div></fieldset>
@@ -6572,7 +6573,7 @@ async function teachPage(pre) {
     <label class="chk"><input type="checkbox" id="hsw" checked> Treasure dig: let students swipe coins from classmates</label></div>
     <div id="err"></div><div class="bar left"><button class="primary" id="mk">Create game</button></div></form>${ownerPanel()}`;
   bindOut(); bindOwner();
-  const hp = skillPicker($('#hsets'), [preSet]);
+  const hp = skillPicker($('#hsets'), preSets);
   hp.watch(n => {$('#mk').classList.toggle('off', !n); $('#mk').setAttribute('aria-disabled', !n); if (n) $('#err').innerHTML = '';});
   /* tests and worksheets from several skills at once (teachers only) */
   $('#hs').insertAdjacentHTML('afterend', `<div class="q wide" id="wsmk"><h2>Make a test or worksheet</h2><p class="tsub">Pick one or more skills. Their questions are mixed onto one sheet, and you can add an answer key.</p><div class="tstep"><span>1</span> Pick the skills</div><div id="wsets"></div><div class="tstep"><span>2</span> Choose the format on the next page</div><div id="wserr"></div><div class="bar left"><button class="primary" id="wsgo">🖨️ Make the test or worksheet</button></div></div>`);
@@ -6626,7 +6627,7 @@ async function teachPage(pre) {
     try {
       let code;
       for (let i = 0; i < 10; i++) {code = String(100000 + rnd(900000)); if (!(await net.get('games/' + code))) break;}
-      await net.set('games/' + code, {v: 2, host: me.user.uid, set: hp.get().slice(0, 40).join(','), mode: (box.querySelector('input[name=hm]:checked') || {}).value || 'race', mins: +$('#hmin').value, nq: +$('#hnq').value, swipe: $('#hsw').checked, state: 'lobby', created: net.now()});
+      store.set('livepick', hp.get().slice(0, 40)); await net.set('games/' + code, {v: 2, host: me.user.uid, set: hp.get().slice(0, 40).join(','), mode: (box.querySelector('input[name=hm]:checked') || {}).value || 'race', mins: +$('#hmin').value, nq: +$('#hnq').value, swipe: $('#hsw').checked, state: 'lobby', created: net.now()});
       location.hash = 'live-' + code;
     } catch (err) {$('#err').innerHTML = '<div class="fb bad">Could not create the game. Check that your account is on the teacher list and try again.</div>'; $('#mk').disabled = false;}
   };
@@ -6635,15 +6636,15 @@ async function teachPage(pre) {
 /* ===== Family and class accounts =====
    A parent (any Google account) or an approved teacher makes a group with a username and an auto-made code.
    On a child's device: "Sign in with a code" → username + code → the group's children appear → tap your name.
-   The device is then locked: only the subjects and skills the grown-up allowed, their "focus" skills first,
-   no friend codes, no teacher pages. Leaving needs the grown-up PIN. */
+   The device is then locked: only the subjects and skills the teacher allowed, their "focus" skills first,
+   no friend codes, no teacher pages. Leaving needs the Teacher PIN. */
 const sha = async t => {const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');};
 const newCode = () => {const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const r = crypto.getRandomValues(new Uint8Array(6)); return [...r].map(x => A[x % A.length]).join('');};
 const newGid = () => 'g' + [...crypto.getRandomValues(new Uint8Array(15))].map(x => 'abcdefghijklmnopqrstuvwxyz0123456789'[x % 36]).join('');
 let ALLSETS = null;
 const lockOK = s => {const L = LOCK.get(); if (!L) return true; const f = L.f || [], ss = L.s || []; if (!f.length && !ss.length) return true; return f.includes(folderOf(s).id) || ss.includes(s.id);};
 const lockApply = () => {ALLSETS = SETS.slice(); if (!LOCK.get()) return; for (let i = SETS.length - 1; i >= 0; i--) if (!lockOK(SETS[i])) SETS.splice(i, 1);};
-/* pull the grown-up's latest choices; reload once if they changed */
+/* pull the teacher's latest choices; reload once if they changed */
 const lockRefresh = async () => {
   const L = LOCK.get(); if (!L || L.preview || !liveReady()) return;
   try {const net = await getNet(), pub = await net.get('groups/' + L.g + '/pub'); const k = pub && pub.kids && pub.kids[L.pid];
@@ -6754,21 +6755,21 @@ async function signinPage() {
     $('#siback').onclick = signinPage; (box.querySelector('[data-kid]') || $('#siback')).focus();
   };
 }
-/* signed-in child: switch to a brother/sister in the same group, or leave with the grown-up PIN */
+/* signed-in child: switch to a brother/sister in the same group, or leave with the Teacher PIN */
 function lockedPlayers() {
   const L = LOCK.get(), m = document.createElement('div'); m.className = 'qmodal players'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', 'Signed in');
   const main = async () => {
     m.innerHTML = `<div class="qcard plcard"><button class="qx" aria-label="Close">✕</button><h2><span class="pav">${esc(L.av)}</span> ${esc(L.name)}</h2><p>${esc(L.gname || '')}</p><div id="lkids"></div>
-      <div class="bar"><button type="button" id="lleave">Sign out (grown-up PIN)</button></div></div>`;
+      <div class="bar"><button type="button" id="lleave">Sign out (Teacher PIN)</button></div></div>`;
     m.querySelector('.qx').onclick = () => m.remove(); m.querySelector('#lleave').onclick = () => leave();
     try {const pub = await (await getNet()).get('groups/' + L.g + '/pub'); if (pub && pub.kids && Object.keys(pub.kids).length > 1) {
-      m.querySelector('#lkids').innerHTML = `<p class="tip">Switch to someone else? A grown-up types the PIN.</p>` + kidsGrid(pub.kids, L.pid);
-      /* switching to a classmate or sibling needs the grown-up PIN, so nobody can play as someone else */
+      m.querySelector('#lkids').innerHTML = `<p class="tip">Switch to someone else? Your teacher types the PIN.</p>` + kidsGrid(pub.kids, L.pid);
+      /* switching to a classmate or sibling needs the Teacher PIN, so nobody can play as someone else */
       m.querySelectorAll('[data-kid]').forEach(b => b.onclick = () => b.dataset.kid === L.pid ? m.remove() : leave(`Switch to ${pub.kids[b.dataset.kid] ? pub.kids[b.dataset.kid].name : 'them'}`, () => lockIn(L.g, pub, b.dataset.kid, L.uname, L.code), pub.pinH));}} catch (e) {}
     m.querySelector('.qx').focus();
   };
   const leave = (label = 'Sign out', after = null, pinH = L.pinH) => {
-    m.innerHTML = `<div class="qcard plcard"><h2>Grown-up PIN</h2><form id="lpf"><label class="label" for="lpb">Type the 4-digit grown-up PIN</label><input id="lpb" class="pinbox" inputmode="numeric" maxlength="4" type="password" autocomplete="off">
+    m.innerHTML = `<div class="qcard plcard"><h2>Teacher PIN</h2><form id="lpf"><label class="label" for="lpb">Type the 4-digit Teacher PIN</label><input id="lpb" class="pinbox" inputmode="numeric" maxlength="4" type="password" autocomplete="off">
       <p class="tip">${PARENTS ? 'This is the PIN your teacher or parent chose. Forgot it? They can set a new one from their class or family page.' : 'This is the PIN your teacher chose. Forgot it? Your teacher can set a new one from their class page.'}</p><p id="lpm" class="tip" role="alert"></p><div class="bar"><button class="primary">${esc(label)}</button><button type="button" id="lpback">Back</button></div></form></div>`;
     const i = m.querySelector('#lpb'); i.focus(); m.querySelector('#lpback').onclick = main;
     m.querySelector('#lpf').onsubmit = async e => {e.preventDefault(); if (pinH && await sha(L.g + ':' + i.value) !== pinH) {m.querySelector('#lpm').textContent = 'That PIN is not right.'; i.value = ''; i.focus(); return;}
@@ -6777,7 +6778,7 @@ function lockedPlayers() {
   m.onclick = e => {if (e.target === m) m.remove();};
   document.body.appendChild(m); main();
 }
-/* email the sign-in details to the grown-up, so they can find them later (sent through FormSubmit, like the teacher welcome) */
+/* email the sign-in details to the teacher, so they can find them later (sent through FormSubmit, like the teacher welcome) */
 const signinText = (uname, code, kind, gname) => {const cl = kind === 'class', site = siteURL().replace(/index\.html$/, '');
   return `${MAILHEAD}
 
@@ -6795,7 +6796,7 @@ On ${cl ? "each student's" : "your child's"} device:
   3. Tap your name, and start growing! 🌱
 
 ━━ GOOD TO KNOW ━━
-  • Signing out on that device needs your 4-digit grown-up PIN. We never email the PIN.
+  • Signing out on that device needs your 4-digit Teacher PIN. We never email the PIN.
   • Coins and progress follow each ${cl ? 'student' : 'child'} from school to home.
   • Made a new code? The old one stops working, and we'll email you the new one.
   • To choose what ${cl ? 'students' : 'your children'} practice: ${site}${cl ? '#teach' : '#family'}
@@ -6808,11 +6809,13 @@ The MindSET team`;};
 const emailSignin = async (to, uname, code, kind, gname, first, who = '') => {
   emailSignin.slow = false; emailSignin.why = '';
   const subject = first ? (kind === 'family' ? '🧠 Welcome to MindSET! Your family sign-in' : '🧠 Your MindSET class is ready: ' + gname) : '🧠 Your MindSET sign-in details';
-  const r = await ejsSend(EJS.signin, to, subject, signinText(uname, code, kind, gname), {username: uname, code, class_name: gname || '', site: siteURL().replace(/index\.html$/, '') + '#signin'});
+  const r = await ejsSend(EJS.signin, to, subject, signinText(uname, code, kind, gname), (() => {const link = siteURL().replace(/index\.html$/, '') + '#signin';
+    /* the same values under the names a hand-made template is likely to use */
+    return {username: uname, user_name: uname, userName: uname, code, class_code: code, classCode: code, signin_code: code, class_name: gname || '', className: gname || '', site: link, link, url: link, signin_link: link, sign_in_link: link, signin_url: link, sign_in_url: link, teacher_email: to};})());
   if (first && kind === 'class') ownerNote('MindSET: new class "' + gname + '"', `${to} made a new class: ${gname}\nUsername: ${uname}`);
   if (!r.ok) {emailSignin.slow = !!r.slow; emailSignin.why = r.why || '';} return r.ok;
 };
-/* the grown-up's side: one panel per group (a family, or each class) */
+/* the teacher's side: one panel per group (a family, or each class) */
 async function groupsPanel(net, me, host, kind) {
   const uid = me.user.uid, wrap = document.createElement('div'); host.appendChild(wrap); let note = '';
   let toEmail = me.user.email, who = '', pendPin = '';
@@ -6833,7 +6836,7 @@ async function groupsPanel(net, me, host, kind) {
         <p><label class="label" for="unem">Email (we send your sign-in code here)</label><input type="email" id="unem" maxlength="100" autocomplete="email" required value="${esc(meRec.email || me.user.email || '')}" style="max-width:360px"></p>` : ''}
         <p>${fam ? 'Then pick' : 'First pick'} a username. ${fam ? 'Your children' : 'Students'} type it with a code to sign in.</p>
         <p><label class="label" for="unv">Username (letters and numbers, 3 to 20)</label><input type="text" id="unv" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" style="max-width:280px" value="${esc(meRec.uname || '')}"></p>
-        ${askPin ? `<p><label class="label" for="unpin">Grown-up PIN (4 numbers)</label><input type="text" id="unpin" class="pinbox" inputmode="numeric" maxlength="4" autocomplete="off" style="max-width:140px"></p>
+        ${askPin ? `<p><label class="label" for="unpin">Teacher PIN (4 numbers)</label><input type="text" id="unpin" class="pinbox" inputmode="numeric" maxlength="4" autocomplete="off" style="max-width:140px"></p>
         <p class="tip left pinwhy">🔒 <b>What the PIN does:</b> your child signs in on their own device and stays signed in. To sign them out, or to switch that device to another child, the device asks for this PIN. Your child never needs it to practice, so keep it to yourself. Forgot it? You can set a new one here any time.</p>` : ''}
         <div id="unerr" role="alert"></div><div class="bar left"><button class="primary">Save</button></div></form>`;
       $('#unf').onsubmit = async e => {e.preventDefault(); const v = $('#unv').value.trim().toLowerCase(), er = $('#unerr');
@@ -6841,7 +6844,7 @@ async function groupsPanel(net, me, host, kind) {
         if (fam && (!info.first || !info.last)) {er.innerHTML = '<div class="fb bad">Please type your first and last name.</div>'; return;}
         if (fam && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(info.email)) {er.innerHTML = '<div class="fb bad">Please type a full email address.</div>'; return;}
         if (!/^[a-z0-9]{3,20}$/.test(v)) {er.innerHTML = '<div class="fb bad">Use 3 to 20 letters and numbers, no spaces.</div>'; return;}
-        const pin = askPin ? $('#unpin').value.trim() : ''; if (askPin && !/^\d{4}$/.test(pin)) {er.innerHTML = '<div class="fb bad">Pick a 4-number grown-up PIN.</div>'; $('#unpin').focus(); return;}
+        const pin = askPin ? $('#unpin').value.trim() : ''; if (askPin && !/^\d{4}$/.test(pin)) {er.innerHTML = '<div class="fb bad">Pick a 4-number Teacher PIN.</div>'; $('#unpin').focus(); return;}
         try {if (v !== meRec.uname) {const t = await net.get('unames/' + v); if (t && t !== uid) throw 0; await net.set('unames/' + v, uid);
             if (meRec.uname) net.remove('unames/' + meRec.uname).catch(() => {});}
           await net.update('users/' + uid, {uname: v, ...info}); pendPin = pin; await draw();
@@ -6864,8 +6867,8 @@ async function groupsPanel(net, me, host, kind) {
       <p class="tip left">Your username: <b class="mono">${esc(meRec.uname)}</b> · <button type="button" class="linkbtn" id="unch">Change username</button></p><div id="unbox"></div>
       <p${kind === 'family' && groups.length && !groups.some(([, r]) => Object.keys((r.pub && r.pub.kids) || {}).length) ? ' hidden' : ''}>Choose what each ${kind === 'class' ? 'student' : 'child'} may practice and what to focus on. ${kind === 'class' ? 'Students' : 'Children'} can't make sets and can't see anything you didn't allow.</p>
       <div id="glist"></div>${kind === 'class' || !groups.length ? `<div class="gnewbox">${kind === 'class' ? '<div class="tstep"><span>+</span> Make a new class</div>' : ''}<form id="gnew" class="bar left" style="margin-top:14px">${kind === 'class' ? '<input type="text" id="gname" maxlength="40" placeholder="Class name, like Grade 4 Math" aria-label="Class name" style="max-width:300px">' : ''}
-      <input type="text" id="gpin" class="pinbox" inputmode="numeric" maxlength="4" placeholder="PIN" aria-label="Grown-up PIN, 4 digits, needed to sign a child out" style="max-width:110px" autocomplete="off">
-      <button class="primary">${kind === 'class' ? 'Make a class' : 'Start my family'}</button></form><p class="tip left">The 4-digit grown-up PIN is needed to sign out, or to switch to another ${kind === 'class' ? 'student, on a student\'s' : 'child, on a child\'s'} device. Don't share it with them.</p></div>` : ''}<div id="gerr" role="alert">${note}</div></div>`; note = '';
+      <input type="text" id="gpin" class="pinbox" inputmode="numeric" maxlength="4" placeholder="PIN" aria-label="Teacher PIN, 4 digits, needed to sign a child out" style="max-width:110px" autocomplete="off">
+      <button class="primary">${kind === 'class' ? 'Make a class' : 'Start my family'}</button></form><p class="tip left">The 4-digit Teacher PIN is needed to sign out, or to switch to another ${kind === 'class' ? 'student, on a student\'s' : 'child, on a child\'s'} device. Don't share it with them.</p></div>` : ''}<div id="gerr" role="alert">${note}</div></div>`; note = '';
     const gl = $('#glist', wrap) || wrap.querySelector('#glist');
     gl.innerHTML = groups.map(([g, r]) => {const kids = Object.entries((r.pub && r.pub.kids) || {}), bare = kind === 'family' && !kids.length;
       /* a brand-new family sees only the box to add children; sign-in details come once there is someone to sign in */
@@ -6873,7 +6876,7 @@ async function groupsPanel(net, me, host, kind) {
         <textarea id="ak${g}" rows="4" placeholder="Avi&#10;Dina&#10;Moshe"></textarea><div class="bar left"><button class="primary">Add</button><span class="tip addmsg" role="status"></span></div></form><div class="gedit"></div></div>`;
       return `<div class="gcard" data-g="${g}"><h3>${esc((r.pub && r.pub.name) || 'My family')}</h3>
         <div class="gsign"><div class="gsi"><small>${kind === 'class' ? 'Students' : 'Children'} sign in at</small> <b>${esc(siteURL().replace(/index\.html$/, ''))}#signin</b></div> <div class="gsi"><small>Username</small> <b class="mono">${esc(meRec.uname)}</b></div> <div class="gsi"><small>Code</small> <b class="mono">${esc(r.code || '—')}</b></div></div>
-        <p class="glinks"><button type="button" class="linkbtn" data-newcode="${g}">Make a new code</button> · <button type="button" class="linkbtn" data-mail="${g}">Email me these</button> · <button type="button" class="linkbtn" data-pin="${g}">Change grown-up PIN</button></p><div class="pinedit"></div>
+        <p class="glinks"><button type="button" class="linkbtn" data-newcode="${g}">Make a new code</button> · <button type="button" class="linkbtn" data-mail="${g}">Email me these</button> · <button type="button" class="linkbtn" data-pin="${g}">Change Teacher PIN</button></p><div class="pinedit"></div>
         <ul class="tlist">${kids.map(([pid, k]) => `<li><span><span class="pav">${esc(k.av || '🙂')}</span> <b>${esc(k.name)}</b> <small>${(k.f || []).length || (k.s || []).length ? usedFolders().map(x => (k.f || []).includes(x.id) ? x.title : (k.s || []).some(id => {const st = SETS.find(y => y.id === id); return st && folderOf(st).id === x.id;}) ? 'some ' + x.title : '').filter(Boolean).join(', ') : 'Everything'}${(k.focus || []).length ? ' · ⭐ focus chosen' : ''}</small></span>
           <span class="bar" style="margin:0"><button type="button" data-edit="${pid}">Choose topics</button><button type="button" data-del="${pid}" aria-label="Remove ${esc(k.name)}">Remove</button></span></li>`).join('') || '<li>No one yet.</li>'}</ul>
         ${kids.length > 1 ? `<p><button type="button" data-editall="${g}">Choose topics for everyone at once</button></p>` : ''}
@@ -6903,7 +6906,7 @@ async function groupsPanel(net, me, host, kind) {
         } catch (x) {er.innerHTML = '<div class="fb bad">Could not change it. Try again.</div>';}};
     };
     if ($('#gnew')) $('#gnew').onsubmit = async e => {e.preventDefault(); const pin = $('#gpin').value.trim(), name = kind === 'class' ? $('#gname').value.trim() : 'My family';
-      if (!name) return $('#gname').focus(); if (!/^\d{4}$/.test(pin)) {$('#gerr').innerHTML = '<div class="fb bad">Pick a 4-digit grown-up PIN.</div>'; return;}
+      if (!name) return $('#gname').focus(); if (!/^\d{4}$/.test(pin)) {$('#gerr').innerHTML = '<div class="fb bad">Pick a 4-digit Teacher PIN.</div>'; return;}
       const fm = $('#gnew'), btn = fm.querySelector('button'); if (fm.dataset.busy) return; fm.dataset.busy = '1'; btn.disabled = true; const bt = btn.textContent; btn.textContent = kind === 'class' ? 'Making your class…' : 'Setting up…';
       const g = newGid(), code = newCode();
       try {await net.set('groups/' + g, {owner: uid, kind, code, t: Date.now(), who: {name: who, email: toEmail, uname: meRec.uname}, pub: {name, kind, pinH: await sha(g + ':' + pin)}});
@@ -6912,9 +6915,9 @@ async function groupsPanel(net, me, host, kind) {
         mail(meRec.uname, code, name, true).then(showNote);}
       catch (x) {delete fm.dataset.busy; btn.disabled = false; btn.textContent = bt;const no = /permission/i.test(String(x && (x.code || x.message)));
         $('#gerr').innerHTML = no ? `<div class="fb bad">MindSET's database said no. Check two things: (1) the newest rules are pasted into Firebase and <b>Publish</b> was pressed; (2) you are signed in as <b>${esc(me.user.email)}</b>${kind === 'class' ? ' and that email is on the teacher list' : ''}.</div>` : `<div class="fb bad">Could not save (${esc(String(x && (x.code || x.message) || 'no internet?')).slice(0, 80)}). Try again.</div>`;}};
-    /* forgot the grown-up PIN? the teacher or parent sets a new one here; signed-in devices pick it up next time they open the site */
+    /* forgot the Teacher PIN? the teacher or parent sets a new one here; signed-in devices pick it up next time they open the site */
     gl.querySelectorAll('[data-pin]').forEach(b => b.onclick = () => {const g = b.dataset.pin, box = b.closest('.gcard').querySelector('.pinedit');
-      box.innerHTML = `<form class="bar left" style="margin:4px 0 10px"><label class="label" for="np${g}" style="margin:0">New 4-digit grown-up PIN</label><input id="np${g}" class="pinbox" inputmode="numeric" maxlength="4" autocomplete="off" style="max-width:110px"><button class="primary">Save PIN</button><button type="button" class="pcx">Cancel</button><span class="tip" role="status"></span></form>`;
+      box.innerHTML = `<form class="bar left" style="margin:4px 0 10px"><label class="label" for="np${g}" style="margin:0">New 4-digit Teacher PIN</label><input id="np${g}" class="pinbox" inputmode="numeric" maxlength="4" autocomplete="off" style="max-width:110px"><button class="primary">Save PIN</button><button type="button" class="pcx">Cancel</button><span class="tip" role="status"></span></form>`;
       const f = box.querySelector('form'), i = f.querySelector('input'), st = f.querySelector('[role=status]'); i.focus(); f.querySelector('.pcx').onclick = () => {box.innerHTML = '';};
       f.onsubmit = async e => {e.preventDefault(); if (!/^\d{4}$/.test(i.value)) {st.textContent = 'The PIN is 4 numbers.'; return;}
         try {await net.set(`groups/${g}/pub/pinH`, await sha(g + ':' + i.value)); box.innerHTML = '<p class="fb good">✓ New PIN saved. Use it from now on to sign out on a ' + (kind === 'class' ? 'student\'s' : 'child\'s') + ' device.</p>'; setTimeout(() => {box.innerHTML = '';}, 6000);}
@@ -10336,15 +10339,15 @@ function openPlayers(mustPick) {
       <div class="bar"><button class="primary">Go</button><button type="button" id="pback">Back</button></div><p class="tip"><button type="button" class="linkbtn" id="pforgot">Forgot your PIN?</button></p></form></div>`;
     const i = m.querySelector('#pinb'); i.focus();
     m.querySelector('#pback').onclick = list;
-    /* a forgotten PIN: a grown-up answers a sum too hard for little ones, then the PIN is cleared. Coins and progress stay. */
+    /* a forgotten PIN: an adult answers a sum too hard for little ones, then the PIN is cleared. Coins and progress stay. */
     m.querySelector('#pforgot').onclick = () => {
       const x = 12 + rnd(17), y = 3 + rnd(6);
-      m.innerHTML = `<div class="qcard plcard"><h2>Forgot the PIN?</h2><p>Ask a grown-up to help. <b>${esc(p.name)}</b> keeps all their coins and progress. Only the PIN is removed, and a new one can be set afterward.</p>
-        <form id="pfg"><label class="label" for="pfa">Grown-up check: what is ${x} × ${y}?</label><input id="pfa" class="pinbox" inputmode="numeric" maxlength="4" autocomplete="off" style="letter-spacing:normal"><p id="pfm" class="tip" role="alert"></p>
+      m.innerHTML = `<div class="qcard plcard"><h2>Forgot the PIN?</h2><p>Ask a parent or teacher to help. <b>${esc(p.name)}</b> keeps all their coins and progress. Only the PIN is removed, and a new one can be set afterward.</p>
+        <form id="pfg"><label class="label" for="pfa">Adult check: what is ${x} × ${y}?</label><input id="pfa" class="pinbox" inputmode="numeric" maxlength="4" autocomplete="off" style="letter-spacing:normal"><p id="pfm" class="tip" role="alert"></p>
         <div class="bar"><button class="primary">Remove the PIN</button><button type="button" id="pfb">Back</button></div></form></div>`;
       m.querySelector('#pfa').focus(); m.querySelector('#pfb').onclick = () => pin(p);
       m.querySelector('#pfg').onsubmit = e => {e.preventDefault();
-        if (+m.querySelector('#pfa').value !== x * y) {m.querySelector('#pfm').textContent = 'Not quite. Ask a grown-up to try again.'; m.querySelector('#pfa').value = ''; return;}
+        if (+m.querySelector('#pfa').value !== x * y) {m.querySelector('#pfm').textContent = 'Not quite. Ask a parent or teacher to try again.'; m.querySelector('#pfa').value = ''; return;}
         const L = PLAYER.list().map(q => q.id === p.id ? {...q, pin: ''} : q); PLAYER.save(L); done(p.id);};
     };
     m.querySelector('#pinf').onsubmit = e => {e.preventDefault(); if (i.value === p.pin) done(p.id); else {m.querySelector('#pinmsg').textContent = 'That PIN is not right. Try again.'; i.value = ''; i.focus();}};
