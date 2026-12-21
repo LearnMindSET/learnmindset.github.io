@@ -230,7 +230,7 @@ p.tm{background:none!important;color:var(--ink)!important;font-size:15px}
 .skf summary i{width:12px;height:12px;border-radius:4px;display:inline-block}.skf summary small{font-weight:600;color:#6741d9}
 .skg{margin:4px 0 8px 20px}.skgh{display:flex;gap:10px;align-items:baseline;margin:6px 0 2px}.skg .chk{display:flex;margin:3px 0}.skg .chk small{opacity:.6;margin-left:4px}
 .hebin{font-size:30px!important;font-family:'Frank Ruhl Libre','David',serif;letter-spacing:2px;text-align:right}
-.means{color:light-dark(#5f3dc4,#c4b5fd);font-size:.8em;font-weight:600}
+.means{display:block;margin-top:10px;color:light-dark(#5f3dc4,#c4b5fd);font:500 .55em Nunito,sans-serif;line-height:1.4}
 .cref{display:block;font:600 18px 'Frank Ruhl Libre',serif;color:#5f3dc4;margin-top:8px;text-align:center}
 .live-q{font-size:clamp(40px,9vw,72px)!important;margin:10px 0 24px}
 .lopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:760px;margin:0 auto}
@@ -724,7 +724,7 @@ body.gm .qbubble,body.noq .qbubble{display:none}
 .pfmt{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:10px 12px;min-height:0}.pfmt b{font-size:16px}.pfmt span{font-size:13px;color:var(--soft);font-weight:600}
 .pfmt[aria-pressed=true]{background:var(--ink);color:var(--bg,#fff);border-color:var(--ink)}.pfmt[aria-pressed=true] span{color:inherit;opacity:.85}
 .popts{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:12px 0}.popts label{font-weight:700}
-.sheetwrap{background:#e9ecef;padding:20px;border-radius:16px}
+.sheetwrap{background:#e9ecef;padding:20px;border-radius:16px}.sheetwrap.pdfmode{background:#fff;padding:0;border-radius:0;width:186mm;max-width:none}.pdfmode .sheet{box-shadow:none;margin:0;padding:0;max-width:none}.sheetwrap.pdffc{width:210mm}.pdffc .sheet:not(.fcsheet){padding:12mm}.pdfmode .noprint{display:none!important}.pdffc .fcsheet{width:210mm;max-width:none;height:296.5mm;overflow:hidden}.pdffc .fcgrid{grid-template-columns:105mm 105mm;grid-template-rows:repeat(4,74.12mm);grid-auto-rows:74.12mm!important;width:210mm}.pdffc .fcard{width:105mm;height:74.12mm!important;aspect-ratio:auto}#bmsg .bar{display:flex}
 .sheet{background:#fff;color:#000;max-width:780px;margin:0 auto 20px;padding:40px 48px;box-shadow:0 4px 18px rgba(0,0,0,.15);font:15px/1.5 Nunito,Arial,sans-serif}
 .sheet h2{font:600 26px Fredoka,sans-serif;margin:6px 0 0}.sheet h3{margin:16px 0 4px;font-size:17px}.sh-sub{color:#444;margin:2px 0 10px}.sh-name{text-align:right;font-weight:700}
 .sh-head{border-bottom:2px solid #000;margin-bottom:12px}.sh-foot{text-align:right;color:#999;font-size:11px;margin-top:20px}
@@ -739,7 +739,7 @@ body.gm .qbubble,body.noq .qbubble{display:none}
 .famlines{display:flex;flex-direction:column;gap:6px;font-size:14px}
 .sh-prac{width:100%;border-collapse:collapse}.sh-prac th,.sh-prac td{border:1px solid #000;padding:6px 10px;height:40px;width:33%}.sh-prac .trace{font:600 26px "Comic Sans MS",Nunito,sans-serif;color:#bbb;letter-spacing:.08em}
 .sh-blank{columns:2;column-gap:40px;padding-left:28px}.sh-blank li{margin:0 0 18px}.sh-blank .line{width:85%}
-.mono{font-family:"Courier New",monospace;font-weight:700;letter-spacing:.12em}.hint{display:block;font-size:13px;color:#555}
+.mono{font-family:"Courier New",monospace;font-weight:700;letter-spacing:.12em}.sh-hint{display:block;font-size:13px;color:#555}
 .sh-ws{border-collapse:collapse;margin:0 auto 10px}.sh-ws td{width:30px;height:30px;text-align:center;font:700 18px "Courier New",monospace;border:1px solid #ccc}
 .sh-cards{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #000;border-left:1px solid #000}.fc{display:grid;grid-template-columns:1fr 1fr;border-right:1px solid #000;border-bottom:1px solid #000;min-height:90px}
 .fc div{display:grid;place-items:center;padding:8px;text-align:center;font-weight:700;font-size:17px}.fc div:first-child{border-right:1px dashed #888}
@@ -916,7 +916,7 @@ body.viewing .ttabs{top:46px}
 .welcome{margin:22px 0;padding:22px 24px;border-radius:22px;background:linear-gradient(135deg,light-dark(#f3e8ff,#2a1f45),light-dark(#fff4e6,#3a2a1a));border:2px solid light-dark(#e9d8fd,#4c3a72);color:var(--ink)}
 .wtop{display:flex;gap:16px;align-items:center}.wav{font-size:58px;line-height:1;background:light-dark(#fff,#1e1e2a);border-radius:50%;width:84px;height:84px;display:grid;place-items:center;flex:none;box-shadow:0 4px 14px rgba(124,58,237,.18)}
 .wname .label{display:block;margin:0 0 6px}.wname .bar{margin-top:0}.welcome h2{font:700 26px Fredoka,sans-serif;margin:0 0 4px}.welcome p{margin:0}.wname{margin:16px 0 4px}.wavs{display:flex;gap:8px;flex-wrap:wrap}
-.wavs button{font-size:28px;width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:light-dark(#fff,#1e1e2a);cursor:pointer}.wavs button[aria-pressed=true]{border-color:#7c3aed;box-shadow:0 0 0 3px #c4b5fd}
+.wavs button{font-size:28px;width:52px;height:52px;min-height:0;padding:0;display:grid;place-items:center;line-height:1;border-radius:50%;border:2px solid var(--line);background:light-dark(#fff,#1e1e2a);cursor:pointer}.wavs button[aria-pressed=true]{border-color:#7c3aed;box-shadow:0 0 0 3px #c4b5fd}
 .wsteps{list-style:none;padding:0;margin:18px 0 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;counter-reset:w}.wsteps li{background:light-dark(#fff,#1e1e2a);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
 .wsteps b{font:700 17px Fredoka,sans-serif}.wsteps span{color:var(--soft);font-size:14px}.wtip{color:var(--soft);font-size:15px;margin-top:6px!important}.wtip a{color:#7c3aed;font-weight:700}
 @media (max-width:700px){.wsteps{grid-template-columns:1fr}.wtop{align-items:flex-start}.wav{width:64px;height:64px;font-size:42px}}
@@ -943,7 +943,7 @@ body.hkbon{padding-bottom:260px}body.hkbon .qbubble,body.hkbon #qbub{display:non
 .ranks2 span.got{opacity:1;background:#fff3bf}.ranks2 b{font-size:14px}.ranks2 small{font-size:12px;color:#666}
 .bosshud{background:#212529;color:#fff;border-radius:14px;padding:6px 14px}.qtime.big{height:14px}.qtime i.low{background:#e03131!important}
 .bossq .prompt{font-size:clamp(30px,6vw,52px)!important}
-.gcard2{position:relative}.gcost{display:inline-flex;align-items:center;gap:5px;margin-top:auto;align-self:flex-start;background:#fff;color:#7a5200;font-style:normal;font-weight:800;font-size:13px;border-radius:99px;padding:2px 10px 2px 4px;box-shadow:0 2px 0 rgba(0,0,0,.2)}.gcost img{width:18px;height:18px}.gcard2 .gcost span{font:inherit;opacity:1;line-height:inherit}.gcost small{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#fff;background:#7a5200;border-radius:99px;padding:1px 7px;margin-left:-1px}.gcard2>span{margin-bottom:8px}.gcost.free{color:#2b8a3e;padding:2px 10px}
+.gcard2{position:relative}.fmodel{margin:6px 0 14px}.fmodel .tip{margin:4px 0 0;text-align:left;font-weight:700}button.primary.off,button.primary.off:hover{background:#c3c7d1!important;border-color:#c3c7d1!important;color:#6b7080!important;box-shadow:none!important;transform:none!important;cursor:not-allowed;filter:grayscale(1)}.act.empty,.act.empty:hover{background:#c3c7d1!important;border-color:#c3c7d1!important;color:#6b7080!important;box-shadow:none!important;cursor:not-allowed;transform:none!important;filter:grayscale(1)}.hud.hudc{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}.hud.hudc>span:nth-child(2){justify-self:center;text-align:center}img[data-pe]:not([src]),img[data-pn]:not([src]),img[data-pu]:not([src]){display:none!important}.gcost{display:inline-flex;align-items:center;gap:5px;margin-top:auto;align-self:flex-start;background:#fff;color:#7a5200;font-style:normal;font-weight:800;font-size:13px;border-radius:99px;padding:2px 10px 2px 4px;box-shadow:0 2px 0 rgba(0,0,0,.2)}.gcost img{width:18px;height:18px}.gcard2 .gcost span{font:inherit;opacity:1;line-height:inherit}.gcost small{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#fff;background:#7a5200;border-radius:99px;padding:1px 7px;margin-left:-1px}.gcard2>span{margin-bottom:8px}.gcost.free{color:#2b8a3e;padding:2px 10px}
 
 /* ===== inviting home page ===== */
 .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#4c1d95 0%,#7c3aed 45%,#db2777 80%,#f59e0b 120%);color:#fff;padding:26px 0 52px}
@@ -1047,7 +1047,7 @@ body.home .qbubble{display:none}
 .bonus{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .bonus li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
 .bonus li i{width:22px;height:22px;border-radius:50%;border:2px solid #b8bcc8;display:grid;place-items:center;font-style:normal;font-size:13px;flex:none}
-.bonus li.done i{background:#2f9e44;border-color:#2f9e44;color:#fff}.bonus li.done span{text-decoration:line-through;opacity:.6}
+.bonus li.done i{background:#2f9e44;border-color:#2f9e44;color:#fff}.bonus li.done .bgt>span{text-decoration:line-through;opacity:.6}.bgt{display:flex;flex-direction:column;gap:3px;min-width:0}.bgt small{font-size:12px;font-weight:600;color:#5c6070;display:flex;align-items:center;gap:7px}.bpr b{width:70px;height:6px;border-radius:9px;background:#e6e7ee;flex:none;position:relative;overflow:hidden}.bpr b::after{content:'';position:absolute;inset:0;width:var(--w);background:#f59f00;border-radius:9px}.bdone{color:#2f9e44!important}
 .bonus li em{margin-left:auto;font-style:normal;font-size:13px;display:flex;align-items:center;gap:3px;opacity:.8}.bonus li em img{width:16px;height:16px}
 .nextlist{display:grid;gap:8px}
 .nextlist a{display:block;padding:10px 14px;border-radius:12px;background:#f3f0ff;color:#2b2370;text-decoration:none;border:1px solid #e0d9ff}
@@ -1109,6 +1109,9 @@ legend .qpic.lg{height:clamp(110px,20vh,170px)}
 /* the purple top runs about halfway down the subject folders */
 .hero{padding-bottom:140px!important}
 .folders.top{margin-top:-118px!important}
+/* the welcome card sits right under "Let's grow your brain!" and takes the folders' place on the purple; the folders follow below it */
+#main>.welcome:first-child{margin:-118px 0 26px;position:relative;z-index:2;box-shadow:0 10px 30px rgba(76,29,149,.18)}
+#main>.welcome:first-child+.folders.top{margin-top:0!important}
 </style>
 </head>
 <body>
@@ -1205,7 +1208,7 @@ obstacles|things that block your way or make something hard|The runners jumped o
 command|an order to do something; also, control over something|The dog sat at its owner's command.|The captain gave the command to raise the sails.|The pilot has command of the whole airplane.
 denying|saying something is not true|He kept denying that he ate the last cookie.|There is no denying that the cake was delicious.|The cat sat by the broken vase, but it couldn't keep denying what happened.
 adapt|to change to fit a new situation|Some animals adapt to cold weather by growing thick fur.|It took me a few weeks to adapt to my new school.|Polar bears adapt to the cold with thick layers of fat.
-comfort|to make someone feel less worried or sad|I tried to comfort my little brother when he fell.|A warm blanket gave the sick child some comfort.|Mom hugged me to comfort me after my bad dream.
+comfort|to make someone feel less worried or sad|I tried to comfort my little brother when he fell.|A warm blanket gave the sick child some comfort. {a feeling of relief}|Mom hugged me to comfort me after my bad dream.
 ## 2-3
 absurd|silly and not making sense|Wearing a winter coat to the beach would be absurd.|The idea of a fish riding a bicycle is absurd.|It is absurd to think you can finish a 300-page book in one minute.
 taunt|to tease someone in a mean way|It is unkind to taunt other players when they miss.|The older kids would taunt the little ones from the top of the slide.|In the story, the fox likes to taunt the slow tortoise.
@@ -2380,7 +2383,9 @@ const spellClue = w => w[0] + w.slice(1).replace(/[aeiou]/gi, '_');
     const [head, ...lines] = block.trim().split('\n'), [m, w] = head.split('-').map(Number);
     const rows = lines.map(l => l.split('|'));
     SETS.push({id: `v${m}-${w}`, title: `Module ${m} · Week ${w} vocabulary`, short: `Week ${w}`, subject: `Grade 4 · Module ${m}, week ${w}`, folder: 'vocab', grade: 4, group: `Vocabulary · Grade 4 · Module ${m}`,
-      vocab: true, cards: rows.map(r => [r[0], r[1]]), ctx: rows.map(r => r.slice(2))});
+      vocab: true, cards: rows.map(r => [r[0], r[1]]), ctx: rows.map(r => r.slice(2).map(x => x.replace(/\s*\{[^}]*\}\s*$/, ''))),
+      /* a sentence can carry its own meaning in {braces}, for when the word is used another way there (comfort as a noun) */
+      ctxM: Object.fromEntries(rows.flatMap(r => r.slice(2).map(x => /\{([^}]*)\}\s*$/.exec(x) && [x.replace(/\s*\{[^}]*\}\s*$/, ''), /\{([^}]*)\}\s*$/.exec(x)[1]]).filter(Boolean)))});
   });
   const sents = {}; let sc = null;
   SPELL_SENT.trim().split('\n').forEach(l => {if (l.startsWith('## ')) {sc = l.slice(3); sents[sc] = {};} else {const i = l.indexOf('|'); sents[sc][l.slice(0, i)] = l.slice(i + 1);}});
@@ -2437,10 +2442,40 @@ const numOf = x => {const v = String(x).trim().replace(/[−–]/g, '-').replace
   if ((m = /^(-?)(\d+|\d*\.\d+|\d+\.)$/.exec(v))) return {k: 'n', v: +(m[1] + m[2])};
   if ((m = /^(-?)(?:(\d+) )?(\d+) ?\/ ?(\d+)$/.exec(v))) return {k: 'f', v: m[1] + (m[2] ? +m[2] + ' ' : '') + +m[3] + '/' + +m[4]};
   return null;};
+const gcdN = (a, b) => {a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a;};
+/* a typed number's value and form: i = whole number, d = decimal, f = fraction, m = mixed number */
+const numV = x => {const v = String(x).trim().replace(/[−–]/g, '-').replace(/^\$\s*/, '').replace(/\s*(°\s*[FC]?|%|¢)$/i, '').replace(/(\d),(?=\d{3}\b)/g, '$1').replace(/\s+/g, ' '); let m;
+  if ((m = /^(-?)(\d+)$/.exec(v))) return {k: 'i', v: +(m[1] + m[2]), s: String(+(m[1] + m[2]))};
+  if ((m = /^(-?)(\d*\.\d+|\d+\.)$/.exec(v))) return {k: 'd', v: +(m[1] + m[2]), s: String(+(m[1] + m[2]))};
+  if ((m = /^(-?)(\d+) ?\/ ?(\d+)$/.exec(v)) && +m[3]) return {k: 'f', v: (m[1] ? -1 : 1) * m[2] / m[3], n: +m[2], d: +m[3], s: m[1] + +m[2] + '/' + +m[3]};
+  if ((m = /^(-?)(\d+) (\d+) ?\/ ?(\d+)$/.exec(v)) && +m[4]) return {k: 'm', v: (m[1] ? -1 : 1) * (+m[2] + m[3] / m[4]), n: +m[3], d: +m[4], s: m[1] + +m[2] + ' ' + +m[3] + '/' + +m[4]};
+  return null;};
 const SYM_NAME = {'▲': 'triangle', '■': 'square', '●': 'circle', '★': 'star', '◆': 'diamond', '♥': 'heart', '▼': 'triangle', '⬟': 'pentagon', '⬢': 'hexagon'};
-const grade = (typed, ans) => {
+const grade = (typed, ans, q) => {
   if (STRICT) return sameSpelling(typed, ans) ? 'yes' : 'no';
-  {const an = numOf(ans); if (an) {const tn = numOf(typed); return tn && tn.k === an.k && tn.v === an.v ? 'yes' : 'no';}}
+  /* numbers: compare the VALUE first (1/2 = 3/6 = 1 2/4 ... 6.4 is not 6/4). If the question asks for a form, the right value in another form
+     gets a friendly nudge instead of a wrong mark (grade.why says what to change). */
+  grade.why = '';
+  {const sq = x => {x = String(x).trim().replace(/\s+/g, ' '); return CASE ? x : x.toLowerCase();}; if (sq(typed) === sq(ans)) return 'yes';}
+  {const alts = String(ans).replace(/[()]/g, ' ; ').split(/\s+or\s+|;/).map(x => x.trim()).filter(Boolean), av = alts.map(numV);
+    const parts = String(ans).split(/,(?!\d{3}\b)/).map(x => x.trim());
+    if (parts.length > 1 && parts.every(x => numV(x))) { /* number lists: every number, in order */
+      const tp = String(typed).split(/,(?!\d{3}\b)|\s{2,}/).map(x => x.trim()).filter(Boolean);
+      return tp.length === parts.length && parts.every((x, i) => {const a = numV(x), t = numV(tp[i]); return t && Math.abs(a.v - t.v) < 1e-9;}) ? 'yes' : 'no';}
+    if (av.some(Boolean) && (av.every(Boolean) || numV(typed))) {
+      const t = numV(typed); if (!t) return 'no';
+      const hit = av.filter(a => a && Math.abs(a.v - t.v) < 1e-9); if (!hit.length) return 'no';
+      if (hit.some(a => a.k === t.k && a.s === t.s)) return 'yes';
+      const Qt = String(q || ''), frOk = /fraction or (a )?mixed/i.test(Qt), isF = x => x.k === 'f' || x.k === 'm' || x.k === 'i';
+      const nudge = m => {grade.why = 'Right value! ' + m; return 'form';};
+      if (/as (a )?decimals?|\(decimal\)/i.test(Qt) && t.k !== 'd' && t.k !== 'i') return nudge('Write it as a decimal.');
+      if (!frOk && /as a mixed number/i.test(Qt) && t.k === 'f' && Math.abs(t.v) > 1) return nudge('Write it as a mixed number, like 1 1/2.');
+      if (!frOk && /as an? (improper )?fraction/i.test(Qt) && t.k !== 'f') return nudge('Write it as a fraction, like 9/4.');
+      if (/simplest form|lowest terms|^simplify/i.test(Qt) && (t.k === 'f' || t.k === 'm') && (gcdN(t.n, t.d) > 1 || t.k === 'f' && Math.abs(t.v) >= 1 && t.n % t.d === 0)) return nudge('Now write it in simplest form.');
+      const den = /___\s*\/\s*(\d+)|\?\s*\/\s*(\d+)|denominator (?:of )?(\d+)/i.exec(Qt); if (den && (t.k === 'f' || t.k === 'm') && t.d !== +(den[1] || den[2] || den[3])) return nudge(`Keep the denominator ${den[1] || den[2] || den[3]}.`);
+      if (t.k === 'd' && hit.every(a => a.k === 'f' || a.k === 'm')) return nudge('Write it as a fraction.');
+      if ((t.k === 'f' || t.k === 'm') && hit.every(a => a.k === 'd')) return nudge('Write it as a decimal.');
+      return 'yes';}}
   if (CASE) {const L = x => String(x).replace(/[^\p{L}]/gu, ''), tl = L(typed), al = L(ans); if (tl.toLowerCase() === al.toLowerCase() && tl !== al) return 'no';}
   if (!norm(ans)) {const t = String(typed).trim(), a = String(ans).trim(); return t === a || norm(t) === SYM_NAME[a] ? 'yes' : 'no';} /* symbol answers (▲ ★): the shape or its name */
   const t = forms(typed, false), a = forms(ans, true);
@@ -2504,7 +2539,8 @@ const wrongs = (set, k, D) => {
   if (right.includes(',') && set.math) pool = pool.map(v => /^\d+$/.test(v) ? Number(v).toLocaleString('en-US') : v);
   /* a card can bring its own wrong choices (common mistakes) as a third item */
   const own = dirOf(set, D) === 'def' && Array.isArray(set.cards[k][2]) ? shuffle(set.cards[k][2].filter(v => v !== right)) : [];
-  return [...new Set([...own, ...shuffle([...new Set(pool)].filter(v => v !== right))])].slice(0, 3);
+  const rv = numV(right), same = v => v === right || (rv && numV(v) && Math.abs(numV(v).v - rv.v) < 1e-9); /* never offer a second choice that is also right (2/4 when 4/8 is the answer) */
+  return [...new Set([...own.filter(v => !same(v)), ...shuffle([...new Set(pool)].filter(v => !same(v)))])].slice(0, 3);
 };
 const dirCtl = (set, D) => set.math || set.spell || set.heb || set.fixed ? '' : `<div class="dir" role="group" aria-label="Answer with"><span>Answer with</span>
   <button type="button" data-d="def" aria-pressed="${S.dir[D] === 'def'}">Definition</button>
@@ -2527,6 +2563,59 @@ const folderOf = s => FOLDERS.find(f => f.id === (SUBFOLDER[s.folder] || s.folde
 const usedFolders = () => [...FOLDERS, {id: 'other', title: 'More sets', blurb: 'Other practice sets', color: '#5b5f6b'}].filter(f => SETS.some(s => folderOf(s).id === f.id));
 const setCard = s => `<a class="set" href="#${esc(s.id)}"><span class="subj">${esc(folderOf(s).title)}${s.group ? ' · ' + esc(s.group) : ''}</span><h3>${esc(s.title)}</h3><span class="count">${s.cards.length} ${s.math ? 'facts' : s.spell || s.vocab ? 'words' : 'cards'}</span></a>`;
 const searchText = s => norm([s.title, s.subject, s.group, folderOf(s).title, ...s.cards.slice(0, 200).flat()].join(' '));
+/* smart search: forgives typos, matches what's inside the sets (not just their names), and knows everyday words for topics */
+const SMART = (() => {
+  let idx = null, built = -1;
+  const ALIAS = {times: 'multiplication', multiply: 'multiplication', multiplying: 'multiply multiplication', multiplication: 'times', tables: 'times', plus: 'add addition', add: 'addition', adding: 'add addition', addition: 'add',
+    minus: 'subtraction', subtract: 'subtraction', subtracting: 'subtract subtraction', subtraction: 'subtract', divide: 'division', dividing: 'divide division', division: 'divide', fraction: 'fractions', decimal: 'decimals',
+    genesis: 'bereishis', bereshit: 'bereishis', breishis: 'bereishis', exodus: 'shemos', shemot: 'shemos', noah: 'noach', torah: 'chumash', pasuk: 'chumash', shoresh: 'shorashim', roots: 'shorashim', root: 'shorashim',
+    stats: 'statistics', statistic: 'statistics', probability: 'statistics', vocabulary: 'vocab', definitions: 'vocab', abc: 'letters', alphabet: 'letters', colours: 'colors', colour: 'colors', counting: 'numbers',
+    grammar: 'grammar', nouns: 'noun', verbs: 'verb', adjectives: 'adjective', reading: 'ela', english: 'ela', spell: 'spelling', kindergarten: 'kindergarten', kinder: 'kindergarten', k: 'kindergarten',
+    first: '1', second: '2', third: '3', fourth: '4', fifth: '5', sixth: '6', seventh: '7', eighth: '8', one: '1', two: '2', three: '3', four: '4', five: '5', six: '6', seven: '7', eight: '8', nine: '9', ten: '10'};
+  const toks = t => norm(t).split(/[^\p{L}\p{N}]+/u).filter(w => w && (w.length > 1 || /\d/.test(w)));
+  const build = () => {
+    const words = new Map(); /* word -> Map(set index -> weight) */
+    SETS.forEach((st, i) => {
+      const put = (t, wt) => toks(t).forEach(w => {let m = words.get(w); if (!m) words.set(w, m = new Map()); if ((m.get(i) || 0) < wt) m.set(i, wt);});
+      put(st.cards.slice(0, 200).flat().filter(x => typeof x === 'string').join(' '), 1);
+      put([st.subject, st.group, folderOf(st).title, st.grade ? 'grade ' + st.grade : ''].join(' '), 2);
+      put([st.title, st.short].join(' '), 3);
+    });
+    idx = {words, list: [...words.keys()]}; built = SETS.length;
+  };
+  /* every word in the sets that this search word could mean, with how sure we are */
+  const near = q => {
+    const out = new Map(), take = (w, f) => {if ((out.get(w) || 0) < f) out.set(w, f);};
+    const tries = [[q, 1]]; if (!ALIAS[q] && q.length >= 5) for (const k in ALIAS) if (k.length >= 5 && Math.abs(k.length - q.length) <= 2 && lev(q, k) <= (q.length >= 7 ? 2 : 1)) ALIAS[k].split(' ').forEach(a => tries.push([a, .75])); if (ALIAS[q]) ALIAS[q].split(' ').forEach(a => tries.push([a, .9])); if (q.length > 3 && q.endsWith('s')) tries.push([q.slice(0, -1), .95]); if (q.length > 5 && q.endsWith('ing')) tries.push([q.slice(0, -3), .9], [q.slice(0, -3) + 'e', .9]);
+    for (const [t, f0] of tries) {
+      if (idx.words.has(t)) take(t, f0);
+      if (/\d/.test(t)) continue;
+      const lim = t.length >= 7 ? 2 : t.length >= 4 ? 1 : 0;
+      for (const w of idx.list) {
+        if (w === t) continue;
+        if (t.length >= 3 && w.startsWith(t)) take(w, f0 * .85);
+        else if (lim && Math.abs(w.length - t.length) <= lim && (w[0] === t[0] || lim === 2)) {const d = lev(t, w); if (d <= lim) take(w, f0 * (d === 1 ? .7 : .5));}
+      }
+    }
+    /* a misspelled everyday word still brings its topic: "genisis" -> genesis -> bereishis */
+    [...out].forEach(([w, f]) => {if (ALIAS[w] && w !== q) ALIAS[w].split(' ').forEach(a => {if (idx.words.has(a)) take(a, f * .85);});});
+    return out;
+  };
+  /* sets ranked best first; most of the search words have to match something */
+  const find = (query, pool) => {
+    if (!idx || built !== SETS.length) build();
+    const qs = [...new Set(toks(query))]; if (!qs.length) return [];
+    const allow = pool ? new Set(pool.map(st => SETS.indexOf(st))) : null, score = new Map(), hits = new Map();
+    qs.forEach(q => {const best = new Map();
+      near(q).forEach((f, w) => idx.words.get(w).forEach((wt, i) => {if (allow && !allow.has(i)) return; const v = f * wt; if ((best.get(i) || 0) < v) best.set(i, v);}));
+      best.forEach((v, i) => {score.set(i, (score.get(i) || 0) + v); hits.set(i, (hits.get(i) || 0) + 1);});});
+    const need = qs.length <= 2 ? qs.length : Math.ceil(qs.length * .6), whole = norm(query).trim();
+    return [...score.keys()].filter(i => hits.get(i) >= need)
+      .map(i => ({i, v: score.get(i) + (norm(SETS[i].title).includes(whole) ? 5 : 0)}))
+      .sort((a, b) => b.v - a.v).map(x => SETS[x.i]);
+  };
+  return {find};
+})();
 /* search box: shows matching sets from every folder */
 const searchUI = (box, after, scope) => {
   const q = $('#q'), res = $('#results'), fl = $('#filtered');
@@ -2534,8 +2623,7 @@ const searchUI = (box, after, scope) => {
   const draw = () => {
     const t = norm(q.value);
     if (!t) {res.innerHTML = ''; res.hidden = true; if (fl) fl.hidden = false; if (!fl || !fl.innerHTML) box.hidden = false; return;}
-    const words = t.split(' ');
-    const r = SETS.filter(s => (!scope || scope(s)) && (x => words.every(w => x.includes(w)))(searchText(s)));
+    const r = SMART.find(q.value, scope ? SETS.filter(scope) : null).slice(0, 60);
     box.hidden = true; res.hidden = false; if (fl) fl.hidden = true;
     res.innerHTML = `<p class="label">${r.length} set${r.length === 1 ? '' : 's'} found</p><div class="grid">${r.map(setCard).join('')}</div>${r.length ? '' : '<p>No sets match that search. Try a different word.</p>'}`;
   };
@@ -3372,7 +3460,7 @@ const picOf = (set, k) => {
     if (!set.math && !set.build && !set.kriya) {
       const a = String(c[1]).trim(), f = String(c[0]).trim(), n = PICMAP[a] || PICMAP[f] || PICMAP[a.toLowerCase()] || PICMAP[f.toLowerCase()];
       if (n) return {n, side: 1};
-      if (a.split(' ').length <= 4) {const e = emoOf(a); if (e) return {e, side: 1};}
+      if (a.split(' ').length <= 4 && !/^sw-/.test(set.id)) {const e = emoOf(a); if (e) return {e, side: 1};}
     }
     return {n: topicPic(set), side: 1};
   })();
@@ -5381,7 +5469,8 @@ const progHTML = () => {
     <div class="pstat"><b>${fmtN(p.total)}</b><span>right answers in all</span><small>${fmtN(Object.keys(p.sets).length)} set${Object.keys(p.sets).length === 1 ? "" : "s"} practiced</small></div>
   </div>
   <div class="progrow two">
-    <div class="pbox"><h3>⭐ Bonus goals <small>new every day</small></h3><ul class="bonus">${PROG.BONUS.map(g => {const d = p.bonus.includes(g.id); return `<li class="${d ? 'done' : ''}"><i aria-hidden="true">${d ? '✓' : ''}</i><span>${esc(g.t)}</span><em><img src="${IMG.coin}" alt="">+${g.c}</em></li>`;}).join('')}</ul></div>
+    <div class="pbox"><h3>⭐ Bonus goals <small>new every day</small></h3><ul class="bonus">${PROG.BONUS.map(g => {const d = p.bonus.includes(g.id); const pr = !d && g.pr ? g.pr(p) : null, pc = pr ? Math.min(100, Math.round(pr[0] / pr[1] * 100)) : 0;
+      return `<li class="${d ? 'done' : ''}"><i aria-hidden="true">${d ? '✓' : ''}</i><div class="bgt"><span>${esc(g.t)}</span>${d ? '<small class="bdone">Done today! A new one tomorrow.</small>' : pr ? `<small class="bpr"><b style="--w:${pc}%"></b>${Math.min(pr[0], pr[1])} of ${pr[1]}${pr[1] - pr[0] > 0 ? ` · ${pr[1] - pr[0]} to go` : ''}${pr[2] ? ` · ${pr[2]}` : ''}</small>` : ''}</div><em><img src="${IMG.coin}" alt="">+${g.c}</em></li>`;}).join('')}</ul></div>
     <div class="pbox"><h3>🎯 Practice next</h3>${nx.length ? `<div class="nextlist">${nx.map(x => `<a href="#${esc(x.s.id)}" data-fix="${esc(x.s.id)}"><b>${esc(x.s.title)}</b><small>${esc(x.why)}</small></a>`).join('')}</div>` : '<p class="tip left">Practice a few sets and MindSET will show what to work on next.</p>'}</div>
   </div></section>`;
 };
@@ -5396,8 +5485,8 @@ function home() {
     <div class="bar left"><a class="btnlink hot" href="#join">Join a live game</a><a class="herolink" href="#duel">Battle a friend</a><a class="herolink" href="#signin">Have a code?</a></div><div class="find herofind"><input id="q" type="search" placeholder="Search all sets, like “7 times” or “spelling”" aria-label="Search sets" autocomplete="off"></div></div>
     <div class="heror"><div class="mecard"><div class="mecoinrow"><span class="mecoin"><img src="${IMG.coin}" alt=""><b class="coinv">${fmtN(coins())}</b> coins</span><button type="button" class="shopbtn" id="shopbtn">Coin shop</button></div><button class="todayq" id="todayq"><img src="${BRAIN}" alt=""><span><small>Today's MindSET</small>${esc(dailyQ()[0])}<em class="tqch"><b>${store.get('qdone', 0) === today() ? 'Challenge done!' : 'Today\'s challenge:'}</b> ${esc(dailyQ()[3] || '')}</em></span></button></div></div></div></header>
   <main class="wrap"><div id="results" hidden></div>
-  <div id="main"><div class="folders top">${fs.map(f => {const n = SETS.filter(s => folderOf(s).id === f.id).length; return `<a class="folder" href="#f-${f.id}" style="--fc:${f.color}"><span class="tab"></span><i class="femo"${f.id === 'kriya' ? ' dir="rtl"' : ''}>${EMO[f.id] || '📁'}</i><h2 class="fh">${esc(f.title)}</h2><span>${esc(f.blurb || '')}</span><b>${n} set${n === 1 ? '' : 's'} →</b></a>`;}).join('')}</div></div>
-  ${focusHTML()}<section id="mates" class="matesbox" aria-label="Classmates online" hidden></section>${isFresh() ? welcomeHTML() : (!LOCK.get() && /^Player \d+$/.test(PLAYER.cur().name || '') && !store.get('wskip') ? welcomeHTML(true) : '') + progHTML()}
+  <div id="main">${isFresh() ? welcomeHTML() : !LOCK.get() && /^Player \d+$/.test(PLAYER.cur().name || '') && !store.get('wskip') ? welcomeHTML(true) : ''}<div class="folders top">${fs.map(f => {const n = SETS.filter(s => folderOf(s).id === f.id).length; return `<a class="folder" href="#f-${f.id}" style="--fc:${f.color}"><span class="tab"></span><i class="femo"${f.id === 'kriya' ? ' dir="rtl"' : ''}>${EMO[f.id] || '📁'}</i><h2 class="fh">${esc(f.title)}</h2><span>${esc(f.blurb || '')}</span><b>${n} set${n === 1 ? '' : 's'} →</b></a>`;}).join('')}</div></div>
+  ${focusHTML()}<section id="mates" class="matesbox" aria-label="Classmates online" hidden></section>${isFresh() ? '' : progHTML()}
   <div id="filtered"></div>
   </main>`;
   $('#todayq').onclick = () => dailyCard(); KS.paint(); welcomeBind();
@@ -5503,6 +5592,7 @@ const HKB = (() => {
   const show = () => {const u = usable(); el.classList.toggle('on', u && open); const now = u && open; if (now && (!wasOn || fitFor !== inp)) {fitFor = inp; setTimeout(fit, 30);} if (!now && wasOn) document.body.style.paddingBottom = ''; wasOn = now; tog.classList.toggle('on', !!u); tog.setAttribute('aria-pressed', open); document.body.classList.toggle('hkbon', u && open);};
   document.addEventListener('focusin', e => {
     const t = e.target; if (!(t instanceof HTMLInputElement) || t.type !== 'text' || !document.body.classList.contains('hebset')) return;
+    if (t.lang === 'en') {inp = null; show(); return;}
     inp = t; t.dir = 'auto';
     if (!t.dataset.hk) {t.dataset.hk = 1; t.addEventListener('keydown', ev => {if (!open || ev.ctrlKey || ev.metaKey || ev.altKey) return; const h = MAP[ev.key.toLowerCase()]; if (h) {ev.preventDefault(); typed(h);}});}
     show();
@@ -5553,7 +5643,7 @@ function hpuz(set, st) {
   const next = () => {
     clear(); if (!deck.length) deck = shuffle(pool); const k = deck.pop(), word = hLetters(set.cards[k][0]), clue = set.cards[k][1]; n++;
     const kind = n % 2 ? 'tiles' : 'miss';
-    const head = `<div class="hud"><span>Solved <b>${score}</b></span><span>${kind === 'tiles' ? '🧩 Build the word' : '🔍 Missing letter'}</span></div>`;
+    const head = `<div class="hud hudc"><span>Solved <b>${score}</b></span><span>${kind === 'tiles' ? '🧩 Build the word' : '🔍 Missing letter'}</span><span></span></div>`;
     const done = ok => {if (ok) {score++; earn(true);} later(next, ok ? 900 : 1800);};
     if (kind === 'tiles') {
       const tiles = shuffle(word.map((c, i) => ({c, i}))); let built = [];
@@ -5635,7 +5725,7 @@ function boss(set, st) {
 /* ===== Cards ===== */
 function cards(set, st) {
   const n = set.cards.length; let order = keys(n), i = 0, on = false, swap = false;
-  const L = set.math ? ['Fact', 'Answer'] : set.spell ? [set.homo ? 'Sentence' : 'Clue', 'Word'] : set.vocab ? ['Word', 'Meaning'] : ['Term', 'Definition'];
+  const L = set.math ? ['Fact', 'Answer'] : set.fixed || folderOf(set).id === 'math' ? ['Question', 'Answer'] : set.spell ? [set.homo ? 'Sentence' : 'Clue', 'Word'] : set.vocab ? ['Word', 'Meaning'] : ['Term', 'Definition'];
   st.innerHTML = `<button class="flip" id="flip" aria-label="Flip card"><span class="in">
     <span class="face front"><small class="hint" id="hf"></small><span class="cpicw" id="pf"></span><span id="f"></span><img class="cmark" src="${SKADINA}" alt=""></span>
     <span class="face back"><small class="hint" id="hb"></small><span class="cpicw" id="pb"></span><span id="b"></span><img class="cmark" src="${SKADINA}" alt=""></span></span></button>
@@ -5674,6 +5764,20 @@ function cards(set, st) {
   draw();
 }
 
+/* "using models" sets: a fraction strip for a/d + b/d or a/d − b/d (the parts being added are a second color; parts taken away are crossed out) */
+const fracModel = q => {
+  const m = /^\s*(\d+)\/(\d+)\s*([+−-])\s*(\d+)\/(\d+)\s*$/.exec(String(q)); if (!m || m[2] !== m[5] || +m[2] > 12 || +m[2] < 2) return '';
+  const a = +m[1], b = +m[4], d = +m[2], add = m[3] === '+', W = 360, H = 46, w = W / d;
+  let cells = '';
+  for (let i = 0; i < d; i++) {
+    const inA = i < a, inB = add ? i >= a && i < a + b : i >= a - b && i < a;
+    const fill = add ? (inA ? '#4dabf7' : inB ? '#ffa94d' : '#fff') : (inA ? (inB ? '#d0ebff' : '#4dabf7') : '#fff');
+    cells += `<rect x="${i * w + 1}" y="1" width="${w - 2}" height="${H - 2}" rx="5" fill="${fill}" stroke="#1b1f3b" stroke-width="2"/>`;
+    if (!add && inB) cells += `<path d="M${i * w + 8} 8 L${(i + 1) * w - 8} ${H - 8} M${(i + 1) * w - 8} 8 L${i * w + 8} ${H - 8}" stroke="#e03131" stroke-width="3" stroke-linecap="round"/>`;
+  }
+  const say = add ? `<span style="color:#1c7ed6">■ ${a}/${d}</span> + <span style="color:#e8590c">■ ${b}/${d}</span>` : `<span style="color:#1c7ed6">■ ${a}/${d}</span>, take away <span style="color:#e03131">✕ ${b}/${d}</span>`;
+  return `<div class="fmodel" aria-hidden="true"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="max-width:100%;height:auto">${cells}</svg><div class="tip">${say} · each part is 1/${d}</div></div>`;
+};
 /* ===== Learn (multiple choice, missed cards come back) ===== */
 function learn(set, st) {
   const D = 'learn', n = set.cards.length;
@@ -5687,7 +5791,7 @@ function learn(set, st) {
     const opts = shuffle([right, ...wrongs(set, k, D)]);
     const lab = set.math ? ['Fact', 'Choose the answer'] : set.spell ? [set.homo ? 'Sentence' : 'Word with missing letters', set.homo ? 'Choose the word that fits' : 'Choose the correct spelling'] : set.fixed ? ['Question', 'Choose the answer'] : dirOf(set, D) === 'term' ? ['Definition', 'Choose the matching term'] : ['Term', 'Choose the matching definition'];
     st.innerHTML = dirCtl(set, D) + `<div class="progress"><i style="width:${done / total * 100}%"></i></div>
-      <div class="q"><div class="label">${lab[0]}</div><div class="prompt">${qHTML(set, k, Q(set, k, D), dirOf(set, D) === 'term' ? 1 : 0)}</div>
+      <div class="q"><div class="label">${lab[0]}</div><div class="prompt">${qHTML(set, k, Q(set, k, D), dirOf(set, D) === 'term' ? 1 : 0)}</div>${/using models/i.test(set.title) ? fracModel(Q(set, k, D)) : ''}
       <div class="label">${lab[1]}</div>
       <div class="opts">${opts.map((v, x) => `<button class="opt" data-x="${x}"><b>${x + 1}</b><span dir="auto">${esc(v)}</span></button>`).join('')}</div>
       <div id="fb"></div></div><p class="tip">${done} of ${total} learned · Keyboard: press 1–${opts.length} to answer.</p>`;
@@ -5730,20 +5834,20 @@ function write(set, st) {
     if (!queue.length) return end();
     const k = queue[0], ans = A(set, k, D);
     const HW = heEn(set) && dirOf(set, D) === 'term', shr = /shoresh|shorash|שורש/i.test(set.title + ' ' + (set.group || '') + ' ' + (set.subject || ''));
-    const lab = HW ? ['English', shr ? 'Type the shoresh in Hebrew' : 'Type it in Hebrew'] : heEn(set) ? ['Hebrew', 'Type the English'] : set.math ? ['Fact', 'Type the answer'] : set.spell ? [set.homo ? 'Sentence' : 'Word with missing letters', set.homo ? 'Type the missing word' : 'Type the whole word'] : dirOf(set, D) === 'term' ? ['Definition', 'Type the term'] : ['Term', 'Type the definition'];
+    const lab = HW ? ['English', shr ? 'Type the shoresh in Hebrew' : 'Type it in Hebrew'] : heEn(set) ? ['Hebrew', 'Type the English'] : set.math ? ['Fact', 'Type the answer'] : set.fixed || folderOf(set).id === 'math' ? ['Question', 'Type the answer'] : set.spell ? [set.homo ? 'Sentence' : 'Word with missing letters', set.homo ? 'Type the missing word' : 'Type the whole word'] : dirOf(set, D) === 'term' ? ['Definition', 'Type the term'] : ['Term', 'Type the definition'];
     const hdirCtl = heEn(set) ? `<div class="dir" role="group" aria-label="Type in"><span>Type in</span><button type="button" data-hd="term" aria-pressed="${dirOf(set, D) === 'term'}">עברית Hebrew</button><button type="button" data-hd="def" aria-pressed="${dirOf(set, D) === 'def'}">English</button></div>` : '';
     st.innerHTML = hdirCtl + dirCtl(set, D) + `<div class="progress"><i style="width:${done / total * 100}%"></i></div>
       <form class="q" id="wf"><div class="label">${lab[0]}</div><div class="prompt">${qHTML(set, k, Q(set, k, D), dirOf(set, D) === 'term' ? 1 : 0)}</div>
       <label class="label" for="ans">${lab[1]}</label><input id="ans" type="text" ${numAttr(set)} autocomplete="off" autocapitalize="off" spellcheck="false">
       <div class="bar left" id="btns"><button class="primary">Check</button><button type="button" id="idk">I don't know</button></div><div id="fb"></div></form>
-      <p class="tip">${done} of ${total} correct${set.math || set.spell ? '' : set.caseSens ? ' · Capital letters count!' : ' · Capitals and accents don\'t count.'}</p>`;
+      <p class="tip">${done} of ${total} correct${set.math || set.spell || set.fixed || folderOf(set).id === 'math' ? '' : set.caseSens ? ' · Capital letters count!' : ' · Capitals and accents don\'t count.'}</p>`;
     bindDir(set, st, D); st.querySelectorAll('[data-hd]').forEach(b => b.onclick = () => {S.hdir = b.dataset.hd; mode(set);});
     const inp = $('#ans'); inp.focus();
     if (HW) {/* typing Hebrew: keyboard opens, dots and final letters don't matter, and a first-letter hint */
       inp.dir = 'rtl'; inp.lang = 'he'; inp.classList.add('hebin'); inp.placeholder = shr ? 'ב.ר.א' : 'עברית'; HKB.want(true);
       $('#btns').insertAdjacentHTML('beforeend', '<button type="button" id="hint1">💡 First letter</button>');
       $('#hint1').onclick = () => {const first = (String(ans).match(/[\u05d0-\u05ea]/) || [''])[0]; if (first && !inp.value.startsWith(first)) inp.value = first + inp.value; inp.focus(); $('#hint1').disabled = true;};
-      const tp = st.querySelector('p.tip'); if (tp) tp.textContent = `${done} of ${total} correct · Dots, nekudos and final letters don't matter (ברא = ב.ר.א). No Hebrew keyboard? Use the one on screen.`;
+      const tp = st.querySelector('p.tip'); if (tp) tp.textContent = `${done} of ${total} correct · No need to type nekudos or dots, and a regular letter counts for a final letter (ברא = ב.ר.א). No Hebrew keyboard? Use the one on screen.`;
     }
     if (set.vocab && dirOf(set, D) === 'term') wordBank($('#wf'), set, inp);
     /* symbol answers (shape patterns): tap the shape, no typing or spelling needed */
@@ -5771,7 +5875,10 @@ function write(set, st) {
       if ($('#ok')) $('#ok').onclick = () => {miss.delete(k); done++; ask();};
       $('#cont').focus();
     };
-    $('#wf').onsubmit = e => {e.preventDefault(); if (answered) return; const v = inp.value.trim(); if (!v) {inp.focus(); return;} show(grade(v, ans), v);};
+    $('#wf').onsubmit = e => {e.preventDefault(); if (answered) return; const v = inp.value.trim(); if (!v) {inp.focus(); return;} const r = grade(v, ans, Q(set, k, D) + ' · ' + (set.subject || ''));
+      /* right value, wrong form: say what to change and let them fix it (not a miss) */
+      if (r === 'form') {$('#fb').innerHTML = `<div class="fb good">${esc(grade.why)}</div>`; inp.focus(); inp.select(); return;}
+      show(r, v);};
     $('#idk').onclick = () => show('no', '');
   };
   const end = () => {
@@ -5790,7 +5897,7 @@ function quiz(set, st) {
   const counts = [5, 10, 20, 30, 50].filter(x => x < n).concat(n), def = Math.min(20, n);
   /* written questions follow "Answer with" like every other type */
   const free = !(set.math || set.spell || set.heb || set.fixed), wQ = k => free ? Q(set, k, D) : gq(set, k)[0], wA = k => free ? A(set, k, D) : gq(set, k)[1];
-  const wrWhat = () => set.math ? 'answer' : set.spell ? 'word' : free && dirOf(set, D) === 'def' ? 'definition' : 'term';
+  const wrWhat = () => set.math || set.fixed || folderOf(set).id === 'math' ? 'answer' : set.spell ? 'word' : free && dirOf(set, D) === 'def' ? 'definition' : 'term';
   const wrLabel = `Written (type the ${wrWhat()})`;
   st.innerHTML = dirCtl(set, D) + `<form class="q" id="setup"><h2>Make a practice quiz</h2>
     <p><label class="label" for="cnt">Number of questions</label><select id="cnt">${counts.map(x => `<option value="${x}"${x === def ? ' selected' : ''}>${x === n ? `All ${n}` : x}</option>`).join('')}</select></p>
@@ -5817,8 +5924,8 @@ function quiz(set, st) {
         ${q.opts.map(v => `<label class="choice"><input type="radio" name="a${i}" value="${esc(v)}"> <span dir="auto">${esc(v)}</span></label>`).join('')}`;
       if (ty === 'tf') return `<legend><span class="num">${i + 1}</span>True or false?</legend><p><b>${isLittle(set) ? qHTML(set, k, Q(set, k, D), dirOf(set, D) === 'term' ? 1 : 0) : esc(Q(set, k, D))}</b> ${set.math ? '=' : '—'} ${esc(q.shown)}</p>
         <label class="choice"><input type="radio" name="a${i}" value="1"> True</label><label class="choice"><input type="radio" name="a${i}" value="0"> False</label>`;
-      return `<legend><span class="num">${i + 1}</span>${esc(wQ(k))}${set.math ? ' = ?' : ''}</legend><label class="label" for="w${i}">Type the ${wrWhat()}</label>
-        <input type="text" id="w${i}" ${numAttr(set)} autocomplete="off" autocapitalize="off" spellcheck="false">`;
+      return `<legend><span class="num">${i + 1}</span>${esc(wQ(k))}${set.math ? ' = ?' : ''}</legend><label class="label" for="w${i}">Type the ${set.heb ? (/[\u05d0-\u05ea]/.test(wA(k)) ? 'Hebrew' : 'meaning in English') : wrWhat()}</label>
+        <input type="text" id="w${i}" ${set.heb ? `lang="${/[\u05d0-\u05ea]/.test(wA(k)) ? 'he' : 'en'}"` : ''} ${numAttr(set)} autocomplete="off" autocapitalize="off" spellcheck="false">`;
     };
     st.innerHTML = `<div id="score"></div><form class="q" id="tf"><h2>Practice quiz</h2><p class="label">${qs.length} questions · answer them all, then check.</p>
       ${qs.map((q, i) => `<fieldset class="tq" id="q${i}">${body(q, i)}</fieldset>`).join('')}
@@ -5830,15 +5937,24 @@ function quiz(set, st) {
       const h = document.createElement('div'); h.className = 'wbsticky'; $('#tf').insertBefore(h, $('#tf').children[2]);
       wordBank(h, set, {set value(v) {if (last) last.value = v;}, focus() {if (last) last.focus();}});
     }
+    let forceSub = false;
     $('#tf').onsubmit = e => {
       e.preventDefault();
+      /* blank answers: ask first, so an accidental click doesn't grade an empty quiz */
+      const blank = qs.map((q, i) => q.ty === 'mc' || q.ty === 'tf' ? !$('#q' + i).querySelector('input:checked') : !$('#w' + i).value.trim());
+      const nb = blank.filter(Boolean).length;
+      if (nb && !forceSub) {let w = $('#unans'); if (!w) {w = document.createElement('div'); w.id = 'unans'; $('#tbtn').before(w);}
+        w.innerHTML = `<div class="fb bad">${nb === qs.length ? `All ${nb} questions are` : `${nb} question${nb === 1 ? ' is' : 's are'}`} unanswered.<span class="bar left" style="margin-top:8px"><button type="button" class="primary" id="ukeep">Keep answering</button><button type="button" id="usub">Submit anyway</button></span></div>`;
+        $('#ukeep').onclick = () => {const i = blank.indexOf(true), f = $('#q' + i); w.innerHTML = ''; f.scrollIntoView({behavior: 'smooth', block: 'center'}); const el = f.querySelector('input'); if (el) el.focus({preventScroll: true});};
+        $('#usub').onclick = () => {forceSub = true; w.remove(); $('#tf').requestSubmit();}; w.scrollIntoView({behavior: 'smooth', block: 'center'}); return;}
+      if ($('#unans')) $('#unans').remove();
       let right = 0;
       qs.forEach((q, i) => {
         const fs = $('#q' + i), {k, ty} = q, ans = A(set, k, D); let ok = false, fix = '';
         if (ty === 'mc') {const c = fs.querySelector('input:checked'); ok = !!c && c.value === ans; fix = ans;}
         else if (ty === 'tf') {const c = fs.querySelector('input:checked'), truth = q.shown === ans; ok = !!c && (c.value === '1') === truth; fix = truth ? 'True' : `False — the answer is ${ans}`;}
-        else {ok = grade($('#w' + i).value, wA(k)) !== 'no'; fix = wA(k);}
-        if (ok) right++; earn(ok); PROG.hit(ok); /* every quiz answer counts toward today's goal */
+        else {const r = grade($('#w' + i).value, wA(k), wQ(k) + ' · ' + (set.subject || '')); ok = r === 'yes' || r === 'close'; fix = wA(k) + (r === 'form' ? ' (' + grade.why + ')' : '');}
+        if (ok) right++; if (!blank[i]) {earn(ok); PROG.hit(ok);} /* every answered question counts toward today's goal; skipped ones don't */
         fs.classList.add(ok ? 'right' : 'wrong'); fs.disabled = true;
         fs.insertAdjacentHTML('beforeend', `<p class="fix">${ok ? 'Correct' : 'Answer: ' + esc(fix)}</p>`);
       });
@@ -5934,7 +6050,7 @@ const liveSet = ids => {
   const all = f => list.every(s => s[f]);
   const m = {id: list.map(s => s.id).join('+'), title: list.length > 2 ? `Mixed review · ${list.length} skills` : list.map(s => s.title + (s.group ? ' (' + s.group + ')' : '')).join(' + '), folder: list[0].folder, group: '',
     cards: list.flatMap(s => s.cards), math: all('math'), spell: all('spell'), vocab: all('vocab'), homo: all('homo'), lang: list[0].lang};
-  if (m.vocab) m.ctx = list.flatMap(s => s.ctx);
+  if (m.vocab) {m.ctx = list.flatMap(s => s.ctx); m.ctxM = Object.assign({}, ...list.map(s => s.ctxM || {}));}
   if (m.spell) m.challenge = list.flatMap(s => s.challenge || []);
   if (!m.vocab && list.some(s => s.vocab)) m.vocab = false;
   return MERGED[key] = m;
@@ -6178,14 +6294,16 @@ const skillPicker = (host, pre = []) => {
     host.querySelector('.skchips').innerHTML = sel.length ? `<b>${sel.length} skill${sel.length > 1 ? 's' : ''} picked:</b> ` + sel.map(id => {const st = SETS.find(x => x.id === id); return `<span class="chip">${esc(st.title)}${st.group ? ` <small>${esc(st.group)}</small>` : ''}<button type="button" data-un="${esc(id)}" aria-label="Remove ${esc(st.title)}">×</button></span>`;}).join('') : '<span class="tip">No skills picked yet.</span>';
     host.querySelectorAll('[data-un]').forEach(b => b.onclick = () => {const c = boxes().find(i => i.value === b.dataset.un); if (c) c.checked = false; sync();});
     host.querySelectorAll('.skf').forEach(d => {const n = [...d.querySelectorAll('input')].filter(i => i.checked).length; d.querySelector('.skn').textContent = n ? `· ${n} picked` : '';});
+    if (host.onpick) host.onpick(sel.length);
   };
   host.querySelectorAll('.sklist input').forEach(i => i.onchange = sync);
   host.querySelectorAll('[data-gall]').forEach(b => b.onclick = () => {const cs = [...b.closest('.skg').querySelectorAll('input')], on = !cs.every(c => c.checked); cs.forEach(c => c.checked = on); b.textContent = on ? 'clear' : 'select all'; sync();});
-  host.querySelector('.skq').oninput = e => {const q = e.target.value.trim().toLowerCase();
-    host.querySelectorAll('.skf').forEach(d => {let any = false; d.querySelectorAll('.skg').forEach(g => {const gh = (g.querySelector('.skgh b') || {}).textContent || ''; let gAny = false;
-      g.querySelectorAll('label').forEach(l => {const hit = !q || (l.textContent + ' ' + gh + ' ' + d.querySelector('summary').textContent).toLowerCase().includes(q); l.style.display = hit ? '' : 'none'; gAny = gAny || hit;});
-      g.style.display = gAny ? '' : 'none'; any = any || gAny;}); d.style.display = any ? '' : 'none'; if (q) d.open = any;});};
-  sync(); return {get};
+  host.querySelector('.skq').oninput = e => {const q = e.target.value.trim(), ok = q ? new Set(SMART.find(q).map(st => st.id)) : null;
+    host.querySelectorAll('.skf').forEach(d => {let any = false; d.querySelectorAll('.skg').forEach(g => {let gAny = false;
+      g.querySelectorAll('label').forEach(l => {const hit = !ok || ok.has(l.querySelector('input').value); l.style.display = hit ? '' : 'none'; gAny = gAny || hit;});
+      g.style.display = gAny ? '' : 'none'; any = any || gAny;}); d.style.display = any ? '' : 'none'; if (q) d.open = any;});
+    let none = host.querySelector('.sknone'); if (!none) {none = document.createElement('p'); none.className = 'tip left sknone'; host.querySelector('.sklist').before(none);} none.textContent = ok && !ok.size ? 'Nothing matches that yet. Try another word, or open a subject below.' : ''; if (ok && !ok.size) host.querySelectorAll('.skf').forEach(d => d.style.display = '');};
+  sync(); return {get, watch: f => {host.onpick = f; sync();}};
 };
 /* pick whole subjects or units (a unit = a set group), never one set at a time */
 const unitTree = (host, preSets = [], preFolders = [], onChange = () => {}) => {
@@ -6228,13 +6346,14 @@ async function teachPage(pre) {
   const me = await whoAmI(net);
   if (!me.user) {
     box.innerHTML = `<div class="q"><h2>Teacher sign-in</h2><p>Sign in with your school Google account. Only teachers on the approved list can start live games.</p>
-      <div id="err"></div><div class="bar left"><button class="primary" id="gin">Sign in with Google</button></div>
-      <div class="newt"><b>New here?</b> Sign in with Google first. If you're not on the list yet, you can ask for an account right there in one step.</div>
+      <div id="err"></div><div class="bar left"><button class="primary" id="gin">Sign in with Google</button><button type="button" id="greq">🙋 Request a teacher account</button></div>
+      <div class="newt"><b>New teacher?</b> Press <b>Request a teacher account</b>. You'll sign in with Google, fill in a short form, and get an email once you're approved.</div>
       <details class="cfold"><summary>Can't sign in with Google? Ask by email instead</summary>${contactBox()}</details></div>`;
     $('#gin').onclick = async () => {
       try {await net.teacherSignIn(); PRINT_TEACHER = null; teachPage(pre);}
       catch (e) {$('#err').innerHTML = `<div class="fb bad">Sign-in didn't finish. ${e && e.code === 'auth/popup-blocked' ? 'Allow pop-ups for this site and try again.' : 'Please try again.'}</div>`;}
     };
+    $('#greq').onclick = () => $('#gin').onclick();
     return;
   }
   const who = `<p class="tip left">Signed in as <b>${esc(me.user.email)}</b> · <button class="linkbtn" id="out">Sign out</button></p>`;
@@ -6352,9 +6471,10 @@ async function teachPage(pre) {
     <div id="err"></div><div class="bar left"><button class="primary" id="mk">Create game</button></div></form>${ownerPanel()}`;
   bindOut(); bindOwner();
   const hp = skillPicker($('#hsets'), [preSet]);
+  hp.watch(n => {$('#mk').classList.toggle('off', !n); $('#mk').setAttribute('aria-disabled', !n); if (n) $('#err').innerHTML = '';});
   /* tests and worksheets from several skills at once (teachers only) */
   $('#hs').insertAdjacentHTML('afterend', `<div class="q wide" id="wsmk"><h2>Make a test or worksheet</h2><p>Pick one or more skills. Their questions are mixed onto one sheet, and you can add an answer key.</p><div id="wsets"></div><div id="wserr"></div><div class="bar left"><button class="primary" id="wsgo">🖨️ Make the test or worksheet</button></div></div>`);
-  const wp = skillPicker($('#wsets'), []);
+  const wp = skillPicker($('#wsets'), []); wp.watch(n => {$('#wsgo').classList.toggle('off', !n); $('#wsgo').setAttribute('aria-disabled', !n); if (n) $('#wserr').innerHTML = '';});
   $('#wsgo').onclick = () => {const ids = wp.get(); if (!ids.length) {$('#wserr').innerHTML = '<div class="fb bad">Pick at least one skill.</div>'; return;} location.hash = 'print-' + ids.join(',');};
   /* one section at a time, picked from a row of tabs */
   const mark = (t, fn) => {const was = new Set(box.children); fn(); [...box.children].filter(e => !was.has(e)).forEach(e => e.dataset.tab = t);};
@@ -6545,7 +6665,7 @@ function lockedPlayers() {
   };
   const leave = () => {
     m.innerHTML = `<div class="qcard plcard"><h2>Grown-up PIN</h2><form id="lpf"><label class="label" for="lpb">Type the 4-digit grown-up PIN</label><input id="lpb" class="pinbox" inputmode="numeric" maxlength="4" type="password" autocomplete="off">
-      <p id="lpm" class="tip" role="alert"></p><div class="bar"><button class="primary">Sign out</button><button type="button" id="lpback">Back</button></div></form></div>`;
+      <p class="tip">This is the PIN your teacher or parent chose. Forgot it? They can set a new one from their class or family page.</p><p id="lpm" class="tip" role="alert"></p><div class="bar"><button class="primary">Sign out</button><button type="button" id="lpback">Back</button></div></form></div>`;
     const i = m.querySelector('#lpb'); i.focus(); m.querySelector('#lpback').onclick = main;
     m.querySelector('#lpf').onsubmit = async e => {e.preventDefault(); if (L.pinH && await sha(L.g + ':' + i.value) !== L.pinH) {m.querySelector('#lpm').textContent = 'That PIN is not right.'; i.value = ''; i.focus(); return;}
       LOCK.set(null); location.hash = ''; location.reload();};
@@ -6591,7 +6711,7 @@ const emailSignin = async (to, uname, code, kind, gname, first, who = '') => {
 /* the grown-up's side: one panel per group (a family, or each class) */
 async function groupsPanel(net, me, host, kind) {
   const uid = me.user.uid, wrap = document.createElement('div'); host.appendChild(wrap); let note = '';
-  let toEmail = me.user.email, who = '';
+  let toEmail = me.user.email, who = '', pendPin = '';
   const mail = async (uname, code, gname, first) => {const ok = await emailSignin(toEmail, uname, code, kind, gname, first, who);
     note = ok ? `<div class="fb good">✓ We emailed the username and code to <b>${esc(toEmail)}</b>. If you don't see it, check your spam folder.</div>`
       : `<div class="fb bad">${emailSignin.slow ? 'The email service is being slow, so the email may still arrive. To be sure, send it from your own email in one click:' : `The automatic email didn't send${emailSignin.why ? ` (${esc(emailSignin.why)})` : ''}. Send it from your own email in one click:`}
@@ -6602,20 +6722,27 @@ async function groupsPanel(net, me, host, kind) {
     const meRec = (await net.get('users/' + uid).catch(() => null)) || {};
     const fam = kind === 'family';
     if (!meRec.uname || (fam && !meRec.first)) {
+      const askPin = fam && !Object.keys(meRec.groups || {}).length;
       wrap.innerHTML = `<form class="q wide" id="unf"><h2>${fam ? 'Set up your family' : 'Class sign-in for students'}</h2>
         ${fam ? `<div class="namerow"><p><label class="label" for="unfn">First name</label><input type="text" id="unfn" maxlength="30" autocomplete="given-name" required value="${esc(meRec.first || '')}"></p>
         <p><label class="label" for="unln">Last name</label><input type="text" id="unln" maxlength="30" autocomplete="family-name" required value="${esc(meRec.last || '')}"></p></div>
         <p><label class="label" for="unem">Email (we send your sign-in code here)</label><input type="email" id="unem" maxlength="100" autocomplete="email" required value="${esc(meRec.email || me.user.email || '')}" style="max-width:360px"></p>` : ''}
         <p>${fam ? 'Then pick' : 'First pick'} a username. ${fam ? 'Your children' : 'Students'} type it with a code to sign in.</p>
-        <p><label class="label" for="unv">Username (letters and numbers, 3 to 20)</label><input type="text" id="unv" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" style="max-width:280px" value="${esc(meRec.uname || '')}"${meRec.uname ? ' readonly' : ''}></p>
+        <p><label class="label" for="unv">Username (letters and numbers, 3 to 20)</label><input type="text" id="unv" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" style="max-width:280px" value="${esc(meRec.uname || '')}"></p>
+        ${askPin ? `<p><label class="label" for="unpin">Grown-up PIN (4 numbers)</label><input type="text" id="unpin" class="pinbox" inputmode="numeric" maxlength="4" autocomplete="off" style="max-width:140px"></p>
+        <p class="tip left pinwhy">🔒 <b>What the PIN does:</b> your child signs in on their own device and stays signed in. To sign them out, or to switch that device to another child, the device asks for this PIN. Your child never needs it to practice, so keep it to yourself. Forgot it? You can set a new one here any time.</p>` : ''}
         <div id="unerr" role="alert"></div><div class="bar left"><button class="primary">Save</button></div></form>`;
       $('#unf').onsubmit = async e => {e.preventDefault(); const v = $('#unv').value.trim().toLowerCase(), er = $('#unerr');
         const info = fam ? {first: $('#unfn').value.trim().slice(0, 30), last: $('#unln').value.trim().slice(0, 30), email: $('#unem').value.trim().toLowerCase().slice(0, 100)} : {};
         if (fam && (!info.first || !info.last)) {er.innerHTML = '<div class="fb bad">Please type your first and last name.</div>'; return;}
         if (fam && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(info.email)) {er.innerHTML = '<div class="fb bad">Please type a full email address.</div>'; return;}
         if (!/^[a-z0-9]{3,20}$/.test(v)) {er.innerHTML = '<div class="fb bad">Use 3 to 20 letters and numbers, no spaces.</div>'; return;}
-        try {if (!meRec.uname) {const t = await net.get('unames/' + v); if (t && t !== uid) throw 0; await net.set('unames/' + v, uid);}
-          await net.update('users/' + uid, {uname: v, ...info}); draw();}
+        const pin = askPin ? $('#unpin').value.trim() : ''; if (askPin && !/^\d{4}$/.test(pin)) {er.innerHTML = '<div class="fb bad">Pick a 4-number grown-up PIN.</div>'; $('#unpin').focus(); return;}
+        try {if (v !== meRec.uname) {const t = await net.get('unames/' + v); if (t && t !== uid) throw 0; await net.set('unames/' + v, uid);
+            if (meRec.uname) net.remove('unames/' + meRec.uname).catch(() => {});}
+          await net.update('users/' + uid, {uname: v, ...info}); pendPin = pin; await draw();
+          /* the PIN was picked on the first page, so the family is made right away */
+          if (pendPin && $('#gnew') && $('#gpin')) {$('#gpin').value = pendPin; pendPin = ''; $('#gnew').requestSubmit();} pendPin = '';}
         catch (x) {er.innerHTML = '<div class="fb bad">That username is taken. Try another.</div>';}};
       return;
     }
@@ -6631,15 +6758,18 @@ async function groupsPanel(net, me, host, kind) {
       if (seenN.has(n) && empty) dups.push([g, r]); else seenN.add(n);});
     wrap.innerHTML = `<div class="q wide"><h2>${kind === 'class' ? 'My classes' : 'My children'}</h2>${dups.length ? `<div class="fb bad">You have ${dups.length} empty extra ${dups.length === 1 ? 'copy' : 'copies'} of the same class. <button type="button" class="primary" id="gdups">Remove the ${dups.length} empty copies</button></div>` : ''}
       <p class="tip left">Your username: <b class="mono">${esc(meRec.uname)}</b> · <button type="button" class="linkbtn" id="unch">Change username</button></p><div id="unbox"></div>
-      <p>Choose what each ${kind === 'class' ? 'student' : 'child'} may practice and what to focus on. ${kind === 'class' ? 'Students' : 'Children'} can't make sets and can't see anything you didn't allow.</p>
+      <p${kind === 'family' && groups.length && !groups.some(([, r]) => Object.keys((r.pub && r.pub.kids) || {}).length) ? ' hidden' : ''}>Choose what each ${kind === 'class' ? 'student' : 'child'} may practice and what to focus on. ${kind === 'class' ? 'Students' : 'Children'} can't make sets and can't see anything you didn't allow.</p>
       <div id="glist"></div>${kind === 'class' || !groups.length ? `<form id="gnew" class="bar left" style="margin-top:14px">${kind === 'class' ? '<input type="text" id="gname" maxlength="40" placeholder="Class name, like Grade 4 Math" aria-label="Class name" style="max-width:300px">' : ''}
       <input type="text" id="gpin" class="pinbox" inputmode="numeric" maxlength="4" placeholder="PIN" aria-label="Grown-up PIN, 4 digits, needed to sign a child out" style="max-width:110px" autocomplete="off">
       <button class="primary">${kind === 'class' ? 'Make a class' : 'Start my family'}</button></form><p class="tip left">The 4-digit grown-up PIN is needed to sign out on a ${kind === 'class' ? 'student\'s' : 'child\'s'} device. Don't share it with them.</p>` : ''}<div id="gerr" role="alert">${note}</div></div>`; note = '';
     const gl = $('#glist', wrap) || wrap.querySelector('#glist');
-    gl.innerHTML = groups.map(([g, r]) => {const kids = Object.entries((r.pub && r.pub.kids) || {});
+    gl.innerHTML = groups.map(([g, r]) => {const kids = Object.entries((r.pub && r.pub.kids) || {}), bare = kind === 'family' && !kids.length;
+      /* a brand-new family sees only the box to add children; sign-in details come once there is someone to sign in */
+      if (bare) return `<div class="gcard" data-g="${g}"><form class="addkids" data-add="${g}"><label class="label" for="ak${g}">Add your children: type their first names, one per line</label>
+        <textarea id="ak${g}" rows="4" placeholder="Avi&#10;Dina&#10;Moshe"></textarea><div class="bar left"><button class="primary">Add</button><span class="tip addmsg" role="status"></span></div></form><div class="gedit"></div></div>`;
       return `<div class="gcard" data-g="${g}"><h3>${esc((r.pub && r.pub.name) || 'My family')}</h3>
         <p class="gsign">Sign in at <b>${esc(siteURL().replace(/index\.html$/, ''))}#signin</b> · Username <b class="mono">${esc(meRec.uname)}</b> · Code <b class="mono">${esc(r.code || '—')}</b>
-        <button type="button" class="linkbtn" data-newcode="${g}">Make a new code</button> · <button type="button" class="linkbtn" data-mail="${g}">Email me these</button></p>
+        <button type="button" class="linkbtn" data-newcode="${g}">Make a new code</button> · <button type="button" class="linkbtn" data-mail="${g}">Email me these</button> · <button type="button" class="linkbtn" data-pin="${g}">Change grown-up PIN</button></p><div class="pinedit"></div>
         <ul class="tlist">${kids.map(([pid, k]) => `<li><span><span class="pav">${esc(k.av || '🙂')}</span> <b>${esc(k.name)}</b> <small>${(k.f || []).length || (k.s || []).length ? usedFolders().map(x => (k.f || []).includes(x.id) ? x.title : (k.s || []).some(id => {const st = SETS.find(y => y.id === id); return st && folderOf(st).id === x.id;}) ? 'some ' + x.title : '').filter(Boolean).join(', ') : 'Everything'}${(k.focus || []).length ? ' · ⭐ focus chosen' : ''}</small></span>
           <span class="bar" style="margin:0"><button type="button" data-edit="${pid}">Choose topics</button><button type="button" data-del="${pid}" aria-label="Remove ${esc(k.name)}">Remove</button></span></li>`).join('') || '<li>No one yet.</li>'}</ul>
         ${kids.length > 1 ? `<p><button type="button" data-editall="${g}">Choose topics for everyone at once</button></p>` : ''}
@@ -6678,6 +6808,13 @@ async function groupsPanel(net, me, host, kind) {
         mail(meRec.uname, code, name, true).then(showNote);}
       catch (x) {delete fm.dataset.busy; btn.disabled = false; btn.textContent = bt;const no = /permission/i.test(String(x && (x.code || x.message)));
         $('#gerr').innerHTML = no ? `<div class="fb bad">MindSET's database said no. Check two things: (1) the newest rules are pasted into Firebase and <b>Publish</b> was pressed; (2) you are signed in as <b>${esc(me.user.email)}</b>${kind === 'class' ? ' and that email is on the teacher list' : ''}.</div>` : `<div class="fb bad">Could not save (${esc(String(x && (x.code || x.message) || 'no internet?')).slice(0, 80)}). Try again.</div>`;}};
+    /* forgot the grown-up PIN? the teacher or parent sets a new one here; signed-in devices pick it up next time they open the site */
+    gl.querySelectorAll('[data-pin]').forEach(b => b.onclick = () => {const g = b.dataset.pin, box = b.closest('.gcard').querySelector('.pinedit');
+      box.innerHTML = `<form class="bar left" style="margin:4px 0 10px"><label class="label" for="np${g}" style="margin:0">New 4-digit grown-up PIN</label><input id="np${g}" class="pinbox" inputmode="numeric" maxlength="4" autocomplete="off" style="max-width:110px"><button class="primary">Save PIN</button><button type="button" class="pcx">Cancel</button><span class="tip" role="status"></span></form>`;
+      const f = box.querySelector('form'), i = f.querySelector('input'), st = f.querySelector('[role=status]'); i.focus(); f.querySelector('.pcx').onclick = () => {box.innerHTML = '';};
+      f.onsubmit = async e => {e.preventDefault(); if (!/^\d{4}$/.test(i.value)) {st.textContent = 'The PIN is 4 numbers.'; return;}
+        try {await net.set(`groups/${g}/pub/pinH`, await sha(g + ':' + i.value)); box.innerHTML = '<p class="fb good">✓ New PIN saved. Use it from now on to sign out on a ' + (kind === 'class' ? 'student\'s' : 'child\'s') + ' device.</p>'; setTimeout(() => {box.innerHTML = '';}, 6000);}
+        catch (x) {st.textContent = 'Could not save. Check the internet and try again.';}};});
     gl.querySelectorAll('[data-newcode]').forEach(b => b.onclick = async () => {if (b.disabled) return; b.disabled = true; b.textContent = 'Making a new code…'; const g = b.dataset.newcode, old = G[g].code, code = newCode();
       await net.set(`glogin/${meRec.uname}/${code}`, g); await net.update('groups/' + g, {code}); if (old) await net.remove(`glogin/${meRec.uname}/${old}`).catch(() => {});
       note = '<div class="fb good">✓ New code made. Sending the email…</div>'; await draw(); mail(meRec.uname, code, (G[g].pub && G[g].pub.name) || '').then(showNote);});
@@ -6736,7 +6873,7 @@ async function familyPage() {
   let net; try {net = await getNet();} catch (e) {return netFail(box);}
   const u = await net.user();
   if (!u || u.isAnonymous || !u.email) {
-    box.innerHTML = `<div class="q"><h2>Parent sign-in</h2><p>Sign in with Google to make profiles for your children. You choose the subjects and skills each child can practice. Parents can't make or change sets.</p>
+    box.innerHTML = `<div class="q"><h2>Parent sign-in</h2><p>Sign in with Google to make profiles for your children. You choose the subjects and skills each child can practice.</p>
       <div id="err" role="alert"></div><div class="bar left"><button class="primary" id="gin">Sign in with Google</button></div>
       <p class="pcontact">Questions before you start? Email <a href="mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('MindSET question from a parent')}">${CONTACT_EMAIL}</a>.</p></div>`;
     $('#gin').onclick = async () => {try {await net.teacherSignIn(); familyPage();} catch (e) {$('#err').innerHTML = '<div class="fb bad">Sign-in didn\'t finish. Please try again.</div>';}};
@@ -8194,7 +8331,7 @@ function sportGame(set, st, cfg) {
       const draw = () => {
         $('#bk').innerHTML = balls ? `<img src="${IMG[cfg.ball]}" alt="">×<b>${balls}</b>` : `<span class="tip">0 shots</span>`;
         const s = ctl.state ? ctl.state() : {};
-        act.disabled = busy || (!balls && !s.mid); act.innerHTML = s.label || cfg.act;
+        act.disabled = busy || (!balls && !s.mid); act.classList.toggle('empty', !busy && !balls && !s.mid); act.innerHTML = s.label || cfg.act;
         $('#ph').textContent = busy ? '' : !balls && !s.mid ? 'Answer questions to earn shots!' : s.tip || '';
       };
       const api = {
@@ -8580,7 +8717,7 @@ function maze(set, st) {
           $('#gf').querySelectorAll('.opt').forEach(b => b.onclick = () => {gi.value = b.dataset.v; $('#gf').requestSubmit();});}
         $('#gf').onsubmit = e => {
           e.preventDefault(); if (!gi.value.trim()) return; const [fp, fa] = gq(set, qk);
-          if (grade(gi.value, fa) !== 'no') {open.add(j); $('#go2').textContent = `${open.size} / ${gates.size}`; gb.innerHTML = '<div class="q"><div class="fb good" style="margin:0">🔓 Gate open!</div></div>'; asking = null; step(j);}
+          if (['yes', 'close'].includes(grade(gi.value, fa))) {open.add(j); $('#go2').textContent = `${open.size} / ${gates.size}`; gb.innerHTML = '<div class="q"><div class="fb good" style="margin:0">🔓 Gate open!</div></div>'; asking = null; step(j);}
           else {t.add(5); missed.push(qk); ask(j, `Not quite: ${fp} = ${fa}. Try this one.`);}
         };
         $('#gx').onclick = () => {asking = null; gb.innerHTML = ''; draw();};
@@ -8699,6 +8836,7 @@ const roundEnd = (st, set, title, right, total, missed, again, game) => {
 
 /* ----- Vocabulary: In context (three kinds of questions, a different sentence each time) ----- */
 const wordRe = w => new RegExp('\\b' + w.replace(/[.*+?^${}()|[\]\\']/g, '\\$&') + '\\b', 'i');
+const meanOf = (set, k, sent) => (set.ctxM && set.ctxM[sent]) || set.cards[k][1];
 const pickCtx = (set, k) => set.ctx[k][rnd(set.ctx[k].length)];
 function context(set, st) {
   const n = set.cards.length;
@@ -8713,7 +8851,7 @@ function context(set, st) {
       const after = (ok, extra = '') => {
         if (done) return; done = true;
         if (ok) right++; else missed.push(word);
-        $('#fb').innerHTML = `<div class="fb ${ok ? 'good' : 'bad'}">${ok ? 'Correct!' : 'Not quite.'}${extra}<span>${sentenceHTML(sent, word)}</span><span><b>${esc(word)}</b> means ${esc(set.cards[k][1])}.</span></div><div class="bar"><button class="primary" id="cont">Next</button></div>`;
+        $('#fb').innerHTML = `<div class="fb ${ok ? 'good' : 'bad'}">${ok ? 'Correct!' : 'Not quite.'}${extra}<span>${sentenceHTML(sent, word)}</span><span><b>${esc(word)}</b> means ${esc(meanOf(set, k, sent))}.</span></div><div class="bar"><button class="primary" id="cont">Next</button></div>`;
         $('#cont').onclick = ask; $('#cont').focus();
       };
       if (kind === 'which') {
@@ -8727,8 +8865,7 @@ function context(set, st) {
         st.querySelectorAll('.opt').forEach(b => b.onclick = () => pick(+b.dataset.x));
         key = e => {const x = +e.key; if (x >= 1 && x <= opts.length) pick(x - 1);};
       } else if (kind === 'type') {
-        st.innerHTML = top + `<form class="q" id="cf"><div class="label">Type the missing word</div><div class="prompt">${blankOut(sent, word)} <span class="means">(${esc(set.cards[k][1])})</span></div>
-          <p class="label">Hint: it means “${esc(set.cards[k][1])}”</p>
+        st.innerHTML = top + `<form class="q" id="cf"><div class="label">Type the missing word</div><div class="prompt">${blankOut(sent, word)} <span class="means">Means: ${esc(meanOf(set, k, sent))}</span></div>
           <input id="ca" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Missing word">
           <div class="bar left"><button class="primary" id="cc">Check</button><button type="button" id="cx">I don't know</button></div><div id="fb"></div></form>
           <p class="tip">Question ${num} of ${total}</p>`;
@@ -8737,7 +8874,7 @@ function context(set, st) {
         $('#cx').onclick = () => {inp.disabled = true; $('#cc').disabled = $('#cx').disabled = true; after(false);};
       } else {
         const opts = shuffle([word, ...shuffle(keys(n).filter(j => j !== k)).slice(0, 3).map(j => set.cards[j][0])]);
-        st.innerHTML = top + `<div class="q"><div class="label">Which word fits in the sentence?</div><div class="prompt">${blankOut(sent, word)} <span class="means">(${esc(set.cards[k][1])})</span></div>
+        st.innerHTML = top + `<div class="q"><div class="label">Which word fits in the sentence?</div><div class="prompt">${blankOut(sent, word)} <span class="means">Means: ${esc(meanOf(set, k, sent))}</span></div>
           <div class="opts">${opts.map((v, x) => `<button class="opt" data-x="${x}"><b>${x + 1}</b><span dir="auto">${esc(v)}</span></button>`).join('')}</div><div id="fb"></div></div>
           <p class="tip">Question ${num} of ${total} · Keyboard: press 1–4.</p>`;
         const pick = x => {if (done) return; st.querySelectorAll('.opt').forEach(b => {b.disabled = true; const v = opts[+b.dataset.x]; if (v === word) b.classList.add('right'); else if (+b.dataset.x === x) b.classList.add('wrong');}); after(opts[x] === word);};
@@ -8781,7 +8918,7 @@ function fix(set, st) {
         if (!wrong) return after(false, `That one was actually right! “${esc(word)}” means ${esc(set.cards[k][1])}.`);
         const opts = shuffle([word, ...shuffle(keys(n).filter(x => x !== k && x !== j)).slice(0, 2).map(x => set.cards[x][0])]);
         $('#fb').innerHTML = `<div class="fb good">Good catch! Now fix it: which word belongs there?</div><div class="opts">${opts.map(v => `<button class="opt" data-v="${esc(v)}"><span dir="auto">${esc(v)}</span></button>`).join('')}</div>`;
-        st.querySelectorAll('[data-v]').forEach(b => b.onclick = () => after(b.dataset.v === word, b.dataset.v === word ? 'You caught it and fixed it!' : `<span class="fix2">✓ You caught the mistake!<br>✗ But <s>${esc(b.dataset.v)}</s> isn't right either.</span>The right spelling is:`));
+        st.querySelectorAll('[data-v]').forEach(b => b.onclick = () => after(b.dataset.v === word, b.dataset.v === word ? 'You caught it and fixed it!' : `<span class="fix2">✓ You caught the mistake!<br>✗ But <s>${esc(b.dataset.v)}</s> doesn't fit here either. It means ${esc((set.cards.find(c => c[0] === b.dataset.v) || ['', ''])[1])}.</span>The sentence should say:`));
       };
     };
     ask();
@@ -8977,9 +9114,9 @@ const PROG = (() => {
   const get = () => {const p = store.get('prog', {}); return Object.assign({day: 0, today: 0, tries: 0, total: 0, streak: 0, last: 0, sets: {}, st: {}, row: 0, rowMax: 0, subj: [], bonus: []}, p);};
   /* bonus goals: new every day, coins paid out the moment one is reached */
   const BONUS = [
-    {id: 'row10', t: 'Get 10 right in a row', c: 10, ok: p => p.rowMax >= 10},
-    {id: 'r50', t: 'Answer 50 right today', c: 15, ok: p => p.today >= 50},
-    {id: 'subj2', t: 'Practice 2 different subjects', c: 10, ok: p => p.subj.length >= 2},
+    {id: 'row10', t: 'Get 10 right in a row', c: 10, ok: p => p.rowMax >= 10, pr: p => [p.row, 10, p.rowMax > p.row ? `best today: ${p.rowMax}` : '']},
+    {id: 'r50', t: 'Answer 50 right today', c: 15, ok: p => p.today >= 50, pr: p => [p.today, 50]},
+    {id: 'subj2', t: 'Practice 2 different subjects', c: 10, ok: p => p.subj.length >= 2, pr: p => [p.subj.length, 2]},
     {id: 'pb', t: 'Beat your own best score in a game', c: 10, ok: p => !!p.pb},
     {id: 'fix', t: 'Practice a set from "Practice next"', c: 10, ok: p => !!p.fixed}
   ];
@@ -9531,7 +9668,7 @@ function games(set, st) {
   const list = GAMES.filter(g => !g[5] || g[5](set));
   const draw = () => {
     st.innerHTML = `<div class="gtop"><a class="gback" href="#${esc(set.id)}">← Practice</a><b class="gname">🎮 Games · ${esc(set.title)}</b><span class="gsp"></span></div>
-      <div class="arcade2">${list.map(([k, t, d, c, im, , nw]) => `<a class="gcard2" href="#${esc(set.id)}--${k}" style="--gc:${c}">${icon(im)}${nw ? '<i class="newtag">NEW</i>' : ''}<b>${t}</b><span>${d}</span><em class="gcost"><small>Costs</small><img src="${IMG.coin}" alt=""><span>${GAME_COST} coins</span></em></a>`).join('')}
+      <div class="arcade2">${list.map(([k, t, d, c, im, , nw]) => `<a class="gcard2" href="#${esc(set.id)}--${k}" style="--gc:${c}">${icon(im)}${nw ? '<i class="newtag">NEW</i>' : ''}<b>${t}</b><span>${d}</span><em class="gcost"><small>Cost</small><img src="${IMG.coin}" alt=""><span>${GAME_COST} coins</span></em></a>`).join('')}
 </div>
       <p class="tip">Each game costs <b>${GAME_COST} coins</b>. Earn coins by practicing: every right answer = 1 coin.</p>${shopHTML()}`;
     st.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => {const u = UPG.find(x => x.id === b.dataset.buy), lv = upLv(u.id), nx = u.lv[lv]; if (nx && spend(nx[1])) {store.set('up-' + u.id, lv + 1); draw();}});
@@ -9553,7 +9690,9 @@ const wsGrid = (words, size) => {
   const AZ = 'ABCDEFGHIJKLMNOPRSTUVWY';
   return {grid: g.map(row => row.map(ch => ch || AZ[rnd(AZ.length)])), placed};
 };
-const scrambleW = w => {let m = w; for (let t = 0; t < 8 && m === w; t++) m = shuffle([...w]).join(''); return m;};
+const scrambleW = w => {const one = x => {let m = x; for (let t = 0; t < 8 && m === x && x.length > 1; t++) m = shuffle([...x]).join(''); return m;};
+  /* each word of a phrase is scrambled on its own, so "test of independence" stays three words */
+  const parts = w.split(/([\s\-–]+)/); if (parts.length === 1) return one(w); const out = parts.map((x, i) => i % 2 ? x.replace(/\s+/g, ' / ') : one(x)).join(''); return out;};
 const PRINT_FMTS = [
   /* id, title, blurb, which sets (m math, v vocab, s spelling, h hebrew, g other) */
   ['mc', 'Multiple choice quiz', 'Circle the right answer.', 'mvhg'],
@@ -9591,6 +9730,21 @@ const printTeacherCheck = async () => {
 const FMT_MAX = {match: 12, wsearch: 14, pyramid: 8, family: 10};
 const pnOpts = (fmt, n, want) => {const mx = fmt === 'drill' ? 100 : Math.min(n, FMT_MAX[fmt] || n), list = [5, 10, 15, 20, 25, 30, 40, 50, 60].filter(x => x < mx).concat(mx), pick = list.includes(want) ? want : list.filter(x => x <= want).pop() || list[0];
   return list.map(x => `<option${x === pick ? ' selected' : ''}>${x}</option>`).join('');};
+/* Download PDF: turns the worksheets on screen into a real PDF file (the PDF maker loads only when it's needed) */
+const pdfLib = () => window.html2pdf ? Promise.resolve(window.html2pdf) : new Promise((ok, no) => {const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.2/dist/html2pdf.bundle.min.js'; sc.onload = () => window.html2pdf ? ok(window.html2pdf) : no(new Error('no lib')); sc.onerror = no; document.head.appendChild(sc);});
+const savePDF = async (btn, msg, name) => {
+  const el = $('#sheet'); if (!el || !el.querySelector('.sheet')) return; const old = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Making your PDF…'; const big = el.querySelectorAll('.sheet').length > 6; if (msg) msg.textContent = big ? 'This is a big packet, so the PDF can take a minute. Keep this page open.' : '';
+  try {const h = await pdfLib(), fc = !!el.querySelector('.fcsheet'), sheets = [...el.querySelectorAll('.sheet')]; el.classList.add('pdfmode'); el.classList.toggle('pdffc', fc);
+    /* one worksheet at a time, so even a big packet never makes one giant picture */
+    const opt = {margin: fc ? 0 : [12, 12, 12, 12], filename: String(name || 'MindSET').replace(/[\\/:*?"<>|]+/g, ' ').trim() + '.pdf', image: {type: 'jpeg', quality: .92}, html2canvas: {scale: sheets.length > 20 ? 1.5 : 2, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0}, jsPDF: {unit: 'mm', format: 'a4', orientation: 'portrait'}, pagebreak: {mode: ['css', 'legacy'], avoid: ['li', 'tr', 'img']}};
+    const say = i => {if (big && msg) msg.textContent = `Making your PDF: ${Math.round((i - 1) / sheets.length * 100)}% done. Keep this page open.`;};
+    const sy = scrollY; scrollTo(0, 0); say(1); let w = h().set(opt).from(sheets[0]).toPdf();
+    sheets.slice(1).forEach((sh, i) => {w = w.get('pdf').then(pdf => {say(i + 2); pdf.addPage();}).from(sh).toContainer().toCanvas().toPdf();});
+    try {await w.save();} finally {scrollTo(0, sy);}
+    if (msg) msg.textContent = '✓ Saved! Look in your Downloads folder.';}
+  catch (e) {if (msg) msg.innerHTML = 'The PDF maker didn\'t load. Press <b>Print</b> and choose <b>Save as PDF</b> as the printer instead.';}
+  finally {el.classList.remove('pdfmode', 'pdffc'); btn.disabled = false; btn.innerHTML = old;}
+};
 function printPage(setId) {
   const multi = setId.includes(',') && setId.split(',').every(id => SETS.some(s => s.id === id));
   const set = multi ? liveSet(setId) : SETS.find(s => s.id === setId);
@@ -9608,19 +9762,19 @@ function printPage(setId) {
       <div class="pfmts">${fmts.map(f => `<button class="pfmt" data-f="${f[0]}" aria-pressed="${f[0] === fmt}"><b>${f[1]}</b><span>${f[2]}</span></button>`).join('')}</div>
       <div class="popts"><label>Questions <select id="pn">${pnOpts(fmt, n, 20)}</select></label>
         ${T ? '<label class="chk"><input type="checkbox" id="pkey" checked> Include an answer key (on its own page)</label>' : ''}
-        <button class="primary" id="pgo">🖨️ Print or save as PDF</button><button id="pnew">↻ New mix</button></div>
+        <button class="primary" id="pgo">🖨️ Print</button><button class="primary" id="pdl">⬇️ Download PDF</button><button id="pnew">↻ New mix</button></div><p class="tip left" id="pdlmsg" role="status"></p>
       ${T ? `<details class="bulk"><summary>📦 Bulk print: many sets and formats in one packet</summary>
         <div class="bulkgrid"><div><div class="label">Sets <button type="button" class="linkbtn" id="ball">all</button> · <button type="button" class="linkbtn" id="bnone">none</button></div><div class="bsets">${groups.map(g => `<div class="bgrp">${g ? `<b>${esc(g)}</b>` : ''}${sib.filter(x => (x.group || '') === g).map(x => `<label class="chk"><input type="checkbox" data-bs="${esc(x.id)}"${x.id === set.id ? ' checked' : ''}> ${esc(x.short || x.title)}</label>`).join('')}</div>`).join('')}</div></div>
         <div><div class="label">Formats</div>${PRINT_FMTS.filter(f => sib.some(x => f[3].includes(printKind(x)))).map(f => `<label class="chk"><input type="checkbox" data-bf="${f[0]}"${f[0] === fmt ? ' checked' : ''}> ${f[1]}</label>`).join('')}
         <div class="label">Copies of each (a new mix every copy)</div><select id="bcp">${[1, 2, 3, 5, 10].map(c => `<option>${c}</option>`).join('')}</select>
         <div class="bar left"><button class="primary" id="bgo">📦 Build the packet</button></div><p class="tip left" id="bmsg"></p></div></div></details>` : ''}
-      <p class="tip left">To save a PDF: press Print, then choose <b>Save as PDF</b> as the printer.</p></div>
+      <p class="tip left"><b>Print</b> sends it to your printer. <b>Download PDF</b> saves a file you can keep, email or print later.</p></div>
     <div id="sheet" class="sheetwrap"></div></main>`;
     const key = () => T && $('#pkey') ? $('#pkey').checked : false;
     let mix = 1 + rnd(2e9);
     const draw = () => {$('#sheet').innerHTML = sheetHTML(set, fmt, +$('#pn').value, key(), mix);};
     app.querySelectorAll('[data-f]').forEach(b => b.onclick = () => {fmt = b.dataset.f; store.set('pfmt-' + kind, fmt); $('#pn').innerHTML = pnOpts(fmt, n, +$('#pn').value); app.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x.dataset.f === fmt)); draw();});
-    $('#pn').onchange = draw; if ($('#pkey')) $('#pkey').onchange = draw; $('#pnew').onclick = () => {mix = 1 + rnd(2e9); draw();}; $('#pgo').onclick = () => window.print();
+    $('#pn').onchange = draw; if ($('#pkey')) $('#pkey').onchange = draw; $('#pnew').onclick = () => {mix = 1 + rnd(2e9); draw();}; $('#pgo').onclick = () => window.print(); $('#pdl').onclick = () => savePDF($('#pdl'), $('#pdlmsg'), set.title);
     if (T) {
       $('#ball').onclick = () => app.querySelectorAll('[data-bs]').forEach(c => c.checked = true);
       $('#bnone').onclick = () => app.querySelectorAll('[data-bs]').forEach(c => c.checked = false);
@@ -9628,10 +9782,14 @@ function printPage(setId) {
         const ss = [...app.querySelectorAll('[data-bs]:checked')].map(c => SETS.find(x => x.id === c.dataset.bs)).filter(Boolean);
         const fs = [...app.querySelectorAll('[data-bf]:checked')].map(c => c.dataset.bf), cp = +$('#bcp').value;
         if (!ss.length || !fs.length) {$('#bmsg').textContent = 'Pick at least one set and one format.'; return;}
+        const bg = $('#bgo'), old = bg.innerHTML; bg.disabled = true; bg.innerHTML = '<span class="spin"></span> Building your packet…'; $('#bmsg').textContent = 'Putting your worksheets together. Big packets can take a little while.';
+        setTimeout(() => {try {
         let html = '', pages = 0;
         ss.forEach(x => fs.forEach(f => {const fm = PRINT_FMTS.find(y => y[0] === f); if (!fm[3].includes(printKind(x)) || (fm[4] && !fm[4](x))) return; for (let c = 0; c < cp; c++) {html += sheetHTML(x, f, +$('#pn').value, key(), mix + pages * 7919); pages++;}}));
         $('#sheet').innerHTML = html || '<p class="tip">None of those formats fit those sets.</p>';
-        $('#bmsg').innerHTML = pages ? `Packet ready: <b>${pages}</b> worksheet${pages === 1 ? '' : 's'}. Press <b>Print or save as PDF</b>.` : '';
+        $('#bmsg').innerHTML = pages ? `<b>✓ Packet ready: ${pages} worksheet${pages === 1 ? '' : 's'}.</b><span class="bar left" style="margin-top:8px"><button type="button" class="primary" id="bpr">🖨️ Print</button><button type="button" class="primary" id="bdl">⬇️ Download PDF</button></span><span id="bdlmsg" role="status"></span>` : '';
+        if (pages) {$('#bpr').onclick = () => window.print(); $('#bdl').onclick = () => savePDF($('#bdl'), $('#bdlmsg'), 'MindSET packet');}
+        } finally {bg.disabled = false; bg.innerHTML = old;}}, 60);
       };
     }
     draw();
@@ -9681,7 +9839,7 @@ function sheetHTML0(set, fmt, count, withKey) {
     case 'define': return page(head(f[1], f[2]) + ol(ks.map(k => `<b>${esc(term(k))}</b> <span class="line"></span><span class="line full"></span>`), 'roomy'), keyList(ks.map(def)));
     case 'own': return page(head(f[1], f[2]) + ol(ks.map(k => `<b>${esc(set.vocab ? term(k) : Ans(k))}</b><span class="line full"></span><span class="line full"></span>`), 'roomy'), '');
     case 'wsearch': {const words = ks.map(k => set.vocab ? term(k) : Ans(k)).slice(0, 14), {grid, placed} = wsGrid(words, 15); return page(head(f[1], f[2]) + `<table class="sh-ws">${grid.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table><div class="sh-bank">${placed.map(w => w.toLowerCase()).join(' &nbsp;·&nbsp; ')}</div>`, '');}
-    case 'unscr': return page(head(f[1], f[2]) + ol(ks.map(k => {const w = set.vocab ? term(k) : Ans(k); return `<span class="mono">${esc(scrambleW(w.toLowerCase()))}</span> <span class="line"></span>${set.vocab ? `<span class="hint">Hint: ${esc(def(k))}</span>` : ''}`;})), keyList(ks.map(k => set.vocab ? term(k) : Ans(k))));
+    case 'unscr': return page(head(f[1], f[2]) + ol(ks.map(k => {const w = set.vocab ? term(k) : Ans(k); return `<span class="mono">${esc(scrambleW(w.toLowerCase()))}</span> <span class="line"></span>${set.vocab ? `<span class="sh-hint">Hint: ${esc(def(k))}</span>` : ''}`;})), keyList(ks.map(k => set.vocab ? term(k) : Ans(k))));
     case 'pyramid': {const list = ks.slice(0, 8).map(Ans);
       return page(head(f[1], 'Write the word one more letter on each row.') + `<div class="sh-pyr">${list.map(w => `<div class="pyr"><b>${esc(w)}</b>${[...w].map((_, i) => `<div class="prow">${keys(i + 1).map(() => '<i></i>').join('')}</div>`).join('')}</div>`).join('')}</div>`, '');}
     case 'mixed': {
@@ -9719,7 +9877,7 @@ function sheetHTML0(set, fmt, count, withKey) {
 /* ===== Challenge a friend: two students race on the same set, no teacher needed ===== */
 const seeded = seed => () => {seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296;};
 const duelShell = (title, body) => {
-  app.innerHTML = `<header class="band slim" style="--band:#1b1f3b;--bandink:#fff"><div class="wrap"><a class="brand" href="#" aria-label="MindSET home">${LOGO}</a><a class="homelink" href="#" id="dback">← Back</a><h1>${title}</h1></div></header>
+  app.innerHTML = `<header class="band slim" style="--band:#1b1f3b;--bandink:#fff"><div class="wrap"><a class="brand" href="#" aria-label="MindSET home">${LOGO}</a><a class="homelink" href="#" id="dback">Back</a><h1>${title}</h1></div></header>
   <main class="wrap"><section id="stage" class="stage duel">${body}</section></main>`;
   document.body.classList.add('gm');
   $('#dback').onclick = e => {e.preventDefault(); if (window.__hops > 0) history.back(); else location.hash = '';};
@@ -10033,9 +10191,20 @@ function openPlayers(mustPick) {
   const pin = p => {
     m.innerHTML = `<div class="qcard plcard"><h2><span class="pav">${p.av}</span> ${esc(p.name)}</h2><form id="pinf"><label class="label" for="pinb">Type your 4-digit PIN</label>
       <input id="pinb" class="pinbox" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" type="password"><p id="pinmsg" class="tip"></p>
-      <div class="bar"><button class="primary">Go</button><button type="button" id="pback">Back</button></div></form></div>`;
+      <div class="bar"><button class="primary">Go</button><button type="button" id="pback">Back</button></div><p class="tip"><button type="button" class="linkbtn" id="pforgot">Forgot your PIN?</button></p></form></div>`;
     const i = m.querySelector('#pinb'); i.focus();
     m.querySelector('#pback').onclick = list;
+    /* a forgotten PIN: a grown-up answers a sum too hard for little ones, then the PIN is cleared. Coins and progress stay. */
+    m.querySelector('#pforgot').onclick = () => {
+      const x = 12 + rnd(17), y = 3 + rnd(6);
+      m.innerHTML = `<div class="qcard plcard"><h2>Forgot the PIN?</h2><p>Ask a grown-up to help. <b>${esc(p.name)}</b> keeps all their coins and progress. Only the PIN is removed, and a new one can be set afterward.</p>
+        <form id="pfg"><label class="label" for="pfa">Grown-up check: what is ${x} × ${y}?</label><input id="pfa" class="pinbox" inputmode="numeric" maxlength="4" autocomplete="off" style="letter-spacing:normal"><p id="pfm" class="tip" role="alert"></p>
+        <div class="bar"><button class="primary">Remove the PIN</button><button type="button" id="pfb">Back</button></div></form></div>`;
+      m.querySelector('#pfa').focus(); m.querySelector('#pfb').onclick = () => pin(p);
+      m.querySelector('#pfg').onsubmit = e => {e.preventDefault();
+        if (+m.querySelector('#pfa').value !== x * y) {m.querySelector('#pfm').textContent = 'Not quite. Ask a grown-up to try again.'; m.querySelector('#pfa').value = ''; return;}
+        const L = PLAYER.list().map(q => q.id === p.id ? {...q, pin: ''} : q); PLAYER.save(L); done(p.id);};
+    };
     m.querySelector('#pinf').onsubmit = e => {e.preventDefault(); if (i.value === p.pin) done(p.id); else {m.querySelector('#pinmsg').textContent = 'That PIN is not right. Try again.'; i.value = ''; i.focus();}};
   };
   const form = p => {
@@ -10062,14 +10231,14 @@ function openPlayers(mustPick) {
 }
 document.addEventListener('click', e => {if (e.target.closest('#profchip')) LOCK.get() ? lockedPlayers() : openPlayers(false);});
 /* with more than one player on this device, ask who is playing when the site opens */
-const askPlayer = () => {try {if ((PLAYER.list().length > 1 || PLAYER.act() === '__locked') && !sessionStorage.getItem('fc-picked') && !/^(teach|host|print)/.test(location.hash.slice(1))) openPlayers(true);} catch (e) {}};
+const askPlayer = () => {try {if ((PLAYER.list().length > 1 || PLAYER.act() === '__locked') && !sessionStorage.getItem('fc-picked') && !/^(teach|host|print|signin|family)/.test(location.hash.slice(1))) openPlayers(true);} catch (e) {}};
 lockApply(); document.body.classList.toggle('locked', !!LOCK.get());
 (() => {const pv = VIEW.get(); if (!pv) return; const bar = document.createElement('div'); bar.className = 'viewbar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Preview');
   bar.innerHTML = `<span>👁 Previewing as: <b>${esc(pv.label || pv.as)}</b>${pv.as === 'parent' ? ' (this uses your own account, so any family you make here is a test family)' : ''}</span><button type="button" id="vexit">Exit preview</button>`;
   document.body.prepend(bar); document.body.classList.add('viewing');
   $('#vexit').onclick = () => {VIEW.set(null); location.hash = 'teach'; location.reload();};})();
 window.__hops = 0; addEventListener('hashchange', () => window.__hops++); addEventListener('hashchange', route);
-if (window.TEST_HOOK) window.__T = {contactBox, SETS, misspell, wrongs, grade, printKind, PRINT_FMTS, sheetHTML, builtinPanel, applyRemote, getNet, worldBoard, picOf, upSrc};
+if (window.TEST_HOOK) window.__T = {SMART, contactBox, SETS, misspell, wrongs, grade, printKind, PRINT_FMTS, sheetHTML, builtinPanel, applyRemote, getNet, worldBoard, picOf, upSrc};
 const start = d => {
   if (d && d.dir) Object.assign(S.dir, d.dir); if (d && d.sprint) S.sprint = d.sprint; route(); dailyUI(); if (LOCK.get()) {lockRefresh(); KS.start();} else askPlayer();
   /* teacher-made sets arrive from Firebase a moment later */
