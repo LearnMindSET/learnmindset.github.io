@@ -483,6 +483,22 @@ body.dashon{overflow:hidden}
 /* hover preview */
 .peek{position:fixed;z-index:1200;max-width:min(340px,92vw);padding:10px 12px;border-radius:14px;background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.28);pointer-events:none;font:600 14px/1.35 Fredoka,system-ui,sans-serif;animation:popout .15s}
 .peek b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);margin-bottom:4px}.peek div{display:flex;gap:8px;align-items:baseline;padding:3px 0;border-top:1px dashed var(--line)}.peek div i{font-style:normal;color:var(--soft)}.peek div span:last-child{font-weight:700;color:var(--blue)}.peek small{display:block;margin-top:5px;color:var(--soft)}
+
+/* bug lab: climbing game */
+.bl.bjump{align-items:stretch;margin-top:10px;padding:0;justify-content:stretch;background:#bfe9ff}
+.jpond{position:relative;flex:1;width:100%;align-self:stretch;overflow:hidden;--pw:clamp(92px,15vw,132px);--hw:clamp(64px,11vw,96px);transition:background-position .8s ease;background-color:#bfe9ff;background-image:radial-gradient(ellipse 46px 16px at 18% 20%,#fff 60%,transparent 62%),radial-gradient(ellipse 60px 20px at 72% 55%,#fff 60%,transparent 62%),linear-gradient(#8fd3ff,#e6f7ff);background-size:340px 260px,420px 300px,100% 100%;background-repeat:repeat,repeat,no-repeat}
+.bl.bjump.bt1 .jpond{background-color:#6f8fe8;background-image:radial-gradient(ellipse 46px 16px at 18% 20%,#ffffffd0 60%,transparent 62%),radial-gradient(ellipse 60px 20px at 72% 55%,#ffffffd0 60%,transparent 62%),linear-gradient(#5b6fe0,#a6bdf7)}
+.bl.bjump.bt2 .jpond{background-color:#1b1747;background-image:radial-gradient(2px 2px at 20% 30%,#fff 50%,transparent 52%),radial-gradient(3px 3px at 70% 60%,#fff 50%,transparent 52%),linear-gradient(#120f33,#35257e)}
+.jpond .gnd{position:absolute;left:-5%;right:-5%;bottom:0;height:12%;background:linear-gradient(#6cc04a,#3e8f35);border-radius:50% 50% 0 0/30% 30% 0 0}
+.jin{position:absolute;inset:0;transition:transform .8s cubic-bezier(.3,1,.4,1)}
+.bl .pad{display:grid;place-items:center;position:absolute;width:var(--pw);margin-left:calc(var(--pw) / -2);height:clamp(48px,8vw,64px);border:0!important;border-radius:50%/45%!important;display:grid;place-items:center;cursor:pointer;background:radial-gradient(ellipse at 50% 35%,#8be06f,#3c9a3c 72%)!important;box-shadow:0 6px 0 #1f6b2c,0 12px 12px #0003!important;animation:padin .45s both}
+.bl.bjump.bt1 .pad{background:radial-gradient(ellipse at 50% 35%,#fff,#c9d6ff 75%)!important;box-shadow:0 6px 0 #8a9bd6,0 12px 14px #0003!important}
+.bl.bjump.bt2 .pad{background:radial-gradient(ellipse at 50% 35%,#d7b8ff,#7a4fd0 75%)!important;box-shadow:0 6px 0 #4b2a97,0 0 18px #b58cff88!important}
+.bl .pad.start{left:var(--sx);top:84%;pointer-events:none;animation:none}.pad .lab{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);margin:0;font-size:clamp(15px,2.4vh,24px);max-width:96%;white-space:nowrap;border-width:2px}
+.bl .pad.go:hover{filter:brightness(1.1)}.pad.landed{animation:landed .5s}.pad.sink{animation:sinkpad .8s forwards}.pad:disabled{pointer-events:none}
+@keyframes padin{from{transform:translateY(-30px) scale(.5);opacity:0}}@keyframes landed{40%{transform:translateY(8px) scale(1.06,.88)}}@keyframes sinkpad{to{transform:translateY(60px) scale(.7);opacity:0}}
+.jhero{position:absolute;left:var(--sx);top:84%;margin-left:calc(var(--hw) / -2);margin-top:calc(var(--hw) * -1.06 + 14px);width:var(--hw);z-index:3;pointer-events:none}.jhero.back{animation:padin .6s both}.jhero .bug{width:100%}
+.hud span.up b{animation:popout .5s}
 /* bug lab */
 .th-fuzz{--thbg:linear-gradient(#a78bfa,#6d28d9)}
 .bl{position:relative;max-width:min(720px,100%);width:100%;margin:0 auto;height:calc(100dvh - 300px);min-height:330px;max-height:520px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:12px;border-radius:18px;background:linear-gradient(#c4f1a4,#7cc65a);overflow:hidden;box-shadow:inset 0 0 0 4px rgba(255,255,255,.35)}
@@ -1289,7 +1305,7 @@ disdain|a feeling that someone or something is not worth your respect|The cat lo
 profound|very deep or serious|The kind teacher had a profound effect on her students.|After the long silence, the old man said something profound about friendship.|The library was filled with a profound quiet.
 obliged|had to do something because it was right or required|I felt obliged to help my neighbor carry her heavy bags.|The rules obliged every player to shake hands after the game.|"I'd be obliged if you would close the window," said the old woman.
 inadvertently|by accident, without meaning to|He inadvertently stepped on his friend's sandcastle.|I inadvertently sent the message before I finished typing it.|She inadvertently left the gate open, and the goat wandered out.
-mundane|ordinary and a little boring|Folding laundry is a mundane chore.|The movie made a mundane trip to the grocery store seem like an adventure.|After a week of camping, even mundane things like a hot shower felt wonderful.
+mundane|ordinary and a little boring|Folding laundry is a mundane chore.|The story made a mundane trip to the grocery store seem like an adventure.|After a week of camping, even mundane things like a hot shower felt wonderful.
 ## 1-2
 heritage|traditions and history passed down in a family or group|We celebrate our heritage with special foods and songs.|The festival celebrates the heritage of families from many countries.|Old buildings are part of a city's heritage, so we should protect them.
 ancient|very, very old|The museum showed ancient coins from thousands of years ago.|The ancient Egyptians built huge pyramids.|My grandpa jokes that his car is so ancient it belongs in a museum.
@@ -1299,17 +1315,17 @@ relying|depending on someone or something|The team is relying on Sam to score th
 clumsy|moving in an awkward way that often knocks things over|The clumsy puppy tripped over its own big paws.|My clumsy fingers dropped the tiny puzzle piece again.|The baby giraffe was clumsy on its long, wobbly legs.
 awkward|uncomfortable or hard to handle|There was an awkward silence after he forgot his lines.|The big box was awkward to carry up the stairs.|I felt awkward at the party because I didn't know anyone.
 motioned|made a movement with the hand to show what to do|The coach motioned for us to come closer.|The librarian motioned for the children to be quiet.|The police officer motioned the cars to drive forward.
-treasure|gold, jewels or something very valuable|The pirates buried their treasure on the island.|My grandmother's old ring is a family treasure.|The kids made a map to find the hidden treasure in the yard.
+treasure|gold, jewels or something very valuable|The explorers buried their treasure on the island.|My grandmother's old ring is a family treasure.|The kids made a map to find the hidden treasure in the yard.
 ## 1-3
 cautiously|carefully, to avoid danger|The cat cautiously crept toward the noisy vacuum.|Drive cautiously when the road is icy.|The deer cautiously stepped out of the forest.
 trickle|a small, thin flow of liquid|Only a trickle of water came out of the old faucet.|A trickle of sweat ran down the runner's face.|The heavy rain turned into a trickle by morning.
 marveled|was filled with wonder|We marveled at the fireworks lighting up the sky.|The children marveled at the size of the dinosaur bones.|Mom marveled that I had cleaned my room without being asked.
 mighty|very strong and powerful|The mighty river rushed over the rocks.|With one mighty kick, she sent the ball across the field.|The mighty oak tree had stood for hundreds of years.
 distant|far away|We could hear distant thunder over the hills.|The ship looked like a tiny dot in the distant ocean.|Dinosaurs lived in the distant past.
-proclaimed|announced in a loud or official way|The king proclaimed that the day would be a holiday.|The newspaper proclaimed that our team was the best in the state.|The mayor proclaimed Friday a snow day.
+proclaimed|announced in a loud or official way|The principal proclaimed that the day would be a holiday.|The newspaper proclaimed that our team was the best in the state.|The mayor proclaimed Friday a snow day.
 majestic|grand and beautiful|The majestic eagle soared above the mountains.|We stood in front of the majestic waterfall and took pictures.|The lion looked majestic as it rested on the rock.
-sumptuous|rich and wonderful, often about a big meal|The wedding guests enjoyed a sumptuous feast.|The hotel room had sumptuous pillows and soft blankets.|Grandma cooked a sumptuous dinner for the holiday.
-hoard|a large hidden supply of something|The squirrel kept a hoard of acorns in the hollow tree.|The dragon guarded its hoard of gold.|My little brother keeps a hoard of candy under his bed.
+sumptuous|rich and wonderful, often about a big meal|The guests at the Yom Tov seudah enjoyed a sumptuous feast.|The hotel room had sumptuous pillows and soft blankets.|Grandma cooked a sumptuous dinner for the holiday.
+hoard|a large hidden supply of something|The squirrel kept a hoard of acorns in the hollow tree.|The old man guarded his hoard of coins.|My little brother keeps a hoard of candy under his bed.
 ## 2-1
 luminous|giving off light; glowing|The luminous stars on my ceiling glow at night.|The luminous moon lit up the dark field.|Some jellyfish are luminous and glow in the deep sea.
 transparent|clear enough to see through|The window glass is transparent, so we can see the yard.|The jellyfish was almost transparent, so it was hard to see in the water.|Put the cookies in a transparent jar so everyone can see them.
@@ -1331,7 +1347,7 @@ comfort|to make someone feel less worried or sad|I tried to comfort my little br
 absurd|silly and not making sense|Wearing a winter coat to the beach would be absurd.|The idea of a fish riding a bicycle is absurd.|It is absurd to think you can finish a 300-page book in one minute.
 taunt|to tease someone in a mean way|It is unkind to taunt other players when they miss.|The older kids would taunt the little ones from the top of the slide.|In the story, the fox likes to taunt the slow tortoise.
 forfeit|to lose or give up something as a penalty|If our team is late, we will forfeit the game.|If you cheat, you will forfeit your prize.|The team had to forfeit because too many players were sick.
-despised|strongly disliked|The villain despised anyone who disagreed with him.|The cruel giant was despised by everyone in the village.|She despised the taste of broccoli when she was little.
+despised|strongly disliked|The bully despised anyone who disagreed with him.|The mean bully was despised by everyone in the village.|She despised the taste of broccoli when she was little.
 ferocious|fierce and wild|The ferocious tiger roared at the hunters.|A ferocious storm knocked down trees all over town.|The guard dog gave a ferocious bark at the stranger.
 elaborately|with many careful details|The cake was elaborately decorated with sugar flowers.|The palace was elaborately decorated with gold and jewels.|He elaborately planned every detail of the surprise party.
 coveted|strongly wanted something that belongs to someone else|He coveted his friend's shiny new bike.|The coveted trophy sat in the glass case.|My sister coveted the front seat of the car every morning.
@@ -1356,13 +1372,13 @@ burst|to break open suddenly|The balloon burst with a loud pop.|The kids burst i
 opportunities|chances to do something|Summer camp gives kids opportunities to try new sports.|The new library offers many opportunities to learn.|Don't miss opportunities to make new friends.
 immigration|moving to a new country to live there|Immigration brought many families to America long ago.|My family's story of immigration began on a ship to New York.|Ellis Island was an important place for immigration.
 refugees|people who must leave their country to be safe|The refugees found a safe home in a new country.|Volunteers brought food and blankets to the refugees.|Many refugees had to leave their homes because of war.
-amazing|causing great surprise or wonder|The magician did an amazing trick.|The view from the top of the mountain was amazing.|It's amazing how fast a hummingbird flaps its wings.
+amazing|causing great surprise or wonder|The gymnast did an amazing trick.|The view from the top of the mountain was amazing.|It's amazing how fast a hummingbird flaps its wings.
 refuge|a safe place|The barn was a refuge from the storm.|The little rabbit found refuge under the porch.|The library was my refuge on noisy days.
 refugee|a person who must leave their country to be safe|My grandfather was a refugee who came here as a boy.|The young refugee learned English quickly at her new school.|The book tells the true story of a refugee who escaped by boat.
 ## 4-1
-elegant|graceful and stylish|She wore an elegant dress to the wedding.|The swan glided across the pond in an elegant way.|The restaurant had elegant tables with white cloths and candles.
+elegant|graceful and stylish|She wore an elegant dress to the Shabbos meal.|The swan glided across the pond in an elegant way.|The restaurant had elegant tables with white cloths and candles.
 foreboding|a feeling that something bad will happen|Dark clouds filled me with foreboding.|The creaky old house gave me a feeling of foreboding.|There was something foreboding about the sudden silence in the forest.
-episode|one event, or one part of a show or story|The last episode of the show was exciting.|The scary episode at the haunted house was the best part of the book.|We watched one episode of the show before bed.
+episode|one event, or one part of a show or story|The last episode of the show was exciting.|The funny episode at the farm was the best part of the book.|We watched one episode of the show before bed.
 scowled|frowned in an angry way|The grumpy man scowled at the noisy kids.|The coach scowled when we forgot the plays.|The cat scowled at the dog from the top of the fence.
 intimidated|made to feel afraid or nervous|The new student felt intimidated by the big school.|Don't be intimidated by the big words; just sound them out.|The small team was not intimidated by the bigger players.
 subdued|quiet and calm, with less energy than usual|The class was subdued after hearing the sad news.|The usually loud puppy was subdued after its trip to the vet.|The colors in the painting were soft and subdued.
@@ -1376,11 +1392,11 @@ strenuous|needing a lot of effort or energy|Climbing the mountain was strenuous 
 devised|planned or invented|The kids devised a clever plan to surprise their mom.|The engineers devised a new way to build stronger bridges.|My brother devised a trap to catch whoever was eating his cookies.
 distress|great worry, pain or trouble|The ship sent a signal of distress.|The kitten stuck in the tree cried in distress.|Losing her favorite toy caused her great distress.
 odyssey|a long journey full of adventures|Their road trip across the country was a real odyssey.|The salmon's odyssey up the river took many weeks.|Finding my lost shoe turned into an odyssey through the whole house.
-destiny|what is meant to happen in the future|She believed it was her destiny to become a doctor.|The hero felt it was his destiny to save the kingdom.|You can shape your own destiny by working hard.
-mortal|a human being who will not live forever|In the myth, the gods tested a brave mortal.|The mortal hero had to be clever to beat the powerful gods.|No mortal could lift the giant's hammer.
+destiny|what is meant to happen in the future|She believed it was her destiny to become a doctor.|The boy felt it was his destiny to become a teacher.|You can shape your own destiny by working hard.
+mortal|a human being who will not live forever|Every living person is mortal.|A mortal being cannot live forever.|No mortal could lift that huge boulder.
 ## 4-3
-surrendered|gave up and stopped fighting|The army surrendered after a long battle.|The tired knight surrendered his sword to the king.|After an hour of arguing, my brother finally surrendered and shared the TV.
-rebellion|a fight against the people in charge|The colonists started a rebellion against the king.|The rebellion began when the people refused to obey the cruel king.|The book is about a rebellion of animals on a farm.
+surrendered|gave up and stopped fighting|The team surrendered after a long game.|The tired hiker surrendered and sat down to rest.|After an hour of arguing, my brother finally surrendered and shared the toy.
+rebellion|a fight against the people in charge|The colonists started a rebellion against the ruler.|The rebellion began when the people refused to obey the unfair ruler.|The book is about a rebellion of animals on a farm.
 furious|extremely angry|Dad was furious when the window broke.|The furious wind slammed the door shut.|The teacher was furious when someone wrote on the new desks.
 tyrant|a cruel ruler who has total power|The people wanted to be free from the tyrant.|The tyrant made the people pay huge taxes.|In the story, the brave girl stands up to the tyrant.
 occasionally|sometimes, but not often|We occasionally eat dinner at a restaurant.|My cat occasionally sleeps on my head.|It occasionally snows here in April.
@@ -1390,9 +1406,9 @@ propellant|something that pushes an object forward, like rocket fuel|The rocket 
 soluble|able to dissolve in a liquid|Sugar is soluble in water.|Salt is soluble, so it disappears when you stir it into water.|Sand is not soluble; it just sinks to the bottom of the glass.
 wafted|floated gently through the air|The smell of cookies wafted from the kitchen.|Music wafted through the open window.|Smoke from the campfire wafted over the tents.
 atmosphere|the air around the earth|Rockets fly through the atmosphere into space.|The earth's atmosphere protects us from the sun's harmful rays.|Mars has a very thin atmosphere.
-testifies|says what is true, often in a court|The witness testifies about what she saw.|The scientist testifies that the water is safe to drink.|In the movie, a brave kid testifies in court about the crime.
+testifies|says what is true, often in a court|The witness testifies about what she saw.|The scientist testifies that the water is safe to drink.|In the book, a brave kid testifies in court about what he saw.
 ## 5-1
-dignified|calm, serious and worthy of respect|The dignified judge walked into the courtroom.|The old professor gave a dignified bow to the audience.|Even in the rain, the queen stayed dignified and calm.
+dignified|calm, serious and worthy of respect|The dignified judge walked into the courtroom.|The old professor gave a dignified bow to the audience.|Even in the rain, the principal stayed dignified and calm.
 stunned|so surprised you can't think or speak|We were stunned when our team won.|The loud crash left everyone stunned.|The bird was stunned after flying into the window, but it soon flew away.
 polished|rubbed until shiny|He polished his shoes until they gleamed.|The silver spoons were polished for the party.|She gave a polished performance at the piano recital.
 regretted|felt sorry about something you did|She regretted not studying for the test.|He regretted eating so much candy before dinner.|I regretted yelling at my friend and said sorry.
@@ -1416,7 +1432,7 @@ extraordinarily|in an amazing or unusual way|The giraffe was extraordinarily tal
 cruising|moving along smoothly at a steady speed|The boat was cruising across the lake.|The eagle was cruising high above the valley.|We spent the afternoon cruising around the lake on a boat.
 plunges|dives or falls suddenly downward|The waterfall plunges into the pool below.|The diver plunges into the deep blue water.|The temperature plunges at night in the desert.
 ## 6-1
-trench|a long, deep ditch|The deepest part of the ocean is a trench.|The workers dug a trench to lay the new pipes.|Soldiers hid in a trench during the battle.
+trench|a long, deep ditch|The deepest part of the ocean is a trench.|The workers dug a trench to lay the new pipes.|Workers dug a trench to drain the rain.
 summit|the very top of a mountain|The climbers cheered when they reached the summit.|From the summit, we could see the whole valley.|The leaders met at a summit to talk about the planet.
 thrive|to grow strong and healthy|Cactus plants thrive in the hot desert.|Tomatoes thrive in warm, sunny gardens.|Students thrive when they feel safe and happy at school.
 prehistoric|from the time before history was written down|Dinosaurs were prehistoric animals.|We found a prehistoric shark tooth on the beach.|Cave paintings show what prehistoric people hunted.
@@ -1432,22 +1448,22 @@ intriguing|very interesting and making you curious|The mystery book had an intri
 diverse|made up of many different kinds|The coral reef has diverse sea life.|Our class is diverse, with students from many countries.|The rainforest has diverse plants and animals.
 idle|not working or moving|The machines were idle on Sunday.|Don't sit idle all summer; find something fun to do.|The car was left idle in the driveway.
 core|the center or most important part|The earth's core is extremely hot.|Throw the apple core in the trash.|Kindness is at the core of our school rules.
-fathom|to understand something hard|I could not fathom how the magician did the trick.|The ocean is so deep that it is hard to fathom.|I can't fathom why anyone would dislike pizza.
-wrath|great anger|The villagers feared the giant's wrath.|The farmer's wrath was terrible when the goats ate his garden.|In the myth, the sea god's wrath caused huge waves.
+fathom|to understand something hard|I could not fathom how the bridge held so much weight.|The ocean is so deep that it is hard to fathom.|I can't fathom why anyone would dislike pizza.
+wrath|great anger|The sailors feared the storm's wrath.|The farmer's wrath was terrible when the goats ate his garden.|The storm's wrath caused huge waves.
 collision|a crash between two things|The two bikes had a collision at the corner.|The bumper cars had a collision and everyone laughed.|Scientists think a collision with a giant rock wiped out the dinosaurs.
 ## 6-3
 shatter|to break into many small pieces|A dropped glass can shatter on the floor.|The loud note made the glass shatter.|The ice on the pond began to shatter as the sun warmed it.
-sentries|guards who keep watch|Sentries stood at the castle gate all night.|The sentries shouted when they saw the enemy ships.|Meerkats take turns as sentries, watching for danger.
+sentries|guards who keep watch|Sentries stood at the camp gate all night.|The sentries shouted when they saw the ships coming.|Meerkats take turns as sentries, watching for danger.
 chasm|a very deep crack in the ground|The bridge stretched across the chasm.|A deep chasm split the rocky canyon in two.|The hikers looked down into the dark chasm.
 glistens|shines and sparkles, often because it is wet|Morning dew glistens on the grass.|The snow glistens in the bright sunlight.|The spider web glistens with drops of rain.
 embedded|stuck firmly inside something|A fossil was embedded in the rock.|A tiny diamond was embedded in the ring.|The arrow was embedded deep in the tree trunk.
 eroding|slowly wearing away|Waves are eroding the sandy cliffs.|Wind is eroding the rocks into strange shapes.|The river keeps eroding the riverbank a little more each year.
 ## 7-1
 recall|to remember|Can you recall what you ate yesterday?|I can't recall where I put my keys.|Do you recall the name of the main character?
-vividly|very clearly and brightly|I vividly remember my first day of school.|The artist painted the flowers vividly in red and orange.|She described the haunted house so vividly that we got scared.
-accentuated|made something stand out more|Her blue scarf accentuated her blue eyes.|The bright lights accentuated the colors of the painting.|The music accentuated the scary part of the movie.
+vividly|very clearly and brightly|I vividly remember my first day of school.|The artist painted the flowers vividly in red and orange.|She described the sunrise so vividly that we could picture it.
+accentuated|made something stand out more|Her blue scarf accentuated her blue eyes.|The bright lights accentuated the colors of the painting.|The music accentuated the exciting part of the play.
 partial|only part, not whole|We saw a partial eclipse of the sun.|We only got a partial view of the parade because of the crowd.|The teacher gave me partial credit for my answer.
-splendor|great beauty and brightness|The palace was full of splendor.|We admired the splendor of the fall leaves.|The castle's splendor amazed the visitors.
+splendor|great beauty and brightness|The palace was full of splendor.|We admired the splendor of the fall leaves.|The museum's splendor amazed the visitors.
 resourceful|good at finding clever ways to solve problems|The resourceful camper made a tent from a tarp.|The resourceful kids built a raft from old barrels.|When the power went out, my resourceful mom made dinner on the grill.
 disposition|the way a person usually acts or feels|My grandpa has a cheerful disposition.|The golden retriever has a gentle disposition.|Even on rainy days, she keeps a sunny disposition.
 commendable|deserving praise|Helping the new student was a commendable thing to do.|Your hard work on the science project is commendable.|The firefighters received a medal for their commendable bravery.
@@ -1455,10 +1471,10 @@ devastation|terrible damage|The tornado left devastation across the town.|The fl
 ## 7-2
 thrifty|careful about spending money|The thrifty shopper used coupons.|My thrifty brother saved his allowance to buy a new game.|Being thrifty, she fixed her old shoes instead of buying new ones.
 generous|happy to give and share|My generous friend shared her snack with me.|The generous man gave money to the food bank.|Thank you for the generous gift!
-character|a person in a story|The main character in the book is a brave girl.|My favorite character in the movie is the funny robot.|In the play, I get to be a character who is a talking tree.
+character|a person in a story|The main character in the book is a brave girl.|My favorite character in the story is the funny robot.|In the play, I get to be a character who is a talking tree.
 fascinated|extremely interested|The children were fascinated by the butterfly.|I am fascinated by how bees make honey.|The crowd was fascinated by the juggler's tricks.
 succulent|juicy and tasty|We ate succulent peaches at the farm.|The chef cooked succulent chicken for dinner.|We bit into the succulent watermelon on the hot day.
-clamped|held tightly shut|The crab clamped its claw on the stick.|The dog clamped its jaws around the ball and wouldn't let go.|He clamped his hands over his ears because of the loud siren.
+clamped|held tightly shut|The bird clamped its beak on the stick.|The dog clamped its jaws around the ball and wouldn't let go.|He clamped his hands over his ears because of the loud siren.
 ## 7-3
 gratitude|the feeling of being thankful|We showed our gratitude by writing thank-you notes.|She wrote a letter of gratitude to the nurse who helped her.|We felt gratitude for the warm meal after the long hike.
 withered|dried up and shrunk|The flowers withered without water.|The old leaves withered and fell from the tree.|The plant withered because we forgot to water it.
@@ -1470,7 +1486,7 @@ prosper|to do well and be successful|The town began to prosper after the new fac
 assess|to judge or measure something|The nurse will assess how badly my ankle is hurt.|The coach will assess our skills before picking teams.|Teachers assess what students know with quizzes.
 disposable|made to be thrown away after use|We used disposable plates at the picnic.|Disposable cups create a lot of trash.|We bought a disposable camera for the trip.
 convenient|easy and useful, or close by|The store is in a convenient spot near our house.|It is convenient to have a library close to school.|Is Saturday a convenient time for you to visit?
-transported|carried from one place to another|Trucks transported the apples to the market.|The injured hiker was transported to the hospital by helicopter.|The book transported me to a magical world.
+transported|carried from one place to another|Trucks transported the apples to the market.|The injured hiker was transported to the hospital by helicopter.|The book transported me to a faraway land.
 hydrated|having enough water in the body|Drink water to stay hydrated on hot days.|Plants need to stay hydrated too, so water them often.|The soccer players drank water to stay hydrated.
 impact|a strong effect|Recycling has a good impact on the earth.|The meteor's impact made a huge crater.|A kind word can have a big impact on someone's day.
 intensive|using a lot of effort in a short time|The team had an intensive practice before the big game.|The hospital has an intensive care unit for very sick patients.|We did an intensive review before the big test.
@@ -1480,10 +1496,10 @@ unique|one of a kind|Every snowflake is unique.|Each person's fingerprints are u
 pests|insects or animals that cause problems|Pests were eating the tomato plants.|Mice and ants are pests in the kitchen.|Farmers use ladybugs to eat pests on their crops.
 edible|safe to eat|Some mushrooms are edible, but others are poisonous.|The decorations on the cake were edible.|Is this flower edible, or is it only for looking at?
 attitudes|ways of thinking or feeling about something|Positive attitudes help a team work together.|Our attitudes about vegetables changed after we grew our own.|The teacher praised our good attitudes during the hard project.
-forbidden|not allowed|Running in the halls is forbidden.|Eating in the computer lab is forbidden.|In the fairy tale, the girl opened the forbidden door.
+forbidden|not allowed|Running in the halls is forbidden.|Eating in the computer lab is forbidden.|In the story, the girl opened the forbidden door.
 ## 8-3
 react|to act in response to something|How did your dog react to the thunder?|Your eyes react to bright light by getting smaller.|How would you react if you saw a bear?
-astounded|very surprised|We were astounded by the huge whale.|The magician astounded the audience with his disappearing trick.|I was astounded by how much my puppy had grown.
+astounded|very surprised|We were astounded by the huge whale.|The pianist astounded the audience with her speed.|I was astounded by how much my puppy had grown.
 luscious|delicious and juicy|The luscious strawberries were red and sweet.|Mom made a luscious chocolate cake for my birthday.|The garden was full of luscious ripe tomatoes.
 culinary|having to do with cooking|The chef went to culinary school.|My uncle has amazing culinary skills; his soup is the best.|The town has a culinary festival with food from around the world.
 offense|a feeling of being hurt or insulted|She took offense at his rude joke.|I hope you won't take offense, but I don't like your hat.|When I laughed at his hat, he took offense and walked away.
@@ -1500,8 +1516,8 @@ abandoned|left behind and no longer used or cared for|The abandoned house had br
 obsessed|thinking about one thing all the time|He is obsessed with dinosaurs.|My sister is obsessed with horses and draws them every day.|The detective was obsessed with solving the mystery.
 disoriented|confused about where you are|After spinning around, I felt disoriented.|The hikers were disoriented in the thick fog.|The bird seemed disoriented after flying into the window.
 blunt|not sharp|The knife was too blunt to cut the bread.|My pencil is so blunt it won't write neatly.|We use blunt scissors in art class so nobody gets hurt.
-recruiting|finding new people to join a group|The coach is recruiting players for the team.|The library is recruiting volunteers to read to children.|The army was recruiting new soldiers.
-appointed|chosen for a job|She was appointed class president.|The king appointed a new knight to guard the castle.|At the appointed time, everyone met at the gate.
+recruiting|finding new people to join a group|The coach is recruiting players for the team.|The library is recruiting volunteers to read to children.|The club was recruiting new members.
+appointed|chosen for a job|She was appointed class president.|The principal appointed a new helper to guard the door.|At the appointed time, everyone met at the gate.
 stranded|stuck somewhere with no way to leave|The storm left the sailors stranded on the island.|The flat tire left us stranded on the side of the road.|A whale was stranded on the beach, and people helped push it back.
 estimate|a careful guess about an amount|My estimate is that the jar holds 200 beans.|Estimate how many marbles are in the jar.|The builder gave us an estimate of how long the job would take.
 decay|to slowly rot or break down|Fallen leaves decay and feed the soil.|Sugar can cause your teeth to decay.|The old wooden bridge began to decay after years of rain.
@@ -1509,7 +1525,7 @@ decay|to slowly rot or break down|Fallen leaves decay and feed the soil.|Sugar c
 ancestors|family members who lived long ago|My ancestors came from Italy.|Our ancestors traveled across the ocean to start a new life.|We made a family tree to learn about our ancestors.
 swirled|moved around and around in circles|The leaves swirled in the wind.|The dancer's skirt swirled as she spun.|Milk swirled into the hot coffee.
 currents|flowing movements of water or air|Strong currents pushed the boat out to sea.|Birds glide on warm air currents.|The swimmers were careful of the strong ocean currents.
-sneered|smiled or spoke in a mean, mocking way|The bully sneered at the small boy.|The villain sneered as he locked the door.|She sneered at my idea before she even heard it.
+sneered|smiled or spoke in a mean, mocking way|The bully sneered at the small boy.|The bully sneered as he walked past.|She sneered at my idea before she even heard it.
 outspoken|saying what you think openly|The outspoken student shared her opinion at the meeting.|My outspoken aunt always tells you exactly what she thinks.|He was outspoken about the need for a new playground.
 canopy|the top layer of leaves in a forest|Monkeys swing through the rainforest canopy.|The thick canopy of leaves kept the forest floor dark.|We set up a canopy to make shade at the beach.
 envision|to picture something in your mind|Can you envision what the city will look like in the future?|Envision yourself scoring the winning goal.|The architect could envision the building before it was built.
@@ -1532,7 +1548,7 @@ operation|when a doctor fixes something inside the body|The doctor did an operat
 immaculate|perfectly clean|After we cleaned, the kitchen was immaculate.|The new car looked immaculate, without a single scratch.|His shirt was immaculate until he spilled ketchup on it.
 ## 10-3
 inspect|to look at something carefully|The mechanic will inspect the car's brakes.|The guard will inspect your bag at the door.|Inspect the apples for bruises before you buy them.
-liveliest|the most full of energy|The liveliest puppy jumped all around the yard.|The liveliest part of the party was the dance contest.|Our town is liveliest during the summer fair.
+liveliest|the most full of energy|The liveliest puppy jumped all around the yard.|The liveliest part of the party was the singing contest.|Our town is liveliest during the summer fair.
 stammered|spoke with pauses and repeated sounds because of nerves|He stammered when he gave his speech.|"I d-d-didn't do it," he stammered.|She stammered nervously when the principal called her name.
 expectantly|in a way that shows you are waiting for something|The dog looked expectantly at its food bowl.|The children waited expectantly for the show to begin.|The birds looked expectantly at the feeder.
 demonstrated|showed how something works|The teacher demonstrated how to use the microscope.|The firefighter demonstrated how to use a fire extinguisher.|The students demonstrated their science projects at the fair.
@@ -1591,7 +1607,7 @@ wait|Please ___ in line for your turn.
 weight|The nurse checked my height and ___.
 days|There are seven ___ in a week.
 daze|After bumping his head, he walked around in a ___.
-vain|The ___ prince looked at himself in the mirror all day.
+vain|The ___ boy looked at himself in the mirror all day.
 vane|The weather ___ on the barn pointed north.
 vein|Blood flows through a ___ back to the heart.
 heard|I ___ the birds singing this morning.
@@ -1625,7 +1641,7 @@ hangar|The airplane rolled into the ___.
 overdo|Don't ___ it on your first day of running.
 overdue|My library book is ___, so I must return it today.
 rain|The ___ made puddles on the sidewalk.
-reign|The queen's ___ lasted fifty years.
+reign|The ruler's ___ lasted fifty years.
 principle|Honesty is an important ___ to live by.
 principal|The ___ visited our classroom.
 stationary|The exercise bike is ___, so it does not move.
@@ -1643,11 +1659,11 @@ const SPELL_SENT = `
 ## 1-1
 blade|The blade of the knife was very sharp.
 quake|The small quake made the dishes rattle on the shelf.
-amaze|The magician will amaze us with his card tricks.
+amaze|The scientist will amaze us with her experiments.
 sale|The store is having a big sale on winter coats.
 stale|The old bread was too stale to eat.
 drain|Please let the bathwater drain out of the tub.
-jail|The police took the robber to jail.
+jail|Chaim learned that the word jail rhymes with mail.
 stain|The grape juice left a purple stain on my shirt.
 gray|Dark gray clouds filled the sky before the storm.
 delay|The snowstorm caused a long delay at the airport.
@@ -1656,7 +1672,7 @@ crayon|She used a green crayon to color the grass.
 break|Be careful not to break the glass vase.
 steak|Dad cooked a juicy steak on the grill.
 past|In the past, people wrote letters instead of texting.
-magic|The wizard waved his magic wand.
+magic|The science experiment looked like magic, but it was not.
 hang|Please hang your coat on the hook by the door.
 glass|I poured milk into a tall glass.
 raft|We floated down the river on a rubber raft.
@@ -1664,15 +1680,15 @@ fact|It is a fact that the sun is a star.
 ashamed|He felt ashamed after he told a lie.
 remain|Please remain in your seats until the bell rings.
 grasp|The baby tried to grasp my finger with her tiny hand.
-exact|Please tell me the exact time the movie starts.
+exact|Please tell me the exact time the class starts.
 ## 1-2
 steep|The hill was so steep that we had to walk our bikes.
 freedom|The birds flew away and enjoyed their freedom.
 speed|The race car zoomed around the track at top speed.
-greed|The king's greed made him want all the gold.
+greed|His greed made him want all the candy.
 gleam|I saw a gleam of light under the door.
 steam|Hot steam rose from my cup of cocoa.
-beast|The hero bravely fought the scary beast.
+beast|The zookeeper bravely cared for the injured beast.
 cheap|This toy was cheap, so I bought it with my allowance.
 least|You should brush your teeth at least twice a day.
 reason|What is the reason you were late today?
@@ -1684,7 +1700,7 @@ member|My sister is a member of the soccer team.
 fresh|We picked fresh strawberries from the garden.
 speck|There was a tiny speck of dust on my glasses.
 kept|She kept her promise to feed the cat.
-pretend|Let's pretend we are pirates on a ship.
+pretend|Let's pretend we are sailors on a ship.
 shelf|Put the books back on the shelf.
 complete|You must complete your homework before playing.
 sleeve|I spilled paint on the sleeve of my shirt.
@@ -1698,7 +1714,7 @@ tonight|We will look at the stars tonight.
 flight|Our flight to Florida leaves in the morning.
 delight|The children laughed with delight at the clown.
 sigh|She let out a tired sigh after the long day.
-fright|The loud thunder gave me a fright.
+fright|The sudden noise gave me a fright.
 grind|The miller will grind the wheat into flour.
 wind|The strong wind blew my hat off my head.
 remind|Please remind me to bring my lunch tomorrow.
@@ -1725,7 +1741,7 @@ fellow|The friendly fellow helped us carry our bags.
 known|She is known for her delicious apple pies.
 wrote|I wrote a thank-you note to my grandma.
 slope|We sledded down the snowy slope.
-remote|I can't find the TV remote anywhere.
+remote|I can't find the garage door remote anywhere.
 globe|We spun the globe to find our country.
 scold|Mom will scold the dog for chewing my shoe.
 locate|Can you locate our state on the map?
@@ -1750,7 +1766,7 @@ stuck|My kite got stuck in a tall tree.
 brush|Remember to brush your teeth before bed.
 fruit|An apple is my favorite fruit.
 juice|I drank a glass of orange juice.
-suit|Dad wore a suit and tie to the wedding.
+suit|Dad wore a suit and tie to shul.
 crew|The ship's crew worked hard all day.
 dew|Morning dew made the grass sparkle.
 tune|She hummed a happy tune while she worked.
@@ -1774,7 +1790,7 @@ proof|The muddy paw prints were proof the dog was inside.
 foolish|It was foolish to go outside without a coat.
 booth|We sat in a booth at the diner.
 raccoon|A raccoon knocked over our trash can.
-groom|The groom smiled at his bride.
+groom|I help groom our dog on Sundays.
 roof|Rain dripped off the roof of the house.
 cookbook|Mom found a cake recipe in her cookbook.
 wool|My warm sweater is made of wool.
@@ -1796,15 +1812,15 @@ south|Many birds fly south for the winter.
 proud|I was proud of my good grades.
 amount|Add a small amount of salt to the soup.
 cloudier|Today is cloudier than it was yesterday.
-tower|The castle had a tall stone tower.
-howl|We heard a wolf howl at the moon.
+tower|The school had a tall stone tower.
+howl|We heard the wind howl at night.
 allow|My parents allow me to stay up late on Fridays.
 drown|The lifeguard made sure no one would drown in the pool.
 hawk|A hawk circled high above the field.
 claw|The cat scratched the tree with its claw.
 dawn|The rooster crowed loudly at dawn every morning.
 faucet|Turn off the faucet when you brush your teeth.
-pause|Let's pause the movie for a snack.
+pause|Let's pause the game for a snack.
 fault|It was not my fault that the vase broke.
 cause|Heavy rain can cause floods in the town.
 bald|The bald eagle has a white head.
@@ -1814,7 +1830,7 @@ couple|I need a couple of minutes to finish.
 author|The author signed my copy of her book.
 sprawl|The cat likes to sprawl out in the sun.
 ounce|There is not one ounce of sugar left.
-coward|The lion was afraid and called himself a coward.
+coward|He felt like a coward when he did not tell the truth.
 ## 3-3
 spark|A spark from the campfire floated into the air.
 scarf|I wrapped a warm scarf around my neck.
@@ -1828,9 +1844,9 @@ compare|Let's compare the sizes of these two apples.
 scarce|Water is scarce in the dry desert.
 square|A square has four equal sides.
 repair|Dad will repair my broken bike.
-hairy|The big hairy spider crawled up the wall.
-upstairs|My bedroom is upstairs next to the bathroom.
-tear|A tear rolled down her cheek during the sad movie.
+hairy|The big hairy dog ran across the yard.
+upstairs|My bedroom is upstairs next to the playroom.
+tear|A tear rolled down her cheek during the sad story.
 rear|We sat in the rear of the bus.
 gear|Pack your camping gear for the trip.
 earring|She lost one gold earring at the park.
@@ -1868,7 +1884,7 @@ further|We walked further down the beach to find shells.
 ## 4-3
 rising|The sun was rising over the hills.
 traced|I traced my hand on the paper.
-dancing|The girls were dancing to the music.
+dancing|The children were dancing to the music.
 striped|The zebra has a black and white striped coat.
 handled|She handled the baby chick very gently.
 dared|My friend dared me to try the spicy pepper.
@@ -1884,7 +1900,7 @@ begged|The dog begged for a treat.
 skipped|She skipped all the way home.
 hitting|He practiced hitting the ball with the bat.
 spotted|I spotted a deer in the woods.
-dimmed|Dad dimmed the lights for the movie.
+dimmed|Dad dimmed the lights at bedtime.
 spinning|The dancer kept spinning around and around.
 forgetting|I keep forgetting my lunch at home.
 admitted|He admitted that he ate the last cookie.
@@ -1934,7 +1950,7 @@ valley|A river runs through the green valley.
 hockey|We played hockey on the frozen pond.
 chimney|Gray smoke rose from the chimney on the roof.
 alley|The cat ran down the narrow alley.
-movie|We watched a funny movie last night.
+movie|The class learned how a movie camera works.
 prairie|Buffalo once roamed across the prairie.
 colony|An ant colony lives under the sidewalk.
 eerie|The old house was dark and eerie.
@@ -1962,7 +1978,7 @@ happiest|My birthday was the happiest day of the year.
 prettiest|That is the prettiest sunset I have ever seen.
 funniest|He told the funniest joke at lunch.
 memories|We have happy memories of our summer trip.
-terrified|My little brother was terrified of the thunder.
+terrified|The kitten was terrified of the loud vacuum cleaner.
 scariest|That was the scariest ride at the fair.
 victories|The team celebrated their many victories.
 ## 6-1
@@ -1977,7 +1993,7 @@ risky|Climbing that tall tree is too risky.
 track|We ran around the track at school.
 pocket|I keep my house key in my pocket.
 monkey|The monkey swung from branch to branch.
-attack|The dog will not attack unless it is scared.
+attack|The bee will not attack unless you bother it.
 struck|Lightning struck the old oak tree.
 blanket|I snuggled under a warm blanket.
 mistake|It is okay to make a mistake.
@@ -1995,8 +2011,8 @@ misjudge|Don't misjudge how far the ball will go.
 damage|The storm caused damage to our roof.
 package|A package arrived at our door.
 stage|The actors walked onto the stage.
-carriage|The princess rode in a golden carriage.
-marriage|My grandparents have a happy marriage.
+carriage|The family rode in a horse-drawn carriage.
+marriage|My grandparents' marriage lasted sixty years.
 baggage|We picked up our baggage at the airport.
 message|Mom left a message on the fridge.
 manage|Can you manage to carry all those books?
@@ -2009,7 +2025,7 @@ office|Go to the front office to get a pass.
 science|We grew plants for our science project.
 chance|Everyone will get a chance to play.
 notice|Did you notice the new paint in the hallway?
-palace|The queen lived in a beautiful palace.
+palace|The tourists visited a beautiful palace.
 furnace|The furnace keeps our house warm in winter.
 average|The average of two and four is three.
 justice|The judge made sure there was justice for all.
@@ -2080,7 +2096,7 @@ lumber|Grandpa bought lumber to build a new tree house.
 plastic|Please put the plastic bottles in the recycling bin.
 thirty|There are thirty days in the month of June.
 perfect|It was a perfect day for flying a kite.
-fortune|The pirate dreamed of finding a fortune in gold.
+fortune|The shopkeeper dreamed of earning a fortune.
 danger|The lifeguard warned us about the danger of strong waves.
 engine|The car engine roared when Mom turned the key.
 picture|I drew a picture of my family for the fridge.
@@ -2112,7 +2128,7 @@ relief|It was a relief to find my lost backpack.
 defend|The goalie tried hard to defend the net.
 detail|The artist painted every tiny detail of the bird.
 award|She won an award for her poem about the ocean.
-novel|My teacher is reading us an exciting novel about dragons.
+novel|My teacher is reading us an exciting novel about a family of farmers.
 private|This is a private road, so please do not enter.
 decent|He did a decent job on his first try.
 ## 8-1
@@ -2146,13 +2162,13 @@ whether|I am not sure whether it will rain today.
 author|The author signed a copy of her book for me.
 rocket|The rocket blasted off into space.
 bushel|We picked a whole bushel of apples at the farm.
-bucket|I filled the bucket with sand to build a castle.
+bucket|I filled the bucket with sand to make a big hill.
 ticket|You need a ticket to ride the train.
 chicken|The chicken laid an egg in the barn.
 clothing|Pack warm clothing for the winter camping trip.
 whiskers|The kitten twitched its whiskers at the bug.
 gather|Let us gather the leaves into a big pile.
-rather|I would rather read a book than watch TV.
+rather|I would rather read a book than play a game.
 bracket|Dad screwed a metal bracket into the wall to hold the shelf.
 secret|My best friend told me a secret about her birthday surprise.
 agree|We all agree that recess is the best part of the day.
@@ -2161,7 +2177,7 @@ apron|Mom wore an apron while she baked cookies.
 degree|It got one degree warmer every hour this morning.
 achieve|If you practice, you can achieve your goals.
 machine|The machine at the store gives out gumballs.
-formal|We wore formal clothes to my aunt's wedding.
+formal|We wore formal clothes to my cousin's bar mitzvah.
 curtain|The curtain opened and the play began.
 timber|The workers cut timber in the forest to build houses.
 disturb|Please do not disturb the baby while she sleeps.
@@ -2172,14 +2188,14 @@ single|Not a single cloud was in the blue sky.
 middle|I sat in the middle seat of the car.
 pilgrim|The pilgrim sailed across the ocean to a new land.
 sandwich|I ate a turkey sandwich for lunch.
-monster|My little sister drew a friendly green monster.
+monster|The boys built a monster truck out of blocks.
 settle|The dust began to settle after the truck drove away.
 address|Write your address on the envelope.
 sample|The store gave us a free sample of cheese.
 turtle|The turtle slowly crawled toward the pond.
 athlete|The athlete trained every day for the big race.
 orchard|We picked peaches in the orchard.
-kingdom|The king ruled a peaceful kingdom by the sea.
+kingdom|The animal kingdom includes birds, fish and insects.
 explain|Can you explain how you solved the math problem?
 surprise|We planned a surprise party for our teacher.
 instead|I drank water instead of soda.
@@ -2230,19 +2246,19 @@ mirror|I looked in the mirror to brush my hair.
 favor|Could you do me a favor and hold the door?
 doctor|The doctor listened to my heart.
 actor|The actor bowed after the play ended.
-traitor|In the story, the traitor told the enemy the secret plan.
+traitor|In the story, the traitor told the secret to the whole class.
 harbor|The fishing boats rested in the harbor.
 sugar|Mom added sugar to the lemonade.
 collar|My dog wears a red collar with a name tag.
 beggar|The kind baker gave bread to the hungry beggar.
 polar|A polar bear has thick white fur.
-armor|The knight wore shiny metal armor.
+armor|The museum showed shiny metal armor.
 partner|My partner and I built a model volcano.
 whenever|I smile whenever I see my puppy.
 circular|We sat in a circular shape on the rug.
 ## 9-3
 retitle|I decided to retitle my story to make it more exciting.
-battle|The knights fought a battle to protect the castle.
+battle|Our team won the battle of the books.
 simple|The directions for the game were simple to follow.
 eagle|An eagle soared high above the mountains.
 trouble|I had trouble opening the tight jar lid.
@@ -2305,22 +2321,22 @@ half|I gave my friend half of my sandwich.
 honor|It was an honor to carry the school flag.
 fasten|Please fasten your seat belt before the car moves.
 calm|The lake was calm and still this morning.
-handsome|The prince rode a handsome white horse.
+handsome|The old clock was a handsome piece of furniture.
 listen|Listen carefully to the directions before you start.
 yolk|The yolk of the egg is bright yellow.
 honest|Always be honest and tell the truth.
-folktale|Grandpa told us an old folktale about a clever fox.
+folktale|Our teacher read us a folktale about a clever farmer.
 fetch|My dog loves to fetch the ball.
 doubt|I doubt it will snow in May.
 hasten|We had to hasten home before the storm.
-tomb|The ancient king was buried in a stone tomb.
+tomb|The ancient tomb was made of stone.
 wrestle|The puppies like to wrestle on the rug.
 ## 10-3
 unpleasant|The skunk left an unpleasant smell.
 unguarded|The soccer goal was unguarded, so she kicked the ball in.
 unusual|It is unusual to see a rainbow at night.
 unfortunate|It was unfortunate that the picnic got rained out.
-unbelievable|The magician did an unbelievable trick.
+unbelievable|The gymnast did an unbelievable flip.
 disguise|The spy wore a fake beard as a disguise.
 misplace|I often misplace my house keys.
 misbehave|The puppy will misbehave if it gets bored.
@@ -2346,7 +2362,7 @@ pleasant|We had a pleasant walk in the park.
 sweat|After the race, sweat dripped down my face.
 either|You can have either an apple or a banana.
 receive|I hope to receive a letter from my pen pal.
-ceiling|A spider crawled across the ceiling.
+ceiling|A fly crawled across the ceiling.
 league|My brother plays in a basketball league.
 routine|Brushing my teeth is part of my bedtime routine.
 style|I like the style of your new haircut.
@@ -2360,13 +2376,13 @@ guess|Can you guess what is in the box?
 against|I leaned my bike against the fence.
 disguise|The detective used a hat and glasses as a disguise.
 magazine|I read a magazine about animals.
-guard|A guard stood at the gate of the castle.
+guard|A guard stood at the gate of the museum.
 plaid|Dad wore a red and green plaid shirt.
 guarantee|The store gives a guarantee that the toy will work.
 rhyme|Cat and hat rhyme with each other.
 murmur|We heard the murmur of voices in the hall.
 ## 11-2
-believing|Seeing the magic trick, I had trouble believing my eyes.
+believing|Seeing the huge rainbow, I had trouble believing my eyes.
 answering|She was answering questions about her science project.
 following|The ducklings were following their mother.
 breathing|The doctor listened to my breathing.
@@ -2376,7 +2392,7 @@ practiced|I practiced my spelling words every night.
 explained|The teacher explained how plants grow.
 urged|Mom urged me to wear a coat.
 questioned|The detective questioned everyone in the house.
-quieter|The room grew quieter when the movie started.
+quieter|The room grew quieter when the teacher started.
 hungrier|I was hungrier after swimming all afternoon.
 smoother|The new road is smoother than the old one.
 cloudier|It is cloudier today than it was yesterday.
@@ -2472,7 +2488,7 @@ clothes|I folded my clean clothes and put them away.
 ninth|My brother is in the ninth grade.
 stared|The owl stared at us from the branch.
 fried|We had fried eggs for breakfast.
-during|Please do not talk during the movie.
+during|Please do not talk during the lesson.
 bottom|The treasure was at the bottom of the lake.
 breakfast|I eat warm oatmeal with berries for breakfast.
 building|The tallest building in town has twenty floors.
@@ -4279,13 +4295,13 @@ A funny story about a dog that learns to skate|to entertain
 A poster that says "Vote for Chaya for class president!"|to persuade
 A letter asking the principal to add a longer recess|to persuade
 A guide that shows the steps to plant a seed|to inform
-A comic about a superhero pencil|to entertain
+A comic about a brave little pencil|to entertain
 An ad saying "Crunchy Flakes are the best cereal ever!"|to persuade
 A report about the planets in our solar system|to inform
 A poem about a silly cat that loves socks|to entertain
 A speech telling kids why they should recycle|to persuade
 A news story about a storm that hit the town|to inform
-A tall tale about a giant who drank a lake|to entertain`);
+A tall tale about a farmer who drank a lake|to entertain`);
   E('struct', 'Text structure', ['Text Structure'], 'How is the information organized?', `
 First, mix the flour. Next, add eggs. Finally, bake for 20 minutes.|sequence
 Because it rained all week, the river flooded.|cause and effect
@@ -4329,7 +4345,7 @@ Two friends fight over a ball until it pops. Now nobody can play.|Sharing is bet
 Moshe tells a lie to stay out of trouble, but then he has to tell more lies and feels terrible.|Honesty is the best policy.
 A tiny mouse helps free a lion caught in a net.|Even small friends can be a big help.
 Leah is shy at her new school. She says hello to one girl, and soon she has many friends.|Be brave and take the first step.
-A boy wishes everything he touches turned to gold, then can't hug his family.|Be careful what you wish for.
+A boy wishes everything he touches turned to gold, then can't eat his supper.|Be careful what you wish for.
 The ant works all summer; the grasshopper plays. In winter, only the ant has food.|Plan ahead and prepare.
 Eli laughs at a new kid's accent, then learns how it feels when he moves to a new country.|Treat others the way you want to be treated.
 The theme of a story is…|the lesson or big message`);
@@ -4412,7 +4428,7 @@ Math is the most fun subject.|opinion
 George Washington was the first U.S. president.|fact
 Dogs make the best pets.|opinion
 There are seven days in a week.|fact
-That movie was boring.|opinion
+That story was boring.|opinion
 Our school has 450 students.|fact
 Everyone should learn to play an instrument.|opinion`);
   E('claim', 'Claim, reasons and evidence', ['Ideas and Support', 'Identify Claim'], 'Find the claim and how it is supported', `
@@ -4443,16 +4459,16 @@ A true story of a person's life written by someone else|biography
 A true story someone writes about their own life|autobiography
 A made-up story that could really happen today|realistic fiction
 A made-up story set in a real time in the past|historical fiction
-A story with magic or creatures that could not be real|fantasy
+A story with talking animals or imaginary places that could not be real|fantasy
 A text that gives facts about a real topic|informational text
 A text that tries to convince you of something|argumentative text
 A story passed down over time, like a fable or folktale|traditional tale
 A short story with animals that teaches a lesson|fable
-A story with a hero who does impossible, exaggerated things|tall tale
+A story about a farmer who does impossible, exaggerated things|tall tale
 A story written to be acted out on a stage|drama
 Writing with lines and stanzas that often has rhythm|poetry`);
   E('visual', 'Visualize and sensory words', ['Visualize'], 'Which sense does the description use?', `
-The bacon sizzled and popped in the pan.|hearing
+The pancakes sizzled and popped in the pan.|hearing
 The fresh challah smelled sweet and warm.|smell
 The kitten's fur was soft and fluffy.|touch
 The sunset painted the sky orange and purple.|sight
@@ -4475,7 +4491,7 @@ Making pictures in your mind while you read is called…|visualize
 Asking who, what, where, when, why, and how while you read helps you…|ask and answer questions`);
   E('craft', "Author's craft and media", ["Author's Craft", 'Media Techniques'], 'The tools writers and media use', `
 The author asks a question to grab your attention at the start.|hook
-The author uses words that make you feel scared or excited.|word choice
+The author uses words that make you feel nervous or excited.|word choice
 The author hints at something that will happen later.|foreshadowing
 The story jumps back to tell something that happened before.|flashback
 A video uses loud, fast music to make a scene exciting.|sound effects and music
@@ -4978,7 +4994,7 @@ Which is warmer: 40°F or 4°C?|40°F`);
 ✉️ an envelope|rectangle
 ⭐ the stars in a drawing|star
 🛑 a stop sign|octagon
-📺 a TV screen|rectangle`));
+🚪 a door|rectangle`));
   LL('sh3', 'Count the sides', 'How many sides? How many corners?', 'Shapes', lines(`
 How many sides does a triangle have?|3
 How many sides does a square have?|4
@@ -5019,7 +5035,7 @@ How many corners does a circle have?|0`), {math: true});
 👃 nose|n
 🐙 octopus|o
 🐷 pig|p
-👑 queen|q
+🪶 quill|q
 🌈 rainbow|r
 ☀️ sun|s
 🐢 turtle|t
@@ -5368,7 +5384,7 @@ What rhymes with star?|car|stop, sun, bell`).map(([q, a, w]) => [q, a, w.split('
   const STP = (id, title, subject, cards) => SETS.push({id: 'st-' + id, title, short: title, subject, folder: 'math', group: 'Statistics · Practice', grade: 9, math: true, cards});
   STP("center", "Mean, median, mode, range", "Find the center and range of a data set", [["Mean of 7, 2, 3, 14, 14", "8"], ["Median of 4, 18, 3, 19", "11"], ["Range of 6, 8, 3, 19", "16"], ["Mean of 15, 13, 18, 9, 5", "12"], ["Median of 16, 16, 10, 3, 5, 4", "7.5"], ["Mean of 1, 17, 10, 3, 9", "8"], ["Median of 12, 6, 12, 8, 18, 18, 17", "12"], ["Range of 8, 7, 17, 16, 12", "10"], ["Mean of 3, 13, 15, 13", "11"], ["Median of 5, 19, 15, 5", "10"], ["Mean of 1, 1, 4, 17, 5, 14, 7", "7"], ["Median of 8, 19, 11, 9, 18", "11"], ["Range of 17, 1, 15, 6, 20, 1", "19"], ["Mean of 18, 2, 11, 17, 17", "13"], ["Median of 9, 5, 15, 8, 4, 13, 16", "9"], ["Mean of 11, 14, 7, 12, 11", "11"], ["Median of 15, 15, 1, 13", "14"], ["Range of 9, 1, 3, 9, 3", "8"], ["Mean of 8, 4, 6, 9, 2, 6, 7", "6"], ["Median of 17, 6, 9, 12, 1", "9"], ["Mean of 4, 14, 16, 18, 13", "13"], ["Median of 8, 10, 2, 15, 6, 6, 9", "8"], ["Range of 2, 16, 9, 4, 7, 16", "14"], ["Mean of 16, 1, 10, 15, 3", "9"], ["Median of 18, 18, 7, 3, 2, 14, 15", "14"], ["Mean of 7, 8, 3, 6, 11, 18, 3", "8"], ["Median of 8, 12, 9, 19, 7", "9"], ["Range of 7, 13, 9, 11", "6"], ["Mean of 16, 9, 19, 12", "14"], ["Median of 16, 19, 16, 1, 3", "16"], ["Mean of 12, 13, 7, 1, 10, 17", "10"], ["Median of 7, 16, 7, 10", "8.5"], ["Range of 8, 15, 8, 9, 10", "7"], ["Mean of 8, 16, 14, 2", "10"], ["Median of 14, 2, 2, 6, 13, 15, 11", "11"], ["Mean of 6, 17, 15, 2", "10"], ["Median of 4, 1, 3, 9, 3", "3"], ["Range of 14, 8, 13, 2, 13", "12"], ["Mean of 12, 9, 11, 20", "13"], ["Median of 13, 9, 14, 16", "13.5"], ["Mode of 3, 8, 3, 1, 12, 5", "3"], ["Mode of 12, 3, 10, 4, 6, 6", "6"], ["Mode of 7, 3, 4, 7, 2, 11", "7"], ["Mode of 1, 8, 9, 9, 6, 3", "9"], ["Mode of 7, 2, 2, 5, 10, 2", "2"], ["Mode of 4, 2, 7, 8, 12, 8", "8"], ["Mode of 3, 4, 3, 7, 8, 10", "3"], ["Mode of 11, 4, 12, 9, 11, 2", "11"]]);
   STP("spread", "Spread: SD, variance, IQR", "Standard deviation, variance, IQR, standard error", [["Population standard deviation of 2, 4, 4, 4, 5, 5, 7, 9", "2"], ["Population variance of 2, 4, 4, 4, 5, 5, 7, 9", "4"], ["Population standard deviation of 1, 3, 5, 7, 9 (round to hundredths)", "2.83"], ["Population variance of 1, 3, 5, 7, 9", "8"], ["Population standard deviation of 10, 10, 10, 10", "0"], ["Population variance of 10, 10, 10, 10", "0"], ["Population standard deviation of 2, 4, 6, 8 (round to hundredths)", "2.24"], ["Population variance of 2, 4, 6, 8", "5"], ["Population standard deviation of 6, 8, 10 (round to hundredths)", "1.63"], ["Population variance of 6, 8, 10 (round to hundredths)", "2.67"], ["Population standard deviation of 1, 1, 7, 7", "3"], ["Population variance of 1, 1, 7, 7", "9"], ["Population standard deviation of 3, 5, 7, 9, 11 (round to hundredths)", "2.83"], ["Population variance of 3, 5, 7, 9, 11", "8"], ["Q1 = 12, Q3 = 20. Interquartile range", "8"], ["Q1 = 12, Q3 = 20. Upper outlier fence (Q3 + 1.5 × IQR)", "32"], ["Q1 = 35, Q3 = 52. Interquartile range", "17"], ["Q1 = 35, Q3 = 52. Upper outlier fence (Q3 + 1.5 × IQR)", "77.5"], ["Q1 = 4, Q3 = 11. Interquartile range", "7"], ["Q1 = 4, Q3 = 11. Upper outlier fence (Q3 + 1.5 × IQR)", "21.5"], ["Q1 = 60, Q3 = 85. Interquartile range", "25"], ["Q1 = 60, Q3 = 85. Upper outlier fence (Q3 + 1.5 × IQR)", "122.5"], ["σ = 10, n = 25. Standard error σ/√n", "2"], ["σ = 12, n = 36. Standard error σ/√n", "2"], ["σ = 20, n = 100. Standard error σ/√n", "2"], ["σ = 9, n = 81. Standard error σ/√n", "1"], ["σ = 15, n = 9. Standard error σ/√n", "5"]]);
-  STP("prob", "Probability basics", "Dice, coins, cards, marbles; answers in simplest form", [["P(rolling a 3 on a die)", "1/6"], ["P(rolling an even number on a die)", "1/2"], ["P(rolling a number greater than 4 on a die)", "1/3"], ["P(rolling a 7 on a die)", "0"], ["P(rolling a number less than 7 on a die)", "1"], ["P(heads on one coin flip)", "1/2"], ["P(two heads in two coin flips)", "1/4"], ["P(three heads in three coin flips)", "1/8"], ["P(at least one head in two flips)", "3/4"], ["P(drawing a heart from a deck of 52 cards)", "1/4"], ["P(drawing a king from a deck of 52 cards)", "1/13"], ["P(drawing a red card from a deck of 52 cards)", "1/2"], ["P(drawing the ace of spades)", "1/52"], ["P(rolling a sum of 7 with two dice)", "1/6"], ["P(rolling double sixes with two dice)", "1/36"], ["P(rolling a sum of 2 with two dice)", "1/36"], ["P(rolling a sum of 12 with two dice)", "1/36"], ["P(rolling doubles with two dice)", "1/6"], ["A bag has 3 red, 5 blue and 2 green marbles. P(red)", "3/10"], ["A bag has 3 red, 5 blue and 2 green marbles. P(not blue)", "1/2"], ["A bag has 4 red, 4 blue and 2 green marbles. P(red)", "2/5"], ["A bag has 4 red, 4 blue and 2 green marbles. P(not blue)", "3/5"], ["A bag has 2 red, 6 blue and 4 green marbles. P(red)", "1/6"], ["A bag has 2 red, 6 blue and 4 green marbles. P(not blue)", "1/2"], ["A bag has 5 red, 3 blue and 2 green marbles. P(red)", "1/2"], ["A bag has 5 red, 3 blue and 2 green marbles. P(not blue)", "7/10"], ["A bag has 1 red, 7 blue and 2 green marbles. P(red)", "1/10"], ["A bag has 1 red, 7 blue and 2 green marbles. P(not blue)", "3/10"], ["A bag has 6 red, 2 blue and 4 green marbles. P(red)", "1/2"], ["A bag has 6 red, 2 blue and 4 green marbles. P(not blue)", "5/6"], ["P(A) = 1/5. P(not A)", "4/5"], ["P(A) = 3/8. P(not A)", "5/8"], ["P(A) = 0.3. P(not A)", "0.7"], ["P(A) = 0.75. P(not A)", "0.25"], ["A and B are independent. P(A) = 1/2, P(B) = 1/3. P(A and B)", "1/6"], ["A and B are independent. P(A) = 1/4, P(B) = 1/2. P(A and B)", "1/8"], ["A and B are independent. P(A) = 0.5, P(B) = 0.4. P(A and B)", "0.2"], ["A and B are independent. P(A) = 2/3, P(B) = 3/4. P(A and B)", "1/2"], ["A and B are mutually exclusive. P(A) = 1/6, P(B) = 1/3. P(A or B)", "1/2"], ["A and B are mutually exclusive. P(A) = 0.2, P(B) = 0.5. P(A or B)", "0.7"], ["A and B are mutually exclusive. P(A) = 1/4, P(B) = 1/8. P(A or B)", "3/8"]]);
+  STP("prob", "Probability basics", "Dice, coins, cards, marbles; answers in simplest form", [["P(rolling a 3 on a die)", "1/6"], ["P(rolling an even number on a die)", "1/2"], ["P(rolling a number greater than 4 on a die)", "1/3"], ["P(rolling a 7 on a die)", "0"], ["P(rolling a number less than 7 on a die)", "1"], ["P(heads on one coin flip)", "1/2"], ["P(two heads in two coin flips)", "1/4"], ["P(three heads in three coin flips)", "1/8"], ["P(at least one head in two flips)", "3/4"], ["P(drawing a heart from a deck of 52 cards)", "1/4"], ["P(drawing a red marble from a bag with 4 red and 48 blue marbles)", "1/13"], ["P(drawing a red card from a deck of 52 cards)", "1/2"], ["P(drawing the ace of spades)", "1/52"], ["P(rolling a sum of 7 with two dice)", "1/6"], ["P(rolling double sixes with two dice)", "1/36"], ["P(rolling a sum of 2 with two dice)", "1/36"], ["P(rolling a sum of 12 with two dice)", "1/36"], ["P(rolling doubles with two dice)", "1/6"], ["A bag has 3 red, 5 blue and 2 green marbles. P(red)", "3/10"], ["A bag has 3 red, 5 blue and 2 green marbles. P(not blue)", "1/2"], ["A bag has 4 red, 4 blue and 2 green marbles. P(red)", "2/5"], ["A bag has 4 red, 4 blue and 2 green marbles. P(not blue)", "3/5"], ["A bag has 2 red, 6 blue and 4 green marbles. P(red)", "1/6"], ["A bag has 2 red, 6 blue and 4 green marbles. P(not blue)", "1/2"], ["A bag has 5 red, 3 blue and 2 green marbles. P(red)", "1/2"], ["A bag has 5 red, 3 blue and 2 green marbles. P(not blue)", "7/10"], ["A bag has 1 red, 7 blue and 2 green marbles. P(red)", "1/10"], ["A bag has 1 red, 7 blue and 2 green marbles. P(not blue)", "3/10"], ["A bag has 6 red, 2 blue and 4 green marbles. P(red)", "1/2"], ["A bag has 6 red, 2 blue and 4 green marbles. P(not blue)", "5/6"], ["P(A) = 1/5. P(not A)", "4/5"], ["P(A) = 3/8. P(not A)", "5/8"], ["P(A) = 0.3. P(not A)", "0.7"], ["P(A) = 0.75. P(not A)", "0.25"], ["A and B are independent. P(A) = 1/2, P(B) = 1/3. P(A and B)", "1/6"], ["A and B are independent. P(A) = 1/4, P(B) = 1/2. P(A and B)", "1/8"], ["A and B are independent. P(A) = 0.5, P(B) = 0.4. P(A and B)", "0.2"], ["A and B are independent. P(A) = 2/3, P(B) = 3/4. P(A and B)", "1/2"], ["A and B are mutually exclusive. P(A) = 1/6, P(B) = 1/3. P(A or B)", "1/2"], ["A and B are mutually exclusive. P(A) = 0.2, P(B) = 0.5. P(A or B)", "0.7"], ["A and B are mutually exclusive. P(A) = 1/4, P(B) = 1/8. P(A or B)", "3/8"]]);
   STP("z", "z-scores and the empirical rule", "How many standard deviations from the mean?", [["Mean 60, standard deviation 10. z-score of 50", "-1"], ["Mean 60, standard deviation 4. z-score of 56", "-1"], ["Mean 60, standard deviation 5. z-score of 50", "-2"], ["Mean 75, standard deviation 5. z-score of 70", "-1"], ["Mean 80, standard deviation 15. z-score of 65", "-1"], ["Mean 100, standard deviation 2. z-score of 106", "3"], ["Mean 75, standard deviation 2. z-score of 71", "-2"], ["Mean 50, standard deviation 10. z-score of 40", "-1"], ["Mean 500, standard deviation 10. z-score of 505", "0.5"], ["Mean 50, standard deviation 5. z-score of 45", "-1"], ["Mean 50, standard deviation 2. z-score of 48", "-1"], ["Mean 40, standard deviation 10. value with z = 3", "70"], ["Mean 60, standard deviation 12. value with z = 3", "96"], ["Mean 100, standard deviation 5. value with z = -2", "90"], ["Mean 100, standard deviation 8. value with z = -2", "84"], ["Mean 100, standard deviation 10. value with z = -1", "90"], ["Mean 40, standard deviation 8. value with z = 1", "48"], ["Mean 40, standard deviation 25. value with z = -1", "15"], ["Mean 40, standard deviation 10. value with z = 2", "60"], ["Mean 100, standard deviation 8. value with z = 3", "124"], ["Mean 100, standard deviation 5. value with z = -1", "95"], ["Empirical rule: percent of normal data within 1 standard deviation of the mean", "68"], ["Empirical rule: percent of normal data within 2 standard deviations of the mean", "95"], ["Empirical rule: percent of normal data within 3 standard deviations of the mean", "99.7"]]);
   STP("ev", "Expected value and binomial", "Expected value, binomial mean and SD, geometric", [["Expected value of one roll of a fair die", "3.5"], ["Expected number of heads in 10 fair coin flips", "5"], ["Expected number of heads in 50 fair coin flips", "25"], ["Binomial: n = 20, p = 0.5. Mean μ = np", "10"], ["Binomial: n = 10, p = 0.3. Mean μ = np", "3"], ["Binomial: n = 40, p = 0.25. Mean μ = np", "10"], ["Binomial: n = 50, p = 0.1. Mean μ = np", "5"], ["Binomial: n = 100, p = 0.2. Mean μ = np", "20"], ["Binomial: n = 30, p = 0.6. Mean μ = np", "18"], ["Binomial: n = 100, p = 0.5. Standard deviation √(npq)", "5"], ["Binomial: n = 25, p = 0.2. Standard deviation √(npq)", "2"], ["Binomial: n = 16, p = 0.5. Standard deviation √(npq)", "2"], ["Binomial: n = 400, p = 0.5. Standard deviation √(npq)", "10"], ["Geometric: P(success) = 1/6. Expected number of trials until the first success", "6"], ["Geometric: P(success) = 1/4. Expected number of trials until the first success", "4"], ["Geometric: P(success) = 0.2. Expected number of trials until the first success", "5"], ["Geometric: P(success) = 0.5. Expected number of trials until the first success", "2"], ["Expected value: P(0) = 0.5, P(1) = 0.3, P(2) = 0.2", "0.7"], ["Expected value: P(1) = 0.2, P(2) = 0.5, P(3) = 0.3", "2.1"], ["Expected value: P(0) = 0.6, P(10) = 0.3, P(20) = 0.1", "5"], ["Expected value: P(2) = 0.25, P(4) = 0.5, P(6) = 0.25", "4"], ["Expected value: P(0) = 0.1, P(1) = 0.2, P(2) = 0.3, P(3) = 0.4", "2"]]);
 
@@ -8645,18 +8661,19 @@ const fuzzTotal = () => +store.get('fuzz', 0) || 0;
 function fuzz(set, st) {
   if (!needs(set, st, 4)) return;
   const tot = fuzzTotal(), got = HATS.filter(h => h[2] <= tot), nxt = HATS.find(h => h[2] > tot);
-  gameShell(set, st, {id: 'fuzz', name: 'Bug Lab', img: '🐛', unit: 'bugs',
-    how: ['Each task is a little machine: <b>drag</b> the right thing with your finger or mouse.', 'Feed the machine, fill the jar, or build the bridge.', 'The bug with the <b>right answer</b> does the job. Wrong ones bounce back and cost a heart (3 hearts).', 'Every bug you build earns a hat for your own bug!'],
+  gameShell(set, st, {id: 'fuzz', name: 'Bug Lab', img: '🐛', unit: 'jumps',
+    how: ['Your bug jumps up, higher and higher! <b>Tap the leaf with the right answer</b> and watch it leap.', 'A wrong one? Your bug tumbles down and you lose a heart (you have 3).', 'Every so often there is a machine, jar or bridge to <b>drag</b> things into instead.', 'Every jump gets you closer to a new hat for your bug, and the sky changes as you climb!'],
     levels: [['Easy', '3 choices'], ['Medium', '4 choices'], ['Hard', '4 choices, beat the clock']],
     picks: {label: `Your bug's hat · ${tot} bugs built${nxt ? ` · next hat at ${nxt[2]}` : ' · all hats won!'}`, opts: got.map(h => ['h-' + h[0], h[1]])},
     run: ({box, level, pick, end}) => {
       const hat = String(pick || 'h-none').slice(2), next = qGen(set), missed = [], nOpt = level ? 4 : 3, secs = [0, 0, 11][level];
-      let q, score = 0, lives = 3, busy = false, n = Math.random() * 3 | 0, tmo = 0, won = '';
-      box.innerHTML = `<div class="hud"><span>Bugs <b id="sc">0</b></span><span id="lv">${'❤️'.repeat(3)}</span></div>
+      let q, score = 0, lives = 3, busy = false, n = Math.random() * 3 | 0, tmo = 0, won = '', sx = 50, bgy = 0;
+      box.innerHTML = `<div class="hud"><span>Jumps <b id="sc">0</b></span><span>Height <b id="ht">0</b> m</span><span id="lv">${'❤️'.repeat(3)}</span></div>
         <div class="q center gq qbar"><div class="label" id="lab"></div><div class="prompt" id="pr"></div></div>
         <div class="bl" id="bl"></div>`;
       const bl = $('#bl'), pr = $('#pr'), lab = $('#lab');
-      const kinds = [['factory', 'Drag the bug with the answer into the machine'], ['jars', 'Drop your bug into the jar with the answer'], ['bridge', 'Drag the plank with the answer onto the bridge']];
+      const kinds = {jump: 'Tap the leaf with the answer to jump up', factory: 'Drag the bug with the answer into the machine', jars: 'Drop your bug into the jar with the answer', bridge: 'Drag the plank with the answer onto the bridge'};
+      const seq = ['jump', 'jump', 'jump', 'factory', 'jump', 'jump', 'jump', 'jars', 'jump', 'jump', 'jump', 'bridge'];
       const hit = (x, y, el, pad = 18) => {const r = el.getBoundingClientRect(); return x > r.left - pad && x < r.right + pad && y > r.top - pad && y < r.bottom + pad;};
       /* make an element draggable. drop(target) → true if it was right (stays), false (springs back). A plain tap or Enter uses the first target. */
       const drag = (el, targets, drop) => {
@@ -8673,7 +8690,7 @@ function fuzz(set, st) {
       const hearts = () => {$('#lv').textContent = '❤️'.repeat(lives) + '🖤'.repeat(3 - lives);};
       const lose = (why) => {
         missed.push(q.k); lives--; hearts(); busy = true; clearTimeout(tmo);
-        if (lives <= 0) later(() => end(score, {title: 'Lab closed!', sub: `bugs built${won}`, missed}), 900);
+        if (lives <= 0) later(() => end(score, {title: score >= 12 ? 'What a climb!' : 'Back down to earth!', sub: `jumps · ${score * 5} m high${won}`, missed}), 900);
         else if (why === 'time') later(newQ, 900);
         else busy = false;
       };
@@ -8688,9 +8705,33 @@ function fuzz(set, st) {
       const timer = () => {if (!secs) return; bl.insertAdjacentHTML('afterbegin', `<div class="tbar"><i style="animation-duration:${secs}s"></i></div>`); tmo = setTimeout(() => {if (!busy) {bl.classList.add('late'); lose('time');}}, secs * 1000);};
       const optHTML = v => `<span class="lab" dir="auto">${esc(v)}</span>`;
       function newQ() {
-        busy = false; q = next(); const [kind, text] = kinds[n++ % 3]; lab.textContent = text; pr.innerHTML = qP(q);
-        const opts = optsOf(); bl.className = 'bl ' + kind; bl.innerHTML = '';
-        if (kind === 'factory') {
+        busy = false; q = next(); const kind = seq[n++ % seq.length], text = kinds[kind]; lab.textContent = text; pr.innerHTML = qP(q);
+        const opts = optsOf(); bl.className = 'bl ' + (kind === 'jump' ? 'bjump' : kind); bl.innerHTML = '';
+        if (kind === 'jump') {
+          const xs = shuffle([15, 38, 62, 85]).slice(0, opts.length), ys = shuffle([14, 28, 42, 56]).slice(0, opts.length), tier = score < 8 ? 0 : score < 20 ? 1 : 2;
+          bl.classList.add('bt' + tier);
+          bl.innerHTML = `<div class="jpond" style="--sx:${sx}%;background-position:0 ${bgy}px,0 ${bgy * .6}px,0 0">${score === 0 ? '<div class="gnd"></div>' : ''}<div class="jin" id="jin"><div class="pad start"></div><div class="jhero" id="jh">${bugSVG(BUGC[n % 6], hat, 'big')}</div>
+            ${opts.map((v, i) => `<button class="pad go" data-v="${esc(v)}" style="left:${xs[i]}%;top:${ys[i]}%;animation-delay:${i * .1}s"><span class="lab" dir="auto">${esc(v)}</span></button>`).join('')}</div></div>`;
+          const hero = $('#jh'), pads = [...bl.querySelectorAll('.pad.go')], jp = bl.querySelector('.jpond'), jin = $('#jin'), st0 = bl.querySelector('.pad.start');
+          pads.forEach(pad => pad.onclick = () => {
+            if (busy || pad.disabled) return; busy = true; clearTimeout(tmo);
+            const ok = pad.dataset.v === q.right, hr = hero.getBoundingClientRect(), pr = pad.getBoundingClientRect(), jr = jp.getBoundingClientRect();
+            const dx = pr.left + pr.width / 2 - (hr.left + hr.width / 2), dy = pr.top + pr.height * .3 - hr.bottom;
+            const a = hero.animate([{transform: 'translate(0,0) scale(1.1,.85)', easing: 'cubic-bezier(.2,.7,.3,1)'}, {transform: `translate(${dx / 2}px,${dy - 80}px) scale(.95,1.12)`, offset: .55, easing: 'ease-in'}, {transform: `translate(${dx}px,${dy}px) scale(1.1,.88)`}], {duration: 800, fill: 'forwards'});
+            a.onfinish = () => {
+              if (ok) {
+                pad.classList.add('landed'); busy = false; sx = Math.round(100 * (pr.left + pr.width / 2 - jr.left) / jr.width);
+                const Y = st0.getBoundingClientRect().top - pr.top; bgy += Y;
+                later(() => {jin.style.transform = `translateY(${Y}px)`; jp.style.backgroundPosition = `0 ${bgy}px,0 ${bgy * .6}px,0 0`;}, 250);
+                win(() => {$('#ht').textContent = score * 5; $('#ht').parentNode.classList.add('up'); later(() => $('#ht').parentNode.classList.remove('up'), 700);});
+              } else {
+                pad.classList.add('sink'); pad.disabled = true;
+                hero.animate([{transform: `translate(${dx}px,${dy}px)`, opacity: 1}, {transform: `translate(${dx * .6}px,${jr.height}px) rotate(70deg)`, opacity: 0}], {duration: 650, fill: 'forwards', easing: 'ease-in'});
+                busy = false; lose(); later(() => {if (!hero.isConnected) return; hero.getAnimations().forEach(x => x.cancel()); hero.classList.remove('back'); void hero.offsetWidth; hero.classList.add('back');}, 900);
+              }
+            };
+          });
+        } else if (kind === 'factory') {
           bl.innerHTML = `<div class="mach" id="mach"><div class="gear g1">⚙️</div><div class="gear g2">⚙️</div><div class="hopper" id="tg"><b>▼</b></div><div class="screen">${'🔧'}</div><div class="belt"></div><div class="out" id="out"></div></div>
             <div class="bugrow">${opts.map((v, i) => `<button class="fb" data-v="${esc(v)}">${bugSVG(BUGC[(i + n) % 6], '')}${optHTML(v)}</button>`).join('')}</div>`;
           const tg = $('#tg'), mach = $('#mach');
