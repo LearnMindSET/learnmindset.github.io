@@ -449,6 +449,44 @@ body.gm main.wrap{max-width:1240px}
 .qbar{margin:0!important;padding:10px 16px!important;max-width:none}
 .qbar .label{margin:0}.qbar .prompt{margin:2px 0!important;font-size:clamp(22px,3vw,32px)}
 .gplay .tip{color:#fff}
+
+/* bug lab */
+.th-fuzz{--thbg:linear-gradient(#a78bfa,#6d28d9)}
+.bl{position:relative;max-width:min(720px,100%);width:100%;margin:0 auto;height:calc(100dvh - 300px);min-height:330px;max-height:520px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:12px;border-radius:18px;background:linear-gradient(#c4f1a4,#7cc65a);overflow:hidden;box-shadow:inset 0 0 0 4px rgba(255,255,255,.35)}
+.bl.late{animation:shake .4s}.bl button{background:none!important;box-shadow:none!important;border:0!important;min-height:0!important}.bl .hero{width:auto}
+.bug{width:clamp(56px,11vh,96px);height:auto;display:block;filter:drop-shadow(0 4px 3px rgba(0,0,0,.35))}.bug.big{width:clamp(80px,17vh,140px)}
+.tbar{position:absolute;left:12px;right:12px;top:6px;height:8px;border-radius:9px;background:rgba(0,0,0,.2);overflow:hidden}.tbar i{display:block;height:100%;background:#facc15;transform-origin:left;animation:tshrink linear forwards}
+@keyframes tshrink{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.lab{display:block;margin-top:-8px;background:#fff;color:#17181c;border:3px solid #17181c;border-radius:10px;padding:2px 10px;font:700 clamp(15px,2.3vh,22px) Fredoka,sans-serif;max-width:150px;line-height:1.2;text-align:center}
+.fb,.plank,.jar,.hero{border:0;background:none;padding:0;cursor:grab;font:inherit;color:inherit;user-select:none;-webkit-user-select:none;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.fb,.jar{display:flex;flex-direction:column;align-items:center}
+.drag{cursor:grabbing;z-index:20;transition:none!important;position:relative}.over{outline:4px dashed #fff;outline-offset:4px}
+.nope{animation:shake .4s;opacity:.45}.nope .lab{background:#ff8787}
+.bugrow,.planks,.jars{display:flex;justify-content:space-around;align-items:flex-end;gap:8px;flex-wrap:wrap}
+.mach{position:relative;flex:1;margin:18px auto 0;width:min(420px,92%);border-radius:18px 18px 8px 8px;background:linear-gradient(#94a3b8,#475569);border:4px solid #1e293b;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8px 8px 10px;min-height:0}
+.hopper{width:60%;height:34%;max-height:70px;background:#1e293b;border-radius:0 0 40px 40px;display:grid;place-items:center;color:#facc15;font-size:28px;margin-top:-4px;box-shadow:inset 0 -8px 0 #0f172a}
+.screen{font-size:22px}.belt{width:90%;height:12px;border-radius:9px;background:repeating-linear-gradient(90deg,#1e293b 0 12px,#334155 12px 24px)}
+.mach.run .belt{animation:belt .3s linear infinite}@keyframes belt{to{background-position:24px 0}}
+.mach.run{animation:rumble .15s 6}.mach.sputter{animation:shake .4s;filter:saturate(.3)}
+@keyframes rumble{50%{transform:translateY(3px)}}
+.gear{position:absolute;font-size:26px;top:6px}.gear.g1{left:8px}.gear.g2{right:8px}.mach.run .gear{animation:spin .6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.out{min-height:clamp(60px,12vh,100px);display:flex;align-items:center;gap:6px}.out .pop{animation:popout .6s cubic-bezier(.3,1.7,.5,1)}.spark{font-size:26px;animation:popout .8s}
+@keyframes popout{from{transform:translateY(30px) scale(0)}to{transform:none}}
+.fb.eaten{animation:eaten .6s forwards;pointer-events:none}@keyframes eaten{to{transform:translateY(-40vh) scale(.2);opacity:0}}
+.bl.jars{align-items:center}.hero{align-self:center;touch-action:none}.hero.into{animation:into .8s forwards;pointer-events:none}
+@keyframes into{40%{transform:translateY(120px) scale(.7)}to{transform:translateY(190px) scale(.3);opacity:0}}
+.jar{position:relative;flex:1 1 90px;max-width:160px;cursor:pointer}
+.jar .glass{display:block;width:clamp(70px,12vh,110px);height:clamp(80px,15vh,130px);border-radius:12px 12px 26px 26px;border:4px solid rgba(255,255,255,.9);background:rgba(255,255,255,.3);box-shadow:inset 0 0 14px rgba(255,255,255,.6)}
+.jar .lid{display:block;width:clamp(64px,11vh,100px);height:10px;border-radius:6px;background:#b45309;margin-bottom:-2px;transition:transform .4s}
+.jar .lab{position:absolute;bottom:18%;margin:0}.jar.good .glass{background:rgba(250,204,21,.75);box-shadow:0 0 24px #fde047}.jar.good .lid{transform:translateY(-18px) rotate(-18deg)}
+.bl.bridge{justify-content:space-around}.river{position:relative;display:flex;align-items:center;justify-content:space-between;height:46%;min-height:120px;background:linear-gradient(#60a5fa,#2563eb);border-radius:14px;border:4px solid #1e3a8a;padding:0}
+.bank{height:100%;width:26%;background:#a16207;display:flex;align-items:center;justify-content:center;font-size:34px;border-radius:8px;transition:transform .8s}
+.river .gap{flex:1;height:100%;display:grid;place-items:center;color:#fff;font:700 36px Fredoka,sans-serif;transition:.2s}.river .gap.over{background:rgba(255,255,255,.25)}
+.river .gap .plank{width:100%;cursor:default}.river .gap .lab{border-radius:0;border-width:3px;background:#facc15;max-width:none;margin:0 auto;width:100%;padding:8px 4px}
+.river.cross .walker{animation:cross 1s .2s forwards}@keyframes cross{to{transform:translateX(min(62vw,430px))}}
+.plank .lab{background:#fcd34d;margin:0;border-radius:6px;border-width:3px;padding:10px 16px;max-width:170px}.plank.sink{animation:sink .6s forwards}@keyframes sink{to{transform:translateY(60px) rotate(25deg);opacity:0}}
+.fz-won{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:#fff;color:#17181c;border:3px solid #7c3aed;border-radius:99px;padding:6px 16px;font:700 17px Fredoka,sans-serif;z-index:30;animation:popout .5s}
+@media (prefers-reduced-motion:reduce){.bl *{animation-duration:.01s!important}}
 /* whack */
 .gplay .field{flex:1;max-width:min(680px,100%);width:100%;margin:0 auto;min-height:0;height:calc(100dvh - 290px);max-height:560px;grid-template-rows:repeat(3,1fr);gap:10px;padding:12px;background:linear-gradient(#77c043,#4f9a2f);border-radius:22px;box-shadow:inset 0 -10px 0 rgba(0,0,0,.15)}
 .hole{position:relative;border-radius:50%/40%;background:radial-gradient(ellipse at 50% 70%,#2b1a0b 55%,#5a3a1a 56%,#6b4a24 70%,transparent 71%);overflow:hidden;min-height:0}
@@ -5634,7 +5672,7 @@ function folderPage(fid, path = []) {
   searchUI($('#main'), null, s => folderOf(s).id === f.id); /* a subject page searches only that subject */
 }
 
-const GAME_IDS = ['chef','race','spin','trail','show','match','meteor','maze','whack','balloon','soccer','hockey','baseball','football','hoops','paint','memory','pilot','factfib','wsearch'];
+const GAME_IDS = ['chef','race','spin','trail','show','match','meteor','maze','whack','fuzz','balloon','soccer','hockey','baseball','football','hoops','paint','memory','pilot','factfib','wsearch'];
 const MODES = [['cards','Cards'],['learn','Learn'],['write','Write'],['quiz','Quiz'],['timed','Timed test'],['games','Games'],['context','In context'],['fix','Catch the mistake'],['listen','Listen & spell'],['spot','Catch the mistake'],['scramble','Unscramble'],['test','Practice test'],['build','Build words'],['read','Read aloud'],['hpuz','Letter puzzles'],['boss','🔥 Challenge'], ...GAME_IDS.map(g => [g])];
 const isLittle = set => folderOf(set).id === 'little';
 /* little ones can't type yet: only tap-and-pick modes */
@@ -5718,7 +5756,7 @@ function mode(set) {
   app.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === S.mode || (b.dataset.m === 'games' && GAME_IDS.includes(S.mode))));
   const mo = app.querySelector('.modes .more'); if (mo) {mo.open = false; mo.classList.toggle('on', !!mo.querySelector('[aria-pressed=true]'));}
   const st = $('#stage');
-  ({cards, learn, write, quiz, games, context, fix, listen, spot, scramble, test, timed, build, read, hpuz, boss, match, meteor, maze, whack, balloon, soccer, hockey, baseball, football, hoops, paint, memory, pilot, factfib, wsearch, chef: gChef, race: gRace, spin: gSpin, trail: gTrail, show: gShow})[S.mode](set, st);
+  ({cards, learn, write, quiz, games, context, fix, listen, spot, scramble, test, timed, build, read, hpuz, boss, match, meteor, maze, whack, fuzz, balloon, soccer, hockey, baseball, football, hoops, paint, memory, pilot, factfib, wsearch, chef: gChef, race: gRace, spin: gSpin, trail: gTrail, show: gShow})[S.mode](set, st);
 }
 
 
@@ -8386,6 +8424,105 @@ function whack(set, st) {
     }});
 }
 
+/* ===== Bug Lab: bugs, machines, jars and bridges. Every question is a task you do with drag and drop ===== */
+const BUGC = ['#8b5cf6', '#10b981', '#f59e0b', '#ef4444', '#3b82f6', '#ec4899'];
+const HATS = [['none', 'No hat', 0], ['party', 'Party hat', 5], ['bow', 'Bow', 15], ['glass', 'Cool shades', 30], ['cap', 'Baseball cap', 50], ['crown', 'Crown', 80], ['flower', 'Flower', 120], ['top', 'Top hat', 170], ['star', 'Star wand', 230]];
+const HATSVG = {
+  party: '<path d="M27 27 L49 27 L38 0Z" fill="#f43f5e" stroke="#9f1239" stroke-width="2"/><circle cx="38" cy="0" r="4" fill="#fde047"/>',
+  bow: '<path d="M38 24 L22 14 L22 34Z M38 24 L54 14 L54 34Z" fill="#ec4899" stroke="#9d174d" stroke-width="2"/><circle cx="38" cy="24" r="5" fill="#f9a8d4"/>',
+  glass: '<rect x="20" y="36" width="15" height="12" rx="5" fill="#111"/><rect x="41" y="36" width="15" height="12" rx="5" fill="#111"/><path d="M35 41 H41" stroke="#111" stroke-width="3"/>',
+  cap: '<path d="M18 28 Q38 2 58 28Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/><path d="M52 27 H72" stroke="#1e3a8a" stroke-width="5" stroke-linecap="round"/>',
+  crown: '<path d="M22 28 L22 10 L31 19 L38 6 L45 19 L54 10 L54 28Z" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>',
+  flower: '<g transform="translate(52 20)"><circle r="3.5" cy="-7" fill="#fb7185"/><circle r="3.5" cy="7" fill="#fb7185"/><circle r="3.5" cx="-7" fill="#fb7185"/><circle r="3.5" cx="7" fill="#fb7185"/><circle r="4" fill="#fde047"/></g>',
+  top: '<rect x="23" y="24" width="30" height="4" rx="2" fill="#111"/><rect x="28" y="4" width="20" height="22" fill="#111"/><rect x="28" y="19" width="20" height="4" fill="#dc2626"/>',
+  star: '<path d="M60 22 L74 8" stroke="#a16207" stroke-width="3"/><path d="M74 -2 L77 5 L84 5 L78 10 L81 17 L74 13 L67 17 L70 10 L64 5 L71 5Z" fill="#fde047" stroke="#ca8a04" stroke-width="1.5"/>'
+};
+const bugSVG = (col, hat, cls = '') => `<svg class="bug ${cls}" viewBox="0 -4 86 90" aria-hidden="true">
+  <g stroke="#17181c" stroke-width="3" stroke-linecap="round"><path d="M20 58 L8 66 M20 66 L10 78 M56 58 L68 66 M56 66 L66 78"/><path d="M30 24 L24 8 M46 24 L52 8" fill="none"/></g>
+  <circle cx="24" cy="8" r="4" fill="#17181c"/><circle cx="52" cy="8" r="4" fill="#17181c"/>
+  <circle cx="38" cy="50" r="28" fill="none" stroke="${col}" stroke-width="7" stroke-dasharray="2 5"/>
+  <circle cx="38" cy="50" r="24" fill="${col}" stroke="#17181c" stroke-width="3"/>
+  <ellipse cx="38" cy="58" rx="13" ry="9" fill="#fff" opacity=".25"/>
+  <circle cx="29" cy="44" r="7" fill="#fff"/><circle cx="47" cy="44" r="7" fill="#fff"/><circle cx="30" cy="45" r="3.4" fill="#17181c"/><circle cx="46" cy="45" r="3.4" fill="#17181c"/>
+  <path d="M29 58 Q38 67 47 58" fill="none" stroke="#17181c" stroke-width="3" stroke-linecap="round"/>${HATSVG[hat] || ''}</svg>`;
+const fuzzTotal = () => +store.get('fuzz', 0) || 0;
+function fuzz(set, st) {
+  if (!needs(set, st, 4)) return;
+  const tot = fuzzTotal(), got = HATS.filter(h => h[2] <= tot), nxt = HATS.find(h => h[2] > tot);
+  gameShell(set, st, {id: 'fuzz', name: 'Bug Lab', img: '🐛', unit: 'bugs',
+    how: ['Each task is a little machine: <b>drag</b> the right thing with your finger or mouse.', 'Feed the machine, fill the jar, or build the bridge.', 'The bug with the <b>right answer</b> does the job. Wrong ones bounce back and cost a heart (3 hearts).', 'Every bug you build earns a hat for your own bug!'],
+    levels: [['Easy', '3 choices'], ['Medium', '4 choices'], ['Hard', '4 choices, beat the clock']],
+    picks: {label: `Your bug's hat · ${tot} bugs built${nxt ? ` · next hat at ${nxt[2]}` : ' · all hats won!'}`, opts: got.map(h => ['h-' + h[0], h[1]])},
+    run: ({box, level, pick, end}) => {
+      const hat = String(pick || 'h-none').slice(2), next = qGen(set), missed = [], nOpt = level ? 4 : 3, secs = [0, 0, 11][level];
+      let q, score = 0, lives = 3, busy = false, n = Math.random() * 3 | 0, tmo = 0, won = '';
+      box.innerHTML = `<div class="hud"><span>Bugs <b id="sc">0</b></span><span id="lv">${'❤️'.repeat(3)}</span></div>
+        <div class="q center gq qbar"><div class="label" id="lab"></div><div class="prompt" id="pr"></div></div>
+        <div class="bl" id="bl"></div>`;
+      const bl = $('#bl'), pr = $('#pr'), lab = $('#lab');
+      const kinds = [['factory', 'Drag the bug with the answer into the machine'], ['jars', 'Drop your bug into the jar with the answer'], ['bridge', 'Drag the plank with the answer onto the bridge']];
+      const hit = (x, y, el, pad = 18) => {const r = el.getBoundingClientRect(); return x > r.left - pad && x < r.right + pad && y > r.top - pad && y < r.bottom + pad;};
+      /* make an element draggable. drop(target) → true if it was right (stays), false (springs back). A plain tap or Enter uses the first target. */
+      const drag = (el, targets, drop) => {
+        let id = null, sx = 0, sy = 0, moved = false;
+        const go = t => {if (busy || !t) return; busy = true; const r = drop(t); if (r !== 'keep') {el.style.transform = '';} busy = false;};
+        el.style.touchAction = 'none';
+        el.onpointerdown = e => {if (busy || el.disabled) return; id = e.pointerId; el.setPointerCapture(id); sx = e.clientX; sy = e.clientY; moved = false; el.classList.add('drag'); e.preventDefault();};
+        el.onpointermove = e => {if (id !== e.pointerId) return; const dx = e.clientX - sx, dy = e.clientY - sy; if (Math.abs(dx) + Math.abs(dy) > 8) moved = true; el.style.transform = `translate(${dx}px,${dy}px) scale(1.12)`; targets().forEach(t => t.classList.toggle('over', hit(e.clientX, e.clientY, t)));};
+        el.onpointerup = e => {if (id !== e.pointerId) return; id = null; el.classList.remove('drag'); targets().forEach(t => t.classList.remove('over'));
+          const t = moved ? targets().find(t => hit(e.clientX, e.clientY, t)) : null; el.style.transform = ''; if (t) go(t);};
+        el.onpointercancel = () => {id = null; el.classList.remove('drag'); el.style.transform = '';};
+        el.onclick = e => {if (e.detail === 0) go(targets()[0]);};
+      };
+      const hearts = () => {$('#lv').textContent = '❤️'.repeat(lives) + '🖤'.repeat(3 - lives);};
+      const lose = (why) => {
+        missed.push(q.k); lives--; hearts(); busy = true; clearTimeout(tmo);
+        if (lives <= 0) later(() => end(score, {title: 'Lab closed!', sub: `bugs built${won}`, missed}), 900);
+        else if (why === 'time') later(newQ, 900);
+        else busy = false;
+      };
+      const win = fx => {
+        busy = true; clearTimeout(tmo); score++; $('#sc').textContent = score;
+        const t = fuzzTotal() + 1; store.set('fuzz', t);
+        const h = HATS.find(h => h[2] === t); if (h && h[2]) won = ` · New hat: ${h[1]}!`;
+        if (h && h[2]) {const b = document.createElement('div'); b.className = 'fz-won'; b.textContent = '🎩 New hat unlocked: ' + h[1] + '!'; box.appendChild(b); later(() => b.remove(), 2200);}
+        fx(); later(newQ, 1300);
+      };
+      const optsOf = () => {const o = q.opts.filter(v => v !== q.right); return shuffle([q.right, ...shuffle(o).slice(0, nOpt - 1)]);};
+      const timer = () => {if (!secs) return; bl.insertAdjacentHTML('afterbegin', `<div class="tbar"><i style="animation-duration:${secs}s"></i></div>`); tmo = setTimeout(() => {if (!busy) {bl.classList.add('late'); lose('time');}}, secs * 1000);};
+      const optHTML = v => `<span class="lab" dir="auto">${esc(v)}</span>`;
+      function newQ() {
+        busy = false; q = next(); const [kind, text] = kinds[n++ % 3]; lab.textContent = text; pr.innerHTML = qP(q);
+        const opts = optsOf(); bl.className = 'bl ' + kind; bl.innerHTML = '';
+        if (kind === 'factory') {
+          bl.innerHTML = `<div class="mach" id="mach"><div class="gear g1">⚙️</div><div class="gear g2">⚙️</div><div class="hopper" id="tg"><b>▼</b></div><div class="screen">${'🔧'}</div><div class="belt"></div><div class="out" id="out"></div></div>
+            <div class="bugrow">${opts.map((v, i) => `<button class="fb" data-v="${esc(v)}">${bugSVG(BUGC[(i + n) % 6], '')}${optHTML(v)}</button>`).join('')}</div>`;
+          const tg = $('#tg'), mach = $('#mach');
+          bl.querySelectorAll('.fb').forEach(b => drag(b, () => [tg], () => {
+            if (b.dataset.v === q.right) {b.classList.add('eaten'); mach.classList.add('run'); win(() => later(() => {mach.classList.remove('run'); $('#out').innerHTML = bugSVG(BUGC[n % 6], hat, 'pop') + '<i class="spark">✨</i>';}, 700)); return 'keep';}
+            mach.classList.add('sputter'); later(() => mach.classList.remove('sputter'), 500); b.classList.add('nope'); b.disabled = true; lose(); return 'no';
+          }));
+        } else if (kind === 'jars') {
+          bl.innerHTML = `<div class="hero">${bugSVG(BUGC[n % 6], hat, 'big')}</div><div class="jars">${opts.map(v => `<button class="jar" data-v="${esc(v)}"><i class="lid"></i><span class="glass"></span>${optHTML(v)}</button>`).join('')}</div>`;
+          const hero = bl.querySelector('.hero'), jars = [...bl.querySelectorAll('.jar')], pick1 = j => {
+            if (busy) return; if (j.dataset.v === q.right) {j.classList.add('good'); hero.classList.add('into'); win(() => {}); } else {j.classList.add('nope'); j.disabled = true; lose();}};
+          drag(hero, () => jars.filter(j => !j.disabled), j => {if (j.dataset.v === q.right) {j.classList.add('good'); hero.classList.add('into'); win(() => {}); return 'keep';} j.classList.add('nope'); j.disabled = true; lose(); return 'no';});
+          hero.tabIndex = 0; jars.forEach(j => j.onclick = () => pick1(j));
+        } else {
+          bl.innerHTML = `<div class="river"><div class="bank l">${bugSVG(BUGC[n % 6], hat, 'walker')}</div><div class="gap" id="tg"><span>?</span></div><div class="bank r"><b>🏁</b></div></div>
+            <div class="planks">${opts.map(v => `<button class="plank" data-v="${esc(v)}">${optHTML(v)}</button>`).join('')}</div>`;
+          const tg = $('#tg'), river = bl.querySelector('.river');
+          bl.querySelectorAll('.plank').forEach(p => drag(p, () => [tg], () => {
+            if (p.dataset.v === q.right) {p.classList.add('laid'); tg.innerHTML = ''; tg.appendChild(p); p.style.transform = ''; river.classList.add('cross'); win(() => {}); return 'keep';}
+            p.classList.add('sink'); p.disabled = true; lose(); return 'no';
+          }));
+        }
+        timer();
+      }
+      newQ();
+    }});
+}
+
 /* ===== Balloon pop ===== */
 function balloon(set, st) {
   if (!needs(set, st, 2)) return;
@@ -10084,6 +10221,7 @@ const GAMES = [
   ['spin', 'Spin & Win', 'Earn spins, win prizes on the wheel.', '#7048e8', '🎡', null, 1],
   ['trail', 'Treasure Trail', 'Sail the island map to the buried treasure.', '#0c8599', '🧭', null, 1],
   ['show', 'The Challenge Show', 'Quiz-show rounds, double points, sudden death.', '#c2255c', '🎤', null, 1],
+  ['fuzz', 'Bug Lab', 'Drag bugs into machines, jars and bridges.', '#7c3aed', '🐛', null, 1],
   ['whack', 'Whack-a-mole', 'Bonk the critter with the right answer.', '#3f8f2a', 'chipmunk2'],
   ['balloon', 'Balloon pop', 'Pop the right balloon. Wrong ones go BANG!', '#e64980', 'balloon'],
   ['soccer', 'Penalty kicks', 'Aim, power, and beat the goalie.', '#1f6f3a', 'penalty'],
