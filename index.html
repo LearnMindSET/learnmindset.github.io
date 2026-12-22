@@ -260,7 +260,7 @@ p.tm{background:none!important;color:var(--ink)!important;font-size:15px}
 .linkbtn{min-height:auto;padding:0;border:0;background:none;color:var(--blue);text-decoration:underline;font-weight:700}
 .tip.left{text-align:left;max-width:1000px;margin:0 auto 12px}
 .tlist{list-style:none;padding:0;display:grid;gap:6px;margin:12px 0}
-.tlist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 8px 8px 14px;background:var(--zone);border-radius:10px;font-weight:700;overflow-wrap:anywhere}
+.tlist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 8px 8px 14px;background:var(--zone);border-radius:10px;font-weight:700;overflow-wrap:anywhere;flex-wrap:wrap}
 .tlist button{min-height:36px;padding:4px 12px;font-size:15px}
 textarea{font:inherit;font-size:16px;width:100%;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);line-height:1.5}
 .dot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px}
@@ -691,7 +691,7 @@ body.gm main.wrap{max-width:1240px}
 .schip:hover{transform:translateY(-2px);border-color:var(--ink)}.schip b{font-size:16px}.schip span{font-size:13px;color:var(--soft);font-weight:600}
 @media(max-width:640px){.srow{flex-direction:column;align-items:flex-start;gap:6px}.srow h3{flex:none}}
 body.hebset .prompt,body.hebset .card .face,body.hebset .opt span,body.hebset .mole span,body.hebset .bal span,body.hebset .cl b,body.hebset .ws-clue,.hebbig,.rcell,.bres,.bw,.htile{font-family:"SBL Hebrew","Taamey Frank CLM","Arial Hebrew","David","Noto Sans Hebrew",Nunito,sans-serif}
-.prompt,.card .face,.opt span,.choice,.tq legend{unicode-bidi:plaintext}
+.prompt,.card .face,.opt span,.choice,.tq legend,.sheet li,.sheet td,.sheet .opt,.sheet p span,.fcard span,textarea,#sc{unicode-bidi:plaintext}textarea{text-align:start}.hebtxt,[dir=rtl]{unicode-bidi:isolate}
 body.hebset .card .face .term,body.hebset .q .prompt{font-size:clamp(34px,5vw,56px)}
 .hebbig{display:block;font-size:44px;direction:rtl}
 .buildout{display:flex;justify-content:center;align-items:center;gap:8px;direction:rtl;margin:10px 0 14px;font-size:44px}
@@ -764,7 +764,7 @@ body{padding-bottom:96px}body.gm,body.noq{padding-bottom:0}.qbubble{max-width:mi
 .fcard.fr{background:radial-gradient(circle at 50% 45%,#fff 60%,#f7f7fb)}
 .fcard.fr::before{content:"";position:absolute;inset:8px;border:3px solid #17181c;border-radius:10px}
 .fcard.bk::before{content:"";position:absolute;inset:8px;border:2px dashed #b8bcc8;border-radius:10px}
-.fcard span{position:relative;font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.15;color:#111;overflow-wrap:anywhere}
+.fcard span{position:relative;max-width:100%;font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.15;color:#111;overflow-wrap:anywhere}
 .fcard .hebtxt{font-family:"SBL Hebrew","Taamey Frank CLM","Arial Hebrew","David","Noto Sans Hebrew",serif;font-weight:700}
 .fnum{position:absolute;bottom:10px;left:0;right:0;font-style:normal;font-size:11px;color:#555;text-align:center}
 .fmark{position:absolute;bottom:6px;right:8px;width:22px;opacity:1}.fcard.empty{background:#fafafa}
@@ -928,7 +928,8 @@ body.hebset .stage .opt span,body.hebset .stage .prompt{font-family:"SBL Hebrew"
 .gpr.gph,.gps.gph{background:none;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);padding-block:2px}.gpn{font-weight:800;text-align:left}.gpmut{color:var(--soft)}
 .gpon{color:var(--ok);font-weight:700}.gpflag{display:inline-block;font-size:12px;font-weight:800;color:var(--red);background:var(--badbg);border-radius:999px;padding:1px 8px}
 .gpdet{margin:-2px 0 6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}.gpdet p{margin:4px 0 8px}.gpchip{display:inline-block;margin:2px 4px 2px 0;padding:2px 10px;border-radius:999px;background:var(--zone);font-size:14px;font-weight:600}
-.gpchip.ok{background:var(--okbg);color:var(--ok)}.gpchip.bad{background:var(--badbg);color:var(--red)}.gpsets{display:grid;gap:2px}.gplog{margin:6px 0 10px}.gpnote{background:var(--selbg);border-radius:12px;padding:10px 14px;margin-bottom:10px}.gpnote h4{margin:0 0 6px;font:700 17px Fredoka,sans-serif}.gpnote p{margin:3px 0;font-size:15px}.gpflag.amb{color:#9a5b00;background:light-dark(#fff3dc,#3a2c12)}.gpins{display:grid;gap:6px;margin-bottom:10px}.gpi{margin:0!important;padding:8px 12px;border-radius:10px;font-size:15px;font-weight:600;border-left:5px solid}.gpi.red{background:var(--badbg);border-color:var(--red)}.gpi.amber{background:light-dark(#fff3dc,#3a2c12);border-color:#e0a030}.gpi.green{background:var(--okbg);border-color:var(--ok)}.gpcan{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 10px}.gpcan>div{display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start;align-items:center}.gpcan b{width:100%;font:700 15px Nunito,sans-serif}.gphab{font-size:14px;color:var(--soft)}@media(max-width:760px){.gpcan{grid-template-columns:1fr}}.gplog summary{cursor:pointer;padding:4px 0}.gplday{margin:10px 0 4px;font:700 14px Nunito,sans-serif;color:var(--soft)}.gpl{display:grid;grid-template-columns:130px 1fr auto;gap:10px;padding:5px 6px;border-bottom:1px solid var(--line);font-size:14px}.gpl b,.gpdet p b{font:700 15px Nunito,sans-serif}.gplt{font-variant-numeric:tabular-nums;font-weight:700}
+.gpchip.ok{background:var(--okbg);color:var(--ok)}.gpchip.bad{background:var(--badbg);color:var(--red)}.gpsets{display:grid;gap:2px}.pdfimp{margin:14px 0 6px;padding:12px;border:2px dashed var(--line);border-radius:12px;background:var(--zone)}.pdfimp .tip{display:block;margin:8px 0 0}.pdfskip{margin-top:8px}.pdfskip ul{max-height:160px;overflow:auto;margin:6px 0;padding-left:20px;font-size:14px}
+.gplog{margin:6px 0 10px}.gpnote{background:var(--selbg);border-radius:12px;padding:10px 14px;margin-bottom:10px}.gpnote h4{margin:0 0 6px;font:700 17px Fredoka,sans-serif}.gpnote p{margin:3px 0;font-size:15px}.gpflag.amb{color:#9a5b00;background:light-dark(#fff3dc,#3a2c12)}.gpins{display:grid;gap:6px;margin-bottom:10px}.gpi{margin:0!important;padding:8px 12px;border-radius:10px;font-size:15px;font-weight:600;border-left:5px solid}.gpi.red{background:var(--badbg);border-color:var(--red)}.gpi.amber{background:light-dark(#fff3dc,#3a2c12);border-color:#e0a030}.gpi.green{background:var(--okbg);border-color:var(--ok)}.gpcan{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 10px}.gpcan>div{display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start;align-items:center}.gpcan b{width:100%;font:700 15px Nunito,sans-serif}.gphab{font-size:14px;color:var(--soft)}@media(max-width:760px){.gpcan{grid-template-columns:1fr}}.gplog summary{cursor:pointer;padding:4px 0}.gplday{margin:10px 0 4px;font:700 14px Nunito,sans-serif;color:var(--soft)}.gpl{display:grid;grid-template-columns:130px 1fr auto;gap:10px;padding:5px 6px;border-bottom:1px solid var(--line);font-size:14px}.gpl b,.gpdet p b{font:700 15px Nunito,sans-serif}.gplt{font-variant-numeric:tabular-nums;font-weight:700}
 @media(max-width:760px){.gpl{grid-template-columns:1fr}}.gps{display:grid;grid-template-columns:2.4fr .6fr .6fr .8fr 1fr;gap:8px;padding:4px 6px;border-bottom:1px solid var(--line);font-size:14px}.gps b{font:700 15px Nunito,sans-serif}
 @media(max-width:760px){.gpr{grid-template-columns:1fr 1fr}.gpr.gph{display:none}.gpr>span:nth-child(n+3)::before{content:attr(data-l);color:var(--soft);font-size:13px}.gps{grid-template-columns:1fr 1fr 1fr 1fr}.gps>span:first-child{grid-column:1/-1}.gps.gph>span:first-child{display:none}}
 @media(max-width:600px){.gsign{grid-template-columns:1fr 1fr}.gsi:first-child{grid-column:1/-1}}
@@ -950,6 +951,7 @@ body.hebset .stage .opt span,body.hebset .stage .prompt{font-family:"SBL Hebrew"
 .usubh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.ubig{font-weight:800;font-size:17px}.ubig i{display:inline-block;width:12px;height:12px;border-radius:4px;margin:0 6px 0 2px}.ucount{color:var(--soft)}.usubh [data-open]{margin-left:auto}
 .ubody{margin-top:8px}.usec{margin:6px 0 10px}.usech{font-size:14px;margin-bottom:4px}.uchips{display:flex;flex-wrap:wrap;gap:6px}
 .uchip{border:2px solid var(--line);background:var(--zone,#f4f6fb);color:var(--ink);border-radius:999px;padding:5px 12px;font:600 14px Nunito,sans-serif;cursor:pointer}
+.tsee{flex-basis:100%;width:100%}.tseeb{margin-top:10px;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--zone,#f4f6fb)}.tseeb .sfold{margin:6px 0 12px}.uwrap[hidden]{display:none}.uwrap{display:inline-flex;align-items:center;gap:2px}.uexp{border:0;background:none;color:#7c3aed;font:700 12px Nunito,sans-serif;cursor:pointer;padding:4px 6px}.uchip.part{background:#ede9fe;border-color:#7c3aed;color:#4c1d95}.uchip.part::before{content:'◐ '}.usets{margin:8px 0;padding:10px 12px;border:2px solid #c4b5fd;border-radius:12px;background:#faf8ff;font-size:14px}.usl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 10px;margin-top:6px}.usl .chk{padding:4px 6px;font-size:14px}
 .uchip[aria-pressed=true]{background:#7c3aed;border-color:#7c3aed;color:#fff}.uchip[aria-pressed=true]::before{content:'✓ '}
 .uwhat{border:0;padding:0;margin:8px 0}.uwhat .chk{display:block;font-size:16px;margin:4px 0}.ufocus{margin:10px 0}.ufocus summary{cursor:pointer;font-weight:800}
 .viewbar{position:sticky;top:0;z-index:980;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;background:#ffd43b;color:#3b2a00;padding:8px 14px;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.2)}
@@ -3748,6 +3750,9 @@ const SHOR_ALL = `
     for (let i = 0; i < parts; i++) {const cards = all.slice(i * per, (i + 1) * per), t = `First Grade - ${name}` + (parts > 1 ? ` ${i + 1}` : '');
       SETS.push({id: `fg-${k}-${i + 1}`, title: t, short: parts > 1 ? `${name} ${i + 1}` : name, subject: `First grade · ${name}`, folder: 'chumash', group: `First Grade · ${name}`, grade: 1, heb: true, noPuz: k === 'dikduk', cards});}
   });
+
+/* Chumash word lists (the teacher's own flip lists, one set per list) */
+JSON.parse('[[1, [["אֶרֶץ", "land"], ["עֶבֶד", "slave, servant"], ["אֹהֶל", "tent"], ["מַיִם", "water"], ["יוֹם", "day"], ["לֶחֶם", "bread"], ["עַיִן", "eye"], ["בָּקָר", "cattle"], ["אַחַר", "after"], ["שֶׁלֹשׁ", "three"], ["לֵב", "heart"]]], [2, [["עֵץ", "tree"], ["הִנֵּה", "behold"], ["בֶּן", "son"], ["לִהְיוֹת", "to be"], ["זָקֵן", "old"], ["פְּנֵי", "face of"], ["יִהְיֶה", "will be"], ["כָּל", "all, every"], ["מְאֹד", "very"], ["אִם", "if"]]], [3, [["אַנָשִׁים", "men"], ["זֶה", "this"], ["לֹא", "no"], ["עַל", "on"], ["גּוֹי", "nation"], ["אַשֶׁר", "that"], ["בַּיִת", "house"], ["עִיר", "city"], ["שָׁם", "there"], ["אֶל", "to"]]], [4, [["עַל", "on"], ["אֶל", "to"], ["כָּל", "all, every"], ["צַדִּיק", "righteous (good) person"], ["רָשָׁע", "evil person"], ["אוּלַי", "maybe, perhaps"], ["מָקוֹם", "place"], ["עָפָר", "dust"], ["לוֹ", "to him"], ["עַם", "nation"]]], [5, [["שֵׁשׁ", "six"], ["אַחַת", "one"], ["שֶׁבַע", "seven"], ["שְׁתַּיִים", "two"], ["שְׁמוֹנֶה", "eight"], ["שָׁלוֹשׁ", "three"], ["תֵּשַׁע", "nine"], ["אַרְבַּע", "four"], ["עֶשֶׂר", "ten"], ["חַמֵשׁ", "five"]]], [6, [["מִי", "who"], ["מַה", "what"], ["כַּמָּה", "how many"], ["אֵיךְ", "how"], ["אֵיזֶה", "which"], ["אַיֵּה", "where"], ["אֵיפֹה", "where"], ["מִנַּיִן", "from where do you know"], ["לְאָן", "to where (are you going)"], ["לָמָּה", "why"], ["מָתַי", "when"]]], [7, [["עֶרֶב", "evening"], ["שַׁעַר", "gate"], ["אָדוֹן", "master"], ["נָא", "please now"], ["רֶגֶל", "leg, foot"], ["דֶּרֶךְ", "a way"], ["רְחוֹב", "street"], ["מִשְׁתֶּה", "meal"], ["אַנָשִׁים", "men"], ["אַתֶּם", "you"]]], [8, [["לַיְלָה", "night"], ["פֶּתַח", "opening"], ["דֶּלֶת", "door"], ["רַק", "but, only"], ["עַתָּה", "now"], ["קָטָן", "small"], ["פֹּה", "here"], ["מִן", "from"], ["חֶסֶד", "kindness"], ["הַר", "mountain"]]], [9, [["קָרוֹב", "near, close"], ["רַחֲמִים", "mercy"], ["בֹּקֶר", "morning"], ["חֶסֶד", "kindness"], ["מִסְפָּר", "number"], ["מֶלַח", "salt"], ["אֵלֶּה", "these"], ["אֵשׁ", "fire"], ["פֶּן", "lest (it may happen, but we don\'t want it to)"], ["מְעָרָה", "cave"]]], [15, [["זֶרַע", "child, seed"], ["קוֹל", "voice"], ["זֹאת", "this (feminine)"], ["צֹאן", "sheep"], ["שִׁפְחָה", "maidservant"], ["יָם", "sea"], ["רָחוֹק", "far away"], ["מִשְׁתֶּה", "feast, meal"], ["שֶׁמֶשׁ", "sun"], ["חֲלוֹם", "a dream"]]], [16, [["אֵם", "mother"], ["אֲחוֹת", "sister"], ["הִיא", "she"], ["בָּקָר", "cattle"], ["שֶׂה", "lamb"], ["אָמָה", "young maid"], ["חֲמוֹר", "donkey"], ["אַיִל", "ram"], ["אָב", "father"], ["אָח", "brother"]]]]'.replace(/\\'/g, "'")).forEach(([n, cards]) => SETS.push({id: `cw-${n}`, title: `Chumash Words: List ${n}`, short: `List ${n}`, subject: 'Chumash word list', folder: 'chumash', group: 'Chumash Word Lists', heb: true, cards}));
   /* Word builder, step by step and with nekudos: techilios (front letters) first, then sofios (endings), then both, then verbs */
   const WB = (() => {
     const sp = w => {const a = []; for (const ch of w) {if (/[\u05D0-\u05EA]/.test(ch)) a.push([ch, '']); else if (a.length) a[a.length - 1][1] += ch;} return a;};
@@ -6247,6 +6252,9 @@ const whoAmI = async net => {
   const list = await net.get('teachers').catch(() => undefined), owner = list !== undefined;
   if (owner && !teacher) {try {await net.set('teachers/' + key, u.email.toLowerCase()); teacher = true;} catch (e) {}}
   const maker = teacher && (owner || !(await net.get('nosets/' + key).catch(() => null)));
+  if (teacher && !window.__treg) {window.__treg = 1; net.update('users/' + u.uid, {email: u.email.toLowerCase(), tk: key}).catch(() => {});} /* lets the owner find this teacher when moving a class */
+  TV_ON = false; TV = {hf: [], ok: [], me: u.uid};
+  if (teacher && !owner) {try {const r = JSON.parse((await net.get('tvis/' + key).catch(() => null)) || 'null'); if (r) {TV = {hf: r.hf || [], ok: r.ok || [], me: u.uid}; } TV_ON = true;} catch (e) {TV_ON = true;}}
   const pv = VIEW.get(); if (owner && pv && pv.as === 'teacher') return {user: u, teacher: true, owner: false, maker: !!pv.maker, list: {}, preview: true};
   return {user: u, teacher, owner, maker, list: teacher && owner ? {...(list || {}), [key]: u.email.toLowerCase()} : list || {}};
 };
@@ -6388,9 +6396,15 @@ const welcomeTeacher = async email => {
 const welcomeNote = (el, email, ok) => {el.innerHTML = `<div class="fb${ok ? ' good' : ''}">${ok ? `✓ Added <b>${esc(email)}</b>. A welcome email is on its way to them.` : (welcomeTeacher.slow ? `✓ Added <b>${esc(email)}</b>. They're all set. The welcome email didn't get through yet (some school networks block the email service), so it may or may not arrive. To be sure, send it from your own email in one click:` : `✓ Added <b>${esc(email)}</b>, but the automatic welcome email didn't send${welcomeTeacher.why ? ` (${esc(welcomeTeacher.why)})` : ''}. Send it from your own email in one click:`)}
   <div class="bar left" style="margin-top:6px"><a class="btnlink" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent('🧠 Welcome to the MindSET team!')}&body=${encodeURIComponent(welcomeText(email))}">${ok ? 'Also send it' : 'Open in Gmail'}</a><a class="btnlink" href="mailto:${esc(email)}?subject=${encodeURIComponent('🧠 Welcome to the MindSET team!')}&body=${encodeURIComponent(welcomeText(email))}">Other email app</a><button type="button" class="btnlink" data-copytxt="${esc(welcomeText(email))}">Copy the text</button></div></div>`;};
 /* ----- Teacher page (#teach): sign in, manage teachers, create a game ----- */
+/* what each OTHER teacher can see on their teacher pages: the owner sees everything. Hidden subjects and private sets are set by the owner (tvis/<teacher> and builtin/_site.tp) */
+let TV = {hf: [], ok: [], me: ''}, TV_ON = false;
+const tPrivate = () => SITECFG().tp || [];
+const tSees = s => !TV_ON || (TV.me && s.author === TV.me) || TV.ok.includes(s.id) || (!tPrivate().includes(s.id) && !TV.hf.includes(folderOf(s).id));
+const tSets = () => TV_ON ? SETS.filter(tSees) : SETS;
+const tFolders = () => TV_ON ? usedFolders().filter(f => tSets().some(s => folderOf(s).id === f.id)) : usedFolders();
 /* teacher skill picker: tick one or more skills from any folder */
 const skillPicker = (host, pre = []) => {
-  const fs = usedFolders().map(f => {const ss = SETS.filter(s => folderOf(s).id === f.id && s.cards.length >= 2); return {f, groups: [...new Set(ss.map(s => s.group || ''))].map(g => [g, ss.filter(s => (s.group || '') === g)])};}).filter(x => x.groups.length);
+  const fs = tFolders().map(f => {const ss = tSets().filter(s => folderOf(s).id === f.id && s.cards.length >= 2); return {f, groups: [...new Set(ss.map(s => s.group || ''))].map(g => [g, ss.filter(s => (s.group || '') === g)])};}).filter(x => x.groups.length);
   host.innerHTML = `<div class="skpick"><input type="search" class="skq" placeholder="Search skills (for example: fractions, Bereishis, spelling week 3)" aria-label="Search skills">
     <div class="skchips" aria-live="polite"></div>
     <div class="sklist">${fs.map(({f, groups}) => `<details class="skf"${groups.some(([, ss]) => ss.some(s => pre.includes(s.id))) ? ' open' : ''}><summary><i style="background:${f.color}"></i>${esc(f.title)} <small class="skn"></small></summary>
@@ -6413,39 +6427,44 @@ const skillPicker = (host, pre = []) => {
     let none = host.querySelector('.sknone'); if (!none) {none = document.createElement('p'); none.className = 'tip left sknone'; host.querySelector('.sklist').before(none);} none.textContent = ok && !ok.size ? 'Nothing matches that yet. Try another word, or open a subject below.' : ''; if (ok && !ok.size) host.querySelectorAll('.skf').forEach(d => d.style.display = '');};
   sync(); return {get, watch: f => {host.onpick = f; sync();}};
 };
-/* pick whole subjects or units (a unit = a set group), never one set at a time */
+/* pick whole subjects, whole units (a unit = a group of sets), or just single sets inside a unit */
 const unitTree = (host, preSets = [], preFolders = [], onChange = () => {}) => {
-  const fs = usedFolders().map(f => {const ss = SETS.filter(x => folderOf(x).id === f.id && x.cards.length >= 2), units = [];
-    ss.forEach(x => {const g = x.group || f.title, key = f.id + '|' + g; let u = units.find(v => v.key === key); if (!u) units.push(u = {key, g, ids: []}); u.ids.push(x.id);});
+  const fs = tFolders().map(f => {const ss = tSets().filter(x => folderOf(x).id === f.id && x.cards.length >= 2), units = [];
+    ss.forEach(x => {const g = x.group || f.title, key = f.id + '|' + g; let u = units.find(v => v.key === key); if (!u) units.push(u = {key, g, ids: [], sets: []}); u.ids.push(x.id); u.sets.push({id: x.id, title: x.title});});
     const secs = []; units.forEach(u => {const pa = u.g.split(' · '), sec = pa.length > 1 ? pa[0] : '', lab = pa.length > 1 ? pa.slice(1).join(' · ') : u.g; u.lab = lab;
       let sc = secs.find(v => v.name === sec); if (!sc) secs.push(sc = {name: sec, units: []}); sc.units.push(u);});
     secs.sort((a, b) => (a.name ? 1 : 0) - (b.name ? 1 : 0)); return {f, units, secs};}).filter(x => x.units.length);
-  const on = new Set(); fs.forEach(({f, units}) => units.forEach(u => {if (preFolders.includes(f.id) || u.ids.some(id => preSets.includes(id))) on.add(u.key);}));
-  host.innerHTML = `<div class="utree"><input type="search" class="uq" placeholder="Search units, like fractions, Bereishis, sight words" aria-label="Search units">
+  const on = new Set(); fs.forEach(({f, units}) => units.forEach(u => u.ids.forEach(id => {if (preFolders.includes(f.id) || preSets.includes(id)) on.add(id);})));
+  host.innerHTML = `<div class="utree"><input type="search" class="uq" placeholder="Search, like fractions, Bereishis, sight words, 7 times" aria-label="Search units and sets">
     ${fs.map(({f, secs}) => `<div class="usub" data-f="${esc(f.id)}"><div class="usubh"><label class="chk ubig"><input type="checkbox" data-fall> <i style="background:${f.color}"></i>${esc(f.title)}</label><small class="ucount"></small>
       <button type="button" class="linkbtn" data-open aria-expanded="false">Pick units ▾</button></div>
       <div class="ubody" hidden>${secs.map(sc => `<div class="usec">${sc.name ? `<div class="usech"><b>${esc(sc.name)}</b> <button type="button" class="linkbtn" data-sall>all</button></div>` : ''}
-        <div class="uchips">${sc.units.map(u => `<button type="button" class="uchip" data-u="${esc(u.key)}" aria-pressed="false">${esc(u.lab)}</button>`).join('')}</div></div>`).join('')}</div></div>`).join('')}</div>`;
+        <div class="uchips">${sc.units.map(u => `<span class="uwrap" data-w="${esc(u.key)}" data-q="${esc((u.lab + ' ' + u.sets.map(x => x.title).join(' ')).toLowerCase())}"><button type="button" class="uchip" data-u="${esc(u.key)}" aria-pressed="false">${esc(u.lab)}</button>${u.sets.length > 1 ? `<button type="button" class="uexp" data-ux="${esc(u.key)}" aria-expanded="false" title="Choose single sets in ${esc(u.lab)}">${u.sets.length} sets ▾</button>` : ''}</span>`).join('')}</div>
+        ${sc.units.filter(u => u.sets.length > 1).map(u => `<div class="usets" data-us="${esc(u.key)}" hidden><b>${esc(u.lab)}</b>: tick just the sets you want<div class="usl">${u.sets.map(x => `<label class="chk"><input type="checkbox" data-sid="${esc(x.id)}"> ${esc(x.title)}</label>`).join('')}</div></div>`).join('')}</div>`).join('')}</div></div>`).join('')}</div>`;
   const U = {}; fs.forEach(x => x.units.forEach(u => U[u.key] = u));
-  const paint = () => {host.querySelectorAll('[data-u]').forEach(b => b.setAttribute('aria-pressed', on.has(b.dataset.u)));
-    host.querySelectorAll('.usub').forEach(d => {const ks = [...d.querySelectorAll('[data-u]')].map(b => b.dataset.u), n = ks.filter(k => on.has(k)).length, cb = d.querySelector('[data-fall]');
-      cb.checked = n === ks.length; cb.indeterminate = n > 0 && n < ks.length; d.querySelector('.ucount').textContent = n && n < ks.length ? `${n} of ${ks.length} units` : n ? 'all' : '';});
+  const paint = () => {host.querySelectorAll('[data-u]').forEach(b => {const u = U[b.dataset.u], n = u.ids.filter(id => on.has(id)).length; b.setAttribute('aria-pressed', n === u.ids.length ? 'true' : n ? 'mixed' : 'false'); b.classList.toggle('part', n > 0 && n < u.ids.length);
+      const x = host.querySelector(`[data-ux="${CSS.escape(u.key)}"]`); if (x) x.textContent = (n && n < u.ids.length ? `${n} of ${u.ids.length}` : `${u.ids.length}`) + ` sets ${x.getAttribute('aria-expanded') === 'true' ? '▴' : '▾'}`;});
+    host.querySelectorAll('[data-sid]').forEach(c => c.checked = on.has(c.dataset.sid));
+    host.querySelectorAll('.usub').forEach(d => {const ks = [...d.querySelectorAll('[data-u]')].flatMap(b => U[b.dataset.u].ids), n = ks.filter(k => on.has(k)).length, cb = d.querySelector('[data-fall]');
+      cb.checked = n === ks.length; cb.indeterminate = n > 0 && n < ks.length; d.querySelector('.ucount').textContent = n && n < ks.length ? `${n} of ${ks.length} sets` : n ? 'all' : '';});
     onChange();};
-  host.querySelectorAll('[data-u]').forEach(b => b.onclick = () => {on.has(b.dataset.u) ? on.delete(b.dataset.u) : on.add(b.dataset.u); paint();});
-  host.querySelectorAll('[data-fall]').forEach(cb => cb.onchange = () => {cb.closest('.usub').querySelectorAll('[data-u]').forEach(b => cb.checked ? on.add(b.dataset.u) : on.delete(b.dataset.u)); paint();});
-  host.querySelectorAll('[data-sall]').forEach(b => b.onclick = () => {const ks = [...b.closest('.usec').querySelectorAll('[data-u]')].map(x => x.dataset.u), all = ks.every(k => on.has(k)); ks.forEach(k => all ? on.delete(k) : on.add(k)); paint();});
+  host.querySelectorAll('[data-u]').forEach(b => b.onclick = () => {const u = U[b.dataset.u], all = u.ids.every(id => on.has(id)); u.ids.forEach(id => all ? on.delete(id) : on.add(id)); paint();});
+  host.querySelectorAll('[data-sid]').forEach(c => c.onchange = () => {c.checked ? on.add(c.dataset.sid) : on.delete(c.dataset.sid); paint();});
+  host.querySelectorAll('[data-ux]').forEach(b => b.onclick = () => {const pn = b.closest('.usec').querySelector(`[data-us="${CSS.escape(b.dataset.ux)}"]`), open = pn.hidden; b.closest('.usec').querySelectorAll('.usets').forEach(x => x.hidden = true); b.closest('.usec').querySelectorAll('[data-ux]').forEach(x => x.setAttribute('aria-expanded', 'false')); pn.hidden = !open; b.setAttribute('aria-expanded', open); paint();});
+  host.querySelectorAll('[data-fall]').forEach(cb => cb.onchange = () => {cb.closest('.usub').querySelectorAll('[data-u]').forEach(b => U[b.dataset.u].ids.forEach(id => cb.checked ? on.add(id) : on.delete(id))); paint();});
+  host.querySelectorAll('[data-sall]').forEach(b => {b.onclick = () => {const ids = [...b.closest('.usec').querySelectorAll('[data-u]')].flatMap(x => U[x.dataset.u].ids), all = ids.every(k => on.has(k)); ids.forEach(k => all ? on.delete(k) : on.add(k)); paint();};});
   host.querySelectorAll('[data-open]').forEach(b => b.onclick = () => {const bd = b.closest('.usub').querySelector('.ubody'); bd.hidden = !bd.hidden; b.setAttribute('aria-expanded', !bd.hidden); b.textContent = bd.hidden ? 'Pick units ▾' : 'Hide units ▴';});
   host.querySelector('.uq').oninput = e => {const q = e.target.value.trim().toLowerCase();
     host.querySelectorAll('.usub').forEach(d => {let any = false; d.querySelectorAll('.usec').forEach(sc => {const sn = ((sc.querySelector('.usech b') || {}).textContent || '').toLowerCase(); let sa = false;
-      sc.querySelectorAll('[data-u]').forEach(b => {const hit = !q || (b.textContent + ' ' + sn + ' ' + d.querySelector('label').textContent).toLowerCase().includes(q); b.hidden = !hit; sa = sa || hit;}); sc.hidden = !sa; any = any || sa;});
+      sc.querySelectorAll('.uwrap').forEach(w => {const hit = !q || (w.dataset.q + ' ' + sn + ' ' + d.querySelector('label').textContent.toLowerCase()).includes(q); w.hidden = !hit; sa = sa || hit;}); sc.hidden = !sa; any = any || sa;});
       d.hidden = !any; if (q) {d.querySelector('.ubody').hidden = false;}});};
   paint();
   return {count: () => on.size, keys: () => [...on],
-    add(ks) {let n = 0; ks.forEach(k => {if (U[k] && !on.has(k)) {on.add(k); n++;}}); if (n) paint(); return n;},
-    get() {const folders = [], sets = []; fs.forEach(({f, units}) => {const sel = units.filter(u => on.has(u.key)); if (!sel.length) return; if (sel.length === units.length) folders.push(f.id); else sel.forEach(u => sets.push(...u.ids));}); return {folders, sets};},
-    ids() {const out = []; on.forEach(k => out.push(...U[k].ids)); return out;}};
+    add(ks) {let n = 0; ks.forEach(k => {if (!on.has(k) && Object.values(U).some(u => u.ids.includes(k))) {on.add(k); n++;}}); if (n) paint(); return n;},
+    get() {const folders = [], sets = []; fs.forEach(({f, units}) => {const all = units.flatMap(u => u.ids), sel = all.filter(id => on.has(id)); if (!sel.length) return; if (sel.length === all.length) folders.push(f.id); else sets.push(...sel);}); return {folders, sets};},
+    ids() {return [...on];}};
 };
-const setSelect = (id, sel) => `<select class="hsel"${id ? ` id="${id}"` : ''}>${usedFolders().map(f => `<optgroup label="${esc(f.title)}">${SETS.filter(s => folderOf(s).id === f.id).map(s => `<option value="${esc(s.id)}"${s.id === sel ? ' selected' : ''}>${esc(s.title)}${s.group ? ' · ' + esc(s.group) : ''}</option>`).join('')}</optgroup>`).join('')}</select>`;
+const setSelect = (id, sel) => `<select class="hsel"${id ? ` id="${id}"` : ''}>${tFolders().map(f => `<optgroup label="${esc(f.title)}">${tSets().filter(s => folderOf(s).id === f.id).map(s => `<option value="${esc(s.id)}"${s.id === sel ? ' selected' : ''}>${esc(s.title)}${s.group ? ' · ' + esc(s.group) : ''}</option>`).join('')}</optgroup>`).join('')}</select>`;
 async function teachPage(pre) {
   const box = livePage('For teachers', 'Live games, flashcard sets and teacher accounts.');
   if (!liveReady()) return notReady(box);
@@ -6475,12 +6494,15 @@ async function teachPage(pre) {
     <h3 style="margin:14px 0 4px">Subjects students can see</h3><p class="tip left">Untick a subject to take it away for everyone, with all its sets. Tick it again to bring it back. Nothing is deleted.</p>
     <div id="sfold" class="sfold">${[...FOLDERS, {id: 'other', title: 'More sets'}].filter(f => hiddenFolders()[f.id] || usedFolders().some(u => u.id === f.id)).map(f => `<label class="chk"><input type="checkbox" data-hf="${esc(f.id)}"${hiddenFolders()[f.id] ? '' : ' checked'}> ${esc(f.title)}</label>`).join('')}</div><div id="sferr" role="alert"></div>
     <h3 style="margin:18px 0 4px">Home page</h3>
-    <label class="chk"><input type="checkbox" id="sdaily"${dailyChOn() ? ' checked' : ''}> Show “Today's challenge” with the daily Torah thought</label><div id="serr" role="alert"></div>
+    <label class="chk"><input type="checkbox" id="sdaily"${dailyChOn() ? ' checked' : ''}> Show “Today's challenge” with the daily Torah thought</label><div id="sderr" role="alert"></div>
+    <h3 style="margin:18px 0 4px">Private sets (other teachers don't see these)</h3><p class="tip left">You always see every set. Tick sets here to hide them from the other teachers' pages (their class setup, live games and worksheets). Then, in the teacher list below, you can show a private set to just one teacher. Students on the site are not affected.</p>
+    <div id="tpick"></div><div class="bar left"><button type="button" class="primary" id="tpsave">Save private sets</button></div><div id="tperr" role="alert"></div>
     </div>
     <div class="q wide"><h2>Teachers who can host</h2>
     <p>Only you can see and change this list. Untick “Can make sets” for a teacher who should only run live games and classes. Add a teacher's school email, then send them the teacher page link: <b>${esc(siteURL().replace(/index\.html$/, ''))}#teach</b></p>
     <ul class="tlist" id="tl"></ul>
     <form id="addt" class="bar left"><input id="te" type="email" placeholder="teacher@school.org" aria-label="Teacher email" autocomplete="off" style="max-width:340px"><button class="primary">Add teacher</button></form><div id="terr"></div></div>
+    <div class="q wide"><h2>Move a class to another teacher</h2><p class="tip left">The whole class moves: the students, their sign-in, progress, activity log and what you gave them to practice. Students keep signing in the same way. The new teacher sees it on their teacher page, and the old teacher no longer does.</p><div id="mvbox"><p class="tip left">Loading…</p></div></div>
     <div class="q wide"><h2>${PARENTS ? 'Parent accounts' : 'Class accounts'}</h2>${PARENTS ? "<p>Parents sign up on their own. Remove one to close the account: their children are signed out and they can't sign up again unless you let them back.</p>" : ''}<div id="parl"></div></div></div>`;
   const drawReqs = async () => {
     const r = (await net.get('requests').catch(() => ({}))) || {}, el = $('#reqs'), items = Object.entries(r).sort((a, b) => (a[1].t || 0) - (b[1].t || 0));
@@ -6551,18 +6573,48 @@ async function teachPage(pre) {
   };
   const drawList = async () => {
     const list = (await net.get('teachers').catch(() => ({}))) || {}, no = (await net.get('nosets').catch(() => ({}))) || {};
-    $('#tl').innerHTML = Object.entries(list).map(([k, v]) => `<li><span>${esc(v)}</span><span class="bar" style="margin:0"><label class="chk"><input type="checkbox" data-mk="${esc(k)}"${no[k] ? '' : ' checked'}> Can make sets</label><button data-rm="${esc(k)}" aria-label="Remove ${esc(v)}">Remove</button></span></li>`).join('') || '<li>No teachers yet. Add yourself first.</li>';
-    $('#tl').querySelectorAll('[data-rm]').forEach(b => b.onclick = async () => {await net.remove('teachers/' + b.dataset.rm); await net.remove('nosets/' + b.dataset.rm).catch(() => {}); drawList();});
+    $('#tl').innerHTML = Object.entries(list).map(([k, v]) => `<li><span>${esc(v)}</span><span class="bar" style="margin:0"><label class="chk"><input type="checkbox" data-mk="${esc(k)}"${no[k] ? '' : ' checked'}> Can make sets</label><button data-see="${esc(k)}">What they see</button><button data-rm="${esc(k)}" aria-label="Remove ${esc(v)}">Remove</button></span><div class="tsee" data-tsee="${esc(k)}" hidden></div></li>`).join('') || '<li>No teachers yet. Add yourself first.</li>';
+    $('#tl').querySelectorAll('[data-see]').forEach(b => b.onclick = async () => {const k = b.dataset.see, box = $('#tl').querySelector(`[data-tsee="${CSS.escape(k)}"]`); if (!box.hidden) {box.hidden = true; return;}
+      box.hidden = false; box.innerHTML = '<p class="tip left">Loading…</p>'; let cur = {}; try {cur = JSON.parse(await net.get('tvis/' + k).catch(() => null) || 'null') || {};} catch (e) {}
+      const fl = [...FOLDERS, {id: 'other', title: 'More sets'}].filter(f => usedFolders().some(u => u.id === f.id) || (cur.hf || []).includes(f.id)), priv = tPrivate().map(id => SETS.find(x => x.id === id)).filter(Boolean);
+      box.innerHTML = `<div class="tseeb"><b>Subjects ${esc(list[k])} sees</b><p class="tip left">Untick a subject to hide it from this teacher's pages.</p><div class="sfold">${fl.map(f => `<label class="chk"><input type="checkbox" data-sf="${esc(f.id)}"${(cur.hf || []).includes(f.id) ? '' : ' checked'}> ${esc(f.title)}</label>`).join('')}</div>
+        <b>Private sets they can see</b>${priv.length ? `<div class="sfold">${priv.map(x => `<label class="chk"><input type="checkbox" data-sx="${esc(x.id)}"${(cur.ok || []).includes(x.id) ? ' checked' : ''}> ${esc(x.title)}${x.group ? ' · ' + esc(x.group) : ''}</label>`).join('')}</div>` : '<p class="tip left">No private sets yet. Choose them in Site settings.</p>'}
+        <div class="bar left"><button type="button" class="primary" data-tsave>Save</button><button type="button" data-tclose>Close</button></div><p class="tip left" role="status" data-tmsg></p></div>`;
+      box.querySelector('[data-tclose]').onclick = () => box.hidden = true;
+      box.querySelector('[data-tsave]').onclick = async () => {const hf = [...box.querySelectorAll('[data-sf]')].filter(c => !c.checked).map(c => c.dataset.sf), ok = [...box.querySelectorAll('[data-sx]')].filter(c => c.checked).map(c => c.dataset.sx), m = box.querySelector('[data-tmsg]');
+        try {await (hf.length || ok.length ? net.set('tvis/' + k, JSON.stringify({hf, ok})) : net.remove('tvis/' + k)); m.textContent = 'Saved. They see this next time they open their teacher page.';}
+        catch (e) {m.textContent = 'Could not save. Publish the newest firebase-rules.json in Firebase first.';}};});
+    $('#tl').querySelectorAll('[data-rm]').forEach(b => b.onclick = async () => {await net.remove('teachers/' + b.dataset.rm); await net.remove('nosets/' + b.dataset.rm).catch(() => {}); await net.remove('tvis/' + b.dataset.rm).catch(() => {}); drawList();});
     $('#tl').querySelectorAll('[data-mk]').forEach(c => c.onchange = async () => {c.disabled = true; try {c.checked ? await net.remove('nosets/' + c.dataset.mk) : await net.set('nosets/' + c.dataset.mk, true);} catch (e) {c.checked = !c.checked;} c.disabled = false;});
   };
+  const drawMove = async () => {const el = $('#mvbox'); if (!el) return;
+    const all = (await net.get('groups').catch(() => null)) || {}, us = (await net.get('users').catch(() => null)) || {}, tl = (await net.get('teachers').catch(() => null)) || {};
+    const byEmail = {}; Object.entries(us).forEach(([uid, r]) => {if (r && r.email) byEmail[r.email.toLowerCase()] = uid;}); Object.values(all).forEach(g => {if (g && g.who && g.who.email && g.owner && !byEmail[g.who.email.toLowerCase()]) byEmail[g.who.email.toLowerCase()] = g.owner;});
+    const emailOf = uid => (us[uid] && us[uid].email) || Object.keys(byEmail).find(e => byEmail[e] === uid) || 'an unknown teacher';
+    const cls = Object.entries(all).filter(([, g]) => g && g.kind === 'class' && g.pub).sort((a, b) => ((a[1].pub.name || '').localeCompare(b[1].pub.name || '')));
+    const tos = Object.values(tl).map(e => String(e).toLowerCase()).sort(); const ready = tos.filter(e => byEmail[e]), notyet = tos.filter(e => !byEmail[e]);
+    if (!cls.length) {el.innerHTML = '<p class="tip left">No classes yet.</p>'; return;}
+    el.innerHTML = `<div class="bar left"><label class="label" for="mvc" style="margin:0">Class</label><select id="mvc" class="hsel" style="max-width:340px">${cls.map(([g, r]) => `<option value="${esc(g)}">${esc(r.pub.name || 'Class')} · ${Object.keys(r.pub.kids || {}).length} students · now with ${esc(emailOf(r.owner))}</option>`).join('')}</select></div>
+      <div class="bar left"><label class="label" for="mvt" style="margin:0">Move it to</label><select id="mvt" class="hsel" style="max-width:340px">${ready.map(e => `<option>${esc(e)}</option>`).join('') || '<option value="">No teacher is ready yet</option>'}</select><button type="button" class="primary" id="mvgo"${ready.length ? '' : ' disabled'}>Move class</button></div>
+      ${notyet.length ? `<p class="tip left">Not ready: ${notyet.map(esc).join(', ')}. A teacher appears here after they open their teacher page once while signed in.</p>` : ''}<div id="mvmsg" role="status"></div>`;
+    $('#mvgo').onclick = async () => {const g = $('#mvc').value, to = $('#mvt').value, r = all[g], nu = byEmail[to]; if (!g || !nu || r.owner === nu) {$('#mvmsg').innerHTML = '<div class="fb">That class is already with them.</div>'; return;}
+      if (!confirm(`Move “${r.pub.name || 'this class'}” from ${emailOf(r.owner)} to ${to}? Students keep their sign-in.`)) return; $('#mvgo').disabled = true;
+      try {const old = r.owner; await net.set(`groups/${g}/owner`, nu); await net.set(`users/${nu}/groups/${g}`, true).catch(() => {}); await net.remove(`users/${old}/groups/${g}`).catch(() => {});
+        $('#mvmsg').innerHTML = `<div class="fb good">✓ Moved to ${esc(to)}. It is on their teacher page now.</div>`; setTimeout(drawMove, 600);}
+      catch (e) {$('#mvgo').disabled = false; $('#mvmsg').innerHTML = '<div class="fb bad">Could not move it. Publish the newest firebase-rules.json in Firebase first.</div>';}};};
   const bindOwner = () => {
     if (!me.owner) return;
-    drawList(); drawReqs(); drawParents(); drawView();
-    const sd = $('#sdaily'); if (sd) sd.onchange = async () => {sd.disabled = true; $('#serr').innerHTML = '';
+    drawList(); drawReqs(); drawParents(); drawView(); drawMove();
+    {const tp = unitTree($('#tpick'), tPrivate(), []);
+      $('#tpsave').onclick = async () => {const b = $('#tpsave'); b.disabled = true; $('#tperr').innerHTML = '';
+        try {const c = {...SITECFG()}, ids = tp.ids().slice(0, 600); if (ids.length) c.tp = ids; else delete c.tp; await net.set('builtin/_site', Object.keys(c).length ? c : null); await pullRemote(net);
+          $('#tperr').innerHTML = `<div class="fb good">✓ Saved. ${ids.length} set${ids.length === 1 ? ' is' : 's are'} now private.</div>`;}
+        catch (e) {$('#tperr').innerHTML = '<div class="fb bad">Could not save. Check the internet and try again.</div>';} b.disabled = false;};}
+    const sd = $('#sdaily'); if (sd) sd.onchange = async () => {sd.disabled = true; $('#sderr').innerHTML = '';
       try {const net = await getNet(); const c = {...SITECFG()}; if (sd.checked) delete c.noDaily; else c.noDaily = true;
         await net.set('builtin/_site', Object.keys(c).length ? c : null); await pullRemote(net);
-        $('#serr').innerHTML = `<div class="fb good">✓ Saved. Today's challenge is ${sd.checked ? 'on' : 'off'} for everyone.</div>`;}
-      catch (e) {sd.checked = !sd.checked; $('#serr').innerHTML = '<div class="fb bad">Could not save. Check the internet and try again.</div>';}
+        $('#sderr').innerHTML = `<div class="fb good">✓ Saved. Today's challenge is ${sd.checked ? 'on' : 'off'} for everyone.</div>`;}
+      catch (e) {sd.checked = !sd.checked; $('#sderr').innerHTML = '<div class="fb bad">Could not save. Check the internet and try again.</div>';}
       sd.disabled = false;};
     document.querySelectorAll('#sfold [data-hf]').forEach(cb => cb.onchange = async () => {
       const id = cb.dataset.hf, name = cb.parentElement.textContent.trim();
@@ -6698,7 +6750,10 @@ const KS = (() => {
   let net = null, uid = '', pub = null, timer = 0, busy = false, on = {}, stops = [], started = false;
   const L = () => LOCK.get(), pre = () => 'fc-' + PLAYER.act() + '-', ok = () => {const l = L(); return !!(l && l.code && liveReady());};
   const isClass = () => {const l = L(); return !!(l && l.kind === 'class');};
-  const local = () => {const o = {}, p = pre(); try {Object.keys(localStorage).forEach(k => {if (k.startsWith(p) && k !== p + 'synct') o[k.slice(p.length)] = localStorage.getItem(k);});} catch (e) {} return o;};
+  const local = () => {const o = {}, p = pre(); try {Object.keys(localStorage).forEach(k => {if (k.startsWith(p) && k !== p + 'synct') o[k.slice(p.length)] = localStorage.getItem(k);});} catch (e) {}
+    /* the server refuses anything near 400,000 characters, so trim the detail (never the totals) before sending */
+    try {if (JSON.stringify(o).length > 330000) {if (o.prog) {const q = JSON.parse(o.prog); Object.values(q.st || {}).forEach(r => delete r.c); o.prog = JSON.stringify(q);} if (JSON.stringify(o).length > 330000 && o.alog) o.alog = JSON.stringify(JSON.parse(o.alog).slice(-80));}} catch (e) {}
+    return o;};
   const stamp = t => {try {if (t == null) return +localStorage.getItem(pre() + 'synct') || 0; localStorage.setItem(pre() + 'synct', String(t));} catch (e) {return 0;}};
   const push = async () => {const l = L(); if (!net || !ok() || busy) return; busy = true;
     try {const t = net.now(); await net.set(`kprog/${l.g}/${l.pid}`, {c: l.code, t, d: JSON.stringify(local())}); stamp(t);} catch (e) {} busy = false;};
@@ -7093,13 +7148,13 @@ async function groupsPanel(net, me, host, kind) {
         ${all ? `<p class="tip left">This sets the same topics for all ${Object.keys(kids0).length}. You can still change one child afterward.</p>` : ''}<div class="label"${all ? ' hidden' : ''}>Picture</div><div class="avgrid"${all ? ' hidden' : ''}>${AVS.map(x => `<button type="button" data-av="${x}" aria-pressed="${x === k.av}">${x}</button>`).join('')}</div>
         <fieldset class="uwhat"><legend class="label">What can ${all ? 'they' : esc(k.name)} practice?</legend>
           <label class="chk"><input type="radio" name="uw" value="all"${(k.f || []).length || (k.s || []).length ? '' : ' checked'}> Everything</label>
-          <label class="chk"><input type="radio" name="uw" value="some"${(k.f || []).length || (k.s || []).length ? ' checked' : ''}> Only some subjects or units</label></fieldset>
+          <label class="chk"><input type="radio" name="uw" value="some"${(k.f || []).length || (k.s || []).length ? ' checked' : ''}> Only some subjects, units or single sets</label></fieldset>
         <div class="uallow"></div>
         <details class="ufocus"${(k.focus || []).length ? ' open' : ''}><summary>⭐ Focus: what to practice first <small>(optional)</small> <small class="ufn"></small></summary><p class="tip left">These show at the top of ${all ? 'their' : esc(k.name) + "'s"} home page, and are added to what ${all ? 'they' : esc(k.name)} can practice.</p><p class="fb good ufadd" hidden role="status">✓ Also added to what they can practice</p><div class="ufo"></div></details>
         <div class="bar left"><button class="primary">Save</button><button type="button" class="gcancel">Close</button></div><p class="gsaved tip left" role="status"></p></form>`;
       let av = k.av; ed.querySelectorAll('[data-av]').forEach(x => x.onclick = () => {av = x.dataset.av; ed.querySelectorAll('[data-av]').forEach(y => y.setAttribute('aria-pressed', y === x));});
       /* a focus unit is always something they're allowed to practice: picking it here ticks it above too */
-      let fp = null; const ua = ed.querySelector('.uallow'), sp = unitTree(ua, k.s || [], k.f || []), fcount = () => {const n = fp ? fp.count() : 0; ed.querySelector('.ufn').textContent = n ? `· ${n} unit${n > 1 ? 's' : ''}` : '';
+      let fp = null; const ua = ed.querySelector('.uallow'), sp = unitTree(ua, k.s || [], k.f || []), fcount = () => {const n = fp ? fp.count() : 0; ed.querySelector('.ufn').textContent = n ? `· ${n} set${n > 1 ? 's' : ''}` : '';
         if (fp && mode() === 'some' && sp.add(fp.keys())) {const t = ed.querySelector('.ufadd'); if (t) {t.hidden = false; clearTimeout(t._t); t._t = setTimeout(() => {t.hidden = true;}, 3500);}}};
       const mode = () => ed.querySelector('[name=uw]:checked').value, showA = () => {ua.hidden = mode() === 'all'; if (mode() === 'some' && fp) sp.add(fp.keys());};
       fp = unitTree(ed.querySelector('.ufo'), k.focus || [], [], fcount); fcount();
@@ -7107,8 +7162,8 @@ async function groupsPanel(net, me, host, kind) {
       ed.querySelector('.gcancel').onclick = () => {ed.innerHTML = '';};
       ed.querySelector('form').onsubmit = async e => {e.preventDefault();
         const pick = sp.get(), some = mode() === 'some';
-        if (some && !pick.folders.length && !pick.sets.length) {ed.querySelector('.gsaved').textContent = 'Pick at least one subject or unit, or choose Everything.'; return;}
-        const f = some ? pick.folders : [], s = some ? pick.sets.slice(0, 400) : [], focus = fp.ids().slice(0, 80);
+        if (some && !pick.folders.length && !pick.sets.length) {ed.querySelector('.gsaved').textContent = 'Pick at least one subject, unit or set, or choose Everything.'; return;}
+        const f = some ? pick.folders : [], s = some ? pick.sets.slice(0, 600) : [], focus = fp.ids().slice(0, 150);
         if (all) {const up = {}; Object.keys(kids0).forEach(id => {up[id + '/f'] = f; up[id + '/s'] = s; up[id + '/focus'] = focus;}); await net.update(`groups/${g}/pub/kids`, up);}
         else await net.set(`groups/${g}/pub/kids/${pid}`, {name: k.name, av, f, s, focus});
         ed.querySelector('.gsaved').textContent = 'Saved. It shows up next time they open the site.'; setTimeout(draw, 900);};
@@ -7673,6 +7728,55 @@ const parseCards = txt => {
   });
   return {cards, bad};
 };
+/* ===== Import a PDF or text file into the set editor: the words are read on this computer, nothing is uploaded ===== */
+const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/';
+const loadPdfjs = () => window.pdfjsLib ? Promise.resolve(window.pdfjsLib) : new Promise((ok, no) => {const sc = document.createElement('script'); sc.src = PDFJS + 'pdf.min.js';
+  sc.onload = () => {if (!window.pdfjsLib) return no(new Error('pdf')); window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js'; ok(window.pdfjsLib);}; sc.onerror = () => no(new Error('load')); document.head.appendChild(sc);});
+/* one line of a page: drop blank spacer items, put Hebrew that arrives one glyph at a time (visual order) back in reading order, then a wide gap = a table column */
+const pdfRow = its0 => {
+  const its = its0.filter(t => t.s.trim()), HEB = /[\u0590-\u05ff]/, ch = []; let i = 0;
+  while (i < its.length) {
+    if (!HEB.test(its[i].s)) {ch.push(its[i++]); continue;}
+    let j = i; while (j < its.length && HEB.test(its[j].s)) j++;
+    const run = its.slice(i, j);
+    if (run.length >= 3 && run.every(t => t.s.length <= 3)) {
+      /* the nekudos have no width of their own and sit under a letter, so only real letters are used to find the gaps between words */
+      let vis = '', le = null; const sp = Math.max(3, Math.max(...run.map(t => t.h || 0)) * .2);
+      run.forEach(t => {if (t.w > 0.5 && le != null && t.x - le > sp) vis += ' '; vis += t.s; if (t.w > 0.5) le = Math.max(le == null ? -1e9 : le, t.x + t.w);});
+      const x0 = Math.min(...run.map(t => t.x)), x1 = Math.max(...run.map(t => t.x + t.w));
+      ch.push({x: x0, w: x1 - x0, s: [...vis].reverse().join('')});
+    } else run.forEach(t => ch.push(t));
+    i = j;
+  }
+  ch.sort((a, b) => a.x - b.x); let out = '', end = null;
+  ch.forEach(t => {if (end != null) {const gap = t.x - end; out += gap > 14 ? '\t' : (gap > 1.5 && !/\s$/.test(out) && !/^\s/.test(t.s) ? ' ' : '');} out += t.s; end = Math.max(end == null ? -1e9 : end, t.x + t.w);});
+  return out.replace(/[ \u00a0]+/g, ' ').replace(/ ?\t[ \t]*/g, '\t').trim();
+};
+/* rebuild the lines of each page from the positions of the words; a wide gap on a line (a table column) becomes a tab */
+const pdfLines = async file => {
+  const lib = await loadPdfjs(), doc = await lib.getDocument({data: await file.arrayBuffer()}).promise, pages = [];
+  for (let n = 1; n <= Math.min(doc.numPages, 80); n++) {
+    const tc = await (await doc.getPage(n)).getTextContent(), rows = [];
+    tc.items.forEach(it => {if (!it.str) return; const y = it.transform[5], x = it.transform[4], h = it.height || 10; let r = rows.find(r => Math.abs(r.y - y) < Math.max(2, h * .4)); if (!r) rows.push(r = {y, it: []}); r.it.push({x, w: it.width, h, s: it.str});});
+    rows.sort((a, b) => b.y - a.y);
+    pages.push(rows.map(r => pdfRow(r.it)).filter(Boolean));
+  }
+  return {pages, total: doc.numPages};
+};
+const SEPRE = /\t+| +[-–—=] +| *: +/;
+const cleanPdfLines = pages => {
+  const cnt = {}; pages.forEach(pg => new Set(pg).forEach(l => cnt[l] = (cnt[l] || 0) + 1));
+  const rep = pages.length >= 3 ? l => cnt[l] >= Math.max(3, pages.length * .6) : () => false; /* the same header or footer on most pages */
+  const lines = []; pages.flat().forEach(l0 => {
+    if (rep(l0) || /^(page\s*)?\d{1,3}(\s*(of|\/)\s*\d{1,3})?$/i.test(l0)) return;
+    const l = l0.replace(/^\s*(?:[•●▪◦‣·*▶►]|\d{1,3}[.)]|[a-z][.)])\s+/i, '').trim(); if (!l) return;
+    const prev = lines[lines.length - 1];
+    /* a definition that wrapped onto the next line: no divider of its own, and it carries on from the one above */
+    if (prev && SEPRE.test(prev) && !SEPRE.test(l) && (/^[a-z]/.test(l) || (/^[\u0590-\u05ff]/.test(l) && !/[.!?:׃]$/.test(prev))) && !/[.!?]$/.test(prev)) lines[lines.length - 1] = prev + ' ' + l; else lines.push(l);
+  });
+  return lines;
+};
+const showCard = l => l.replace(/\t+/, ' - ').replace(/\t+/g, ' ');
 const COLORS = [['#2357d9', 'Blue'], ['#d62839', 'Red'], ['#11804a', 'Green'], ['#b5651d', 'Brown'], ['#7a3fb8', 'Violet'], ['#0e7c86', 'Teal'], ['#c2410c', 'Orange'], ['#5b5f6b', 'Gray']];
 
 /* record the words in the teacher's own voice */
@@ -7830,17 +7934,40 @@ function setsPanel(net, me, box) {
     const ed = wrap.querySelector('#editor');
     ed.innerHTML = `<form id="se" style="margin-top:20px;border-top:2px solid var(--line);padding-top:16px"><h3>${s ? 'Edit set' : 'New set'}</h3>
       <p><label class="label" for="st">Title</label><input id="st" type="text" maxlength="60" value="${esc(s ? s.title : '')}" placeholder="Plants: vocabulary"></p>
-      <p><label class="label" for="sf">Folder</label><select id="sf">${[...FOLDERS, {id: 'other', title: 'More sets'}].map(f => `<option value="${esc(f.id)}"${s && folderOf(s).id === f.id ? ' selected' : ''}>${esc(f.title)}</option>`).join('')}</select></p>
+      <p><label class="label" for="sf">Folder</label><select id="sf">${[...FOLDERS, {id: 'other', title: 'More sets'}].filter(f => !TV_ON || !TV.hf.includes(f.id) || (s && folderOf(s).id === f.id)).map(f => `<option value="${esc(f.id)}"${s && folderOf(s).id === f.id ? ' selected' : ''}>${esc(f.title)}</option>`).join('')}</select></p>
       <p><label class="label" for="sg">Group inside the folder (optional)</label><input id="sg" type="text" maxlength="30" value="${esc(s ? s.group : '')}" placeholder="Unit 3"></p>
       <p><label class="label" for="sgr">Grade (for the grade filter, optional)</label><select id="sgr"><option value="">Any grade</option>${GRADES.map(g => `<option value="${g}"${s && +s.grade === g ? ' selected' : ''}>${gradeName(g)}</option>`).join('')}</select></p>
       <label class="chk"><input type="checkbox" id="sm"${s && s.math ? ' checked' : ''}> Answers are numbers (math facts)</label>
+      <div class="pdfimp"><button type="button" class="primary" id="pdfb">📄 Import from a PDF or text file</button><input type="file" id="pdff" accept=".pdf,.txt,.csv,application/pdf,text/plain" hidden>
+        <span class="tip">Best for word lists and glossaries: a term and its meaning, one per line or in two columns. The file is read on this computer. It isn't uploaded anywhere.</span><div id="pdfm" aria-live="polite"></div></div>
       <p><label class="label" for="sc">Cards: one per line, the term, then a dash, then the definition. You can also paste two columns from a spreadsheet.</label>
-      <textarea id="sc" rows="12" placeholder="photosynthesis - how plants make food from sunlight&#10;chlorophyll - the green pigment that captures light">${esc(s ? s.cards.map(c => c[0] + ' - ' + c[1]).join('\n') : '')}</textarea></p>
+      <textarea id="sc" dir="auto" rows="12" placeholder="photosynthesis - how plants make food from sunlight&#10;chlorophyll - the green pigment that captures light">${esc(s ? s.cards.map(c => c[0] + ' - ' + c[1]).join('\n') : '')}</textarea></p>
       <p class="tip left" id="sp"></p><div id="serr"></div>
       <div class="bar left"><button class="primary" id="ss">Save set</button><button type="button" id="sx">Cancel</button></div></form>`;
     const ta = ed.querySelector('#sc'), sp = ed.querySelector('#sp');
     const prev = () => {const {cards, bad} = parseCards(ta.value); sp.textContent = `${cards.length} card${cards.length === 1 ? '' : 's'}` + (bad.length ? ` · line${bad.length > 1 ? 's' : ''} ${bad.slice(0, 8).join(', ')} need a dash between the term and definition` : '');};
     ta.oninput = prev; prev();
+    {const fi = ed.querySelector('#pdff'), pm = ed.querySelector('#pdfm'); ed.querySelector('#pdfb').onclick = () => fi.click();
+      fi.onchange = async () => {const f = fi.files[0]; fi.value = ''; if (!f) return; const bad = m => pm.innerHTML = `<div class="fb bad">${m}</div>`;
+        if (f.size > 15e6) return bad('That file is over 15 MB. Try a shorter one.');
+        pm.innerHTML = `<p class="tip"><span class="spin" aria-hidden="true"></span> Reading ${esc(f.name)}…</p>`;
+        let pages, total;
+        try {if (/\.pdf$/i.test(f.name) || f.type === 'application/pdf') {const r = await pdfLines(f); pages = r.pages; total = r.total;} else {pages = [(await f.text()).split(/\r?\n/).map(l => l.trim()).filter(Boolean)]; total = 1;}}
+        catch (x) {return bad(x && x.message === 'load' ? "Couldn't load the PDF reader. It needs the internet (and some school networks block it). You can still paste the words into the box below." : "I couldn't open that file. It may be damaged or locked with a password.");}
+        const lines = cleanPdfLines(pages);
+        if (lines.join('').length < 20) return bad('I found no text in this file. If it is a scan or a photo of a page, the words are a picture, so I can\'t read them. Try the original document, or type the words in.');
+        const seen = new Set((parseCards(ta.value).cards).map(c => c[0].toLowerCase())), good = [], skip = [];
+        lines.forEach(l => {const c = parseCards(showCard(l)).cards[0]; if (!c) skip.push(l); else if (!seen.has(c[0].toLowerCase())) {seen.add(c[0].toLowerCase()); good.push(showCard(l));}});
+        const pg = total > 1 ? ` (${total} pages${total > 80 ? ', first 80 read' : ''})` : '';
+        if (!good.length) {pm.innerHTML = `<div class="fb bad">I read the text${pg}, but it isn't set up as a term and its meaning. Here it is. Put a dash between each term and its meaning, and delete anything you don't need.</div><p><button type="button" id="pdfall">Put the text in the box</button></p>`;
+          pm.querySelector('#pdfall').onclick = () => {ta.value = (ta.value.trim() ? ta.value.trim() + '\n' : '') + lines.join('\n'); prev(); ta.focus(); pm.innerHTML = '';}; return;}
+        ta.value = (ta.value.trim() ? ta.value.trim() + '\n' : '') + good.join('\n'); prev();
+        const st = ed.querySelector('#st'); if (!st.value.trim()) st.value = f.name.replace(/\.[^.]+$/, '').replace(/[_]+/g, ' ').slice(0, 60);
+        const heb = good.some(l => /[\u0590-\u05ff]/.test(l));
+        pm.innerHTML = `<div class="fb good">✓ Found <b>${good.length}</b> card${good.length === 1 ? '' : 's'}${pg}. <b>Check them in the box below</b>: fix anything that looks wrong, then Save.</div>` + (heb ? '<div class="fb">🔤 <b>Hebrew in a PDF can come out in the wrong order or with the nekudos in the wrong place.</b> Please check every Hebrew word. If one looks wrong, copy it from the original document and paste it in.</div>' : '') +
+          (skip.length ? `<details class="pdfskip"><summary>${skip.length} line${skip.length === 1 ? '' : 's'} I couldn't turn into cards</summary><ul>${skip.slice(0, 60).map(l => `<li>${esc(l)}</li>`).join('')}</ul>${skip.length > 60 ? `<p class="tip">…and ${skip.length - 60} more.</p>` : ''}<button type="button" id="pdfall">Put them in the box so I can fix them</button></details>` : '');
+        const pa = pm.querySelector('#pdfall'); if (pa) pa.onclick = () => {ta.value = ta.value.trim() + '\n' + skip.join('\n'); prev(); ta.focus(); pm.querySelector('details').remove();};
+        ta.scrollIntoView({block: 'nearest'});};}
     ed.querySelector('#sx').onclick = () => ed.innerHTML = '';
     ed.querySelector('#se').onsubmit = async e => {
       e.preventDefault();
@@ -9411,8 +9538,10 @@ const PROG = (() => {
     store.set('alog', L.slice(-400));} catch (x) {}};
   /* per question: st[set].c[question] = [right, wrong, day], from the question last put on screen (qMark) */
   const card = ok => {try {if (!QK || !cur || QK.s !== cur.id) return; const p = get(), r = p.st[cur.id] || (p.st[cur.id] = {r: 0, w: 0, d: today()}), c = r.c || (r.c = {});
-    const x = c[QK.q] || (c[QK.q] = [0, 0, 0]); ok ? x[0]++ : x[1]++; x[2] = today();
-    const ks = Object.keys(c); if (ks.length > 120) ks.sort((a, b) => c[a][2] - c[b][2]).slice(0, ks.length - 120).forEach(q => delete c[q]);
+    const qk = String(QK.q).slice(0, 60), x = c[qk] || (c[qk] = [0, 0, 0]); ok ? x[0]++ : x[1]++; x[2] = today();
+    /* kept small so a class sync never goes over the size limit: 40 questions per set, 200 in all (the oldest go first) */
+    const ks = Object.keys(c); if (ks.length > 40) ks.sort((a, b) => c[a][2] - c[b][2]).slice(0, ks.length - 40).forEach(q => delete c[q]);
+    const all = []; Object.entries(p.st).forEach(([sid, r]) => r.c && Object.entries(r.c).forEach(([q, v]) => all.push([sid, q, v[2]]))); if (all.length > 200) all.sort((a, b) => a[2] - b[2]).slice(0, all.length - 200).forEach(([sid, q]) => delete p.st[sid].c[q]);
     store.set('prog', p);} catch (e) {}};
   /* rushing / stuck moments go on the current log line */
   const ev = kind => {try {const L = store.get('alog', []), e = L[L.length - 1]; if (e && Date.now() - e.e < 15 * 6e4) {e[kind] = (e[kind] || 0) + 1; store.set('alog', L);}} catch (x) {}};
@@ -10170,10 +10299,13 @@ function sheetHTML0(set, fmt, count, withKey) {
       /* double-sided cards like the class flashcards: 8 per page, the back page is mirrored so each answer prints behind its card */
       const front = k => set.spell ? Ans(k) : set.math ? P(k) : term(k);
       const back = k => set.spell ? (set.sent && set.sent[k] ? set.sent[k] : spellClue(Ans(k))) : set.math ? Ans(k) : def(k);
-      const fs = (t, big) => {const n = String(t).replace(/[\u0591-\u05C7]/g, '').length; return big ? (n <= 4 ? 104 : n <= 7 ? 80 : n <= 12 ? 58 : n <= 22 ? 42 : 30) : (n <= 3 ? 96 : n <= 10 ? 46 : n <= 22 ? 34 : n <= 50 ? 26 : n <= 90 ? 20 : 16);};
+      /* biggest size at which the words still fit inside the card (about 105 x 74 mm): estimate the lines each size needs */
+      const fs = (t, big, pic) => {const T = String(t), n = T.replace(/[\u0591-\u05C7]/g, '').length, W = 320, H = pic ? 80 : 190, cw = /[\u05D0-\u05EA]/.test(T) ? .6 : .56, cap = pic ? 52 : big ? (n <= 4 ? 104 : n <= 7 ? 80 : n <= 12 ? 58 : 46) : (n <= 3 ? 96 : n <= 10 ? 46 : 34);
+        const longest = Math.max(1, ...T.split(/\s+/).map(w => w.replace(/[\u0591-\u05C7]/g, '').length));
+        for (let f = cap; f > 11; f--) if (Math.ceil(n * cw * f / W) * 1.2 * f <= H && longest * cw * f <= W) return f; return 11;};
       const isHeb = t => /[\u05D0-\u05EA]/.test(t);
       const card = (t, num, big, k) => {const p0 = k != null ? picOf(set, k) : null, pic = p0 && (p0.side === 0) === big ? p0 : null; if (p0 && p0.strip) t = unEmo(t);
-        return `<div class="fcard${big ? ' fr' : ' bk'}${pic ? ' haspic' : ''}">${pic ? picImg(pic, 'f3d') : ''}<span${isHeb(t) ? ' dir="rtl" class="hebtxt"' : ''} style="font-size:${pic ? (L => L <= 8 ? 52 : L <= 15 ? 40 : L <= 26 ? 30 : L <= 60 ? 22 : 17)(String(t).length) : fs(t, big || isHeb(t))}px">${esc(t)}</span><i class="fnum">-${num}-</i><img class="fmark" src="${SKADINA}" alt="Skadina"></div>`;};
+        return `<div class="fcard${big ? ' fr' : ' bk'}${pic ? ' haspic' : ''}">${pic ? picImg(pic, 'f3d') : ''}<span${isHeb(t) ? ' dir="rtl" class="hebtxt"' : ''} style="font-size:${fs(t, big || isHeb(t), !!pic)}px">${esc(t)}</span><i class="fnum">-${num}-</i><img class="fmark" src="${SKADINA}" alt="Skadina"></div>`;};
       const pages = [];
       for (let i = 0; i < ks.length; i += 8) {
         const grp = ks.slice(i, i + 8);
@@ -10554,7 +10686,7 @@ lockApply(); document.body.classList.toggle('locked', !!LOCK.get());
   document.body.prepend(bar); document.body.classList.add('viewing');
   $('#vexit').onclick = () => {VIEW.set(null); location.hash = 'teach'; location.reload();};})();
 window.__hops = 0; addEventListener('hashchange', () => window.__hops++); addEventListener('hashchange', route);
-if (window.TEST_HOOK) window.__T = {SMART, contactBox, SETS, misspell, wrongs, grade, printKind, PRINT_FMTS, sheetHTML, builtinPanel, applyRemote, getNet, worldBoard, picOf, upSrc, PROG, qMark: (id, k) => qMark(SETS.find(s => s.id === id), k)};
+if (window.TEST_HOOK) window.__T = {pdfLines, cleanPdfLines, unitTree, tSets, tFolders, SMART, contactBox, SETS, misspell, wrongs, grade, printKind, PRINT_FMTS, sheetHTML, builtinPanel, applyRemote, getNet, worldBoard, picOf, upSrc, PROG, qMark: (id, k) => qMark(SETS.find(s => s.id === id), k)};
 const start = d => {
   if (d && d.dir) Object.assign(S.dir, d.dir); if (d && d.sprint) S.sprint = d.sprint; route(); dailyUI(); if (LOCK.get()) {lockRefresh(); KS.start();} else askPlayer();
   /* teacher-made sets arrive from Firebase a moment later */
