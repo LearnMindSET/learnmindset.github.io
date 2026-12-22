@@ -450,6 +450,36 @@ body.gm main.wrap{max-width:1240px}
 .qbar .label{margin:0}.qbar .prompt{margin:2px 0!important;font-size:clamp(22px,3vw,32px)}
 .gplay .tip{color:#fff}
 
+
+/* classroom dashboard */
+body.dashon{overflow:hidden}
+.dash{position:fixed;inset:0;z-index:3000;overflow:auto;color:#fff;font-family:Fredoka,system-ui,sans-serif;background:radial-gradient(1200px 700px at 15% -10%,#6d3df0 0,transparent 60%),radial-gradient(900px 700px at 100% 10%,#e0457b 0,transparent 55%),linear-gradient(160deg,#1b1747,#2b1b66 55%,#3a1f6e);padding:clamp(14px,2.4vw,36px);display:flex;flex-direction:column;gap:clamp(14px,2.4vw,30px)}
+.dsky{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20% 30%,#fff8 50%,transparent 52%),radial-gradient(2px 2px at 70% 20%,#fff8 50%,transparent 52%),radial-gradient(3px 3px at 40% 70%,#fff6 50%,transparent 52%),radial-gradient(2px 2px at 85% 65%,#fff8 50%,transparent 52%),radial-gradient(2px 2px at 10% 85%,#fff6 50%,transparent 52%);animation:twinkle 6s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.4}to{opacity:1}}
+.dash>*{position:relative}.dtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.dttl span{font-weight:600;opacity:.8;letter-spacing:.04em;text-transform:uppercase;font-size:clamp(12px,1.2vw,16px)}.dttl h1{margin:0;font-size:clamp(30px,5vw,64px);line-height:1.05;text-shadow:0 4px 18px rgba(0,0,0,.35)}
+.dact{display:flex;gap:8px;flex-wrap:wrap;opacity:.55;transition:opacity .2s}.dash:hover .dact,.dact:focus-within{opacity:1}
+.dact button{border:2px solid #fff6;background:#ffffff1f;color:#fff;border-radius:99px;padding:8px 16px;font:600 15px Fredoka,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}.dact button:hover,.dact button[aria-pressed=true]{background:#fff;color:#2b1b66}
+.dbr{display:flex;align-items:center;gap:clamp(16px,3vw,44px);padding:clamp(14px,2vw,28px);border-radius:28px;background:#ffffff17;border:2px solid #ffffff2e;backdrop-filter:blur(8px);box-shadow:0 18px 50px rgba(0,0,0,.28);flex-wrap:wrap}
+.dbrain{position:relative;display:flex;align-items:center;gap:clamp(10px,2vw,24px);animation:dfloat 4s ease-in-out infinite}.dbrain img,.dbrain .demo{height:clamp(90px,16vw,200px);width:auto;font-size:clamp(80px,14vw,170px);line-height:1;filter:drop-shadow(0 10px 18px rgba(0,0,0,.4))}
+.dbn{font-weight:700;font-size:clamp(64px,13vw,170px);line-height:1;text-shadow:0 6px 0 #0004,0 0 40px #ffd23f88;color:#ffe066}
+@keyframes dfloat{50%{transform:translateY(-8px)}}.dbrain.pulse{animation:dpulse .7s}@keyframes dpulse{30%{transform:scale(1.14) rotate(-3deg)}60%{transform:scale(.97)}}
+.dbt{flex:1;min-width:240px}.dbt h2{margin:0;font-size:clamp(22px,3.4vw,44px)}.dbt p{margin:4px 0 14px;opacity:.85;font-size:clamp(14px,1.6vw,22px)}
+.dbar{height:clamp(16px,2.2vw,28px);border-radius:99px;background:#0005;overflow:hidden;box-shadow:inset 0 2px 6px #0006}.dbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffd23f,#ff8a3d,#ff4d8d);transition:width 1s cubic-bezier(.3,1.2,.4,1);box-shadow:0 0 18px #ffb84d}
+.dgt{display:flex;justify-content:space-between;margin-top:6px;font-weight:600;font-size:clamp(13px,1.4vw,19px);opacity:.9}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(150px,16vw,220px),1fr));gap:clamp(10px,1.4vw,20px)}
+.dcard{position:relative;text-align:center;padding:clamp(12px,1.6vw,22px) 10px 14px;border-radius:24px;background:linear-gradient(160deg,#ffffff26,#ffffff10);border:2px solid #ffffff30;box-shadow:0 10px 26px rgba(0,0,0,.25);transition:transform .2s}
+.dcard.dun{opacity:.6}.dcard.bump{animation:dbump .6s}@keyframes dbump{35%{transform:scale(1.07);border-color:#ffd23f;box-shadow:0 0 30px #ffd23f88}}
+.dav{font-size:clamp(46px,6vw,84px);line-height:1.1;filter:drop-shadow(0 6px 6px #0005)}.dcard h3{margin:4px 0 8px;font-size:clamp(17px,1.9vw,26px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dco{display:inline-flex;align-items:center;gap:8px;background:#ffd23f;color:#4a3300;border-radius:99px;padding:4px 16px 4px 8px;box-shadow:0 4px 0 #b88a00}.dco img{width:clamp(24px,2.6vw,36px);height:auto}.dco b{font-size:clamp(22px,2.8vw,38px);min-width:1.2em}
+.dbs{display:block;margin-top:8px;min-height:1.2em;opacity:.85;font-weight:600;font-size:clamp(12px,1.2vw,16px)}
+.dcrown{position:absolute;top:-16px;left:50%;transform:translateX(-50%) rotate(-8deg);font-style:normal;font-size:30px;filter:drop-shadow(0 3px 3px #0006)}.don{position:absolute;top:12px;right:14px;width:12px;height:12px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px #4ade8044,0 0 12px #4ade80}
+.dedit{display:none;gap:6px;justify-content:center;margin-top:8px}.dash.editing .dedit{display:flex}.dedit button{border:0;border-radius:12px;padding:6px 10px;font:700 16px Fredoka,sans-serif;cursor:pointer;background:#fff;color:#2b1b66}.dedit button[data-a^="-"]{background:#ffb4b4;color:#6b0f0f}.dedit button:disabled{opacity:.5}
+.dfloat{position:absolute;left:50%;top:30%;font-weight:700;font-size:clamp(20px,2.6vw,34px);pointer-events:none;animation:dfl 1.5s ease-out forwards;text-shadow:0 2px 6px #0007}.dfloat.up{color:#ffe066}.dfloat.down{color:#ff9a9a}@keyframes dfl{from{transform:translate(-50%,0);opacity:1}to{transform:translate(-50%,-70px);opacity:0}}
+.dban{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:5;padding:18px 36px;border-radius:26px;background:#fff;color:#2b1b66;font-weight:700;font-size:clamp(22px,4vw,48px);text-align:center;box-shadow:0 20px 60px #0008}.dban.go{animation:dbn 4s forwards}@keyframes dbn{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}10%{transform:translate(-50%,-50%) scale(1.08);opacity:1}15%,85%{transform:translate(-50%,-50%) scale(1)}100%{opacity:0}}
+.dall{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.dall button{border:0;border-radius:99px;padding:10px 20px;background:#ffd23f;color:#4a3300;font:700 17px Fredoka,sans-serif;cursor:pointer}
+.dnone{opacity:.8;font-size:20px}.dash .confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+@media (prefers-reduced-motion:reduce){.dash *{animation-duration:.01s!important}}
 /* hover preview */
 .peek{position:fixed;z-index:1200;max-width:min(340px,92vw);padding:10px 12px;border-radius:14px;background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.28);pointer-events:none;font:600 14px/1.35 Fredoka,system-ui,sans-serif;animation:popout .15s}
 .peek b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);margin-bottom:4px}.peek div{display:flex;gap:8px;align-items:baseline;padding:3px 0;border-top:1px dashed var(--line)}.peek div i{font-style:normal;color:var(--soft)}.peek div span:last-child{font-weight:700;color:var(--blue)}.peek small{display:block;margin-top:5px;color:var(--soft)}
@@ -6848,10 +6878,16 @@ const KS = (() => {
     } catch (e) {} await bonus();};
   /* coins a teacher gave (kbonus/<class>/<student> = {n: total given, log}): add only what this student hasn't received yet */
   const bonus = async () => {const l = L(); if (!l || !l.g || !l.pid) return;
-    try {const r = await net.get(`kbonus/${l.g}/${l.pid}`); if (!r || !(r.n > 0)) return; const done = +store.get('bonusN', 0) || 0; if (r.n <= done) return; const d = r.n - done;
-      store.set('bonusN', r.n); store.set('coins', (+store.get('coins', 0) || 0) + d); if (typeof coinsShow === 'function') coinsShow();
+    try {const r = await net.get(`kbonus/${l.g}/${l.pid}`); if (!r || typeof r.n !== 'number') return; const done = +store.get('bonusN', 0) || 0; if (r.n === done) return; const d = r.n - done;
+      store.set('bonusN', r.n); store.set('coins', Math.max(0, (+store.get('coins', 0) || 0) + d)); if (typeof coinsShow === 'function') coinsShow();
       let why = ''; try {why = (JSON.parse(r.log || '[]').pop() || {}).w || '';} catch (e) {}
-      toast(`🪙 Your teacher gave you +${d} coin${d === 1 ? '' : 's'}${why ? ' for ' + why.toLowerCase() : ''}!`); push();} catch (e) {}};
+      toast(d > 0 ? `🪙 Your teacher gave you +${d} coin${d === 1 ? '' : 's'}${why ? ' for ' + why.toLowerCase() : ''}!` : `🪙 Your teacher took ${-d} coin${d === -1 ? '' : 's'}.`); push(); ping();} catch (e) {}};
+  /* a tiny public summary for the classroom dashboard: coins, brains earned today, and the last teacher adjustment this device has applied */
+  let lastPing = '', pingT = 0;
+  const ping = () => {clearTimeout(pingT); pingT = setTimeout(async () => {const l = L(); if (!net || !ok() || !isClass()) return;
+    let b = store.get('brain', null); const td = typeof today === 'function' ? today() : 0;
+    const body = {c: l.code, k: Math.max(0, Math.round(+store.get('coins', 0) || 0)), b: b && b.d === td ? Math.round(b.n || 0) : 0, d: td, n: +store.get('bonusN', 0) || 0}, sig = JSON.stringify(body); if (sig === lastPing) return; lastPing = sig;
+    try {await net.set(`kcoin/${l.g}/${l.pid}`, {...body, t: net.now()});} catch (e) {lastPing = '';}}, 2500);};
   const okFor = (set, k) => {const f = (k && k.f) || [], ss = (k && k.s) || []; return (!f.length && !ss.length) || f.includes(folderOf(set).id) || ss.includes(set.id);};
   const toast = (msg) => {const d = document.createElement('div'); d.className = 'kstoast'; d.setAttribute('role', 'status'); d.textContent = msg; document.body.appendChild(d); setTimeout(() => d.remove(), 5000);};
   const modal = (label, html) => {const m = document.createElement('div'); m.className = 'qmodal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', label);
@@ -6895,7 +6931,7 @@ const KS = (() => {
     el.querySelectorAll('[data-mate]').forEach(b => b.onclick = () => challenge(b.dataset.mate));};
   const start = async () => {if (started || !ok()) return; started = true; const l = L();
     try {net = await getNet(); uid = (await net.studentSignIn()).uid;} catch (e) {started = false; return;}
-    await pull();
+    await pull(); ping();
     window.addEventListener('pagehide', () => {if (timer) {clearTimeout(timer); timer = 0; push();}});
     document.addEventListener('visibilitychange', () => {if (document.visibilityState === 'hidden' && timer) {clearTimeout(timer); timer = 0; push();}});
     if (!isClass()) return;
@@ -6904,7 +6940,7 @@ const KS = (() => {
     stops.push(net.listen('kon/' + l.g, v => {on = v || {}; paint();}));
     stops.push(net.listen(`kinv/${l.g}/${l.pid}`, answer));
   };
-  return {start, paint, invite, isClass, dirty() {if (!started || !ok()) return; clearTimeout(timer); timer = setTimeout(() => {timer = 0; push();}, 4000);}};
+  return {start, paint, invite, isClass, ping, dirty() {if (!started || !ok()) return; ping(); clearTimeout(timer); timer = setTimeout(() => {timer = 0; push();}, 4000);}};
 })();
 window.__KS = KS;
 /* the child's sign-in page */
@@ -6968,6 +7004,14 @@ On ${cl ? "each student's" : "your child's"} device:
   1. Open ${site}#signin
   2. Type the username and the code
   3. Tap your name, and start growing! 🌱
+
+━━ AT HOME TOO ━━
+  ${cl ? 'Students' : 'Children'} can practice at home with the same username and code:
+  1. Open ${site}#signin on the home computer, tablet or phone.
+  2. Type the same username and code, then tap their name.
+  3. Their coins, progress and anything their teacher gave them are right there. ${cl ? 'Coins earned at home count for the class brain, too!' : ''}
+  Tips: use one device at a time (the last one used saves last), and a shared family computer can hold several children, one sign-in each.
+  Signed in? Everything follows them. Not signed in? They play as a visitor, and those coins stay on that browser only.
 
 ━━ GOOD TO KNOW ━━
   • Signing out on that device needs your 4-digit Teacher PIN. We never email the PIN.
@@ -7051,7 +7095,7 @@ async function groupsPanel(net, me, host, kind) {
       return `<div class="gcard" data-g="${g}"><h3>${esc((r.pub && r.pub.name) || 'My family')}</h3>
         <div class="gsign"><div class="gsi"><small>${kind === 'class' ? 'Students' : 'Children'} sign in at</small> <b>${esc(siteURL().replace(/index\.html$/, ''))}#signin</b></div> <div class="gsi"><small>Username</small> <b class="mono">${esc(meRec.uname)}</b></div> <div class="gsi"><small>Code</small> <b class="mono">${esc(r.code || '—')}</b></div></div>
         <p class="glinks"><button type="button" class="linkbtn" data-newcode="${g}">Make a new code</button> · <button type="button" class="linkbtn" data-mail="${g}">Email me these</button> · <button type="button" class="linkbtn" data-pin="${g}">Change Teacher PIN</button></p><div class="pinedit"></div>
-        ${kids.length ? `<p style="margin:4px 0 8px"><button type="button" class="primary" data-prog="${g}" aria-expanded="false">📊 See progress</button></p><div class="gprog" hidden></div>` : ''}
+        ${kids.length ? `<p style="margin:4px 0 8px"><button type="button" class="primary" data-prog="${g}" aria-expanded="false">📊 See progress</button> <button type="button" class="primary" data-dash="${g}">📺 Class dashboard</button></p><div class="gprog" hidden></div>` : ''}
         <ul class="tlist">${kids.map(([pid, k]) => `<li><span><span class="pav">${esc(k.av || '🙂')}</span> <b>${esc(k.name)}</b> <small>${(k.f || []).length || (k.s || []).length ? usedFolders().map(x => (k.f || []).includes(x.id) ? x.title : (k.s || []).some(id => {const st = SETS.find(y => y.id === id); return st && folderOf(st).id === x.id;}) ? 'some ' + x.title : '').filter(Boolean).join(', ') : 'Everything'}${(k.focus || []).length ? ' · ⭐ focus chosen' : ''}</small></span>
           <span class="bar" style="margin:0"><button type="button" data-edit="${pid}">Choose topics</button><button type="button" data-del="${pid}" aria-label="Remove ${esc(k.name)}">Remove</button></span></li>`).join('') || '<li>No one yet.</li>'}</ul>
         ${kids.length > 1 ? `<p><button type="button" data-editall="${g}">Choose topics for everyone at once</button></p>` : ''}
@@ -7100,6 +7144,70 @@ async function groupsPanel(net, me, host, kind) {
     gl.querySelectorAll('[data-newcode]').forEach(b => b.onclick = async () => {if (b.disabled) return; b.disabled = true; b.textContent = 'Making a new code…'; const g = b.dataset.newcode, old = G[g].code, code = newCode();
       await net.set(`glogin/${meRec.uname}/${code}`, g); await net.update('groups/' + g, {code}); if (old) await net.remove(`glogin/${meRec.uname}/${old}`).catch(() => {});
       note = '<div class="fb good">✓ New code made. Sending the email…</div>'; await draw(); mail(meRec.uname, code, (G[g].pub && G[g].pub.name) || '').then(showNote);});
+    /* 📺 classroom dashboard: live coins per student, class "brains" for today, and (when editing) add or take away coins */
+    const openDash = g => {
+      const r0 = G[g] || {}, cname = (r0.pub && r0.pub.name) || 'My class', mark = (String(typeof LOGO !== 'undefined' ? LOGO : '').match(/src="([^"]+)"/) || [])[1];
+      const m = document.createElement('div'); m.className = 'dash'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Class dashboard');
+      m.innerHTML = `<div class="dsky" aria-hidden="true"></div>
+        <header class="dtop"><div class="dttl"><span>MindSET · ${esc(new Date().toLocaleDateString([], {weekday: 'long', month: 'long', day: 'numeric'}))}</span><h1>${esc(cname)}</h1></div>
+          <div class="dact"><button type="button" data-ed aria-pressed="false">✏️ Change coins</button><button type="button" data-fs>⛶ Full screen</button><button type="button" data-x>✕ Close</button></div></header>
+        <section class="dbr"><div class="dbrain" id="dbrain">${mark ? `<img src="${mark}" alt="">` : '<span class="demo">🧠</span>'}<div class="dbn" id="dbn">0</div></div>
+          <div class="dbt"><h2>Class brains today</h2><p>Every coin a student earns grows our brain!</p>
+            <div class="dgoal"><div class="dbar"><i id="dfill"></i></div><div class="dgt"><span id="dgl">Next goal: 10</span><span id="dgp"></span></div></div></div></section>
+        <section class="dgrid" id="dgrid"></section><div class="dban" id="dban" hidden></div><div class="dall" id="dall" hidden><button type="button" data-all="1">🪙 +1 to everyone</button><button type="button" data-all="5">🪙 +5 to everyone</button></div>`;
+      document.body.appendChild(m); document.body.classList.add('dashon');
+      const $d = sel => m.querySelector(sel), grid = $d('#dgrid'), GOALS = [10, 25, 50, 75, 100, 150, 200, 300, 400, 500, 750, 1000];
+      const nextGoal = n => GOALS.find(x => x > n) || (Math.floor(n / 250) + 1) * 250, prevGoal = n => [0, ...GOALS].filter(x => x <= n).pop();
+      let kids = (r0.pub && r0.pub.kids) || {}, kc = {}, kb = {}, on = {}, prevTotal = null, edit = false, shown = {};
+      const day = today(), dayKey = () => today();
+      const calc = pid => {const c = kc[pid], b = kb[pid] || {}, pend = (+b.n || 0) - (c ? +c.n || 0 : 0);
+        return {coins: Math.max(0, (c ? +c.k || 0 : 0) + pend), brains: (c && c.d === dayKey() ? +c.b || 0 : 0) + (b.bd === dayKey() ? +b.bn || 0 : 0), known: !!c || (+b.n || 0) > 0};};
+      const tween = (el, to) => {const from = +el.dataset.v || 0; el.dataset.v = to; if (from === to) {el.textContent = to; return;} const t0 = performance.now(), dur = 700;
+        const f = t => {const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(from + (to - from) * e); if (k < 1 && el.isConnected) requestAnimationFrame(f);}; requestAnimationFrame(f);};
+      const float = (host, txt, cls = '') => {const f = document.createElement('span'); f.className = 'dfloat ' + cls; f.textContent = txt; host.appendChild(f); setTimeout(() => f.remove(), 1600);};
+      const banner = txt => {const b = $d('#dban'); b.textContent = txt; b.hidden = false; b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); setTimeout(() => {b.hidden = true;}, 4200);};
+      const render = () => {
+        const ids = Object.keys(kids).sort((a, b) => String(kids[a].name).localeCompare(String(kids[b].name)));
+        if (grid.dataset.ids !== ids.join(',')) {grid.dataset.ids = ids.join(','); shown = {};
+          grid.innerHTML = ids.map(id => `<article class="dcard" data-id="${esc(id)}"><i class="dcrown" hidden>👑</i><i class="don" title="On MindSET now" hidden></i><div class="dav">${esc(kids[id].av || '🙂')}</div><h3>${esc(kids[id].name)}</h3>
+            <div class="dco"><img src="${IMG.coin}" alt=""><b data-co>0</b></div><small class="dbs" data-bs></small>
+            <div class="dedit"><button type="button" data-a="-5">−5</button><button type="button" data-a="-1">−1</button><button type="button" data-a="1">+1</button><button type="button" data-a="5">+5</button></div></article>`).join('') || '<p class="dnone">No students yet. Add names under My classes.</p>';
+          grid.querySelectorAll('[data-a]').forEach(b => b.onclick = () => adjust(b.closest('.dcard').dataset.id, +b.dataset.a));}
+        let total = 0, top = 0, topId = null;
+        ids.forEach(id => {const v = calc(id); total += v.brains; if (v.brains > top) {top = v.brains; topId = id;}});
+        ids.forEach(id => {const v = calc(id), card = grid.querySelector(`[data-id="${CSS.escape(id)}"]`); if (!card) return;
+          const co = card.querySelector('[data-co]'), was = shown[id];
+          if (was != null && v.coins !== was) {float(card, v.coins > was ? '+' + (v.coins - was) : String(v.coins - was), v.coins > was ? 'up' : 'down'); card.classList.remove('bump'); void card.offsetWidth; card.classList.add('bump');}
+          shown[id] = v.coins; tween(co, v.coins);
+          card.querySelector('[data-bs]').textContent = v.brains ? `🧠 ${v.brains} today` : '';
+          card.querySelector('.dcrown').hidden = !(id === topId && top > 0 && ids.length > 1); card.querySelector('.don').hidden = !on[id]; card.classList.toggle('dun', !v.known);});
+        const bn = $d('#dbn');
+        if (prevTotal != null && total > prevTotal) {const br = $d('#dbrain'); br.classList.remove('pulse'); void br.offsetWidth; br.classList.add('pulse'); float(br, '+' + (total - prevTotal) + ' 🧠', 'up');
+          const g1 = prevGoal(total); if (g1 > 0 && prevTotal < g1) {banner(`🎉 ${g1} brains! Amazing work, class!`); confetti(m, 140);}}
+        prevTotal = total; tween(bn, total);
+        const ng = nextGoal(total), pg = prevGoal(total);
+        $d('#dfill').style.width = Math.min(100, Math.max(3, 100 * (total - pg) / (ng - pg))) + '%'; $d('#dgl').textContent = 'Next goal: ' + ng + ' brains'; $d('#dgp').textContent = (ng - total) + ' to go';
+      };
+      const adjust = async (pid, amt) => {
+        const cur = calc(pid).coins; if (amt < 0 && cur + amt < 0) amt = -cur; if (!amt) return;
+        const card = grid.querySelector(`[data-id="${CSS.escape(pid)}"]`); card && card.querySelectorAll('button').forEach(b => b.disabled = true);
+        try {const old = (await net.get(`kbonus/${g}/${pid}`).catch(() => null)) || {}; let lg = []; try {lg = JSON.parse(old.log || '[]');} catch (e) {} lg.push({t: Date.now(), a: amt, w: ''});
+          const rec = {n: (+old.n || 0) + amt, t: Date.now(), log: JSON.stringify(lg.slice(-20)), bd: dayKey(), bn: (old.bd === dayKey() ? +old.bn || 0 : 0) + (amt > 0 ? amt : 0)};
+          await net.set(`kbonus/${g}/${pid}`, rec); kb[pid] = rec; render();}
+        catch (e) {banner('Could not save. Publish the newest firebase-rules.json in Firebase first.');}
+        card && card.querySelectorAll('button').forEach(b => b.disabled = false);};
+      m.querySelectorAll('[data-all]').forEach(b => b.onclick = async () => {for (const id of Object.keys(kids)) await adjust(id, +b.dataset.all);});
+      const stops = [net.listen(`groups/${g}/pub/kids`, v => {kids = v || {}; render();}), net.listen('kcoin/' + g, v => {kc = v || {}; render();}), net.listen('kbonus/' + g, v => {kb = v || {}; render();}), net.listen('kon/' + g, v => {on = v || {}; render();})];
+      const roll = setInterval(() => {if (dayKey() !== day) {prevTotal = null;} render();}, 60000);
+      const close = () => {stops.forEach(f => f()); clearInterval(roll); document.removeEventListener('keydown', key); document.body.classList.remove('dashon'); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); m.remove();};
+      const key = e => {if (e.key === 'Escape' && !document.fullscreenElement) close();};
+      document.addEventListener('keydown', key);
+      $d('[data-x]').onclick = close;
+      $d('[data-fs]').onclick = () => {if (document.fullscreenElement) document.exitFullscreen(); else if (m.requestFullscreen) m.requestFullscreen().catch(() => {});};
+      $d('[data-ed]').onclick = e => {edit = !edit; e.currentTarget.setAttribute('aria-pressed', edit); m.classList.toggle('editing', edit); $d('#dall').hidden = !edit;};
+      render(); $d('[data-x]').focus();
+    };
+    gl.querySelectorAll('[data-dash]').forEach(b => b.onclick = () => openDash(b.dataset.dash));
     /* 📊 progress: what each student practiced, how it went, and who is practicing right now (read from kprog + kon) */
     gl.querySelectorAll('[data-prog]').forEach(b => b.onclick = () => {
       const g = b.dataset.prog, card = b.closest('.gcard'), box = card.querySelector('.gprog'), open = box.hidden;
@@ -8218,13 +8326,15 @@ const coinPop = (n, txt) => {
   b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
 };
 let streakRun = 0;
+/* coins earned today count as "brains" for the whole class (shown on the teacher's classroom dashboard) */
+const brainAdd = n => {const d = today(); let b = store.get('brain', null); if (!b || b.d !== d) b = {d, n: 0}; b.n += n; store.set('brain', b);};
 const earn = ok => {earn.tick = true; setTimeout(() => {earn.tick = false;}); /* a mode that pays for an answer itself; the green-box watcher below then stays out (no double coins) */
   if (!ok) {streakRun = 0; return;}
   streakRun++;
   let n = 1 + upLv('mult');
   if (upLv('lucky') && Math.random() < .12) n *= 2;
   if (upLv('streak') && streakRun % 5 === 0) n += 3;
-  store.set('coins', coins() + n); coinsShow(); coinPop(n);
+  store.set('coins', coins() + n); brainAdd(n); coinsShow(); coinPop(n);
 };
 /* practice modes earn coins: every "Correct" message in a practice stage pays out */
 new MutationObserver(ms => {
@@ -9779,7 +9889,7 @@ const PROG = (() => {
     d.innerHTML = `<img src="${BRAIN}" alt=""><div><b>⭐ Bonus goal done!</b><span>${esc(g.t)}: +${g.c} coins</span></div><button type="button" aria-label="Close">✕</button>`;
     l.appendChild(d); d.querySelector('button').onclick = () => d.remove(); setTimeout(() => d.classList.add('out'), 5000); setTimeout(() => d.remove(), 5600); SFX.win();} catch (e) {}};
   const newDay = p => {const d = today(); if (p.day !== d) {p.day = d; p.today = 0; p.tries = 0; p.rowMax = 0; p.row = 0; p.subj = []; p.bonus = []; p.pb = false; p.fixed = false;}};
-  const check = p => {BONUS.forEach(g => {if (!p.bonus.includes(g.id) && g.ok(p)) {p.bonus.push(g.id); store.set('coins', coins() + g.c); coinsShow(); cheer(g);}});};
+  const check = p => {BONUS.forEach(g => {if (!p.bonus.includes(g.id) && g.ok(p)) {p.bonus.push(g.id); store.set('coins', coins() + g.c); brainAdd(g.c); coinsShow(); cheer(g);}});};
   /* activity log for the teacher: one line per set + way of practicing, with start/end times and right/wrong counts (kept to the last 400) */
   const logAt = (id, m, ok) => {try {const L = store.get('alog', []), now = Date.now(), last = L[L.length - 1];
     let e = last && last.s === id && last.m === m && now - last.e < 15 * 6e4 ? last : null;
@@ -10813,7 +10923,7 @@ const dailyCard = () => {
   const close = () => m.remove();
   m.onclick = e => {if (e.target === m) close();};
   m.querySelector('.qx').onclick = close; m.querySelector('#qok').onclick = close;
-  if (m.querySelector('#qdid')) m.querySelector('#qdid').onclick = () => {if (store.get('qdone', 0) === today()) return; store.set('qdone', today()); store.set('coins', coins() + 5); coinsShow(); confetti(m.querySelector('.qcard'), 50); m.querySelector('#qdid').textContent = '✓ You did it today!'; m.querySelector('#qdid').disabled = true;};
+  if (m.querySelector('#qdid')) m.querySelector('#qdid').onclick = () => {if (store.get('qdone', 0) === today()) return; store.set('qdone', today()); store.set('coins', coins() + 5); brainAdd(5); coinsShow(); confetti(m.querySelector('.qcard'), 50); m.querySelector('#qdid').textContent = '✓ You did it today!'; m.querySelector('#qdid').disabled = true;};
   m.querySelector('#qok').focus();
 };
 const dailyUI = () => {
@@ -10936,7 +11046,7 @@ lockApply(); document.body.classList.toggle('locked', !!LOCK.get());
   document.body.prepend(bar); document.body.classList.add('viewing');
   $('#vexit').onclick = () => {VIEW.set(null); location.hash = 'teach'; location.reload();};})();
 window.__hops = 0; addEventListener('hashchange', () => window.__hops++); addEventListener('hashchange', route);
-if (window.TEST_HOOK) window.__T = {pdfLines, cleanPdfLines, unitTree, tSets, tFolders, SMART, contactBox, SETS, misspell, wrongs, grade, printKind, PRINT_FMTS, sheetHTML, builtinPanel, applyRemote, getNet, worldBoard, picOf, upSrc, PROG, qMark: (id, k) => qMark(SETS.find(s => s.id === id), k)};
+if (window.TEST_HOOK) window.__T = {earn, coinsShow, pdfLines, cleanPdfLines, unitTree, tSets, tFolders, SMART, contactBox, SETS, misspell, wrongs, grade, printKind, PRINT_FMTS, sheetHTML, builtinPanel, applyRemote, getNet, worldBoard, picOf, upSrc, PROG, qMark: (id, k) => qMark(SETS.find(s => s.id === id), k)};
 const start = d => {
   if (d && d.dir) Object.assign(S.dir, d.dir); if (d && d.sprint) S.sprint = d.sprint; route(); dailyUI(); if (LOCK.get()) {lockRefresh(); KS.start();} else askPlayer();
   /* teacher-made sets arrive from Firebase a moment later */
