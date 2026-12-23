@@ -499,6 +499,9 @@ body.dashon{overflow:hidden}
 .mhd{display:flex;gap:10px;align-items:center}.mhd h3{margin:0;font-size:20px}.mhd small{color:var(--soft)}.mav{font-size:34px}.mstk{margin-left:auto;font-weight:800}.mdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#2f9e44;margin-right:2px}
 .mdo{margin:0;font-weight:700;min-height:1.3em}.mst{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}.mst b{display:block;font-size:19px}.mst small{color:var(--soft);font-size:12px}.mbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.mbar i{display:block;height:100%}.mbar i.g{background:#2f9e44}.mbar i.a{background:#f59f00}.mbar i.r{background:#e03131}
 .mfl{margin:0;font-size:14px;font-weight:700;color:light-dark(#c2410c,#ffb48a)}.mfl.ok{color:light-dark(#2b8a3e,#8ce0a0)}.mnone{grid-column:1/-1;text-align:center;padding:30px}.mfoot{color:var(--soft);font-size:13px;margin-top:14px}.wmbtn button{font-size:14px}
+.mirpill{position:fixed;left:12px;bottom:12px;z-index:99999;background:#1b1f3b;color:#fff;font:700 13px Nunito,sans-serif;padding:7px 12px;border-radius:99px;opacity:.88;pointer-events:none}
+.swatch{position:fixed;inset:0;z-index:9999;background:#0f1226;display:flex;flex-direction:column;color:#fff}.swatch header{display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}.swatch header h2{font-size:22px;color:#fff;flex:1}.swatch header button{background:#fff;color:#1b1f3b;border-color:#fff}.swatch .swst{font-size:14px;opacity:.85}.swatch .swbox{flex:1;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:8px 16px 16px}.swatch .swfr{border:0;background:#fff;transform-origin:top left;flex:none}.swatch .swnone{margin:auto;text-align:center;max-width:460px;font-size:18px}
+.wphelp{margin:8px 0;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--zone);text-align:left}.wphelp summary{cursor:pointer;font-weight:800}.wphelp ol{margin:8px 0 4px;padding-left:22px;line-height:1.5}.wphelp li{margin:6px 0}
 .gmode{margin:8px 0 12px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--zone)}.gmode select{max-width:100%;margin-top:4px}
 .wrcard{background:light-dark(#fff8e1,#3a3320);color:var(--ink);border:2px solid #f2c94c;border-radius:14px;padding:10px 16px;margin:0 0 12px}.wrcard h4{margin:0 0 6px}.wrcard p{margin:4px 0}.wrmodal{position:fixed;inset:0;background:rgba(20,20,40,.55);display:grid;place-items:center;z-index:200;padding:16px}.wrmodal>div{background:var(--card);color:var(--ink);border-radius:18px;max-width:520px;width:100%;padding:20px 24px;max-height:85vh;overflow:auto}
 .rrwrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}@media(max-width:820px){.rrwrap{grid-template-columns:1fr}}
@@ -8129,7 +8132,34 @@ const KS = (() => {
     stops.push(net.here(`kon/${l.g}/${l.pid}`, () => ({c: l.code, u: uid, n: l.name, av: l.av || '🙂', t: net.now()})));
     stops.push(net.listen('kon/' + l.g, v => {on = v || {}; paint();}));
     stops.push(net.listen(`kinv/${l.g}/${l.pid}`, answer));
+    if (!L().preview) stops.push(net.listen(`kwatch/${l.g}/${l.pid}`, v => {watched = !!(v && v.t && net.now() - v.t < 120000); if (watched) mirrorOn(); else mirrorOff();}));
   };
+  /* Watch my class -> See their screen: while a teacher is looking, this page sends a picture of itself (html only) every 2 seconds. Nothing is sent otherwise. */
+  let watched = false, mt = 0, lastH = '', pill = null;
+  const fp = u => u.length + ':' + u.slice(24, 64) + u.slice(-24);
+  const snap = () => {
+    const root = document.body.cloneNode(true);
+    root.querySelectorAll('script,iframe,video,audio,object,embed,noscript,.kstoast,.mirpill').forEach(e => e.remove());
+    const cs = document.body.querySelectorAll('canvas'), cc = root.querySelectorAll('canvas');
+    cs.forEach((c, i) => {try {if (!c.width || !c.height) return; const sc = Math.min(1, 560 / c.width), t = document.createElement('canvas'); t.width = c.width * sc | 0; t.height = c.height * sc | 0;
+      t.getContext('2d').drawImage(c, 0, 0, t.width, t.height); const im = document.createElement('img'); im.setAttribute('data-cv', '1'); im.src = t.toDataURL('image/jpeg', .45);
+      im.className = cc[i].className; im.setAttribute('style', (cc[i].getAttribute('style') || '') + ';width:' + c.clientWidth + 'px;height:' + c.clientHeight + 'px'); cc[i].replaceWith(im);} catch (e) {}});
+    root.querySelectorAll('img').forEach(im => {const u = im.getAttribute('src') || ''; if (u.startsWith('data:') && u.length > 1500 && !im.hasAttribute('data-cv')) im.setAttribute('src', 'fp:' + fp(u));});
+    root.querySelectorAll('[style]').forEach(e => {const st = e.getAttribute('style'); if (st.includes('data:')) e.setAttribute('style', st.replace(/url\(["']?data:[^)]{1500,}\)/g, 'none'));});
+    root.querySelectorAll('[class]').forEach(e => {}); root.querySelectorAll('*').forEach(e => {[...e.attributes].forEach(a => {if (/^on/i.test(a.name)) e.removeAttribute(a.name);});});
+    const o = document.body.querySelectorAll('input,textarea,select'), n = root.querySelectorAll('input,textarea,select');
+    o.forEach((e, i) => {const c = n[i]; if (!c) return; if (e.type === 'password') {c.setAttribute('value', ''); return;}
+      if (e.tagName === 'TEXTAREA') c.textContent = e.value; else if (e.tagName === 'SELECT') [...c.options].forEach((op, j) => {if (e.selectedIndex === j) op.setAttribute('selected', ''); else op.removeAttribute('selected');});
+      else if (e.type === 'checkbox' || e.type === 'radio') {if (e.checked) c.setAttribute('checked', ''); else c.removeAttribute('checked');} else c.setAttribute('value', e.value);});
+    return {h: root.innerHTML, y: Math.round(window.scrollY), w: window.innerWidth, ht: window.innerHeight, bc: document.body.className, dk: matchMedia('(prefers-color-scheme: dark)').matches ? 1 : 0};
+  };
+  const mirrorTick = async () => {mt = 0; if (!watched || !net) return; const l = L(); if (!l) return;
+    try {const v = snap(), key = v.h.length + '|' + v.y + '|' + v.w;
+      if (key !== lastH) {let h = v.h; if (h.length > 380000) {v.h = h.replace(/<img data-cv="1"[^>]*>/g, ''); } if (v.h.length < 395000) {await net.set(`kscreen/${l.g}/${l.pid}`, {c: l.code, t: net.now(), ...v}); lastH = key;}}
+    } catch (e) {}
+    if (watched) mt = setTimeout(mirrorTick, 2000);};
+  const mirrorOn = () => {if (!pill) {pill = document.createElement('div'); pill.className = 'mirpill'; pill.setAttribute('role', 'status'); pill.textContent = '👁 Your teacher is watching your screen'; document.body.appendChild(pill);} if (!mt) {lastH = ''; mt = setTimeout(mirrorTick, 300);}};
+  const mirrorOff = () => {if (mt) {clearTimeout(mt); mt = 0;} if (pill) {pill.remove(); pill = null;} const l = L(); if (net && l) net.remove(`kscreen/${l.g}/${l.pid}`).catch(() => {});};
   return {start, paint, invite, isClass, ping, dirty() {if (!started || !ok()) return; ping(); clearTimeout(timer); timer = setTimeout(() => {timer = 0; push();}, 4000);}};
 })();
 window.__KS = KS;
@@ -8386,7 +8416,14 @@ async function weeklyPlan({net, g, G, box}) {
     box.innerHTML = `<div class="wp"><h3>🧭 Weekly plan</h3>
       <p class="tip left">MindSET picks what each child should practice this week from the data you have, then you check it and publish. <b>Your scores are read and kept on this computer only.</b> They are not uploaded. Only the chosen sets are saved to each student’s page. Use first names or nicknames, never other student information.${last ? ` Last published ${new Date(last).toLocaleDateString([], {month: 'short', day: 'numeric'})}.` : ''}</p>
       <label class="chk"><input type="checkbox" id="wpm"${S.useM ? ' checked' : ''}> Use MindSET practice data (accuracy, repeated misses, what’s mastered)</label>
-      <div class="bar left wpsrc"><b>Add your own data:</b><button type="button" id="wpup">📄 Upload a PDF, CSV or text file (a table, or a report with a section for each student)</button><button type="button" id="wppaste">📋 Paste from a spreadsheet</button><button type="button" id="wpnew">✏️ Type scores in</button><input type="file" id="wpf" accept=".pdf,.csv,.tsv,.txt,application/pdf,text/plain,text/csv" hidden></div>
+      <details class="wphelp"><summary>📘 How to add your own scores to MindSET’s Weekly Plan</summary><ol>
+        <li><b>Make a spreadsheet.</b> In the first cell, type <b>Student</b>. Put one student on each row. Use the first name or nickname the student already uses in MindSET. If two names are the same, use a matching nickname or last initial to tell them apart. Leave out full names and other student information.</li>
+        <li><b>Name each skill across the top row.</b> Use one column per skill or topic, such as Main idea, Multiplication comparisons, or Module 4 Week 1 Spelling. Enter a percentage from scored work, such as 85%, or a score like 17/20. Leave the cell blank if you don’t have a score. Only enter 0% if the student actually earned zero on that work.</li>
+        <li><b>Bring it in.</b> Choose <b>Upload a PDF, CSV or text file</b> and select the file you saved (you can pick several files at once). Or choose <b>Paste from a spreadsheet</b>, copy your spreadsheet cells including the top row, paste them into the box, and click <b>Read it</b>.</li>
+        <li><b>Check the import before building the plan.</b> MindSET tells you how many students it read and how many it matched to your class. If a student appears under “Who are these?”, match the name to the student already in your class instead of adding them again. Check which practice set is selected for each topic, and use Search sets if you need to change one. If a file has more than 12 topics, MindSET may leave out topics it can’t match to a practice set.</li>
+        <li><b>Build and publish.</b> Set “Needs practice below” and “Mastered at”, then click <b>Build this week’s plan</b>. MindSET uses the scores to suggest practice sets for each student. For example, you can flag one missed fact as its own topic, but the app recommends a whole set, not that one question by itself. Review the suggestions and change anything you want before you click <b>Publish to students</b>.</li></ol>
+        <p class="tip">Your scores stay on this computer. Only the practice sets you choose are shared with each student. Never upload anything with student names or information to an AI tool.</p></details>
+      <div class="bar left wpsrc"><b>Add your own data:</b><button type="button" id="wpup">📄 Upload a PDF, CSV or text file (a table, or a report with a section for each student)</button><button type="button" id="wppaste">📋 Paste from a spreadsheet</button><button type="button" id="wpnew">✏️ Type scores in</button><input type="file" id="wpf" accept=".pdf,.csv,.tsv,.txt,application/pdf,text/plain,text/csv" multiple hidden></div>
       <div id="wpps" hidden><textarea id="wpta" rows="6" placeholder="Student&#9;Spelling 3-1&#9;Multiplication facts&#10;Avi&#9;60&#9;85&#10;Dina&#9;95&#9;40"></textarea><div class="bar left"><button type="button" class="primary" id="wpread">Read it</button></div></div>
       <div id="wpmsg" role="status">${S.msg}</div>
       <p class="tip left">Files can be a table with a name column and a column per test or skill. Plain numbers are read as percents. Write 17/20 for points or B+ for grades. Excel or Google Sheets: copy the cells and paste them, or save as CSV.</p>
@@ -8402,8 +8439,11 @@ async function weeklyPlan({net, g, G, box}) {
     q('#wpup').onclick = () => q('#wpf').click(); q('#wppaste').onclick = () => {const p = q('#wpps'); p.hidden = !p.hidden; if (!p.hidden) q('#wpta').focus();};
     q('#wpread').onclick = async () => {await readText(q('#wpta').value.split(/\r?\n/), 'what you pasted'); draw();};
     q('#wpnew').onclick = () => {if (!S.d.cols.length) S.d.cols.push({n: 'Topic 1', s: ''}); save(); draw(); const i = box.querySelector('.wpv'); if (i) i.focus();};
-    q('#wpf').onchange = async e => {const f = e.target.files[0]; if (!f) return; q('#wpmsg').innerHTML = '<p class="tip"><span class="spin" aria-hidden="true"></span> Reading the file on this computer…</p>';
-      try {const lines = /\.pdf$/i.test(f.name) || f.type === 'application/pdf' ? (await pdfLines(f)).pages.flat() : (await f.text()).split(/\r?\n/); await readText(lines, 'that file');} catch (er) {S.msg = '<div class="fb bad">I couldn’t read that file. If it is a scan or a picture, type the scores in instead.</div>';} draw();};
+    q('#wpf').onchange = async e => {const fl = [...e.target.files]; e.target.value = ''; if (!fl.length) return; q('#wpmsg').innerHTML = '<p class="tip"><span class="spin" aria-hidden="true"></span> Reading the file on this computer…</p>';
+      const bad = [];
+      for (const f of fl) {try {const lines = /\.pdf$/i.test(f.name) || f.type === 'application/pdf' ? (await pdfLines(f)).pages.flat() : (await f.text()).split(/\r?\n/); await readText(lines, fl.length > 1 ? 'the file ' + f.name : 'that file');} catch (er) {bad.push(f.name);}}
+      if (bad.length) S.msg = (fl.length > bad.length ? (S.msg || '') : '') + `<div class="fb bad">I couldn’t read ${bad.length > 1 ? 'these files' : 'this file'}: ${bad.map(esc).join(', ')}. If it is a scan or a picture, type the scores in instead.</div>`; else if (fl.length > 1) S.msg = `<div class="fb good">Read ${fl.length} files and added them together.</div>` + (S.msg || '');
+      draw();};
     if (q('#wpaddall')) q('#wpaddall').onclick = async e => {e.currentTarget.disabled = true; try {await addUnmatched();} catch (x) {S.msg = '<div class="fb bad">Could not add them. Check the internet and try again.</div>'; draw();}};
     qa('[data-un]').forEach(sel => sel.onchange = () => {const i = +sel.dataset.un, u = S.un[i], pid = sel.value; if (!pid) {S.un.splice(i, 1); draw(); return;} const a = S.d.v[pid] = S.d.v[pid] || []; u.v.forEach((v, j) => {if (v != null) a[j] = v;}); S.un.splice(i, 1); save(); draw();});
     qa('[data-cn]').forEach(i => i.onchange = () => {S.d.cols[+i.dataset.cn].n = i.value.trim().slice(0, 60); const c = S.d.cols[+i.dataset.cn]; if (!c.s) {const sg = suggest(c.n, 1)[0]; if (sg && sg[0] >= 2) c.s = sg[1].id;} save(); draw();});
@@ -8531,6 +8571,24 @@ async function groupsPanel(net, me, host, kind) {
       VIEW.set({as: 'kid', label: `${pub.name || 'Class'} — ${k.name}`, lock: {g, pid, uname: '', code: '', name: k.name, av: k.av || '🙂', f: k.f || [], s: k.s || [], focus: k.focus || [], fk: k.fk || [], gname: pub.name || '', kind: pub.kind || 'class', pinH: '', preview: true, mode: pub.mode || 'focus'}});
       location.hash = ''; location.reload();};
     /* 🖥️ Watch my class: everyone on one screen, live. Who is on, what they are doing, how it is going, who needs a look. */
+    const watchScreen = async (g, pid) => {
+      const k = (((G[g] || {}).pub || {}).kids || {})[pid] || {}, w = document.createElement('div'); w.className = 'swatch'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', 'Watching ' + (k.name || 'student'));
+      w.innerHTML = `<header><h2>${esc(k.av || '🙂')} ${esc(k.name || 'Student')}’s screen</h2><span class="swst" id="swst" role="status">Connecting…</span><button type="button" id="swview">👁 Open as them (their sets)</button><button type="button" id="swx">✕ Close</button></header><div class="swbox" id="swbox"><p class="swnone"><span class="spin" aria-hidden="true"></span> Waiting for ${esc(k.name || 'the student')}’s screen. They need to have MindSET open and be signed in to this class.</p></div>`;
+      document.body.appendChild(w); let stop = () => {}, iv = 0, alive = true, last = null, imgs = null;
+      const close = () => {alive = false; clearInterval(iv); try {stop();} catch (e) {} net.remove(`kwatch/${g}/${pid}`).catch(() => {}); net.remove(`kscreen/${g}/${pid}`).catch(() => {}); w.remove(); document.removeEventListener('keydown', ek);}, ek = e => {if (e.key === 'Escape') close();};
+      document.addEventListener('keydown', ek); w.querySelector('#swx').onclick = close; w.querySelector('#swview').onclick = () => {close(); viewAs(g, pid);}; w.querySelector('#swx').focus();
+      const fp = u => u.length + ':' + u.slice(24, 64) + u.slice(-24);
+      const imap = () => {if (imgs) return imgs; imgs = {}; try {const add = u => {if (typeof u === 'string' && u.startsWith('data:')) imgs[fp(u)] = u;}; Object.values(IMG).forEach(add); add(BRAIN); add(SKADINA); try {Object.values(GPIC.IMG || {}).forEach(add);} catch (e) {} document.querySelectorAll('img').forEach(i => {const u = i.getAttribute('src') || ''; if (u.startsWith('data:') && u.length > 1500) imgs[fp(u)] = u;});} catch (e) {} return imgs;};
+      const css = () => [...document.querySelectorAll('style')].map(x => x.textContent).join('\n'), links = () => [...document.querySelectorAll('link[rel=stylesheet],link[rel=preconnect]')].map(x => x.outerHTML).join('');
+      const fit = () => {const f = w.querySelector('.swfr'), b = w.querySelector('#swbox'); if (!f || !last) return; const sc = Math.min(1, (b.clientWidth - 8) / last.w, (b.clientHeight - 8) / last.ht); f.style.transform = `scale(${sc})`; f.style.marginRight = (last.w * sc - last.w) + 'px'; f.style.marginBottom = (last.ht * sc - last.ht) + 'px';};
+      const draw = v => {last = v; const m = imap(), body = v.h.replace(/src="fp:([^"]*)"/g, (a, f) => m[f] ? `src="${m[f]}"` : 'src=""');
+        const doc = `<!doctype html><html style="color-scheme:${v.dk ? 'dark' : 'light'}"><head><meta charset="utf-8">${links()}<style>${css()}\nhtml,body{overflow:hidden!important;margin:0}*{animation-play-state:paused!important}</style></head><body class="${esc(v.bc || '')}"><div style="width:${v.w}px;height:${v.ht}px;overflow:hidden;position:relative"><div style="transform:translateY(-${v.y || 0}px)">${body}</div></div></body></html>`;
+        let f = w.querySelector('.swfr'); if (!f) {w.querySelector('#swbox').innerHTML = '<iframe class="swfr" sandbox="" title="Student screen"></iframe>'; f = w.querySelector('.swfr');}
+        f.style.width = v.w + 'px'; f.style.height = v.ht + 'px'; f.srcdoc = doc; fit();};
+      const beat = () => net.set(`kwatch/${g}/${pid}`, {t: net.now()}).catch(e => {const s = w.querySelector('#swst'); if (s) s.textContent = 'Could not start watching. The Firebase rules may need the update from HANDOFF.md.';});
+      try {await beat();} catch (e) {} iv = setInterval(beat, 30000); window.addEventListener('resize', fit);
+      try {stop = net.listen(`kscreen/${g}/${pid}`, v => {if (!alive || !v || !v.h) return; const s = w.querySelector('#swst'); const ago = Math.max(0, Math.round((net.now() - v.t) / 1000)); if (s) s.textContent = ago < 8 ? '🟢 Live' : `Last update ${ago} seconds ago`; draw(v);});} catch (e) {}
+    };
     const openDash = g => {
       const r0 = G[g] || {}, cname = (r0.pub && r0.pub.name) || 'My class', title = id => {const st = SETS.find(x => x.id === id); return st ? st.title : null;};
       const modeLabel = (id, m) => {const st = SETS.find(x => x.id === id), pm = st ? practiceModes(st) : [], gm = GAMES.find(y => y[0] === m); return (pm.find(x => x[0] === m) || [])[1] || (gm && gm[1]) || ({cards: 'Cards', games: 'Games', boss: 'Challenge', duel: 'Battle', play: 'Practice'})[m] || String(m || '').replace(/[-_]/g, ' ');};
@@ -8560,7 +8618,7 @@ async function groupsPanel(net, me, host, kind) {
             ${acc != null ? `<div class="mbar" aria-hidden="true"><i style="width:${acc}%" class="${acc >= 80 ? 'g' : acc >= 55 ? 'a' : 'r'}"></i></div>` : '<div class="mbar" aria-hidden="true"></div>'}
             ${d.flags.length ? `<p class="mfl">${d.flags.map(f => '🚩 ' + esc(f)).join(' · ')}</p>` : '<p class="mfl ok">✓ Looking good</p>'}
             <div class="wmbtn"><button type="button" data-v="${esc(id)}">👁 See their screen</button></div></article>`;}).join('') || '<p class="mnone">No students in this class yet.</p>';
-        grid.querySelectorAll('[data-v]').forEach(b => b.onclick = () => {close(); viewAs(g, b.dataset.v);});};
+        grid.querySelectorAll('[data-v]').forEach(b => b.onclick = () => watchScreen(g, b.dataset.v));};
       const load = async () => {try {const ids = Object.keys(kids), recs = await Promise.all(ids.map(id => net.get(`kprog/${g}/${id}`).catch(() => null))); ids.forEach((id, i) => {data[id] = recs[i];}); if (alive) render();} catch (e) {}};
       const stops = [net.listen(`groups/${g}/pub/kids`, v => {kids = v || {}; if (alive) render();}), net.listen('kon/' + g, v => {on = v || {}; if (alive) render();})];
       const iv = setInterval(load, 20000), key = e => {if (e.key === 'Escape' && !document.fullscreenElement) close();};
