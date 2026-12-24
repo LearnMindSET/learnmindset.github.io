@@ -1382,6 +1382,7 @@ body:has(#evry) main.wrap{max-width:min(1700px,97vw)}@media(max-width:600px){#lp
 .sheet.pdfs[class*=look-]:not(.fcsheet){border:0!important;padding:2px 4px;margin:0;min-height:0;border-radius:0;box-shadow:none;max-width:none}.sheet.pdfs[class*=look-] .sh-foot{position:static;margin-top:18px}.sheet[class*=look-] .sh-list>li{padding-top:2px}.sheet[class*=look-] .sh-list>li::before{top:1px}
 @media print{.sheet[class*=look-]:not(.fcsheet){page:ws;padding:7mm 8mm 14mm;min-height:279mm;box-sizing:border-box}.sheet[class*=look-] .sh-foot{left:8mm;right:8mm;bottom:4mm}.sheetwrap{border-radius:0}.sheet[class*=look-] li,.sheet[class*=look-] tr,.sheet[class*=look-] .fam{break-inside:avoid}}
 @media(max-width:640px){.sheet[class*=look-]:not(.fcsheet){min-height:0;padding:16px 12px 50px}.sh-brand small{display:none}}
+.rpick{display:inline-flex;gap:10px;align-items:center;font-weight:700}.rpick select{width:auto;margin:0}.pnote{font-size:19px;text-align:center;margin:14px 0}.newver{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9000;background:#1b1f3b;color:#fff;border-radius:18px;padding:12px 18px;display:flex;gap:14px;align-items:center;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.35)}.newver button{background:#ffd23f;color:#1b1f3b;border:0}
 /* the whole pyramid is always in view: beside the word on a computer, tighter on a phone */
 @media(min-width:820px){.pyq{max-width:1080px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);column-gap:28px;align-items:center;align-content:center;grid-template-rows:auto auto auto auto auto auto 1fr}.pyq>*{grid-column:1}.pyq>.pyramid{--b:min(62px,calc(500px / var(--n)),calc((100dvh - 290px) / var(--n)));grid-column:2;grid-row:1/8;align-self:center;margin:0 auto}}
 </style>
@@ -9963,8 +9964,9 @@ const gamePick = () => {try {const set = cur; if (!set || set.rr || document.que
   const list = GAMES.filter(g => !g[5] || g[5](set)); if (list.length < 1) return; const top4 = ['kart', 'town', 'hopper', 'chests', 'fish', 'isle', 'slide', 'stack'], isTop = g => top4.includes(g[0]) && set.cards.length > 3, three = shuffle([...shuffle(list.filter(isTop)).slice(0, 2), ...shuffle(list.filter(g => !isTop(g)))].slice(0, 3));
   const m = document.createElement('div'); m.className = 'qmodal gpick'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Pick your game');
   m.innerHTML = `<div class="qcard gpickc"><h2>🎉 You earned a game!</h2><p>Pick the one you want to play:</p><div class="gpgrid">${three.map(([k, t, d, c, im]) => `<a class="gcard2 gpop" href="#${esc(set.id)}--${k}" style="--gc:${c}">${icon(im)}<b>${t}</b><span>${d}</span></a>`).join('')}</div><div class="bar"><button type="button" id="gplater">Save it for later</button></div></div>`;
-  document.body.appendChild(m); const close = () => {m.remove(); document.removeEventListener('keydown', ek);}, ek = e => {if (e.key === 'Escape') close();}; document.addEventListener('keydown', ek);
-  m.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setTimeout(close, 50))); m.querySelector('#gplater').onclick = close; m.querySelector('a').focus(); try {confetti(m.querySelector('.qcard'), 70);} catch (e) {}
+  const was = document.activeElement, back = () => {const e = was && was !== document.body && was.isConnected && !was.disabled ? was : document.querySelector('main input[type=text]:not([disabled]), main #cont'); if (e) e.focus();}; /* the cursor goes back to where the child was typing */
+  document.body.appendChild(m); const close = () => {m.remove(); document.removeEventListener('keydown', ek);}, ek = e => {if (e.key === 'Escape') {close(); back();}}; document.addEventListener('keydown', ek);
+  m.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setTimeout(close, 50))); m.querySelector('#gplater').onclick = () => {close(); back();}; m.querySelector('a').focus(); try {confetti(m.querySelector('.qcard'), 70);} catch (e) {}
 } catch (e) {}};
 const gpAnswer = ok => {
   if (GAME_MODE === 'free' || document.body.classList.contains('gm')) return; /* playing a game never earns a game */
@@ -12255,11 +12257,15 @@ function listen(set, st) {
   begin();
 }
 
+/* how many words in a round: all of them unless the child or teacher picks fewer (remembered) */
+const roundSize = n => {const v = store.get('roundn', 'all'); return v === 'all' ? n : Math.min(+v || n, n);};
+const roundPick = n => n <= 5 ? '' : `<label class="rpick">Words in this round <select id="rpick">${[5, 10, 15, 20].filter(x => x < n).map(x => `<option value="${x}"${roundSize(n) === x ? ' selected' : ''}>${x}</option>`).join('')}<option value="all"${roundSize(n) === n ? ' selected' : ''}>All ${n}</option></select></label>`;
+const bindRound = begin => {const e = $('#rpick'); if (e) e.onchange = () => {store.set('roundn', e.value); begin();};};
 /* ----- Spelling: Word pyramid (p / pe / peo / peop / people) ----- */
 function pyramid(set, st) {
   const n = set.cards.length;
   const begin = () => {
-    const queue = shuffle(keys(n)).slice(0, Math.min(8, n)), total = queue.length; let right = 0; const missed = [];
+    const queue = shuffle(keys(n)).slice(0, roundSize(n)), total = queue.length; let right = 0; const missed = [];
     const ask = () => {
       clear();
       if (!queue.length) return roundEnd(st, set, 'Pyramids built!', right, total, missed, begin, 'pyramid');
@@ -12269,7 +12275,7 @@ function pyramid(set, st) {
         <div class="pyword" id="pyw" aria-live="polite"></div>
         <div class="bar">${canSay ? '<button type="button" class="primary" id="pyhear">🔊 Hear it</button>' : ''}<label class="chk"><input type="checkbox" id="pyh"${hide ? ' checked' : ''}> 🙈 Hide the word (harder)</label></div>
         <p class="pyn"><label for="pyi" id="pyl"></label></p><div class="pyramid" id="pyr" style="--n:${L}"></div><div id="fb" role="status"></div><div class="bar" id="pyb"></div></div>
-        <p class="tip">Word ${total - queue.length} of ${total}</p>`;
+        <p class="tip">Word ${total - queue.length} of ${total}</p><div class="center">${roundPick(n)}</div>`; bindRound(begin);
       const lab = $('#pyl'), pyr = $('#pyr'); pyr.innerHTML = keys(L).map(r => `<div class="pyl" style="--h:${(r * 41 + 200) % 360}">${'<i></i>'.repeat(r + 1)}</div>`).join('') + '<form class="pyrow" id="pyf" autocomplete="off"><input id="pyi" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></form>';
       const inp = $('#pyi'), rowOf = r => pyr.children[r - 1], fill = (r, t) => [...rowOf(r).children].forEach((b, j) => {b.textContent = t[j] === ' ' ? '␣' : t[j] || '';});
       /* the child types straight into the bricks of the row being built */
@@ -12334,7 +12340,7 @@ function spot(set, st) {
 function scramble(set, st) {
   const n = set.cards.length;
   const begin = () => {
-    let queue = shuffle(keys(n)).slice(0, Math.min(12, n)), right = 0; const missed = [], total = queue.length;
+    let queue = shuffle(keys(n)).slice(0, roundSize(n)), right = 0; const missed = [], total = queue.length;
     const ask = () => {
       clear();
       if (!queue.length) return roundEnd(st, set, 'Unscrambled!', right, total, missed, begin, 'scramble');
@@ -13236,11 +13242,12 @@ function printPage(setId) {
         <div class="label">Copies of each (a new mix every copy)</div><select id="bcp">${[1, 2, 3, 5, 10].map(c => `<option>${c}</option>`).join('')}</select>
         <div class="bar left"><button class="primary" id="bgo">📦 Build the packet</button></div><p class="tip left" id="bmsg"></p></div></div></details>` : ''}
       <p class="tip left"><b>Print</b> sends it to your printer. <b>Download PDF</b> saves a file you can keep, email or print later.</p></div>
-    <div id="sheet" class="sheetwrap"></div></main>`;
+    <p id="pnote" class="pnote noprint" role="status"></p><div id="sheet" class="sheetwrap"></div></main>`;
     const key = () => T && $('#pkey') ? $('#pkey').checked : false;
     let mix = 1 + rnd(2e9);
     const only = () => {const l = [...app.querySelectorAll('[data-w]:checked')].map(c => +c.dataset.w); return l.length === n ? null : l;};
-    const draw = () => {const o = only(); $('#sheet').innerHTML = o && !o.length ? '<div class="sheet"><p class="center">Pick at least one word above.</p></div>' : sheetHTML(set, fmt, +$('#pn').value, key(), mix, o); $('#pgo').disabled = $('#pdl').disabled = !!(o && !o.length);};
+    const draw = () => {const o = only(); $('#sheet').innerHTML = o && !o.length ? '<div class="sheet"><p class="center">Pick at least one word above.</p></div>' : sheetHTML(set, fmt, +$('#pn').value, key(), mix, o); $('#pgo').disabled = $('#pdl').disabled = !!(o && !o.length);
+      const m = Math.min(+$('#pn').value, o ? o.length : n), sh = $('#sheet').querySelectorAll('.sheet:not(.keypage)').length, what = set.spell || set.vocab ? 'word' : 'question'; $('#pnote').innerHTML = o && !o.length ? '' : fmt === 'drill' ? '' : `✓ <b>${m === n ? `All ${n}` : `${m} of ${n}`} ${what}s</b> will print${sh > 1 ? ` on <b>${sh} worksheets</b>. Scroll down to see them all` : ''}.`;};
     const words = () => {const o = only(), m = o ? o.length : n; $('#pwc').textContent = o ? `using ${m} of ${n}` : `using all ${n}`; $('#pn').innerHTML = pnOpts(fmt, Math.max(1, m), o ? 999 : wantN); draw();}; let wantN = n <= 40 ? n : 20;
     app.querySelectorAll('[data-w]').forEach(c => c.onchange = words); const every = v => () => {app.querySelectorAll('[data-w]').forEach(c => c.checked = v); words();}; $('#pwall').onclick = every(true); $('#pwnone').onclick = every(false);
     app.querySelectorAll('[data-look]').forEach(b => b.onclick = () => {store.set('plook', b.dataset.look); app.querySelectorAll('[data-look]').forEach(x => x.setAttribute('aria-pressed', x === b)); draw();});
@@ -13739,6 +13746,13 @@ const start = d => {
   /* teacher-made sets arrive from Firebase a moment later */
   loadRemote().then(ok => {const h = location.hash.slice(1); if (ok && (!h || /^f-/.test(h) || missedHash)) {missedHash = false; route();}});
 };
+/* After a new upload, a browser can keep showing the old saved page. Ask the site for its date; if it is newer, load the new page once. */
+let busy = false; ['pointerdown', 'keydown'].forEach(e => addEventListener(e, () => {busy = true;}, {once: true, capture: true}));
+const freshen = async () => {try {if (!/^https?:$/.test(location.protocol) || !navigator.onLine) return;
+  const url = location.pathname, h = await fetch(url, {method: 'HEAD', cache: 'no-store'}), lm = h.headers.get('last-modified'); if (!h.ok || !lm || Date.parse(lm) <= Date.parse(document.lastModified) + 2000 || sessionStorage.getItem('fresh') === lm) return;
+  const r = await fetch(url, {cache: 'reload'}); if (!r.ok) return; await r.text(); const go = () => {sessionStorage.setItem('fresh', lm); location.reload();}; if (!busy) return go();
+  const d = document.createElement('div'); d.className = 'newver noprint'; d.setAttribute('role', 'status'); d.innerHTML = '<span>✨ There is a new version of MindSET.</span><button type="button">Load it</button>'; d.querySelector('button').onclick = go; document.body.appendChild(d);} catch (e) {}};
+setTimeout(freshen, 600);
 window.claude?.hot?.snapshot?.(() => ({dir: S.dir, sprint: S.sprint}));
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }
