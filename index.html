@@ -1373,6 +1373,17 @@ body:has(#evry) main.wrap{max-width:min(1700px,97vw)}@media(max-width:600px){#lp
 .sheet[class*=look-] .sh-ws{border:3px solid var(--a);background:#fff}.sheet[class*=look-] .sh-ws td{border:1px solid var(--p);width:34px;height:34px;font:700 19px Nunito,Arial,sans-serif}.look-plain.sheet .sh-ws td{border-color:#ddd}.sheet[class*=look-] .tri{background:var(--a)}.sheet[class*=look-] .sh-blank li{font-size:18px;margin-bottom:24px}.sheet[class*=look-] .sh-foot{border-top:2px solid var(--m);padding-top:6px;color:#555;font-size:12px}.sheet[class*=look-].keypage{border-top:8px solid var(--a)}.sheet[class*=look-] h3{color:var(--a);font:600 20px Fredoka,sans-serif}
 .sheet[class*=look-] .pyr{border:2px solid var(--m);border-radius:16px;padding:12px 10px;text-align:center}.sheet[class*=look-] .pyr b{color:var(--a);font:600 24px Fredoka,sans-serif;letter-spacing:.06em}.sheet[class*=look-] .prow{gap:0;margin:0}.sheet[class*=look-] .prow i{width:var(--c,28px);height:var(--c,28px);box-sizing:border-box;border:1.5px solid var(--a);margin:0 -1px -1px 0;display:grid;place-items:center;font:600 16px Nunito,sans-serif;color:#a9adb8}.sheet[class*=look-] .prow i.nw{background:var(--p)}
 @media print{.sheet[class*=look-]{padding:0}}@media(max-width:640px){.sheet[class*=look-]{padding:20px 14px}.sheet[class*=look-] .sh-head{grid-template-columns:50px 1fr}.sheet[class*=look-] .sh-head .sh-name{grid-column:1/3;grid-row:3}}
+/* printed pages: a frame on every page, with the MindSET logo */
+@page ws{size:A4;margin:8mm}
+.sheet[class*=look-]:not(.fcsheet){position:relative;border:7px double var(--a)!important;border-radius:24px;padding:26px 32px 54px;min-height:1050px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sh-brand{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;color:var(--a);font:700 26px/1 Fredoka,sans-serif}.sh-brand span{display:flex;align-items:center;gap:8px}.sh-brand img{width:46px;height:auto;display:block}.sh-brand small{font:700 14px Nunito,sans-serif;color:#555}
+.sheet[class*=look-] .sh-foot{position:absolute;left:32px;right:32px;bottom:14px;margin:0;display:flex;justify-content:space-between;align-items:center;font-size:12px}.sh-foot span{display:flex;align-items:center;gap:6px;font:700 14px Fredoka,sans-serif;color:var(--a)}.sh-foot img{width:22px;height:auto}
+.sheet[class*=look-] .sh-pyr{grid-template-columns:repeat(var(--cols,2),1fr);gap:12px}.sheet[class*=look-] .pyr{padding:10px 6px}.sheet[class*=look-] .sh-ws td{width:32px;height:32px}
+.sheet.pdfs[class*=look-]:not(.fcsheet){border:0!important;padding:2px 4px;margin:0;min-height:0;border-radius:0;box-shadow:none;max-width:none}.sheet.pdfs[class*=look-] .sh-foot{position:static;margin-top:18px}.sheet[class*=look-] .sh-list>li{padding-top:2px}.sheet[class*=look-] .sh-list>li::before{top:1px}
+@media print{.sheet[class*=look-]:not(.fcsheet){page:ws;padding:7mm 8mm 14mm;min-height:279mm;box-sizing:border-box}.sheet[class*=look-] .sh-foot{left:8mm;right:8mm;bottom:4mm}.sheetwrap{border-radius:0}.sheet[class*=look-] li,.sheet[class*=look-] tr,.sheet[class*=look-] .fam{break-inside:avoid}}
+@media(max-width:640px){.sheet[class*=look-]:not(.fcsheet){min-height:0;padding:16px 12px 50px}.sh-brand small{display:none}}
+/* the whole pyramid is always in view: beside the word on a computer, tighter on a phone */
+@media(min-width:820px){.pyq{max-width:1080px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);column-gap:28px;align-items:center;align-content:center;grid-template-rows:auto auto auto auto auto auto 1fr}.pyq>*{grid-column:1}.pyq>.pyramid{--b:min(62px,calc(500px / var(--n)),calc((100dvh - 290px) / var(--n)));grid-column:2;grid-row:1/8;align-self:center;margin:0 auto}}
 </style>
 </head>
 <body>
@@ -13166,15 +13177,15 @@ const printTeacherCheck = async () => {
   try {const net = await getNet(), me = await whoAmI(net); PRINT_TEACHER = !!(me.user && (me.teacher || me.owner));} catch (e) {PRINT_TEACHER = false;}
   return PRINT_TEACHER;
 };
-/* the Questions menu only offers what each format really prints */
+/* how many fit on one page of these formats; more words simply make more pages */
 const FMT_MAX = {match: 12, wsearch: 14, pyramid: 8, family: 10};
-const pnOpts = (fmt, n, want) => {const mx = fmt === 'drill' ? 100 : Math.min(n, FMT_MAX[fmt] || n), list = [5, 10, 15, 20, 25, 30, 40, 50, 60].filter(x => x < mx).concat(mx), pick = list.includes(want) ? want : list.filter(x => x <= want).pop() || list[0];
-  return list.map(x => `<option${x === pick ? ' selected' : ''}>${x}</option>`).join('');};
+const pnOpts = (fmt, n, want) => {const mx = fmt === 'drill' ? 100 : n, list = [5, 10, 15, 20, 25, 30, 40, 50, 60].filter(x => x < mx).concat(mx), pick = list.includes(want) ? want : list.filter(x => x <= want).pop() || list[0];
+  return list.map(x => `<option value="${x}"${x === pick ? ' selected' : ''}>${x === mx && fmt !== 'drill' ? `All ${x}` : x}</option>`).join('');};
 /* Download PDF: turns the worksheets on screen into a real PDF file (the PDF maker loads only when it's needed) */
 const pdfLib = () => window.html2pdf ? Promise.resolve(window.html2pdf) : new Promise((ok, no) => {const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.2/dist/html2pdf.bundle.min.js'; sc.onload = () => window.html2pdf ? ok(window.html2pdf) : no(new Error('no lib')); sc.onerror = no; document.head.appendChild(sc);});
 const savePDF = async (btn, msg, name) => {
   const el = $('#sheet'); if (!el || !el.querySelector('.sheet')) return; const old = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Making your PDF…'; const big = el.querySelectorAll('.sheet').length > 6; if (msg) msg.textContent = big ? 'This is a big packet, so the PDF can take a minute. Keep this page open.' : '';
-  try {const h = await pdfLib(), fc = !!el.querySelector('.fcsheet'), sheets = [...el.querySelectorAll('.sheet')]; el.classList.add('pdfmode'); el.classList.toggle('pdffc', fc);
+  try {const h = await pdfLib(), fc = !!el.querySelector('.fcsheet'), sheets = [...el.querySelectorAll('.sheet')]; el.classList.add('pdfmode'); sheets.forEach(x => x.classList.add('pdfs')); /* the PDF maker copies each sheet by itself, so the class goes on the sheet */ el.classList.toggle('pdffc', fc);
     /* one worksheet at a time, so even a big packet never makes one giant picture */
     const opt = {margin: fc ? 0 : [12, 12, 12, 12], filename: String(name || 'MindSET').replace(/[\\/:*?"<>|]+/g, ' ').trim() + '.pdf', image: {type: 'jpeg', quality: .92}, html2canvas: {scale: sheets.length > 20 ? 1.5 : 2, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0}, jsPDF: {unit: 'mm', format: 'a4', orientation: 'portrait'}, pagebreak: {mode: ['css', 'legacy'], avoid: ['li', 'tr', 'img']}};
     const say = i => {if (big && msg) msg.textContent = `Making your PDF: ${Math.round((i - 1) / sheets.length * 100)}% done. Keep this page open.`;};
@@ -13191,12 +13202,13 @@ const savePDF = async (btn, msg, name) => {
           if (end < H) {const lim = Math.round(end - pagePx * .25); let y = end; while (y > lim && !blank(y)) y--; if (y > lim) end = y;}
           const part = document.createElement('canvas'); part.width = W; part.height = Math.max(1, end - top); part.getContext('2d').drawImage(cv, 0, top, W, end - top, 0, 0, W, end - top);
           if (pg) pdf.addPage(); let wmm = PW * sc, hpart = (end - top) * PW / W * sc; if (hpart > PH) {wmm *= PH / hpart; hpart = PH;}
-          pdf.addImage(part.toDataURL('image/jpeg', .92), 'JPEG', m + (PW - wmm) / 2, m, wmm, hpart); top = end;}
+          pdf.addImage(part.toDataURL('image/jpeg', .92), 'JPEG', m + (PW - wmm) / 2, m, wmm, hpart); top = end;
+          if (!fc) {const lk = LOOKS.find(l => sheets[i].classList.contains('look-' + l[0])); if (lk) {pdf.setDrawColor(({sky: '#1c6fc9', sunny: '#c2570c', garden: '#247a39', berry: '#9c2f78', plain: '#17181c'})[lk[0]]); pdf.setLineWidth(.7); pdf.roundedRect(6, 6, 198, 285, 6, 6, 'S'); pdf.setLineWidth(.35); pdf.roundedRect(7.6, 7.6, 194.8, 281.8, 5, 5, 'S');}}}
       }
       pdf.save(opt.filename);} finally {scrollTo(0, sy);}
     if (msg) msg.textContent = '✓ Saved! Look in your Downloads folder.';}
   catch (e) {if (msg) msg.innerHTML = 'The PDF maker didn\'t load. Press <b>Print</b> and choose <b>Save as PDF</b> as the printer instead.';}
-  finally {el.classList.remove('pdfmode', 'pdffc'); btn.disabled = false; btn.innerHTML = old;}
+  finally {el.classList.remove('pdfmode', 'pdffc'); el.querySelectorAll('.pdfs').forEach(x => x.classList.remove('pdfs')); btn.disabled = false; btn.innerHTML = old;}
 };
 function printPage(setId) {
   const multi = setId.includes(',') && setId.split(',').every(id => SETS.some(s => s.id === id));
@@ -13215,7 +13227,7 @@ function printPage(setId) {
       <div class="pfmts">${fmts.map(f => `<button class="pfmt" data-f="${f[0]}" aria-pressed="${f[0] === fmt}"><b>${f[1]}</b><span>${f[2]}</span></button>`).join('')}</div>
       <details class="pwords" id="pwd"><summary>✅ Choose the ${kind === 'm' ? 'problems' : kind === 's' || kind === 'v' ? 'words' : 'cards'}: <span id="pwc">using all ${n}</span></summary><p class="bar left"><button type="button" id="pwall">Pick all</button><button type="button" id="pwnone">Clear all</button></p><div class="pwl">${set.cards.map((c, i) => `<label class="chk"><input type="checkbox" data-w="${i}" checked> <span dir="auto">${esc(set.spell ? c[1] : String(c[0]).slice(0, 60))}</span></label>`).join('')}</div></details>
       <div class="plooks"><b>Look:</b>${LOOKS.map(l => `<button type="button" data-look="${l[0]}" aria-pressed="${l[0] === lookNow()}"><i style="background:${l[2]}"></i>${l[1]}</button>`).join('')}</div>
-      <div class="popts"><label>Questions <select id="pn">${pnOpts(fmt, n, 20)}</select></label>
+      <div class="popts"><label>Questions <select id="pn">${pnOpts(fmt, n, n <= 40 ? n : 20)}</select></label>
         ${T ? '<label class="chk"><input type="checkbox" id="pkey" checked> Include an answer key (on its own page)</label>' : ''}
         <button class="primary" id="pgo">🖨️ Print</button><button class="primary" id="pdl">⬇️ Download PDF</button><button id="pnew">↻ New mix</button></div><p class="tip left" id="pdlmsg" role="status"></p>
       ${T ? `<details class="bulk"><summary>📦 Bulk print: many sets and formats in one packet</summary>
@@ -13229,11 +13241,11 @@ function printPage(setId) {
     let mix = 1 + rnd(2e9);
     const only = () => {const l = [...app.querySelectorAll('[data-w]:checked')].map(c => +c.dataset.w); return l.length === n ? null : l;};
     const draw = () => {const o = only(); $('#sheet').innerHTML = o && !o.length ? '<div class="sheet"><p class="center">Pick at least one word above.</p></div>' : sheetHTML(set, fmt, +$('#pn').value, key(), mix, o); $('#pgo').disabled = $('#pdl').disabled = !!(o && !o.length);};
-    const words = () => {const o = only(), m = o ? o.length : n; $('#pwc').textContent = o ? `using ${m} of ${n}` : `using all ${n}`; $('#pn').innerHTML = pnOpts(fmt, Math.max(1, m), o ? 999 : wantN); draw();}; let wantN = 20;
+    const words = () => {const o = only(), m = o ? o.length : n; $('#pwc').textContent = o ? `using ${m} of ${n}` : `using all ${n}`; $('#pn').innerHTML = pnOpts(fmt, Math.max(1, m), o ? 999 : wantN); draw();}; let wantN = n <= 40 ? n : 20;
     app.querySelectorAll('[data-w]').forEach(c => c.onchange = words); const every = v => () => {app.querySelectorAll('[data-w]').forEach(c => c.checked = v); words();}; $('#pwall').onclick = every(true); $('#pwnone').onclick = every(false);
     app.querySelectorAll('[data-look]').forEach(b => b.onclick = () => {store.set('plook', b.dataset.look); app.querySelectorAll('[data-look]').forEach(x => x.setAttribute('aria-pressed', x === b)); draw();});
     app.querySelectorAll('[data-f]').forEach(b => b.onclick = () => {fmt = b.dataset.f; store.set('pfmt-' + kind, fmt); {const o = only(); $('#pn').innerHTML = pnOpts(fmt, o ? Math.max(1, o.length) : n, o ? 999 : wantN);} app.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x.dataset.f === fmt)); draw();});
-    $('#pn').onchange = () => {wantN = +$('#pn').value; draw();}; if ($('#pkey')) $('#pkey').onchange = draw; $('#pnew').onclick = () => {mix = 1 + rnd(2e9); draw();}; $('#pgo').onclick = () => window.print(); $('#pdl').onclick = () => savePDF($('#pdl'), $('#pdlmsg'), set.title);
+    $('#pn').onchange = () => {const o = only(), v = +$('#pn').value; wantN = v >= (o ? o.length : n) ? 999 : v; draw();}; if ($('#pkey')) $('#pkey').onchange = draw; $('#pnew').onclick = () => {mix = 1 + rnd(2e9); draw();}; $('#pgo').onclick = () => window.print(); $('#pdl').onclick = () => savePDF($('#pdl'), $('#pdlmsg'), set.title);
     if (T) {
       $('#ball').onclick = () => app.querySelectorAll('[data-bs]').forEach(c => c.checked = true);
       $('#bnone').onclick = () => app.querySelectorAll('[data-bs]').forEach(c => c.checked = false);
@@ -13244,7 +13256,7 @@ function printPage(setId) {
         const bg = $('#bgo'), old = bg.innerHTML; bg.disabled = true; bg.innerHTML = '<span class="spin"></span> Building your packet…'; $('#bmsg').textContent = 'Putting your worksheets together. Big packets can take a little while.';
         setTimeout(() => {try {
         let html = '', pages = 0;
-        ss.forEach(x => fs.forEach(f => {const fm = PRINT_FMTS.find(y => y[0] === f); if (!fm[3].includes(printKind(x)) || (fm[4] && !fm[4](x))) return; for (let c = 0; c < cp; c++) {html += sheetHTML(x, f, x.id === set.id && only() ? 999 : +$('#pn').value, key(), mix + pages * 7919, x.id === set.id && (only() || []).length ? only() : null); pages++;}}));
+        ss.forEach(x => fs.forEach(f => {const fm = PRINT_FMTS.find(y => y[0] === f); if (!fm[3].includes(printKind(x)) || (fm[4] && !fm[4](x))) return; for (let c = 0; c < cp; c++) {html += sheetHTML(x, f, (x.id === set.id && only()) || +$('#pn').value >= n ? 999 : +$('#pn').value, key(), mix + pages * 7919, x.id === set.id && (only() || []).length ? only() : null); pages++;}}));
         $('#sheet').innerHTML = html || '<p class="tip">None of those formats fit those sets.</p>';
         $('#bmsg').innerHTML = pages ? `<b>✓ Packet ready: ${pages} worksheet${pages === 1 ? '' : 's'}.</b><span class="bar left" style="margin-top:8px"><button type="button" class="primary" id="bpr">🖨️ Print</button><button type="button" class="primary" id="bdl">⬇️ Download PDF</button></span><span id="bdlmsg" role="status"></span>` : '';
         if (pages) {$('#bpr').onclick = () => window.print(); $('#bdl').onclick = () => savePDF($('#bdl'), $('#bdlmsg'), 'MindSET packet');}
@@ -13259,16 +13271,25 @@ function printPage(setId) {
 /* the same mix number always gives the same worksheet, so turning the key on or off keeps the questions */
 /* only = the card numbers the teacher picked (null = all of them) */
 function sheetHTML(set, fmt, count, withKey, seed, only) {
-  if (!seed) return sheetHTML0(set, fmt, count, withKey, only);
+  if (!seed) return sheetPages(set, fmt, count, withKey, only);
   const real = Math.random; let x = seed % 2147483647 || 1; Math.random = () => (x = x * 16807 % 2147483647) / 2147483647;
-  try {return sheetHTML0(set, fmt, count, withKey, only);} finally {Math.random = real;}
+  try {return sheetPages(set, fmt, count, withKey, only);} finally {Math.random = real;}
 }
-function sheetHTML0(set, fmt, count, withKey, only) {
+/* a format that holds only so many words a page gets as many pages as it needs; the answer keys all come at the end */
+function sheetPages(set, fmt, count, withKey, only) {
+  const pool = only && only.length ? only : keys(set.cards.length), wide = fmt === 'pyramid' ? Math.max(...pool.map(k => String(set.cards[k][1]).length)) : 0,
+    /* pyramids: as many as really fit, by the longest word */ mx = wide ? (wide <= 7 ? 3 : 2) * Math.max(1, Math.floor(830 / ((wide <= 7 ? 27 : 29) * wide + 66))) : FMT_MAX[fmt], total = Math.min(count, pool.length); if (!mx || total <= mx) return sheetHTML0(set, fmt, count, withKey, only);
+  const list = (fmt === 'pyramid' ? [...pool] : shuffle([...pool])).slice(0, total), np = Math.ceil(total / mx), each = Math.ceil(total / np); let pages = '', ans = '';
+  for (let i = 0; i < np; i++) {const part = list.slice(i * each, (i + 1) * each); if (!part.length) break; const h = sheetHTML0(set, fmt, part.length, withKey, part, `Page ${i + 1} of ${np}`), j = h.indexOf('<div class="sheet keypage'); pages += j < 0 ? h : h.slice(0, j); if (j >= 0) ans += h.slice(j);}
+  return pages + ans;
+}
+function sheetHTML0(set, fmt, count, withKey, only, pg = '') {
   const f = PRINT_FMTS.find(x => x[0] === fmt), n = set.cards.length, pool = only && only.length ? only : keys(n), ks = shuffle([...pool]).slice(0, Math.min(count, pool.length)), look = 'look-' + lookNow();
   const P = k => set.spell ? set.cards[k][1] : set.math ? Q(set, k, 'learn') : set.cards[k][0], Ans = k => set.spell ? set.cards[k][1] : set.math ? A(set, k, 'learn') : set.cards[k][1];
   const term = k => set.cards[k][0], def = k => set.cards[k][1], heb = set.heb ? ' dir="auto"' : '';
   const head = (t, sub) => `<div class="sh-head"><span class="sh-ic">${icon(FMT_ICON[fmt] || '⭐')}</span><h2>${esc(t)}</h2><div class="sh-name">Name<span></span><br>Date&nbsp;&nbsp;<span></span></div><p class="sh-sub">${esc(set.title)}${sub ? ' · ' + sub : ''}</p></div>`;
-  const page = (inner, key) => `<div class="sheet ${look}">${inner}<p class="sh-foot">MindSET · ${esc(set.title)}</p></div>${withKey && key ? `<div class="sheet keypage ${look}"><h2>Answer key: ${esc(f[1])}</h2><p class="sh-sub">${esc(set.title)}</p>${key}</div>` : ''}`;
+  const brand = `<div class="sh-brand"><span><img src="${BRAIN}" alt="">MindSET</span><small>${esc(folderOf(set).title)}</small></div>`, foot = `<p class="sh-foot"><span><img src="${BRAIN}" alt="">MindSET</span>${esc(set.title)}${pg ? ' · ' + pg : ''}</p>`;
+  const page = (inner, key) => `<div class="sheet ${look}">${brand}${inner}${foot}</div>${withKey && key ? `<div class="sheet keypage ${look}">${brand}<h2>Answer key: ${esc(f[1])}${pg ? ' · ' + pg : ''}</h2><p class="sh-sub">${esc(set.title)}</p>${key}${foot}</div>` : ''}`;
   const ol = (items, cls = '') => `<ol class="sh-list ${cls}">${items.map(i => `<li>${i}</li>`).join('')}</ol>`;
   const keyList = arr => `<ol class="sh-key">${arr.map(a => `<li${heb}>${esc(String(a))}</li>`).join('')}</ol>`;
   const L = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -13289,7 +13310,7 @@ function sheetHTML0(set, fmt, count, withKey, only) {
         if (list.length >= 4) return page(head(f[1], f[2]) + `<div class="sh-bank">${shuffle(list.map(Ans)).map(esc).join(' &nbsp;·&nbsp; ')}</div>` + ol(list.map(k => blankOut(snt(k), Ans(k)).replace(/_{3,}/, '<span class="blank">______</span>'))), keyList(list.map(Ans)));}
       const list = ks; return page(head(f[1], f[2]) + `<div class="sh-bank">${shuffle(list.map(Ans)).map(esc).join(' &nbsp;·&nbsp; ')}</div>` + ol(list.map(k => `${esc(set.math ? P(k) + ' =' : P(k))} <span class="line"></span>`)), keyList(list.map(Ans)));
     }
-    case 'drill': {const list = keys(count).map(i => set.cards[ks[i % ks.length]]); return page(head(f[1], 'Start the timer: 3 minutes. Go!') + `<div class="sh-drill">${list.map(c => `<span>${esc(c[0])} = ____</span>`).join('')}</div><p class="sh-sub">I got ____ done in 3 minutes.</p>`, keyList(list.map(c => c[1])));}
+    case 'drill': {const list = keys(Math.min(count, 100)).map(i => set.cards[ks[i % ks.length]]); return page(head(f[1], 'Start the timer: 3 minutes. Go!') + `<div class="sh-drill">${list.map(c => `<span>${esc(c[0])} = ____</span>`).join('')}</div><p class="sh-sub">I got ____ done in 3 minutes.</p>`, keyList(list.map(c => c[1])));}
     case 'missing': {const it = ks.map(k => {const [a, b] = set.cards[k][0].split(' × '), hideA = Math.random() < .5; return {q: `${hideA ? '____' : a} × ${hideA ? b : '____'} = ${set.cards[k][1]}`, a: hideA ? a : b};}); return page(head(f[1], f[2]) + `<div class="sh-drill wide">${it.map(x => `<span>${esc(x.q)}</span>`).join('')}</div>`, keyList(it.map(x => x.a)));}
     case 'family': {const it = ks.slice(0, 10).map(k => {const [a, b] = set.cards[k][0].split(' × '); return {a, b, p: set.cards[k][1]};}); return page(head(f[1], f[2]) + `<div class="sh-fam">${it.map(x => `<div class="fam"><div class="tri"><b>${x.p}</b><span>${x.a}</span><span>${x.b}</span></div><div class="famlines"><span>___ × ___ = ___</span><span>___ × ___ = ___</span><span>___ ÷ ___ = ___</span><span>___ ÷ ___ = ___</span></div></div>`).join('')}</div>`, keyList(it.map(x => `${x.a}×${x.b}=${x.p}, ${x.b}×${x.a}=${x.p}, ${x.p}÷${x.a}=${x.b}, ${x.p}÷${x.b}=${x.a}`)));}
     case 'practice': {const list = pool.slice(0, count); return page(head(f[1], f[2]) + `<table class="sh-prac"><tr><th>Trace</th><th>Write</th><th>Write again</th></tr>${list.map(k => `<tr><td class="trace">${esc(Ans(k))}</td><td></td><td></td></tr>`).join('')}</table>`, '');}
@@ -13308,8 +13329,8 @@ function sheetHTML0(set, fmt, count, withKey, only) {
       return page(head(f[1], f[2]) + `<table class="sh-ws">${grid.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table><div class="sh-bank">${placed.map(w => esc(real[w] || w.toLowerCase())).join(' &nbsp;·&nbsp; ')}</div>`
         + `<p class="sh-hint">${short ? `${placed.length} words are hidden (only ${placed.length} of this set's terms fit in the grid). ` : ''}Spaces and hyphens are left out of the grid.</p>`, '');}
     case 'unscr': return page(head(f[1], f[2]) + ol(ks.map(k => {const w = set.vocab ? term(k) : Ans(k); return `<span class="mono">${esc(scrambleW(w.toLowerCase()))}</span> <span class="line"></span>${set.vocab ? `<span class="sh-hint">Hint: ${esc(def(k))}</span>` : ''}`;})), keyList(ks.map(k => set.vocab ? term(k) : Ans(k))));
-    case 'pyramid': {const list = ks.slice(0, 8).map(Ans);
-      return page(head(f[1], 'Write the word one more letter on each row.') + `<div class="sh-pyr">${list.map(w => `<div class="pyr" style="--c:${Math.min(30, Math.floor(280 / w.length))}px"><b>${esc(w)}</b>${[...w].map((_, i) => `<div class="prow">${keys(i + 1).map(j => `<i${j === i ? ' class="nw"' : ''}>${i === 0 ? esc(w[0]) : ''}</i>`).join('')}</div>`).join('')}</div>`).join('')}</div>`, '');}
+    case 'pyramid': {const list = (only || ks).slice(0, Math.max(count, 1)).map(Ans);
+      const wide = Math.max(...list.map(w => w.length)), cols = wide <= 7 ? 3 : 2; return page(head(f[1], 'Write the word one more letter on each row.') + `<div class="sh-pyr" style="--cols:${cols}">${list.map(w => `<div class="pyr" style="--c:${Math.min(cols > 2 ? 27 : 29, Math.floor((cols > 2 ? 195 : 296) / w.length))}px"><b>${esc(w)}</b>${[...w].map((_, i) => `<div class="prow">${keys(i + 1).map(j => `<i${j === i ? ' class="nw"' : ''}>${i === 0 ? esc(w[0]) : ''}</i>`).join('')}</div>`).join('')}</div>`).join('')}</div>`, '');}
     case 'mixed': {
       if (set.spell) {const a = ks.slice(0, Math.ceil(ks.length / 3)), b = ks.slice(a.length, a.length * 2), c = ks.slice(a.length * 2);
         return page(head(f[1], '') + `<h3>Part 1: Unscramble the word</h3>${ol(a.map(k => `<span class="mono">${esc(scrambleW(Ans(k)))}</span> <span class="line"></span>`))}<h3>Part 2: Fill in the missing letters, then write the whole word</h3>${ol(b.map(k => `<span class="mono">${esc(spellClue(Ans(k)))}</span> <span class="line"></span>`))}<h3>Part 3: Use the word in a sentence</h3>${ol(c.map(k => `<b>${esc(Ans(k))}</b> <span class="line full"></span>`))}`,
