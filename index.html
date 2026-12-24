@@ -1341,6 +1341,38 @@ legend .qpic.lg{height:clamp(110px,20vh,170px)}
 .maze2 .cell.mstar::after{content:"★";position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(16px,3vh,30px);color:#f59f00;animation:float 2s infinite;background:none}.maze2 .cell.mstar.me::after{content:""}
 .pstar{position:absolute;left:0;font-size:46px;line-height:1;z-index:1;margin-top:-23px}.airway{background:linear-gradient(#4c3a9e,#ff8fa3 60%,#ffd8a8)}
 @media(max-width:820px){.mazebox{grid-template-columns:1fr}.gbud{display:none}}@media(prefers-reduced-motion:reduce){.gflyer{animation-duration:8.6s}.gbud,.gshout{animation:none!important}}
+/* live progress */
+#lprog{max-width:1240px;margin:0 auto 12px;background:linear-gradient(#bfeaff,#e9fbff 55%,#8edb74 55%,#74c95a);color:#1b1f3b;border-radius:22px;padding:10px 16px 8px;box-shadow:0 5px 0 rgba(30,30,80,.15)}#lprog:empty{display:none}.lptop{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;align-items:center}.lpme{font:700 20px Fredoka,sans-serif}.lpme img,.lpme .emo{width:28px;height:28px;font-size:24px;vertical-align:-6px}.lpnx{background:#fff;border-radius:99px;padding:3px 14px;font-weight:800;font-size:16px}.lpnx:empty{display:none}
+.lpteam:empty{display:none}.lpteam{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;margin-top:8px;font-size:17px}.lpteam .r{color:#a51111}.lpteam .b{color:#123f9c}.lpbar{height:18px;border-radius:9px;background:#1c7ed6;overflow:hidden;border:2px solid #fff}.lpbar i{display:block;height:100%;background:#e03131;transition:width .7s}.lpteam em{grid-column:1/-1;font-style:normal;font-weight:700;font-size:16px;text-align:center}
+.lptrack{position:relative;height:62px;margin:18px 48px 0 26px;border-radius:9px;background:linear-gradient(transparent 40px,#6b7280 40px 58px,transparent 58px)}.lptrack::after{content:"";position:absolute;left:0;right:0;top:48px;border-top:2px dashed rgba(255,255,255,.85)}.lpflag{position:absolute;right:-46px;top:6px;font-size:32px;font-style:normal;line-height:1.2}.lpb{position:absolute;top:8px;width:44px;margin-left:-22px;text-align:center;font-size:38px;line-height:1;transition:left .9s cubic-bezier(.3,1.2,.5,1)}.lpb b{position:absolute;left:50%;top:-17px;transform:translateX(-50%);font:800 13px/1.2 Nunito,sans-serif;white-space:nowrap;background:#fff;border-radius:99px;padding:1px 7px}.lpb b:empty{display:none}.lpb.red b{background:#c92a2a;color:#fff}.lpb.blue b{background:#1864ab;color:#fff}.lpb.me{font-size:46px;width:52px;margin-left:-26px;top:1px}.lpb.me b{background:#ffd43b;color:#1b1f3b;top:-12px}.lpb:not(.me){opacity:.85}
+#pfun.gxfull{height:calc(100dvh - 300px)!important;min-height:400px!important}
+.live-q small{display:block;font:700 17px Nunito,sans-serif;opacity:.75}.ltype{margin-bottom:14px}.lead2{font-size:24px;font-weight:800}
+#evry{margin:20px auto 8px;max-width:1700px}#evry:empty{display:none}.lahead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}.lahead h3{margin:0;font-size:24px}.lahead small{font:600 16px Nunito,sans-serif;color:var(--soft)}.lagrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}.lacard{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-left:8px solid #74c0fc;border-radius:16px;padding:8px 14px 8px 8px}.lacard.red{border-left-color:#e03131}.lacard.blue{border-left-color:#1c7ed6}.lacard.gone{opacity:.55}.lacard.help{border-color:#f08c00;border-left-color:#f08c00}.laf{font-size:38px;line-height:1;text-align:center}.lacard b{display:block;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lacard small{font-size:14px;color:var(--soft)}.lacard strong{font:700 24px Fredoka,sans-serif}.labar{display:block;height:12px;border-radius:9px;background:var(--zone);overflow:hidden;margin:3px 0}.labar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#4dabf7,#20c997);transition:width .7s}.lacard.red .labar i{background:#e03131}.lacard.blue .labar i{background:#1c7ed6}
+body:has(#evry) main.wrap{max-width:min(1700px,97vw)}@media(max-width:600px){#lprog{padding:8px 10px 4px}.lpme{font-size:16px}.lpnx,.lpteam em{font-size:14px}.lptrack{margin-right:40px}#pfun.gxfull{height:calc(100dvh - 290px)!important}}@media(prefers-reduced-motion:reduce){.lpb,.lpbar i,.labar i{transition:none}}
+/* another way + winners' tower */
+.way{margin:12px auto;max-width:640px;text-align:left;background:light-dark(#f3f0ff,#262244);color:var(--ink);border-radius:16px;padding:12px 18px;font-size:18px}.way h4{margin:0 0 4px;font:600 20px Fredoka,sans-serif;color:light-dark(#4b1f9e,#cdbcff)}.way p{margin:5px 0}.way ol{margin:4px 0;padding-left:24px}.way li{margin:4px 0}.waybig{font:700 30px/1.3 Fredoka,sans-serif;letter-spacing:.03em}.waybig u{color:light-dark(#c2255c,#ff9ebb);text-decoration-thickness:4px;text-underline-offset:5px}
+.wayarr{display:inline-grid;gap:5px;margin:6px 0;max-width:100%}.wayarr div{display:flex;gap:5px;align-items:center}.wayarr b,.wayarr em{font:700 14px Nunito,sans-serif;width:20px;color:var(--soft);text-align:right}.wayarr em{width:32px;font-size:16px;color:var(--ink);text-align:left;padding-left:6px}.wayarr i{width:20px;height:20px;border-radius:50%;background:#5b3df5;flex:0 0 auto}.wayarr i.b{background:#f08c00}.wayarr i.gap{margin-left:8px}.wayarr.sm i{width:15px;height:15px}.wayarr.sm,.wayarr.sm div{gap:4px}
+.wayarea{border-collapse:collapse;margin:6px 0;font-weight:700}.wayarea th,.wayarea td{border:2px solid light-dark(#b9a9f5,#5b4fa0);padding:6px 12px;text-align:center}.wayarea th{background:light-dark(#e1d9ff,#3a3270)}.wayarea .hit{background:#ffd23f;color:#1b1f3b}.wayten{display:grid;grid-template-columns:repeat(10,24px);gap:5px;margin:8px 0}.wayten i{height:24px;border-radius:50%;border:2px solid light-dark(#b9a9f5,#5b4fa0);display:grid;place-items:center;font-style:normal}.wayten .a{background:#5b3df5}.wayten .b{background:#f08c00}.wayten .x::after{content:"✕";font-weight:800;font-size:13px}.waybar{display:flex;height:34px;margin:6px 0;max-width:460px}.waybar i{flex:1;border:2px solid light-dark(#7b68c9,#8d7fd6)}.waybar .on{background:#5b3df5}.waybar.o .on{background:#f08c00}
+.gxcard{max-height:94%;overflow:auto}.gxcard .way{background:#f3f0ff;color:#1b1f3b}.gxcard .way h4{color:#4b1f9e}.gxcard .way .waybig u{color:#c2255c}.gxcard .wayarea th{background:#e1d9ff}.gxcard .wayarr em{color:#1b1f3b}.gxcard .wayarr b{color:#555c77}.gxgot{margin-top:6px}
+.waytip{background:light-dark(#fff6d6,#3a3318);border-radius:12px;padding:10px 14px;font-weight:700}.minitext{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 18px;font-size:21px;line-height:1.6;margin:10px 0}.minitext p{margin:.25em 0}.wayrev{max-width:640px;margin:18px auto 0;text-align:left}.wayrev h3{text-align:center}.wayrev details{border:2px solid var(--line);border-radius:14px;padding:8px 14px;margin:8px 0}.wayrev summary{cursor:pointer;font-size:19px;font-weight:700}
+.wtower{max-width:640px;margin:44px auto 10px;display:flex;flex-direction:column;align-items:center}.wt{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;color:#1b1f3b;border-radius:18px;padding:8px 20px;margin-bottom:-4px;text-align:left;box-shadow:inset 0 -9px 0 rgba(0,0,0,.14),inset 0 4px 0 rgba(255,255,255,.55);animation:wtin .6s cubic-bezier(.3,1.5,.5,1) var(--d) both}.wt1{width:76%;min-height:138px;background:linear-gradient(#ffe066,#fcc419);z-index:3}.wt2{width:88%;min-height:100px;background:linear-gradient(#e7ecf5,#bcc6d8);z-index:2}.wt3{width:100%;min-height:86px;background:linear-gradient(#ffcfa1,#e8a064)}.wtf{font-size:58px;line-height:1}.wt1 .wtf{font-size:88px}.wt3 .wtf{font-size:48px}.wtn small{display:block;font:800 15px Nunito,sans-serif}.wtn b{font:700 25px/1.15 Fredoka,sans-serif;overflow-wrap:anywhere}.wt1 .wtn b{font-size:36px}.wts{font:700 23px Fredoka,sans-serif;text-align:right}.wt1 .wts{font-size:28px}.wts small{display:block;font:700 14px Nunito,sans-serif}.wtcup{position:absolute;left:50%;top:-40px;margin-left:-26px;font-size:52px;line-height:1}.wt.me{outline:5px solid #5b3df5;outline-offset:-5px}.wtbase{width:106%;max-width:100vw;height:20px;border-radius:0 0 18px 18px;background:#69b34c}@keyframes wtin{from{transform:translateY(-120px);opacity:0}}
+@media(max-width:600px){.wt{gap:8px;padding:8px 12px}.wt1{width:88%;min-height:112px}.wt2{width:94%}.wtbase{width:100%}.wt1 .wtf{font-size:58px}.wtf{font-size:42px}.wt1 .wtn b{font-size:25px}.wtn b{font-size:20px}.wts,.wt1 .wts{font-size:20px}.wayarr i{width:16px;height:16px}.wayten{grid-template-columns:repeat(10,21px)}.wayten i{height:21px}}@media(prefers-reduced-motion:reduce){.wt{animation:none}}
+#evry{padding-left:56px}
+.gxpad.one{justify-content:flex-end}.th-stack{--thbg:linear-gradient(200deg,#4c3f9e,#ff9e8f)}.th-isle{--thbg:linear-gradient(160deg,#22b8cf,#86d977)}.th-slide{--thbg:linear-gradient(200deg,#54aaff,#e2f3ff)}.th-fish{--thbg:linear-gradient(180deg,#8ed8ff,#1c7ed6)}/* word pyramid: every row is one brick wider than the row above it */
+.pyq{max-width:820px}.pyramid{--b:min(50px,calc(84vw / var(--n)),calc(52vh / var(--n)));gap:0;margin:14px auto 6px;position:relative}.pyl{all:unset;display:flex;justify-content:center;position:relative;animation:none}.pyl i{width:var(--b);height:var(--b);box-sizing:border-box;border:2px dashed light-dark(#c9cede,#4a5068);margin:0 -1px -2px 0;border-radius:7px;display:grid;place-items:center;font:700 calc(var(--b)*.58)/1 Fredoka,sans-serif;font-style:normal;color:var(--ink)}
+.pyl.done i{border:2px solid rgba(20,20,60,.35);background:linear-gradient(hsl(var(--h) 88% 78%),hsl(var(--h) 78% 66%));color:#1b1f3b;box-shadow:inset 0 3px 0 rgba(255,255,255,.5)}.pyl.done i:last-child{background:linear-gradient(#ffe066,#fcc419);animation:pynew .35s cubic-bezier(.3,1.7,.5,1)}@keyframes pynew{from{transform:translateY(-26px) scale(.6)}}.pyl.now i{border:3px solid #7048e8;background:light-dark(#f3f0ff,#2a2450)}.pyl.now i.at{box-shadow:0 0 0 3px #ffd43b;background:light-dark(#fff9db,#4a4018)}.pyl.now.shake{animation:shk .3s}
+.pyrow{position:absolute!important;max-width:none;margin:0;inset:0;opacity:0;z-index:2}.pyrow input{width:100%;height:100%;min-height:0;padding:0;border:0;font-size:16px}.pyn{font-size:18px;font-weight:700;margin:8px 0}@media(prefers-reduced-motion:reduce){.pyl i{animation:none!important}}
+/* worksheets: nicer looks */
+.pwords{border:2px solid var(--line);border-radius:14px;padding:10px 16px;margin:12px 0;text-align:left}.pwords summary{cursor:pointer;font:700 18px Nunito,sans-serif}.pwl{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px 14px;max-height:300px;overflow:auto;margin-top:8px}.pwl .chk{margin:0}.plooks{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.plooks button{display:flex;gap:8px;align-items:center}.plooks i{width:20px;height:20px;border-radius:50%;border:2px solid rgba(0,0,0,.25)}.plooks [aria-pressed=true]{background:var(--ink);color:var(--card)}
+.sheet[class*=look-]{-webkit-print-color-adjust:exact;print-color-adjust:exact}.look-sky{--a:#1c6fc9;--p:#e3f1ff;--m:#8fc3f5}.look-sunny{--a:#c2570c;--p:#fff1db;--m:#f8b765}.look-garden{--a:#247a39;--p:#e6f7e7;--m:#8fd19b}.look-berry{--a:#9c2f78;--p:#fdeaf6;--m:#eba3d1}.look-plain{--a:#17181c;--p:#fff;--m:#8a8d96}
+.sheet[class*=look-] .sh-head{display:grid;grid-template-columns:64px 1fr auto;gap:2px 16px;align-items:center;border:3px solid var(--a);background:var(--p);border-radius:18px;padding:12px 18px;margin-bottom:20px}.sh-ic{grid-row:1/3;font-size:46px;line-height:1}.sh-ic img,.sh-ic .emo{width:58px;height:58px;font-size:46px}.sheet[class*=look-] .sh-head h2{color:var(--a);margin:0;font-size:29px;line-height:1.15}.sheet[class*=look-] .sh-head .sh-sub{margin:0;grid-column:2}.sheet[class*=look-] .sh-head .sh-name{grid-column:3;grid-row:1/3;text-align:left;font-size:14px;line-height:2.3}.sh-name span{display:inline-block;border-bottom:2px solid var(--a);width:150px;height:1.2em;vertical-align:bottom;margin-left:6px}
+.sheet[class*=look-] .sh-list{list-style:none;padding:0;counter-reset:q}.sheet[class*=look-] .sh-list>li{counter-increment:q;position:relative;padding-left:40px;min-height:30px;margin-bottom:16px;font-size:17px}.sheet[class*=look-] .sh-list>li::before{content:counter(q);position:absolute;left:0;top:-1px;width:26px;height:26px;border-radius:50%;border:2px solid var(--a);background:var(--p);color:var(--a);font:700 14px/26px Fredoka,sans-serif;text-align:center}
+.sheet[class*=look-] .sh-opts{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;margin-top:7px}.sheet[class*=look-] .sh-opts>span{border:1.5px solid var(--m);border-radius:10px;padding:4px 12px;font-size:16px}.sheet[class*=look-] .sh-bank{border:2.5px dashed var(--a);background:var(--p);border-radius:16px;padding:12px 16px;font-size:17px;line-height:1.8}.sheet[class*=look-] .line{border-bottom:2px solid var(--m)}.sheet[class*=look-] .sh-list.roomy>li{margin-bottom:22px}.sheet[class*=look-] .line.full{margin-top:24px}
+.sheet[class*=look-] .sh-match li{border:1.5px solid var(--m);border-radius:10px;padding:7px 12px;font-size:16px}.sheet[class*=look-] .sh-drill{gap:12px;font-size:18px}.sheet[class*=look-] .sh-drill span{border:1.5px solid var(--m);border-radius:10px;padding:8px 10px}
+.sheet[class*=look-] .sh-prac th{background:var(--a);color:#fff;border-color:var(--a);font-size:16px}.look-plain.sheet .sh-prac th{background:#fff;color:#000}.sheet[class*=look-] .sh-prac td{border:1.5px solid var(--m);height:52px}.sheet[class*=look-] .sh-prac td:not(.trace){background:linear-gradient(transparent 32px,var(--m) 32px,var(--m) 33px,transparent 33px)}.sheet[class*=look-] .sh-prac .trace{color:#a9adb8;font-size:28px}
+.sheet[class*=look-] .sh-ws{border:3px solid var(--a);background:#fff}.sheet[class*=look-] .sh-ws td{border:1px solid var(--p);width:34px;height:34px;font:700 19px Nunito,Arial,sans-serif}.look-plain.sheet .sh-ws td{border-color:#ddd}.sheet[class*=look-] .tri{background:var(--a)}.sheet[class*=look-] .sh-blank li{font-size:18px;margin-bottom:24px}.sheet[class*=look-] .sh-foot{border-top:2px solid var(--m);padding-top:6px;color:#555;font-size:12px}.sheet[class*=look-].keypage{border-top:8px solid var(--a)}.sheet[class*=look-] h3{color:var(--a);font:600 20px Fredoka,sans-serif}
+.sheet[class*=look-] .pyr{border:2px solid var(--m);border-radius:16px;padding:12px 10px;text-align:center}.sheet[class*=look-] .pyr b{color:var(--a);font:600 24px Fredoka,sans-serif;letter-spacing:.06em}.sheet[class*=look-] .prow{gap:0;margin:0}.sheet[class*=look-] .prow i{width:var(--c,28px);height:var(--c,28px);box-sizing:border-box;border:1.5px solid var(--a);margin:0 -1px -1px 0;display:grid;place-items:center;font:600 16px Nunito,sans-serif;color:#a9adb8}.sheet[class*=look-] .prow i.nw{background:var(--p)}
+@media print{.sheet[class*=look-]{padding:0}}@media(max-width:640px){.sheet[class*=look-]{padding:20px 14px}.sheet[class*=look-] .sh-head{grid-template-columns:50px 1fr}.sheet[class*=look-] .sh-head .sh-name{grid-column:1/3;grid-row:3}}
 </style>
 </head>
 <body>
@@ -6996,7 +7028,7 @@ function folderPage(fid, path = []) {
   searchUI($('#main'), null, s => folderOf(s).id === f.id); /* a subject page searches only that subject */
 }
 
-const GAME_IDS = ['chef','race','spin','trail','show','match','meteor','maze','whack','fuzz','balloon','soccer','hockey','baseball','football','hoops','paint','memory','pilot','factfib','wsearch','chests','kart','hopper','town'];
+const GAME_IDS = ['chef','race','spin','trail','show','match','meteor','maze','whack','fuzz','balloon','soccer','hockey','baseball','football','hoops','paint','memory','pilot','factfib','wsearch','chests','kart','hopper','town','stack','isle','slide','fish'];
 const MODES = [['cards','Cards'],['learn','Learn'],['write','Write'],['quiz','Quiz'],['timed','Timed test'],['games','Games'],['context','In context'],['fix','Catch the mistake'],['listen','Listen & spell'],['pyramid','Word pyramid'],['spot','Catch the mistake'],['scramble','Unscramble'],['test','Practice test'],['build','Build words'],['read','Read aloud'],['hpuz','Letter puzzles'],['boss','🔥 Challenge'], ...GAME_IDS.map(g => [g]),['respond','Read & respond']];
 const isLittle = set => folderOf(set).id === 'little';
 /* little ones can't type yet: only tap-and-pick modes */
@@ -7080,7 +7112,7 @@ function mode(set) {
   app.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === S.mode || (b.dataset.m === 'games' && GAME_IDS.includes(S.mode))));
   const mo = app.querySelector('.modes .more'); if (mo) {mo.open = false; mo.classList.toggle('on', !!mo.querySelector('[aria-pressed=true]'));}
   const st = $('#stage');
-  ({respond, cards, learn, write, quiz, games, context, fix, listen, pyramid, spot, scramble, test, timed, build, read, hpuz, boss, match, meteor, maze, whack, fuzz, balloon, soccer, hockey, baseball, football, hoops, paint, memory, pilot, factfib, wsearch, chests, kart, hopper, town, chef: gChef, race: gRace, spin: gSpin, trail: gTrail, show: gShow})[S.mode](set, st);
+  ({respond, cards, learn, write, quiz, games, context, fix, listen, pyramid, spot, scramble, test, timed, build, read, hpuz, boss, match, meteor, maze, whack, fuzz, balloon, soccer, hockey, baseball, football, hoops, paint, memory, pilot, factfib, wsearch, chests, kart, hopper, town, stack, isle, slide, fish, chef: gChef, race: gRace, spin: gSpin, trail: gTrail, show: gShow})[S.mode](set, st);
 }
 
 
@@ -7260,7 +7292,7 @@ function learn(set, st) {
         later(ask, 800);
       } else {
         miss.add(k); queue.splice(Math.min(3, queue.length), 0, k);
-        $('#fb').innerHTML = `<div class="fb bad">Not quite. The right answer is in green. This one will come back.</div><div class="bar"><button class="primary" id="cont">Continue</button></div>`;
+        $('#fb').innerHTML = `<div class="fb bad">Not quite. The right answer is in green. This one will come back.</div>${WAY.quick(set, k, opts[x], D)}<div class="bar"><button class="primary" id="cont">Continue</button></div>`;
         $('#cont').onclick = ask; $('#cont').focus();
       }
     };
@@ -7322,7 +7354,7 @@ function write(set, st) {
         $('#cont').onclick = ask; $('#cont').focus(); return;
       }
       miss.add(k);
-      $('#fb').innerHTML = `<div class="fb bad">The answer is:<span>${esc(set.math && !/\p{L}{3}/u.test(Q(set, k, D)) ? Q(set, k, D) + ' = ' + ans : ans)}</span>${typed ? `<span>You wrote: ${esc(typed)}</span>` : ''}</div>`;
+      $('#fb').innerHTML = `<div class="fb bad">The answer is:<span>${esc(set.math && !/\p{L}{3}/u.test(Q(set, k, D)) ? Q(set, k, D) + ' = ' + ans : ans)}</span>${typed ? `<span>You wrote: ${esc(typed)}</span>` : ''}</div>` + WAY.quick(set, k, typed, D);
       btns.innerHTML = `<button type="button" class="primary" id="cont">Continue</button>`;
       $('#cont').onclick = () => {queue.splice(Math.min(3, queue.length), 0, k); ask();};
       if ($('#ok')) $('#ok').onclick = () => {miss.delete(k); done++; ask();};
@@ -8976,13 +9008,13 @@ async function hostGame(code) {
         <div class="bar"><button id="close">Cancel game</button></div>`;
       $('#start').onclick = start; $('#close').onclick = closeGame;
     } else if (g.state === 'play' && g.mode === 'quiz') {
-      box.innerHTML = `<div id="wait"></div><div id="board"></div><details class="manage"><summary>Manage players</summary><div class="chips" id="chips"></div></details>`;
+      box.innerHTML = `<div id="wait"></div><div id="board"></div><div id="evry"></div><details class="manage"><summary>Manage players</summary><div class="chips" id="chips"></div></details>`;
     } else if (g.state === 'play') {
       box.innerHTML = `<div class="hud"><span>Time left <b id="tl">–</b></span><span class="small">Join at ${esc(joinURL())} · code <b>${code}</b></span><span class="ctl">${lockBtn()}<button id="stop">End game now</button></span></div>
-        <div id="wait"></div><div id="board"></div><details class="manage"><summary>Manage players</summary><div class="chips" id="chips"></div></details>`;
+        <div id="wait"></div><div id="board"></div><div id="evry"></div><details class="manage"><summary>Manage players</summary><div class="chips" id="chips"></div></details>`;
       $('#stop').onclick = () => finish();
     } else {
-      box.innerHTML = `<div id="board"></div><div class="bar"><button class="primary" id="again">Play again</button><a class="btnlink" href="#teach--${esc(String(g.set).split(',')[0])}">New game</a><button id="close">Close game</button></div>`;
+      box.innerHTML = `<div id="board"></div><div id="evry"></div><div class="bar"><button class="primary" id="again">Play again</button><a class="btnlink" href="#teach--${esc(String(g.set).split(',')[0])}">New game</a><button id="close">Close game</button></div>`;
       $('#again').onclick = again; $('#close').onclick = closeGame;
     }
     if ($('#lock')) $('#lock').onclick = () => net.update(P, {locked: !g.locked});
@@ -9009,10 +9041,10 @@ async function hostGame(code) {
     if ($('#lock')) $('#lock').textContent = g.locked ? 'Unlock joining' : 'Lock joining';
   };
   const board = () => {
-    chips();
+    chips(); if ($('#evry')) liveAll($('#evry'), g, net.now);
     const b = $('#board'); if (!b) return;
     const rs = ranked(g);
-    if (g.state === 'end') {b.innerHTML = podium(g, rs); return;}
+    if (g.state === 'end') {const h = podium(g, rs); if (b._pod !== h) {b._pod = h; b.innerHTML = h;} return;}
     if (g.mode === 'quiz') return quizBoard(b, rs);
     if (FUN[g.mode]) {
       const un = g.teams ? rs.filter(p => !p.team) : [];
@@ -9039,7 +9071,7 @@ async function hostGame(code) {
         qShown = key;
         b.innerHTML = `<div class="hud"><span>Question <b>${g.qi + 1}</b> of ${g.nq}</span><span>Answers <b id="na">0</b> / <span id="np">0</span></span><span class="ctl"><button id="skip">Show answer now</button></span></div>
           <div class="qsq"><div class="qt" id="qt">${QT}</div><div class="prompt center">${esc(cur.p)}</div></div>
-          <div class="qsopts">${(cur.o || []).map((v, i) => `<div class="qso c${i}"><i>${SHAPES[i]}</i>${esc(v)}</div>`).join('')}</div>`;
+          ${cur.k == null ? '' : '<p class="center lead2">⌨️ Type the word on your own screen!</p>'}<div class="qsopts">${(cur.o || []).map((v, i) => `<div class="qso c${i}"><i>${SHAPES[i]}</i>${esc(v)}</div>`).join('')}</div>`;
         $('#skip').onclick = reveal;
       }
       $('#na').textContent = answered(here(rs)); $('#np').textContent = here(rs).length;
@@ -9058,11 +9090,11 @@ async function hostGame(code) {
       $('#nx').onclick = () => last ? finish() : ask(g.qi + 1);
     }
   };
-  const ask = i => {const q = QS()[i]; return net.update(P, {phase: 'q', qi: i, qStart: net.now(), cur: {p: q.p, o: q.o}, ans: null, counts: null});};
+  const ask = i => {const q = QS()[i]; return net.update(P, {phase: 'q', qi: i, qStart: net.now(), cur: q.k == null ? {p: q.p, o: q.o} : {p: q.p, k: q.k}, ans: null, counts: null});};
   let revealing = false;
   const reveal = async () => {
     if (revealing || !g || g.phase !== 'q') return; revealing = true;
-    const q = QS()[g.qi], up = {phase: 'reveal', ans: q.a}, counts = [0, 0, 0, 0];
+    const q = QS()[g.qi], up = {phase: 'reveal', ans: q.a, 'cur/o': q.o}, counts = [0, 0, 0, 0];
     ranked(g).forEach(p => {
       const a = p.ans && p.ans.q === g.qi ? p.ans : null, ok = !!a && a.a === q.a;
       if (a && a.a >= 0 && a.a < 4) counts[a.a]++;
@@ -9084,13 +9116,14 @@ async function hostGame(code) {
       return;
     }
     const left = (g.endsAt - net.now()) / 1000;
+    if ($('#evry') && Date.now() - evT > 5000) {evT = Date.now(); liveAll($('#evry'), g, net.now);} /* keeps "quiet" notes fresh */
     if ($('#tl')) $('#tl').textContent = mmss(left);
     if (left <= 0) finish();
   };
   const start = async () => {
     if (g.mode === 'quiz') {
       const st = set(), n = Math.min(g.nq || 10, st.cards.length);
-      const qs = shuffle(keys(st.cards.length)).slice(0, n).map(k => {const right = A(st, k, 'learn'), o = shuffle([right, ...wrongs(st, k, 'learn')]); return {p: Q(st, k, 'learn') + (st.math ? ' = ?' : ''), o, a: o.indexOf(right)};});
+      const qk = shuffle(keys(st.cards.length)).slice(0, n), qs = qk.map(k => {const right = A(st, k, 'learn'), o = shuffle([right, ...wrongs(st, k, 'learn')]); return {p: Q(st, k, 'learn') + (st.math ? ' = ?' : ''), o, a: o.indexOf(right)};}).map((q, i) => {const k = qk[i]; return st.spell || (st.spk && st.spk[k]) ? {p: st.cards[k][0], o: [st.cards[k][1]], a: 0, k} : q;}); /* a spelling word has no choices: students type it */
       store.set(qsKey, qs);
       const up = {state: 'play', nq: qs.length, feed: null, winner: null};
       ranked(g).forEach(p => Object.assign(up, {[`players/${p.id}/ans`]: null, [`players/${p.id}/last`]: null}));
@@ -9100,7 +9133,7 @@ async function hostGame(code) {
     if (g.mode === 'tug' || (g.teams && FUN[g.mode])) shuffle(ranked(g)).forEach((p, i) => up[`players/${p.id}/team`] = i % 2 ? 'blue' : 'red');
     await net.update(P, up);
   };
-  let ending = false;
+  let ending = false, evT = 0;
   const finish = async win => {
     if (ending || !g || g.state !== 'play') return; ending = true;
     if (g.teams && FUN[g.mode] && !win) {const t = teamAvg(g); win = t.red === t.blue ? 'tie' : t.red > t.blue ? 'red' : 'blue';}
@@ -9110,7 +9143,7 @@ async function hostGame(code) {
   const again = async () => {
     const up = {state: 'lobby', feed: null, winner: null, endsAt: null, phase: null, qi: null, cur: null, ans: null, counts: null};
     qShown = '';
-    Object.keys(g.players || {}).forEach(id => Object.assign(up, {[`players/${id}/ans`]: null, [`players/${id}/last`]: null, [`players/${id}/score`]: 0, [`players/${id}/correct`]: 0, [`players/${id}/wrong`]: 0, [`players/${id}/streak`]: 0, [`players/${id}/team`]: null, [`players/${id}/b`]: null}));
+    Object.keys(g.players || {}).forEach(id => Object.assign(up, {[`players/${id}/ans`]: null, [`players/${id}/last`]: null, [`players/${id}/score`]: 0, [`players/${id}/correct`]: 0, [`players/${id}/wrong`]: 0, [`players/${id}/streak`]: 0, [`players/${id}/team`]: null, [`players/${id}/b`]: null, [`players/${id}/at`]: null}));
     await net.update(P, up);
   };
   const closeGame = async () => {await net.remove(P); location.hash = 'teach';};
@@ -9178,15 +9211,8 @@ const tugBoard = (g, rs, t) => {
     <div class="teams"><p class="tm red small">${names('red')}</p><p class="tm blue small">${names('blue')}</p></div></div>`;
 };
 const podium = (g, rs) => {
-  const unit = LIVE[g.mode].unit;
-  if (g.mode === 'tug') {
-    const t = teamTotals(g);
-    return `<div class="q center wide"><h2>${g.winner === 'tie' ? "It's a tie!" : g.winner === 'red' ? 'Red team wins!' : 'Blue team wins!'}</h2>
-      <p class="big2"><span class="redt">${fmtN(t.red)}</span> to <span class="bluet">${fmtN(t.blue)}</span></p>
-      <p>Top pullers: ${rs.slice(0, 5).map(p => `${esc(p.name)} (${p.score})`).join(', ')}</p></div>`;
-  }
-  const [a, b, c] = rs, step = (p, n, cls) => p ? `<div class="pod ${cls}"><span class="pn">${esc(p.name)}</span><span class="ps">${fmtN(p.score)} ${unit}</span><div class="pb">${n}</div></div>` : '<div class="pod"></div>';
-  return `<div class="q center wide">${g.teams && FUN[g.mode] ? `<h2>${g.winner === 'tie' ? "It's a tie!" : g.winner === 'red' ? 'Red team wins!' : 'Blue team wins!'}</h2>${funTeams(g)}` : ''}<h2>${g.mode === 'town' ? 'Top builders' : 'Winners'}</h2><div class="podium">${step(b, 2, 'p2')}${step(a, 1, 'p1')}${step(c, 3, 'p3')}</div>
+  const tm = hasTeams(g), t = tm ? teamNums(g) : null;
+  return `<div class="q center wide">${tm ? `<h2>${g.winner === 'tie' ? "It's a tie!" : g.winner === 'red' ? 'Red team wins!' : 'Blue team wins!'}</h2><p class="big2"><span class="redt">${fmtN(t.red)}</span> to <span class="bluet">${fmtN(t.blue)}</span></p>` : ''}<h2>${g.mode === 'tug' ? 'Top pullers' : g.mode === 'town' ? 'Top builders' : 'Winners'}</h2>${tower(g, rs)}
     ${rs.length > 3 ? `<ol class="rest" start="4">${rs.slice(3).map(p => `<li>${esc(p.name)} · ${fmtN(p.score)}</li>`).join('')}</ol>` : ''}</div>`;
 };
 
@@ -9234,7 +9260,9 @@ async function playGame() {
   if (!u) {sess.set(null); location.hash = 'join'; return;}
   await loadRemote();
   const P = 'games/' + s.code, me = u.uid;
-  let g = null, shown = '', playing = false, deck = [], streak = 0, fun = null; const seenF = new Set();
+  let g = null, shown = '', playing = false, deck = [], streak = 0, fun = null; const seenF = new Set(), lp = document.createElement('div'); lp.id = 'lprog';
+  /* my place, my team and the whole class, always on the student's screen */
+  const prog = () => {const p = mine(); if (!p || !p.ok || !['play', 'end'].includes(g.state)) {lp.remove(); return;} if (box.firstChild !== lp) box.prepend(lp); liveProg(lp, g, me);};
   const set = () => liveSet(g.set);
   const mine = () => (g && g.players && g.players[me]) || null;
   let pres = null;
@@ -9261,7 +9289,7 @@ async function playGame() {
     } else if (g.state === 'lobby') {
       playing = false;
       box.innerHTML = `<div class="q center"><h2>You're in, ${esc(p.name)}!</h2><p>Look at the board. The game starts when your teacher presses Start.</p><p class="label">${esc(m.blurb)}</p>
-        ${g.mode === 'race' || FUN[g.mode] ? `<div class="label">${g.mode === 'race' ? 'Pick your climber' : 'Pick your buddy'}</div><div class="gearpick">${(FUN[g.mode] ? HEROES.map(h => h[0]) : CLIMBERS).map(c => `<button type="button" class="${(p.gear || '🧗') === c ? 'on' : ''}" data-c="${c}">${c}</button>`).join('')}</div>` : ''}</div>`;
+        ${`<div class="label">${g.mode === 'race' ? 'Pick your climber' : 'Pick your buddy'}</div><div class="gearpick">${(g.mode === 'race' ? CLIMBERS : HEROES.map(h => h[0])).map(c => `<button type="button" class="${(p.gear || (g.mode === 'race' ? '🧗' : buddyOf(p))) === c ? 'on' : ''}" data-c="${c}">${c}</button>`).join('')}</div>`}</div>`;
       box.querySelectorAll('.gearpick [data-c]').forEach(bt => bt.onclick = () => {net.update(`${P}/players/${me}`, {gear: bt.dataset.c}); box.querySelectorAll('.gearpick button').forEach(x => x.classList.toggle('on', x === bt)); SFX.pop();});
     } else if (g.state === 'play' && g.mode === 'quiz') {
       playing = false; quizView();
@@ -9280,29 +9308,32 @@ async function playGame() {
       else msg = rank === 1 ? 'You won!' : `You came ${ord(rank)} of ${rs.length}`;
       if (g.teams && FUN[g.mode]) msg = (g.winner === 'tie' ? "It's a tie!" : g.winner === p.team ? 'Your team won!' : `${g.winner === 'red' ? 'Red' : 'Blue'} team won. Great game!`) + ' ' + msg + (/[!.]$/.test(msg) ? '' : '.');
       if (g.mode === 'race') msg += p.score >= SUMMIT ? ' 🚩 You reached the summit!' : ` · You climbed ${fmtN(p.score)} m`;
-      box.innerHTML = `<div class="q center"><h2>${msg}</h2><div class="big">${fmtN(p.score)}</div><p>${LIVE[g.mode].unit} · ${p.correct || 0} right, ${p.wrong || 0} wrong</p><p class="tip">Your teacher may start another round. Stay on this page.</p></div>`;
+      box.innerHTML = `<div class="q center"><h2>${msg}</h2><div class="big">${fmtN(p.score)}</div><p>${LIVE[g.mode].unit} · ${p.correct || 0} right, ${p.wrong || 0} wrong</p><p class="tip">Your teacher may start another round. Stay on this page.</p>${tower(g, rs, me)}${WAY.review()}</div>`;
     }
   };
   const addScore = d => net.tx(`${P}/players/${me}/score`, v => Math.max(0, (v || 0) + d));
-  const counts = ok => net.update(`${P}/players/${me}`, {correct: (mine()?.correct || 0) + (ok ? 1 : 0), wrong: (mine()?.wrong || 0) + (ok ? 0 : 1), streak});
+  const counts = ok => net.update(`${P}/players/${me}`, {correct: (mine()?.correct || 0) + (ok ? 1 : 0), wrong: (mine()?.wrong || 0) + (ok ? 0 : 1), streak, at: net.now()});
+  const typeBox = clue => `<div class="prompt center live-q"><small>Spell the whole word</small>${esc(clue)}</div><form class="gxf ltype">${canSay ? '<button type="button" class="gxh">🔊 Hear it</button>' : ''}<input type="text" class="ansin" aria-label="Type the word" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="primary">Check</button></form><div id="lfb"></div>`;
+  const bindType = (h, st, k, fn) => {const f = h.querySelector('.ltype'), i = f.querySelector('input'), say = () => {try {if (k >= 0) sayWord(st, k);} catch (e) {}}; if (canSay) {f.querySelector('.gxh').onclick = () => {say(); i.focus();}; say();} i.focus(); f.onsubmit = e => {e.preventDefault(); if (!i.value.trim()) return; f.querySelectorAll('input,button').forEach(x => x.disabled = true); fn(i.value);};};
   const ask = () => {
     if (!playing || !g || g.state !== 'play' || !$('#pq')) return;
     const st = set(); if (!deck.length) deck = shuffle(keys(st.cards.length));
     const k = deck.pop(), right = A(st, k, 'learn'), opts = shuffle([right, ...wrongs(st, k, 'learn')]), t0 = performance.now();
-    $('#pq').innerHTML = `<div class="prompt center live-q">${esc(Q(st, k, 'learn'))}${st.math ? ' = ?' : ''}</div>
+    const typed = !!(st.spell || (st.spk && st.spk[k])), want = typed ? st.cards[k][1] : right;
+    $('#pq').innerHTML = typed ? typeBox(st.cards[k][0]) : `<div class="prompt center live-q">${esc(Q(st, k, 'learn'))}${st.math ? ' = ?' : ''}</div>
       <div class="lopts">${opts.map((v, i) => `<button class="lopt c${i}" data-i="${i}">${esc(v)}</button>`).join('')}</div><div id="lfb"></div>`;
     let done = false;
-    $('#pq').querySelectorAll('.lopt').forEach(b => b.onclick = async () => {
+    const judge = async (b, tOk) => {
       if (done) return; done = true;
-      const ok = opts[+b.dataset.i] === right, secs = (performance.now() - t0) / 1000;
+      const ok = typed ? tOk : opts[+b.dataset.i] === right, secs = (performance.now() - t0) / 1000;
       $('#pq').querySelectorAll('.lopt').forEach(x => {x.disabled = true; if (opts[+x.dataset.i] === right) x.classList.add('isright'); else if (x === b) x.classList.add('iswrong');});
-      streak = ok ? streak + 1 : 0; counts(ok);
+      streak = ok ? streak + 1 : 0; counts(ok); if (!ok) WAY.miss(st, k);
       const fb = (txt, good) => {$('#lfb').innerHTML = `<div class="fb ${good ? 'good' : 'bad'} center">${txt}</div>`;};
       const myEl = () => document.querySelector(`#mtnbox .clm.me`), anim = c => {const e = myEl(); if (e) {e.classList.remove('hop', 'slip'); void e.offsetWidth; e.classList.add(c);}};
-      if (!ok && g.mode === 'race') {anim('slip'); SFX.bad(); fb(`Slipped on the ice! The answer is ${esc(right)}.`, false); return setTimeout(ask, 1700);}
+      if (!ok && g.mode === 'race') {anim('slip'); SFX.bad(); fb(`Slipped on the ice! The answer is ${esc(want)}.`, false); return setTimeout(ask, 1700);}
       if (!ok) {
-        if (g.mode === 'tower') {addScore(-1); fb(`The answer is ${esc(right)}. Your tower lost a block!`, false);}
-        else fb(`The answer is ${esc(right)}.`, false);
+        if (g.mode === 'tower') {addScore(-1); fb(`The answer is ${esc(want)}. Your tower lost a block!`, false);}
+        else fb(`The answer is ${esc(want)}.`, false);
         return setTimeout(ask, 1600);
       }
       if (g.mode === 'race') {
@@ -9318,7 +9349,8 @@ async function playGame() {
       else if (g.mode === 'tower') {const d = streak % 3 === 0 ? 2 : 1; addScore(d); fb(d > 1 ? 'Bonus! +2 blocks for 3 in a row' : '+1 block', true);}
       else return setTimeout(chests, 500);
       setTimeout(ask, 800);
-    });
+    };
+    if (typed) bindType($('#pq'), st, k, v => judge(null, sameSpelling(v, want))); else $('#pq').querySelectorAll('.lopt').forEach(b => b.onclick = () => judge(b));
   };
   /* Race to the top: camps, the summit and gear cards */
   let boost = 0;
@@ -9401,10 +9433,12 @@ async function playGame() {
       box.innerHTML = `<div class="hud"><span>Question ${g.qi + 1} of ${g.nq}</span><span><b>${fmtN(p.score)}</b> points</span></div>
         <div class="prompt center live-q">${esc(cur.p)}</div>
         <div class="lopts">${(cur.o || []).map((v, i) => `<button class="lopt c${i}" data-i="${i}"><i class="shp">${SHAPES[i]}</i> ${esc(v)}</button>`).join('')}</div>`;
+      if (cur.k != null) {box.innerHTML = `<div class="hud"><span>Question ${g.qi + 1} of ${g.nq}</span><span><b>${fmtN(p.score)}</b> points</span></div>` + typeBox(cur.p); const st = set(), qi = g.qi;
+        bindType(box, st, cur.k, v => {if (myAns === qi) return; myAns = qi; net.update(`${P}/players/${me}`, {ans: {q: qi, a: st.cards[cur.k] && sameSpelling(v, st.cards[cur.k][1]) ? 0 : -1, ms: Math.max(0, net.now() - g.qStart)}}); quizView(); prog();}); return;}
       box.querySelectorAll('.lopt').forEach(b => b.onclick = () => {
         if (myAns === g.qi) return; myAns = g.qi;
         net.update(`${P}/players/${me}`, {ans: {q: g.qi, a: +b.dataset.i, ms: Math.max(0, net.now() - g.qStart)}});
-        quizView();
+        quizView(); prog();
       });
     } else if (g.phase === 'reveal') {
       const ok = p.ans && p.ans.q === g.qi && p.ans.a === g.ans;
@@ -9423,7 +9457,8 @@ async function playGame() {
     firstSnap = false;
     if (!pres) {pres = net.presence(`${P}/players/${me}`); LV.offs.push(() => pres());}
     const key = g.state + (mine().ok ? '+' : '-') + (g.mode === 'quiz' && g.state === 'play' ? g.qi + g.phase : '');
-    if (shown !== key) {shown = key; layout();} else hud();
+    if (shown !== key) {if (g.state === 'lobby') {lp.innerHTML = ''; WAY.missed.length = 0;} shown = key; layout();} else hud();
+    prog();
     if (fun) {fun.tick(g); Object.entries(g.feed || {}).forEach(([k, f]) => {if (seenF.has(k)) return; seenF.add(k); if (f.to === me) fun.toast(`${esc(f.msg)}. You got +${fmtN(f.n || 0)}!`);});}
   }));
   LV.ivs.push(setInterval(() => {if (g && g.state === 'play' && $('#ptl')) $('#ptl').textContent = mmss((g.endsAt - net.now()) / 1000);}, 500));
@@ -9914,7 +9949,7 @@ const gpToast = (msg, cls) => {const d = document.createElement('div'); d.classN
 let gpSess = {s: 0, l: 0, shown: false};
 /* earning a game: three to pick from */
 const gamePick = () => {try {const set = cur; if (!set || set.rr || document.querySelector('.gplay,.gpick,.rtm')) return;
-  const list = GAMES.filter(g => !g[5] || g[5](set)); if (list.length < 1) return; const top4 = ['kart', 'town', 'hopper', 'chests'], isTop = g => top4.includes(g[0]) && set.cards.length > 3, three = shuffle([...shuffle(list.filter(isTop)).slice(0, 2), ...shuffle(list.filter(g => !isTop(g)))].slice(0, 3));
+  const list = GAMES.filter(g => !g[5] || g[5](set)); if (list.length < 1) return; const top4 = ['kart', 'town', 'hopper', 'chests', 'fish', 'isle', 'slide', 'stack'], isTop = g => top4.includes(g[0]) && set.cards.length > 3, three = shuffle([...shuffle(list.filter(isTop)).slice(0, 2), ...shuffle(list.filter(g => !isTop(g)))].slice(0, 3));
   const m = document.createElement('div'); m.className = 'qmodal gpick'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Pick your game');
   m.innerHTML = `<div class="qcard gpickc"><h2>🎉 You earned a game!</h2><p>Pick the one you want to play:</p><div class="gpgrid">${three.map(([k, t, d, c, im]) => `<a class="gcard2 gpop" href="#${esc(set.id)}--${k}" style="--gc:${c}">${icon(im)}<b>${t}</b><span>${d}</span></a>`).join('')}</div><div class="bar"><button type="button" id="gplater">Save it for later</button></div></div>`;
   document.body.appendChild(m); const close = () => {m.remove(); document.removeEventListener('keydown', ek);}, ek = e => {if (e.key === 'Escape') close();}; document.addEventListener('keydown', ek);
@@ -10718,6 +10753,8 @@ const GX = (() => {
     if (String(set.id).includes('+')) {let k = q.k; for (const id of set.id.split('+')) {const s = (ALLSETS || SETS).find(x => x.id === id); if (!s) break; if (k < s.cards.length) {qMark(s, k); break;} k -= s.cards.length;}}
     host.appendChild(el);
     const judge = (ok, b) => {if (used) return; used = true; FX.answer(ok); if (!ok) missed.push(q.k); el.querySelectorAll('.gxo button').forEach(x => {x.disabled = true; if (q.opts[+x.dataset.o] === q.right) x.classList.add('yes'); else if (x === b) x.classList.add('no');}); el.querySelectorAll('input,.gxf button').forEach(x => x.disabled = true);
+      const live = !!document.querySelector('#lprog'), way = ok ? '' : WAY.quick(set, q.k, b ? b.textContent : el.querySelector('input') ? el.querySelector('input').value : ''); if (!ok && live) WAY.miss(set, q.k);
+      if (way && !live) {el.querySelector('.gxfb').innerHTML = `The answer is <b dir="auto">${esc(q.right)}</b>${way}<button type="button" class="primary gxgot">Got it!</button>`; const gb = el.querySelector('.gxgot'); gb.onclick = () => {if (el.isConnected) {el.remove(); done(false);}}; gb.focus({preventScroll: true}); gb.scrollIntoView({block: 'nearest'}); return;}
       el.querySelector('.gxfb').innerHTML = ok ? '<b>Yes!</b>' : `The answer is <b dir="auto">${esc(q.right)}</b>`; setTimeout(() => {if (!el.isConnected) return; el.remove(); done(ok);}, ok ? 650 : 2100);};
     if (q.typed) {const i = el.querySelector('input'); el.querySelector('form').onsubmit = e => {e.preventDefault(); if (i.value.trim()) judge(sameSpelling(i.value, q.right));}; if (canSay) {const say = () => {try {sayWord(set, q.k);} catch (e) {}}; el.querySelector('.gxh').onclick = () => {say(); i.focus();}; say();} i.focus();}
     else {el.querySelectorAll('.gxo button').forEach((b, i) => {b._ok = q.opts[i] === q.right; b.onclick = () => judge(b._ok, b);});
@@ -10877,7 +10914,7 @@ function hopper(set, st) {
         for (const q of cl) {if (q.k === 'g') continue; const qx = X(q.x), qy = Y(q.y) + (q.b > 0 ? q.b * 8 : 0); if (qy > H + 40 || qy < -40) continue; GX.cloud(c, qx, qy + 15 * k, q.w / 2 * k * 1.05, 'rgba(90,110,190,.18)'); GX.cloud(c, qx, qy + 10 * k, q.w / 2 * k, q.k === 'f' ? '#ffe3ec' : q.m ? '#e0f3ff' : '#fff'); if (q.k === 'f') GX.spr(c, '🌸', qx, qy + 4 * k, 42 * k, Math.sin(t * 3) * .1);}
         for (const q of it) {if (q.hit) continue; const qx = X(q.c ? q.c.x : q.x), qy = Y(q.y) + Math.sin(t * 3 + q.y) * 5; if (qy > H + 60 || qy < -60) continue; if (q.k === 's') GX.star(c, qx, qy, 17 * k, Math.sin(t * 2 + q.y) * .3); else {GX.spr(c, '🎈', qx, qy + 44 * k, 84 * k); c.font = `700 ${30 * k}px Fredoka, sans-serif`; c.textAlign = 'center'; c.fillStyle = '#fff'; c.fillText('?', qx, qy);}}
         const s = 74 * k; if (fly > 0) for (const [a, b] of [[-26, 100], [0, 118], [26, 100]]) {c.strokeStyle = 'rgba(255,255,255,.8)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(X(x), Y(y + 50)); c.lineTo(X(x + a), Y(y + b)); c.stroke(); GX.spr(c, '🎈', X(x + a), Y(y + b - 20), 52 * k);}
-        c.save(); c.translate(X(x), Y(y)); c.scale(1 + sq * .22, 1 - sq * .25); GX.spr(c, me[0], 0, 4, s, vx / 330 * .18, face); c.restore(); fx.draw(c, dt);
+        c.save(); c.translate(X(x), Y(y)); c.scale(1 + sq * .22, 1 - sq * .25); drawHero(c, me, 0, 4, s * 1.35, {ph: t * 8, amp: vy > 0 ? .5 : .9, tilt: vx / 330 * .14, face, arms: vy > 150 || fly > 0 ? 'up' : 'walk'}); c.restore(); fx.draw(c, dt);
         const m = Math.max(0, Math.round(best / 12)), e = box.querySelector('#hm'); if (e && e.textContent !== fmtN(m)) e.textContent = fmtN(m); const e2 = box.querySelector('#hs'); if (e2 && e2.textContent !== String(stars)) e2.textContent = stars; const e3 = box.querySelector('#hh'); if (e3 && e3.dataset.v !== String(hearts)) {e3.dataset.v = hearts; e3.innerHTML = icon('❤️').repeat(Math.max(0, hearts));} const b = box.querySelector('#hbar'); if (b) b.style.width = Math.min(100, best / TOP * 100) + '%';
       });
       const K = GX.keysFor(S, box); if (window.TEST_HOOK) window.__H = {state: () => ({x, y, vy, asking, hearts, stars, over, cl: cl.map(q => [q.x, q.y]), it: it.filter(q => !q.hit).map(q => [q.k, q.c ? q.c.x : q.x, q.y])}), K, put: (a, b) => {x = a; y = b; vy = -50;}};
@@ -10968,6 +11005,386 @@ const FUN = {kart: 1, boxes: 1, town: 1};
 const teamAvg = g => {const t = teamTotals(g); return {red: t.rn ? Math.round(t.red / t.rn) : 0, blue: t.bn ? Math.round(t.blue / t.bn) : 0, rn: t.rn, bn: t.bn};};
 const funTeams = g => {if (!g.teams) return ''; const t = teamAvg(g), m = Math.max(1, t.red + t.blue); return `<div class="fteams"><b class="r">Red ${fmtN(t.red)}</b><span><i style="width:${t.red + t.blue ? t.red / m * 100 : 50}%"></i></span><b class="b">${fmtN(t.blue)} Blue</b></div>`;};
 /* every building the class has made, in the order it was built, on tiles from the middle out */
+/* ===== Another way, right away: a small picture or idea shown under a wrong answer. ===== */
+const WAY = (() => {
+  const box = (t, h) => `<section class="way"><h4>💡 ${t}</h4>${h}</section>`, num = v => +String(v).replace(/,/g, '').replace('−', '-'), f = n => n.toLocaleString('en-US');
+  const reps = (n, fn) => Array.from({length: n}, (_, i) => fn(i)).join('');
+  const array = (r, c) => {const sp = c > 5 ? 5 : c, small = r * c > 80; return `<div class="wayarr${small ? ' sm' : ''}" role="img" aria-label="${r} rows with ${c} dots in each row">${reps(r, i => `<div><b>${i + 1}</b>${reps(c, j => `<i class="${j < sp ? 'a' : 'b'}${j === sp ? ' gap' : ''}"></i>`)}<em>${(i + 1) * c}</em></div>`)}</div>`;};
+  const bar = (n, d, k = '') => `<div class="waybar ${k}">${reps(d, i => `<i class="${i < n ? 'on' : ''}"></i>`)}</div>`;
+  const parts = n => {const s = String(n); return [...s].map((x, i) => +x * 10 ** (s.length - 1 - i)).filter(Boolean);};
+  const tens = n => {const t = Math.floor(n / 10) * 10; return [t, n - t].filter(Boolean);};
+  const s = n => n === 1 ? '' : 's';
+  const math = (q, a) => {
+    let m; q = String(q).trim().replace(/\s*=\s*\??$/, ''); const A = num(a);
+    if ((m = q.match(/^([\d,]+)\s*[×x*]\s*([\d,]+)$/)) && num(m[1]) * num(m[2]) === A) {const x = num(m[1]), y = num(m[2]); if (!x || !y) return box('Think about groups', '<p>Zero groups, or groups with nothing in them, always make <b>0</b>.</p>');
+      if (x <= 12 && y <= 12) return box('See it as an array', `<p><b>${x}</b> row${s(x)} with <b>${y}</b> in each row. The number at the end of each row counts by ${y}s.</p>${array(x, y)}<p>${y > 5 ? `Easier pieces: ${x} × 5 = ${x * 5} and ${x} × ${y - 5} = ${x * (y - 5)}. ${x * 5} + ${x * (y - 5)} = <b>${A}</b>` : `${x} × ${y} = <b>${A}</b>`}</p>`);
+      const P = x < 100 && x > 9 ? tens(x) : parts(x), R = y < 100 && y > 9 ? tens(y) : parts(y); if (P.length > 4 || R.length > 4) return '';
+      return box('Break it into a box', `<p>Split each number, multiply each small box, then add.</p><table class="wayarea"><tr><th>×</th>${R.map(v => `<th>${f(v)}</th>`).join('')}</tr>${P.map(p => `<tr><th>${f(p)}</th>${R.map(v => `<td>${f(p * v)}</td>`).join('')}</tr>`).join('')}</table><p>${P.flatMap(p => R.map(v => f(p * v))).join(' + ')} = <b>${f(A)}</b></p>`);}
+    if ((m = q.match(/^([\d,]+)\s*÷\s*([\d,]+)$/)) && num(m[2]) && num(m[2]) * A === num(m[1])) {const t = num(m[1]), d = num(m[2]); if (!A) return '';
+      if (A <= 12 && d <= 12) return box('Make equal rows', `<p>Put <b>${t}</b> dots in rows of <b>${d}</b>. How many rows do you get?</p>${array(A, d)}<p>${A} row${s(A)}, so ${t} ÷ ${d} = <b>${A}</b></p>`);
+      const Q = parts(A); return Q.length < 2 || Q.length > 4 ? '' : box('Take out easy pieces', `<p>How many ${d}s fit in ${f(t)}?</p>${Q.map(v => `<p>${f(v)} × ${d} = ${f(v * d)}</p>`).join('')}<p>${Q.map(f).join(' + ')} = <b>${f(A)}</b></p>`);}
+    if ((m = q.match(/^([\d,]+)\s*\+\s*([\d,]+)$/)) && num(m[1]) + num(m[2]) === A) {const x = num(m[1]), y = num(m[2]);
+      if (A <= 20) return box('Fill the ten first', `<div class="wayten" role="img" aria-label="${x} dots and ${y} more dots">${reps(Math.max(10, Math.ceil(A / 10) * 10), i => `<i class="${i < x ? 'a' : i < A ? 'b' : ''}"></i>`)}</div><p>${x} purple and ${y} orange make <b>${A}</b>.</p>`);
+      const w = Math.max(String(x).length, String(y).length), rows = []; for (let i = w - 1; i >= 0; i--) {const p = 10 ** i, u = Math.floor(x / p) % 10 * p, v = Math.floor(y / p) % 10 * p; if (u || v) rows.push([u, v]);}
+      return rows.length < 2 ? '' : box('Add the big parts first', rows.map(([u, v]) => `<p>${f(u)} + ${f(v)} = ${f(u + v)}</p>`).join('') + `<p>${rows.map(r => f(r[0] + r[1])).join(' + ')} = <b>${f(A)}</b></p>`);}
+    if ((m = q.match(/^([\d,]+)\s*[−-]\s*([\d,]+)$/)) && num(m[1]) - num(m[2]) === A && A >= 0) {const x = num(m[1]), y = num(m[2]);
+      if (x <= 20 && x) return box('Cross out and count', `<div class="wayten" role="img" aria-label="${x} dots with ${y} crossed out">${reps(x, i => `<i class="${i < A ? 'a' : 'x'}"></i>`)}</div><p>Start with ${x}. Cross out ${y}. <b>${A}</b> left.</p>`);
+      const st = []; let c = y; for (let p = 10; p <= 1e6 && c < x; p *= 10) {const n = Math.ceil(c / p) * p; if (n > x) break; if (n > c) {st.push([c, n]); c = n;}} if (c < x) st.push([c, x]);
+      return !st.length || st.length > 7 ? '' : box('Count up instead', `<p>Start at ${f(y)} and jump up to ${f(x)}.</p>${st.map(([u, v]) => `<p>${f(u)} → ${f(v)} is <b>+${f(v - u)}</b></p>`).join('')}<p>All the jumps make <b>${f(A)}</b>.</p>`);}
+    if ((m = q.match(/^(\d+)\/(\d+)\s*([+−-])\s*(\d+)\/(\d+)$/)) && m[2] === m[5]) {const n = +m[1], d = +m[2], k = +m[4], plus = m[3] === '+', r = plus ? n + k : n - k; if (r < 0 || d > 16 || n > d || k > d) return '';
+      return box('See the pieces', `${bar(n, d)}${bar(k, d, 'o')}<p>The pieces are all ${d}ths, so only count the pieces: ${n} ${plus ? '+' : '−'} ${k} = ${r}. That makes <b>${r}/${d}</b>. The bottom number stays ${d}.</p>`);}
+    if ((m = q.match(/^(\d+)\/(\d+)\s*=\s*_+\/(\d+)$/)) && A * +m[2] === +m[1] * +m[3] && +m[3] <= 24 && +m[1] <= +m[2]) {const n = +m[1], d = +m[2], e = +m[3];
+      return box('Same amount, different pieces', `${bar(n, d)}${bar(A, e, 'o')}<p>Both bars are shaded the same amount. ${e % d === 0 ? `Multiply the top and the bottom by ${e / d}.` : d % e === 0 ? `Divide the top and the bottom by ${d / e}.` : ''} ${n}/${d} = <b>${A}/${e}</b></p>`);}
+    if ((m = q.match(/^([\d,]+) ([a-z ]+?)s? = _+ ([a-z ]+)$/i)) && A > num(m[1]) && Number.isInteger(A / num(m[1]))) {const n = num(m[1]), u = A / n, one = m[2]; return n > 12 || n < 2 ? '' : box('Build a table', `<table class="wayarea"><tr>${reps(n, i => `<th>${i + 1}</th>`)}</tr><tr>${reps(n, i => `<td${i === n - 1 ? ' class="hit"' : ''}>${f(u * (i + 1))}</td>`)}</tr></table><p>Start with 1: each one is ${f(u)} ${esc(m[3])}. Keep adding ${f(u)}.</p>`);}
+    if (q.length > 45 && /\?/.test(q) && /\d/.test(q)) return box('Break up the story', '<ol><li>What is the question asking for? Say it in your own words.</li><li>Draw a quick picture of the story.</li><li>Are the groups being put together, shared, compared, or taken away?</li><li>Write the number sentence. Then check that your answer makes sense.</li></ol>');
+    return '';};
+  const parted = w => String(w).split(/([\s-]+)/).map(x => /[a-z]/i.test(x) ? RT.chunks(x) : ' ').join('');
+  /* line up what the child wrote with the word, so only the letters that need fixing stand out */
+  const diff = (typed, w) => {const a = String(typed).toLowerCase(), b = String(w), l = b.toLowerCase(), T = Array.from({length: a.length + 1}, () => Array(l.length + 1).fill(0));
+    for (let i = a.length - 1; i >= 0; i--) for (let j = l.length - 1; j >= 0; j--) T[i][j] = a[i] === l[j] ? T[i + 1][j + 1] + 1 : Math.max(T[i + 1][j], T[i][j + 1]);
+    if (T[0][0] < l.length * .5) return ''; let i = 0, o = ''; for (let j = 0; j < l.length; j++) {while (i < a.length && a[i] !== l[j] && T[i + 1][j] >= T[i][j + 1]) i++; if (a[i] === l[j]) {o += esc(b[j]); i++;} else o += `<u>${esc(b[j])}</u>`;} return o;};
+  const spell = (w, typed) => box(parted(w).includes('·') ? 'Say it in parts' : 'Look closely', `<p class="waybig">${esc(parted(w))}</p>${typed && typed.length < 40 && diff(typed, w) ? `<p>Look at the letters in color:</p><p class="waybig fix">${diff(typed, w)}</p>` : '<p>Say it slowly. Then write it.</p>'}`);
+  /* set, card number, what the child typed or picked, and the way the question was asked */
+  const quick = (set, k, got = '', D = 'learn') => {try {
+    const c = set.cards[k]; if (!c || set.heb) return '';
+    if (set.spell || (set.spk && set.spk[k])) return spell(c[1], got);
+    const h = math(c[0], c[1]); if (h) return h;
+    const sk = String(set.id).match(/^rs-(\w+)$/); if (sk && TIPS[sk[1]]) return box('Remember the skill', `<p>${esc(TIPS[sk[1]])}</p>`);
+    if (set.math) return '';
+    if (set.vocab) {const word = c[0], mean = c[1], j = got ? set.cards.findIndex((x, i) => i !== k && A(set, i, D) === got) : -1;
+      return box('Tell them apart', `${j >= 0 ? `<p><b>${esc(set.cards[j][0])}</b> means ${esc(set.cards[j][1])}.</p>` : ''}<p><b>${esc(word)}</b> means ${esc(mean)}.</p><p>Say your own sentence with <b>${esc(word)}</b>.</p>`);}
+    return '';} catch (e) {return '';}};
+  /* short, targeted reading: one tiny text for one skill */
+  const TIPS = {}, MINI = {};
+  String.raw`! central | The central idea is what the WHOLE text is mostly about. A detail is only one small part.
+central | Ants are strong. An ant can lift a leaf much heavier than itself. It can carry a crumb a long way home. | What is the whole text mostly about? | Ants are strong. | Ants eat crumbs. | Leaves are heavy.
+central | Sleep helps you grow. It helps your brain remember what you learned. It even helps your body fight a cold. | What is the whole text mostly about? | Sleep is good for you. | Colds are not fun. | Your brain remembers things.
+central | Penguins stay warm in the snow. Thick feathers keep the cold out. A layer of fat keeps the heat in. They also stand close together. | What is the whole text mostly about? | How penguins stay warm | What penguins eat | Why snow is cold
+! theme | The theme is the lesson the story teaches. Ask: what did the person learn that I can use too?
+theme | Dov rushed his poster, and the glue dripped everywhere. The next day he worked slowly. The poster came out beautiful. | What lesson does the story teach? | Taking your time helps you do good work. | Glue is messy. | Posters are fun to make.
+theme | Miri could not ride her bike. She fell and got back up again and again. On Sunday, she rode all the way down the block. | What lesson does the story teach? | Keep trying, even when it is hard. | Bikes are fast. | Sunday is the best day.
+theme | Eli had two cookies. His friend had none, so Eli gave him one. They sat together and both of them smiled. | What lesson does the story teach? | Sharing makes everyone happy. | Cookies are sweet. | Always bring two snacks.
+! char | A trait tells what a person is like inside. Look at what the person DOES and SAYS.
+char | Rena saw a new girl sitting alone. She walked over and said, "Come play with us!" | Which word tells what Rena is like? | friendly | careless | sleepy
+char | Yoni broke a cup. No one saw. He went straight to his mother and told her what happened. | Which word tells what Yoni is like? | honest | lazy | silly
+char | Every night, Baruch puts his books in his bag and lays out his clothes for the morning. | Which word tells what Baruch is like? | organized | forgetful | shy
+! infer | To infer, put together a clue from the text and something you already know.
+infer | Sari came in and shook the water off her umbrella. Her boots left puddles on the floor. | What can you infer? | It is raining outside. | Sari went swimming. | The floor is new.
+infer | Meir rubbed his eyes and yawned. His head kept drooping toward his book. | What can you infer? | Meir is tired. | Meir is hungry. | Meir lost his book.
+infer | Mommy put candles on the cake. The children hid behind the couch and whispered, "Shh! He is coming!" | What can you infer? | They are planning a surprise party. | The children are in trouble. | The couch is broken.
+! feat | Text features help you find information. A heading names a section, a caption explains a picture, and a glossary gives word meanings.
+feat | # Where Frogs Live{n}Frogs live near ponds and streams.{n}# What Frogs Eat{n}Frogs eat flies and worms. | Which heading would you read to learn about a frog's food? | What Frogs Eat | Where Frogs Live | Frogs and Streams
+feat | [Caption] A farmer picks ripe apples in the fall. | What is a caption for? | It tells about a picture. | It lists the pages of a book. | It gives the author's name.
+feat | [Glossary] burrow: a hole an animal digs to live in | What does the glossary tell you? | What the word burrow means | Which page is about rabbits | Who wrote the book
+! struct | Look for signal words. First, next, last = order. Because, so = cause and effect. Both, but = compare and contrast. Problem, solve = problem and solution.
+struct | First, wash the lettuce. Next, cut the tomatoes. Last, mix them in a bowl. | How is this text organized? | In order (steps) | Problem and solution | Compare and contrast
+struct | Apples and oranges are both fruits. Apples have thin skin, but oranges have thick peels. | How is this text organized? | Compare and contrast | In order (steps) | Problem and solution
+struct | It snowed all night, so the roads were icy. Because of the ice, the bus came late. | How is this text organized? | Cause and effect | Compare and contrast | In order (steps)
+! pov | First person uses I, me and we: someone IN the story tells it. Third person uses he, she and they: someone outside tells it.
+pov | I packed my lunch and ran to the bus. My shoes were still untied! | Who is telling the story? | Someone in the story (first person) | Someone outside the story (third person)
+pov | Leah packed her lunch and ran to the bus. Her shoes were still untied. | Who is telling the story? | Someone outside the story (third person) | Someone in the story (first person)
+pov | We planted seeds behind our house. I watered mine every day. | Which words show that this is first person? | We and I | planted and seeds | every day
+! purpose | Ask: does the author want to change my mind (persuade), teach me (inform), or give me a good time (entertain)?
+purpose | Everyone should drink more water. It is good for you. Fill a bottle today! | Why did the author write this? | To persuade you to do something | To tell a funny story | To teach how rain forms
+purpose | A spider has eight legs. An insect has six legs. | Why did the author write this? | To inform you with facts | To persuade you to buy something | To tell a funny story
+purpose | The goat put on Zeidy's hat and marched around the yard. "Maaa!" it said, as if it were the boss. Everyone laughed. | Why did the author write this? | To entertain you | To teach how to feed a goat | To persuade you to buy a hat
+! context | Read the words around the hard word. They often tell you what it means.
+context | The box was so *massive* that three men had to carry it. | What does massive mean? | very big | very old | very soft
+context | Tova was *famished*. She had not eaten all day, and she finished two bowls of soup. | What does famished mean? | very hungry | very sleepy | very cold
+context | The glass vase is *fragile*. It can break if you bump it. | What does fragile mean? | easy to break | hard to see | full of water
+! fig | A simile compares with like or as. A metaphor says one thing IS another. Personification makes a thing act like a person. Hyperbole is a huge exaggeration.
+fig | The baby's cheeks were as soft as cotton. | What kind of figurative language is this? | A simile | A metaphor | Hyperbole
+fig | The wind whispered through the trees. | What kind of figurative language is this? | Personification | A simile | Hyperbole
+fig | My backpack weighs a thousand pounds! | What kind of figurative language is this? | Hyperbole | A simile | Personification
+! summ | A good summary is short. It keeps the most important parts and leaves out the tiny details.
+summ | Ezra lost his blue mitten. He looked in his bag, under his bed and in the car. He found it in his coat pocket. | Which is the best summary? | Ezra lost a mitten, looked for it, and found it in his pocket. | Ezra has a blue mitten. | Ezra looked under his bed.
+summ | Chana wanted to bake muffins, but there were no eggs. Her neighbor gave her two. The muffins came out golden and warm. | Which is the best summary? | Chana needed eggs, got some from a neighbor, and baked muffins. | The muffins were golden. | Chana has a neighbor.
+summ | A caterpillar eats many leaves. Then it makes a hard shell around itself. Later, a butterfly comes out. | Which is the best summary? | A caterpillar eats, makes a shell, and becomes a butterfly. | Caterpillars eat leaves. | The shell is hard.
+! genre | Genre is the kind of writing. Is it true facts, a made-up story, lines that make a poem, or a fable where animals teach a lesson?
+genre | Owls sleep in the day and hunt at night. They have very good hearing. | What kind of writing is this? | Informational (true facts) | A fable | A poem
+genre | The sun peeks in,{n}The birds all sing,{n}Good morning, world,{n}Hello, spring! | What kind of writing is this? | A poem | A fable | Directions
+genre | A bird laughed at a slow turtle. But the bird got lost, and the turtle showed it the way home. "Never laugh at others," said the turtle. | What kind of writing is this? | A fable | Informational (true facts) | A poem
+! fact | A fact can be checked and proven. An opinion is what someone thinks or feels. Watch for words like best, prettiest and should.
+fact | A week has seven days. Sunday is the nicest day of all. | Which sentence is a fact? | A week has seven days. | Sunday is the nicest day of all.
+fact | Pears grow on trees. Pears taste better than apples. | Which sentence is an opinion? | Pears taste better than apples. | Pears grow on trees.
+fact | Winter is too cold. Water freezes and turns into ice. | Which sentence can you check and prove? | Water freezes and turns into ice. | Winter is too cold.
+! predict | To predict, use the clues in the text to make a smart guess about what comes next.
+predict | Dark clouds filled the sky. The wind blew hard. Mommy ran out and pulled the clothes off the line. | What will most likely happen next? | It will rain. | The sun will come out. | The clothes will get dirty.
+predict | Shimon filled the cup to the very top. He carried it quickly across the room without looking. | What will most likely happen next? | The drink will spill. | The cup will be empty. | Shimon will fall asleep.
+predict | Rivky studied her words every night. On test day, she smiled and picked up her pencil. | What will most likely happen next? | She will do well on the test. | She will lose her pencil. | She will skip the test.
+! visual | Sensory words help you see, hear, smell, taste or touch in your mind.
+visual | The warm challah filled the kitchen with a sweet smell. | Which sense does this sentence use most? | smell | hearing | sight
+visual | The old door creaked, and the floor went crunch, crunch, crunch. | Which sense does this sentence use most? | hearing | taste | smell
+visual | The kitten's fur was silky and soft under my hand. | Which sense does this sentence use most? | touch | hearing | taste
+! craft | Author's craft means the choices a writer makes. Ask: why did the author pick this word, or repeat it?
+craft | Drip. Drip. Drip. All night long, the sink would not stop. | Why does the author repeat the word Drip? | To help you hear that it goes on and on | To teach you to fix a sink | To show that the sink is new
+craft | Nachum *raced* down the hall and burst through the door. | Why did the author write raced instead of walked? | To show Nachum was in a big hurry | To show Nachum was tired | To show the hall was long
+craft | What would you do if your whole street lost its lights? Here is how one family got ready. | Why does the author start with a question? | To make you curious and think | To show the author does not know | To end the story
+! lit | Story elements: characters are WHO, the setting is WHERE and WHEN, and the plot is WHAT happens, often a problem and how it gets solved.
+lit | On a snowy morning, Tzvi and his father dug out the car in front of their house. | What is the setting? | A snowy morning in front of their house | Tzvi and his father | Digging out the car
+lit | Malky's kite was stuck in a tall tree. Her uncle brought a ladder and got it down. | What is the problem in the story? | The kite was stuck in a tree. | Her uncle had a ladder. | Malky has an uncle.
+lit | The cat jumped on the table and knocked over the milk. Gitty wiped it up. | Who are the characters? | Gitty and the cat | the table and the milk | the kitchen
+! poetry | A line is one row of a poem. A stanza is a group of lines, with a space before the next group. Rhyming words end with the same sound.
+poetry | I have a little light,{n}It glows all through the night. | Which two words rhyme? | light and night | little and glows | have and all
+poetry | Snow on the hill,{n}The world is still.{n}{n}Snow on the tree,{n}Come look with me. | How many stanzas are there? | Two | Four | One
+poetry | Buzz, buzz, buzz,{n}The busy bee does. | Which word sounds like the noise it names? | buzz | busy | does`.trim().split('\n').forEach(l => {if (l.startsWith('! ')) {const [k, t] = l.slice(2).split(' | '); TIPS[k] = t; return;} const [k, text, q, a, ...w] = l.split(' | '); (MINI[k] = MINI[k] || []).push({text: text.replace(/\{n\}/g, '\n'), q, a, w});});
+  const mini = (host, skill, fmt, done) => {const L = MINI[skill]; if (!L) {done(); return;} const sn = store.get('mini', {}), n = sn[skill] || 0, p = L[n % L.length]; sn[skill] = n + 1; store.set('mini', sn);
+    const opts = shuffle([p.a, ...p.w]); host.innerHTML = `<div class="q mini"><div class="label">A shorter one, just for this skill</div><p class="waytip">💡 ${esc(TIPS[skill])}</p><div class="minitext">${fmt(p.text)}</div><h2 class="rrqt">${esc(p.q)}</h2><div class="rropts">${opts.map((o, i) => `<button type="button" class="rropt" data-i="${i}">${esc(o)}</button>`).join('')}</div><div id="mif" role="status"></div></div>`; host.scrollIntoView({block: 'nearest'});
+    const fin = t => {host.querySelectorAll('.rropt').forEach(x => {x.disabled = true; if (opts[+x.dataset.i] === p.a) x.classList.add('good');}); host.querySelector('#mif').innerHTML = `<div class="fb good nopay">${t}</div><div class="bar">${L.length > 1 ? '<button type="button" id="mimore">One more short one</button>' : ''}<button type="button" class="primary" id="mibk">Back to my text</button></div>`; const m = host.querySelector('#mimore'); if (m) m.onclick = () => mini(host, skill, fmt, done); const b = host.querySelector('#mibk'); b.onclick = done; b.focus();};
+    let tries = 0; host.querySelectorAll('.rropt').forEach(b => b.onclick = () => {if (opts[+b.dataset.i] === p.a) {fin(tries ? 'You found it!' : 'Yes! Now you have it.'); return;} b.disabled = true; b.classList.add('bad'); if (++tries >= p.w.length) fin(`The answer is <b>${esc(p.a)}</b>.`); else host.querySelector('#mif').innerHTML = '<div class="fb bad nopay">Not yet. Read the 💡 tip again and try once more.</div>';});};
+  /* missed in a live game: kept only on the student's screen until the next round */
+  const missed = [], miss = (set, k) => {if (!missed.some(x => x[1] === k)) missed.push([set, k]);};
+  const review = () => {const L = missed.slice(0, 3).map(([st, k]) => [st, k, quick(st, k)]); if (!L.length) return '';
+    return `<div class="wayrev"><h3>Let's look at ${L.length === 1 ? 'one' : 'a few'} you missed</h3>${L.map(([st, k, h]) => `<details><summary>${esc(st.cards[k][0])} → <b>${esc(st.cards[k][1])}</b></summary>${h || '<p>Say it out loud, close your eyes, and say it again.</p>'}</details>`).join('')}</div>`;};
+  if (window.TEST_HOOK) window.WAY_T = {quick, minis: MINI};
+  return {quick, mini, tips: TIPS, minis: MINI, missed, miss, review};
+})();
+/* ===== Winners' tower: first place on top, runners-up underneath ===== */
+const tower = (g, rs, me) => {const unit = LIVE[g.mode].unit, tm = hasTeams(g), top = rs.slice(0, 3);
+  return `<div class="wtower" role="list">${top.map((p, i) => `<div class="wt wt${i + 1}${p.id === me ? ' me' : ''}" role="listitem" style="--d:${(top.length - 1 - i) * .55}s">${i ? '' : '<span class="wtcup">🏆</span>'}<span class="wtf">${icon(buddyOf(p))}</span><span class="wtn"><small>${ord(i + 1)} place${tm && p.team ? ` · ${p.team === 'red' ? 'Red' : 'Blue'} team` : ''}</small><b>${esc(p.name)}</b></span><span class="wts">${fmtN(p.score)} <small>${unit}</small></span></div>`).join('')}<div class="wtbase"></div></div>`;};
+/* ===== Four hands-on games that replaced Spin & Win, Treasure Trail, Challenge Show and Fact or fib (old links still open those). ===== */
+const MIXC = (a, b, u) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * Math.max(0, Math.min(1, u)))).join()})`;
+/* a whole little person, not just a head: legs that walk, a shirt, arms. (x, y) is where the feet stand, s is the full height */
+const FUR = {'🦊': ['#f47b2a', '#fff1e0'], '🐻': ['#9c5a35', '#e8c39e'], '🐸': ['#5dbb46', '#d8f5c8'], '🐧': ['#46307f', '#ffffff'], '🦁': ['#f0a02c', '#ffe3b0'], '🐶': ['#d79a5e', '#fff0dc'], '🐱': ['#f7b733', '#fff3d6'], '🐥': ['#ffcf3f', '#fff6cf']};
+const drawHero = (c, me, x, y, s, {ph = 0, amp = 1, face = 1, tilt = 0, arms = 'walk', legs = true, blink = 0} = {}) => {const [fur, belly] = FUR[me[0]] || ['#d79a5e', '#fff'], shirt = me[0] === '🦊' ? '#1c7ed6' : me[2], u = s / 100, sw = Math.sin(ph) * amp; c.save(); c.translate(x, y); c.rotate(tilt); c.scale(face < 0 ? -u : u, u); c.lineCap = 'round'; c.lineJoin = 'round';
+  const limb = (col, w, ...p) => {c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(p[0], p[1]); c.quadraticCurveTo(p[2], p[3], p[4], p[5]); c.stroke();};
+  const arm = (side, front) => {const X = side * 15, col = front ? shirt : shade(shirt, -28); let hx = X + side * 5 - side * sw * 15 * (side), hy = -21; if (arms === 'up') {hx = side * 27; hy = -62 + sw * 3 * side;} else if (arms === 'hold') {hx = 25; hy = -33;} else hx = X + 3 * side + (side > 0 ? sw : -sw) * 13; limb(col, 11, X, -42, (X + hx) / 2 + side * 4, (hy - 42) / 2, hx, hy); c.fillStyle = fur; c.beginPath(); c.arc(hx, hy, 6.5, 0, 7); c.fill();};
+  arm(-1, false); if (legs) for (const q of [-1, 1]) {const f = q * sw * 14, lift = Math.max(0, -q * Math.cos(ph)) * 7 * amp; limb(q < 0 ? '#2b3a67' : '#364a86', 12, q * 7, -20, q * 7 + f * .4, -12, q * 7 + f, -6 - lift); c.fillStyle = '#e03131'; c.beginPath(); c.ellipse(q * 7 + f + 3, -4 - lift, 10, 5.5, 0, 0, 7); c.fill(); c.fillStyle = '#fff'; c.fillRect(q * 7 + f - 6, -1.8 - lift, 18, 2);}
+  const g = c.createLinearGradient(-19, 0, 19, 0); g.addColorStop(0, shade(shirt, 26)); g.addColorStop(.6, shirt); g.addColorStop(1, shade(shirt, -34)); c.fillStyle = g; GX.rr(c, -18, -49, 36, 35, 13); c.fill(); c.fillStyle = '#364a86'; GX.rr(c, -17, -22, 34, 10, 5); c.fill(); c.fillStyle = belly; c.globalAlpha = .9; c.beginPath(); c.ellipse(0, -46, 9, 5, 0, 0, 7); c.fill(); c.globalAlpha = 1; GX.star(c, 2, -33, 5.5, 0, '#fff');
+  arm(1, true); c.fillStyle = 'rgba(0,0,0,.16)'; c.beginPath(); c.ellipse(0, -46, 15, 4, 0, 0, 7); c.fill(); GX.spr(c, me[0], 0, -42 + Math.abs(sw) * 1.5, 62, sw * .04); c.restore();};
+const shade = (h, d) => {const n = parseInt(h.slice(1), 16), f = v => Math.max(0, Math.min(255, v + d)); return `rgb(${f(n >> 16)},${f(n >> 8 & 255)},${f(n & 255)})`;};
+const skyFill = (c, W, H, a, b) => {const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, a); g.addColorStop(1, b); c.fillStyle = g; c.fillRect(0, 0, W, H);};
+const putT = (box, q, v) => {const e = box.querySelector(q); if (e && e.textContent !== String(v)) e.textContent = v;};
+const putH = (box, n) => {const e = box.querySelector('.gxhearts'); if (e && e.dataset.v !== String(n)) {e.dataset.v = n; e.innerHTML = icon('❤️').repeat(Math.max(0, n));}};
+
+/* Sky Tower: drop swinging floors on top of each other */
+function stack(set, st) {
+  if (!needs(set, st, 4)) return;
+  gameShell(set, st, {id: 'stack', name: 'Sky Tower', img: '🏙️', unit: 'points', good: 500, picks: heroPicks(),
+    how: ['A crane swings a new floor. <b>Tap, or press space</b>, to drop it.', 'Line it up! What hangs over the edge breaks off. A perfect drop keeps the whole floor.', 'Every 5 floors, a right answer <b>fixes your tower</b> and wins a power-up. Can you reach the clouds?'],
+    levels: [['Easy', 'Slow crane'], ['Medium', 'Faster crane'], ['Hard', 'Speedy crane']],
+    run: ({box, level, pick, end}) => {
+      box.classList.add('gxfull'); box.innerHTML = `<div class="gxhud"><span class="gxp"><b id="sf">0</b> floors</span><span>${icon('⭐')} <b id="ss">0</b></span><span class="gxhearts"></span><span id="spw"></span><span class="gxr">Goal: 40 floors</span></div><div class="gxbar" aria-hidden="true"><i id="sbar"></i></div><div class="gxpad one"><button type="button" data-k="up" class="j">Drop</button></div>`;
+      const FULL = 190, FH = 54, GOAL = 40, me = heroOf(pick), fx = GX.bits(), next = GX.questions(set), missed = [], fl = [{x: 0, w: FULL + 40, base: 1}], bits = [], COL = [['#ff8787', '#e03131'], ['#ffd43b', '#f08c00'], ['#69db7c', '#2f9e44'], ['#74c0fc', '#1c7ed6'], ['#b197fc', '#7048e8'], ['#faa2c1', '#d6336c']];
+      let w = FULL, ph = 0, fall = null, cam = 0, hearts = 3, score = 0, perfect = 0, row = 0, asking = false, over = false, slow = 0, dbl = 0, guide = 0, shake = 0, was = false, wait = .5;
+      const n = () => fl.length - 1, spd = () => ([1.25, 1.6, 2][level] + n() * .022) * (slow > 0 ? .5 : 1), cx = () => Math.sin(ph) * (130 + Math.min(60, n() * 2));
+      const finish = win => {if (over) return; over = true; if (win) {confetti(box, 160); SFX.win();} later(() => end(score, {title: win ? '🏙️ You built the tallest tower!' : `Your tower has ${n()} floors!`, sub: `points · ${perfect} perfect drops`, missed}), win ? 1900 : 900);};
+      const quiz = (title, fn) => {asking = true; GX.ask(box, set, next, {title, missed, done: ok => {asking = false; was = true; wait = .25; fn(ok);}});};
+      const drop = () => {if (asking || over || fall || wait > 0) return; fall = {x: cx(), v: 0, y: (n() + 1) * FH + 170};};
+      const land = () => {const top = fl[n()], d = fall.x - top.x, a = Math.abs(d); let x = fall.x; fall = null; const X = S.W / 2 + x * S.k, Y = S.Y((n() + 1) * FH);
+        if (a >= (top.w + w) / 2 - 12) {bits.push({x, y: (n() + 1) * FH, w, v: 0, vx: d > 0 ? 80 : -80, r: 0, c: n() % 6}); hearts--; row = 0; SFX.bad(); shake = .4;
+          quiz('Whoops! Answer to save a heart!', ok => {if (ok) {hearts++; fx.say(S.W / 2, S.H * .4, 'Saved!');} if (hearts <= 0) finish(false);}); return;}
+        if (a < [15, 11, 8][level]) {x = top.x; row++; perfect++; score += 25 * (dbl > 0 ? 2 : 1); SFX.coin(); fx.burst(X, Y, 22); fx.say(X, Y - 40, row > 1 ? `Perfect × ${row}!` : 'Perfect!', '#ffe066'); if (row % 3 === 0) w = Math.min(FULL, w + 26);}
+        else {row = 0; const L = Math.max(x - w / 2, top.x - top.w / 2), R = Math.min(x + w / 2, top.x + top.w / 2), cut = w - (R - L); if (cut > 1) bits.push({x: d > 0 ? R + cut / 2 : L - cut / 2, y: (n() + 1) * FH, w: cut, v: 0, vx: d > 0 ? 70 : -70, r: 0, c: n() % 6}); w = R - L; x = (L + R) / 2; SFX.tick(); shake = .12;}
+        score += 10 * (dbl > 0 ? 2 : 1); [slow, dbl, guide] = [slow, dbl, guide].map(v => Math.max(0, v - 1)); fl.push({x, w, sq: 1, c: n() % 6}); wait = .18;
+        if (n() >= GOAL) return finish(true);
+        if (n() % 5 === 0) quiz('Answer to fix your tower!', ok => {if (!ok) return; w = FULL; fl[n()].w = FULL; fx.burst(S.W / 2, S.Y(n() * FH), 30); asking = true;
+          const P = shuffle([['🐢', 'Slow crane', 'For 5 floors'], ['⭐', 'Double points', 'For 5 floors'], ['🎯', 'Aim line', 'For 5 floors'], ['❤️', 'Extra heart', 'One more chance']]).slice(0, 3); GX.pick(box, 'Pick a power-up!', P, i => {asking = false; was = true; wait = .3; const k = P[i][1]; if (k === 'Slow crane') slow = 5; else if (k === 'Double points') dbl = 5; else if (k === 'Aim line') guide = 5; else hearts = Math.min(5, hearts + 1);});});};
+      const floor = (c, X, y, wd, k, col, sq = 0) => {const h = FH * k, x = X - wd * k / 2, W2 = wd * k; if (W2 < 2) return; c.save(); c.translate(X, y); c.scale(1 + sq * .06, 1 - sq * .14); c.translate(-X, -y); const [a, b] = COL[col], D = 15 * k, g = c.createLinearGradient(x, 0, x + W2, 0); GX.poly(c, shade(b, -48), x + W2 - 1, y, x + W2 + D, y - D * .5, x + W2 + D, y - h - D * .5, x + W2 - 1, y - h); GX.poly(c, shade(a, 34), x, y - h + 1, x + D, y - h - D * .5, x + W2 + D, y - h - D * .5, x + W2, y - h + 1); g.addColorStop(0, a); g.addColorStop(1, b); c.fillStyle = g; GX.rr(c, x, y - h, W2, h, Math.min(2 * k, W2 / 2)); c.fill(); c.fillStyle = 'rgba(255,255,255,.85)'; c.fillRect(x, y - h, W2, 6 * k); c.fillStyle = 'rgba(0,0,0,.14)'; c.fillRect(x, y - 5 * k, W2, 5 * k);
+        const m = Math.floor((wd - 12) / 34); for (let i = 0; i < m; i++) {const wx = X + (i - (m - 1) / 2) * 34 * k; c.fillStyle = 'rgba(0,0,0,.18)'; c.fillRect(wx - 12 * k, y - h + 12 * k, 24 * k, 29 * k); const wg = c.createLinearGradient(wx - 10 * k, y - h, wx + 10 * k, y); if ((i * 7 + col) % 3) {wg.addColorStop(0, '#f1faff'); wg.addColorStop(.5, '#a5d8ff'); wg.addColorStop(1, '#5fa8e6');} else {wg.addColorStop(0, '#fffbe0'); wg.addColorStop(1, '#ffd35c');} c.fillStyle = wg; GX.rr(c, wx - 10 * k, y - h + 14 * k, 20 * k, 25 * k, 4 * k); c.fill(); c.fillStyle = 'rgba(40,60,120,.22)'; c.fillRect(wx - 1 * k, y - h + 14 * k, 2 * k, 25 * k); c.fillStyle = '#40c057'; c.fillRect(wx - 11 * k, y - h + 38 * k, 22 * k, 4 * k);} c.restore();};
+      const S = GX.stage(box, (c, W, H, dt, t) => {
+        const k = S.k = Math.min(H / 640, W / 430), Y = S.Y = v => H - 74 * k - (v - cam) * k, X = v => W / 2 + v * k; S.H = H;
+        if (!asking && !over) {wait -= dt; ph += dt * spd(); if (K.up && !was) drop(); was = K.up;}
+        if (fall) {fall.v += 2300 * dt; fall.y -= fall.v * dt; if (fall.y <= (n() + 1) * FH - FH) {fall.y = n() * FH; land();}}
+        cam += (Math.max(0, n() * FH - 150) - cam) * Math.min(1, dt * 4); shake = Math.max(0, shake - dt); const f = Math.min(1, cam / (GOAL * FH));
+        const A = [[96, 196, 255], [255, 138, 148], [46, 40, 110]], B = [[220, 246, 255], [255, 220, 150], [150, 100, 180]], u = f * 2, i = Math.min(1, Math.floor(u)); skyFill(c, W, H, MIXC(A[i], A[i + 1], u - i), MIXC(B[i], B[i + 1], u - i));
+        if (f > .6) for (let j = 0; j < 50; j++) {c.globalAlpha = (f - .6) * 2 * (.5 + .5 * Math.sin(t * 2 + j)); c.fillStyle = '#fff'; c.beginPath(); c.arc((j * 197.3) % W, (j * 91.7) % H, 1 + j % 3 * .6, 0, 7); c.fill();} c.globalAlpha = 1;
+        c.save(); if (shake > 0) c.translate(Math.sin(t * 70) * shake * 14, 0);
+        for (let j = 0; j < 8; j++) GX.cloud(c, ((j * 263 + t * (6 + j % 3 * 5)) % (W + 300)) - 150, ((j * 157 + cam * .35) % (H + 160)) - 70, 48 + j % 4 * 18, 'rgba(255,255,255,.5)');
+        for (const [sp, col, hh, ww] of [[.25, 'rgba(120,150,215,.5)', 250, 70], [.5, 'rgba(90,115,185,.6)', 160, 54]]) {const by = H - 40 * k + cam * sp * k; if (by - hh * 1.5 * k < H) for (let j = 0; j * ww * k < W + ww; j++) {const h2 = (hh * (.5 + ((j * 37) % 50) / 50)) * k; c.fillStyle = col; c.fillRect(j * ww * k, by - h2, ww * k * .86, h2 + 400); c.fillStyle = 'rgba(255,246,190,.5)'; for (let q = 0; q < 5; q++) c.fillRect(j * ww * k + 10 * k + (q % 2) * 22 * k, by - h2 + 14 * k + Math.floor(q / 2) * 24 * k, 9 * k, 11 * k);}}
+        const gy = Y(0); if (gy < H + 60) {c.fillStyle = '#69c46a'; c.fillRect(0, gy, W, H); c.fillStyle = '#7ed47c'; c.fillRect(0, gy, W, 9 * k); for (const [e, x, s] of [['🌳', -185, 110], ['🌷', -140, 36], ['🌳', 190, 96], ['🌸', 145, 36], ['🌳', -330, 120], ['🌳', 340, 130]]) GX.spr(c, e, X(x), gy + 12 * k, s * k);}
+        fl.forEach((q, j) => {const y = Y((j - 1) * FH); q.sq = Math.max(0, (q.sq || 0) - dt * 5); if (j === 0) return; if (y < -60 || y > H + 80) return; floor(c, X(q.x), y, q.w, k, q.c, q.sq); if (j === 1) {c.fillStyle = '#7c4a1e'; GX.rr(c, X(q.x) - 13 * k, y - 34 * k, 26 * k, 34 * k, 5 * k); c.fill();}});
+        for (let j = bits.length - 1; j >= 0; j--) {const q = bits[j]; q.v += 1500 * dt; q.y -= q.v * dt; q.x += q.vx * dt; q.r += q.vx * dt * .02; const y = Y(q.y - FH); if (y > H + 200) {bits.splice(j, 1); continue;} c.save(); c.translate(X(q.x), y); c.rotate(q.r); c.translate(-X(q.x), -y); floor(c, X(q.x), y, q.w, k, q.c); c.restore();}
+        const top = fl[n()], ty = Y(n() * FH); drawHero(c, me, X(top.x), ty + 1, 84 * k, {ph: t * 7, amp: .25, arms: row > 0 || over ? 'up' : 'walk'});
+        if (!over) {const hx = fall ? fall.x : cx(), hy = (n() + 1) * FH + 170; const y = fall ? Y(fall.y) : Y(hy), cw = X(fall ? cx() : hx); if (guide > 0 && !fall) {c.setLineDash([8, 8]); c.strokeStyle = '#fff'; c.lineWidth = 3; for (const s of [-1, 1]) {c.beginPath(); c.moveTo(X(hx + s * w / 2), y); c.lineTo(X(hx + s * w / 2), ty); c.stroke();} c.setLineDash([]);}
+          c.fillStyle = '#f59f00'; c.fillRect(0, Y(hy + 96), W, 14 * k); c.fillStyle = 'rgba(0,0,0,.15)'; for (let q = 0; q < W; q += 26 * k) c.fillRect(q, Y(hy + 96), 12 * k, 14 * k); c.fillStyle = '#495057'; GX.rr(c, cw - 24 * k, Y(hy + 104), 48 * k, 28 * k, 7 * k); c.fill(); c.strokeStyle = '#343a40'; c.lineWidth = 3 * k; if (!fall) for (const s of [-1, 1]) {c.beginPath(); c.moveTo(cw, Y(hy + 78)); c.lineTo(X(hx + s * w * .4), y - FH * k); c.stroke();}
+          floor(c, X(hx), y, w, k, n() % 6);}
+        c.restore(); fx.draw(c, dt); putT(box, '#sf', n()); putT(box, '#ss', score); putH(box, hearts); putT(box, '#spw', slow ? `Slow crane: ${slow}` : dbl ? `Double: ${dbl}` : guide ? `Aim line: ${guide}` : ''); box.querySelector('#sbar').style.width = n() / GOAL * 100 + '%';
+      });
+      const K = GX.keysFor(S, box); S.cv.addEventListener('pointerdown', drop);
+      if (window.TEST_HOOK) window.__G = {st: () => ({n: n(), w, hearts, score, perfect, asking, over}), bot: () => {if (!fall && Math.abs(cx() - fl[n()].x) < 7) drop();}};
+    }});
+}
+
+/* Treasure Island: walk around, find the chests, sail home */
+function isle(set, st) {
+  if (!needs(set, st, 4)) return;
+  gameShell(set, st, {id: 'isle', name: 'Treasure Island', img: '🏝️', unit: 'points', good: 500, picks: heroPicks(),
+    how: ['<b>Walk</b> with the arrow keys, or hold your finger where you want to go.', 'Follow the arrow to the <b>treasure chests</b>. A right answer opens one. Shake bushes and grab coins on the way!', 'Open them all, then run to the <b>boat</b> and sail home.'],
+    levels: [['Easy', '5 chests'], ['Medium', '7 chests'], ['Hard', '9 chests']],
+    run: ({box, level, pick, end}) => {
+      box.classList.add('gxfull'); box.innerHTML = `<div class="gxhud"><span class="gxp">${icon('🧰')} <b id="ic">0</b></span><span>${icon('🪙')} <b id="ig">0</b></span><span id="ipw"></span><span class="gxr" id="ihint"></span></div>`;
+      const me = heroOf(pick), fx = GX.bits(), next = GX.questions(set), missed = [], NC = [5, 7, 9][level], R = 900, rad = a => R * (1 + .13 * Math.sin(a * 3 + 1) + .07 * Math.sin(a * 5) + .04 * Math.cos(a * 8)), inside = (x, y, m = 0) => Math.hypot(x, y * 1.25) < rad(Math.atan2(y * 1.25, x)) - m;
+      const blob = (m, dy = 0) => {const p = new Path2D(); for (let i = 0; i <= 240; i++) {const a = i / 240 * Math.PI * 2, r = rad(a) + m, x = Math.cos(a) * r, y = Math.sin(a) * r / 1.25 + dy; i ? p.lineTo(x, y) : p.moveTo(x, y);} p.closePath(); return p;}, sea = [blob(90), blob(46)], cliff = blob(4, 22), sand = blob(4), grass = blob(-120), grass2 = blob(-150);
+      const lake = {x: -210, y: 40, a: 210, b: 120}, wet = (x, y, m = 0) => ((x - lake.x) / (lake.a + m)) ** 2 + ((y - lake.y) / (lake.b + m)) ** 2 < 1 && !(Math.abs(x - lake.x) < 44 - Math.min(m, 10));
+      const all = [], spot = (m, gap) => {for (let i = 0; i < 400; i++) {const x = (Math.random() - .5) * 2 * R, y = (Math.random() - .5) * 1.6 * R; if (inside(x, y, m) && !wet(x, y, 60) && Math.hypot(x, y - 330) > 170 && Math.abs(x - lake.x) > 60 && all.every(q => Math.hypot(q.x - x, q.y - y) > gap)) return {x, y};} return null;}, add = (n, m, gap, fn) => {for (let i = 0; i < n; i++) {const p = spot(m, gap); if (p) all.push(Object.assign(p, fn(i)));}};
+      let x = 0, y = 300, vx = 0, vy = 0, face = 1, coins = 0, open = 0, wrong = 0, asking = false, over = false, sail = 0, shoes = 0, mag = 0, step = 0, tgt = null, cx = 0, cy = 300, t0 = 0, cool = 0, tip = 0; const boat = {x: 0, y: rad(Math.PI / 2) / 1.25 + 34};
+      add(NC, 170, 270, () => ({k: 'chest', s: 74})); add(17, 130, 110, i => ({k: 'tree', e: i % 3 ? '🌴' : '🌳', s: 150 + Math.random() * 50, r: 20})); add(12, 130, 90, i => ({k: 'bush', s: 78, sh: 0})); add(16, 60, 70, i => ({k: 'deco', e: ['🌺', '🐚', '🌸', '🌷', '🐚', '🌼'][i % 6], s: 38})); add(4, 150, 150, i => ({k: 'pet', e: ['🐇', '🐢', '🐿️', '🦜'][i], s: 56, hx: 0, hy: 0, w: 0})); add(30, 70, 50, () => ({k: 'coin', s: 34}));
+      const tuft = [], peb = []; for (let i = 0; i < 900 && tuft.length < 230; i++) {const a = (Math.random() - .5) * 2 * R, b = (Math.random() - .5) * 1.7 * R; if (wet(a, b, 40)) continue; if (inside(a, b, 165)) tuft.push([a, b]); else if (inside(a, b, 14) && !inside(a, b, 100)) peb.push([a, b]);}
+      const keys = {}, kd = v => e => {const m = {ArrowLeft: 'l', a: 'l', ArrowRight: 'r', d: 'r', ArrowUp: 'u', w: 'u', ArrowDown: 'd', s: 'd'}[e.key]; if (!m || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || asking) {if (!v && m) keys[m] = false; return;} e.preventDefault(); keys[m] = v;}, d1 = kd(true), d2 = kd(false), stop = () => {for (const q in keys) keys[q] = false; tgt = null;};
+      document.addEventListener('keydown', d1); document.addEventListener('keyup', d2); window.addEventListener('blur', stop);
+      const ask = ch => {asking = true; stop(); GX.ask(box, set, next, {title: 'Answer to open the chest!', missed, done: ok => {asking = false; cool = .4;
+        if (!ok) {wrong++; const p = spot(170, 160); fx.say(S.W / 2, S.H * .36, 'The chest hopped away!'); if (p) {ch.x = p.x; ch.y = p.y;} return;}
+        ch.open = 1; ch.pop = 1; open++; SFX.win(); const n = 8 + Math.floor(Math.random() * 5); for (let i = 0; i < n; i++) {const a = i / n * 6.28; all.push({k: 'coin', s: 34, x: ch.x + Math.cos(a) * 80, y: ch.y + 20 + Math.sin(a) * 58, gem: i % 4 === 0});} fx.burst(S.X(ch.x), S.Y(ch.y) - 40, 30);
+        if (open === NC) {GX.toast(box, '⛵ You found them all! Run to the boat!'); return;} if (open % 2 === 1) {asking = true; const P = shuffle([['👟', 'Fast shoes', 'Run for 25 seconds'], ['🧲', 'Coin magnet', 'Coins come to you'], ['🪙', 'Bag of coins', '15 coins']]); GX.pick(box, 'What was inside?', P, i => {asking = false; const k = P[i][1]; if (k === 'Fast shoes') shoes = 25; else if (k === 'Coin magnet') mag = 25; else coins += 15;}, true);}}});};
+      const S = GX.stage(box, (c, W, H, dt, t) => {
+        const k = Math.max(.62, Math.min(1.15, H / 720)), X = S.X = v => W / 2 + (v - cx) * k, Y = S.Y = v => H * .54 + (v - cy) * k; S.k = k;
+        if (!asking && !over) {t0 += dt; cool -= dt; shoes -= dt; mag -= dt; let dx = (keys.r ? 1 : 0) - (keys.l ? 1 : 0), dy = (keys.d ? 1 : 0) - (keys.u ? 1 : 0); if (!dx && !dy && tgt) {const a = tgt.x - X(x), b = tgt.y - Y(y) + 20; if (Math.hypot(a, b) > 16) {dx = a; dy = b;}} const m = Math.hypot(dx, dy) || 1, sp = shoes > 0 ? 430 : 290; vx += (dx / m * sp - vx) * Math.min(1, dt * 11); vy += (dy / m * sp - vy) * Math.min(1, dt * 11); if (Math.abs(dx) > .01) face = dx > 0 ? 1 : -1;
+          const free = (a, b) => (inside(a, b, 18) || (open === NC && Math.abs(a) < 60 && b > 0)) && !wet(a, b, 16) && !all.some(q => q.r && Math.hypot(q.x - a, (q.y - b) * 1.3) < q.r + 13); if (free(x + vx * dt, y)) x += vx * dt; else vx = 0; if (free(x, y + vy * dt)) y += vy * dt; else vy = 0; const mv = Math.hypot(vx, vy); step += mv * dt / 26; if (mv > 90 && Math.random() < dt * 9) fx.puff(X(x), Y(y), 'rgba(255,245,210,.9)', 5);
+          for (const q of all) {const d = Math.hypot(q.x - x, q.y - y); if (q.k === 'coin') {if (mag > 0 && d < 260) {q.x += (x - q.x) * dt * 6; q.y += (y - q.y) * dt * 6;} if (d < 42) {q.gone = 1; coins += q.gem ? 5 : 1; SFX.coin(); fx.burst(X(q.x), Y(q.y) - 16, 6, ['#ffd23f', '#fff']);}}
+            else if (q.k === 'bush' && d < 56 && !q.sh) {q.sh = 1; SFX.pop(); const g = 1 + Math.floor(Math.random() * 3); for (let i = 0; i < g; i++) all.push({k: 'coin', s: 34, x: q.x + (i - 1) * 46, y: q.y + 64}); fx.burst(X(q.x), Y(q.y) - 30, 12, ['#69db7c', '#2f9e44', '#ffd23f']);}
+            else if (q.k === 'pet') {q.w -= dt; if (q.w < 0) {q.w = 1 + Math.random() * 2; const a = Math.random() * 7; q.hx = Math.cos(a) * 50; q.hy = Math.sin(a) * 40;} if (d < 90) {q.hx = (q.x - x) * 2; q.hy = (q.y - y) * 2; q.w = .5;} const a = q.x + q.hx * dt, b = q.y + q.hy * dt; if (inside(a, b, 60) && !wet(a, b, 30)) {q.x = a; q.y = b;}}
+            else if (q.k === 'chest' && !q.open && d < 62 && cool <= 0) {ask(q); break;}}
+          for (let i = all.length - 1; i >= 0; i--) if (all[i].gone) all.splice(i, 1);
+          if (open === NC && Math.hypot(x - boat.x, y - boat.y) < 90) {over = true; confetti(box, 150); SFX.win(); later(() => end(open * 50 + coins * 5 + Math.max(0, 300 - Math.round(t0)), {title: '🏝️ You found all the treasure!', sub: `points · ${coins} coins in ${mmss(Math.round(t0))}`, missed}), 2600);}}
+        if (over) {sail += dt * 150; x = boat.x + sail; y = boat.y;}
+        cx += (x - cx) * Math.min(1, dt * 5); cy += (y - cy) * Math.min(1, dt * 5);
+        skyFill(c, W, H, '#22b8cf', '#15aabf'); c.strokeStyle = 'rgba(255,255,255,.28)'; c.lineWidth = 3; c.lineCap = 'round'; for (let i = 0; i < 46; i++) {const px = (((i * 211 - cx * k) % (W + 120)) + W + 120) % (W + 120) - 60, py = (((i * 131 - cy * k) % (H + 80)) + H + 80) % (H + 80) - 40, q = Math.sin(t * 1.5 + i) * 6; c.beginPath(); c.moveTo(px - 16, py + q); c.quadraticCurveTo(px - 8, py - 6 + q, px, py + q); c.quadraticCurveTo(px + 8, py + 6 + q, px + 16, py + q); c.stroke();}
+        c.save(); c.translate(X(0), Y(0)); c.scale(k, k); const pu = 1 + Math.sin(t * 1.4) * .008; c.save(); c.scale(pu, pu); c.fillStyle = 'rgba(255,255,255,.16)'; c.fill(sea[0]); c.fillStyle = 'rgba(255,255,255,.3)'; c.fill(sea[1]); c.restore(); c.fillStyle = '#d9a95b'; c.fill(cliff); c.fillStyle = '#ffe3a3'; c.fill(sand); c.fillStyle = '#5fb95c'; c.save(); c.translate(0, 9); c.fill(grass); c.restore(); c.fillStyle = '#86d977'; c.fill(grass); const lg = c.createRadialGradient(-260, -300, 60, 0, 0, R); lg.addColorStop(0, '#b4ef92'); lg.addColorStop(.6, '#8bdb78'); lg.addColorStop(1, '#6cc266'); c.fillStyle = lg; c.fill(grass2); c.lineWidth = 3; c.lineCap = 'round'; c.strokeStyle = 'rgba(56,140,66,.5)'; c.beginPath(); for (const [a, b] of tuft) {c.moveTo(a - 6, b - 9); c.lineTo(a - 2, b); c.moveTo(a, b - 13); c.lineTo(a, b); c.moveTo(a + 6, b - 9); c.lineTo(a + 2, b);} c.stroke(); c.fillStyle = 'rgba(190,140,70,.35)'; for (const [a, b] of peb) {c.beginPath(); c.ellipse(a, b, 4, 2.6, 0, 0, 7); c.fill();}
+        c.lineWidth = 46; c.strokeStyle = '#f4d794'; c.beginPath(); c.moveTo(0, boat.y - 50); c.bezierCurveTo(40, 330, 160, 220, 200, 40); c.bezierCurveTo(230, -160, 0, -220, lake.x, -230); c.lineTo(lake.x, 300); c.bezierCurveTo(-190, 380, -60, 380, 0, 380); c.stroke();
+        c.fillStyle = '#e9c777'; c.beginPath(); c.ellipse(lake.x, lake.y, lake.a + 16, lake.b + 14, 0, 0, 7); c.fill(); c.fillStyle = '#4dc4e8'; c.beginPath(); c.ellipse(lake.x, lake.y, lake.a, lake.b, 0, 0, 7); c.fill(); c.fillStyle = 'rgba(255,255,255,.35)'; for (let i = 0; i < 5; i++) {c.beginPath(); c.ellipse(lake.x - 130 + i * 64, lake.y - 40 + (i * 37) % 80, 22 + Math.sin(t * 2 + i) * 5, 4, 0, 0, 7); c.fill();}
+        c.fillStyle = '#a8703a'; c.fillRect(lake.x - 46, lake.y - lake.b - 22, 92, lake.b * 2 + 44); c.fillStyle = '#c98d50'; for (let i = 0; i < 14; i++) c.fillRect(lake.x - 42, lake.y - lake.b - 18 + i * 20.5, 84, 17);
+        c.fillStyle = '#a8703a'; c.fillRect(-34, boat.y - 120, 68, 100); c.fillStyle = '#c98d50'; for (let i = 0; i < 5; i++) c.fillRect(-31, boat.y - 118 + i * 20, 62, 16); c.restore();
+        const L = [...all, {k: 'me', x, y}, {k: 'boat', x: boat.x + sail, y: boat.y + 30}].sort((a, b) => a.y - b.y);
+        for (const q of L) {const px = X(q.x), py = Y(q.y); if (px < -130 || px > W + 130 || py < -60 || py > H + 190) continue; if (q.k !== 'boat' && q.k !== 'deco' && !(over && q.k === 'me')) {c.fillStyle = 'rgba(30,70,40,.2)'; c.beginPath(); c.ellipse(px, py, (q.s || 60) * .34 * k, (q.s || 60) * .12 * k, 0, 0, 7); c.fill();}
+          if (q.k === 'me') {if (!over) {const b = Math.abs(Math.sin(step)) * 9; drawHero(c, me, px, py + 4 - b * k * .4, 104 * k, {ph: step * 1.15, amp: Math.min(1, Math.hypot(vx, vy) / 200), face}); if (shoes > 0) fx.puff(px, py, '#ffe066', 4);}} else if (q.k === 'boat') {GX.spr(c, '⛵', px, py + 20 * k + Math.sin(t * 2) * 5, 170 * k, Math.sin(t * 1.6) * .04); if (over) drawHero(c, me, px - 26 * k, py + 2 * k + Math.sin(t * 2) * 5, 78 * k, {ph: t * 6, amp: .4, arms: 'up', legs: false});}
+          else if (q.k === 'coin') {if (q.gem) GX.spr(c, '💎', px, py - 6 + Math.sin(t * 4 + q.x) * 4, 36 * k); else {const w = Math.abs(Math.cos(t * 3 + q.x * .1)) * 13 * k + 2, yy = py - 16 * k; c.fillStyle = '#f08c00'; c.beginPath(); c.ellipse(px + 2, yy, w, 14 * k, 0, 0, 7); c.fill(); c.fillStyle = '#ffd43b'; c.beginPath(); c.ellipse(px, yy, w, 14 * k, 0, 0, 7); c.fill(); c.fillStyle = '#fff3bf'; c.beginPath(); c.ellipse(px - w * .2, yy - 3 * k, w * .4, 6 * k, 0, 0, 7); c.fill();}}
+          else if (q.k === 'bush') {if (q.sh > 0 && q.sh < 2) q.sh += dt; const r = q.sh && q.sh < 1.6 ? Math.sin(t * 34) * .08 : 0; c.save(); c.translate(px, py); c.rotate(r); for (const [a, b, s, col] of [[-22, -20, 24, '#37a34a'], [22, -20, 24, '#37a34a'], [0, -34, 28, '#46b85a'], [0, -14, 26, '#52c768']]) {c.fillStyle = col; c.beginPath(); c.arc(a * k, b * k, s * k, 0, 7); c.fill();} if (!q.sh) {c.fillStyle = '#ff6b6b'; for (const [a, b] of [[-16, -28], [10, -40], [18, -16], [-4, -14]]) {c.beginPath(); c.arc(a * k, b * k, 4.5 * k, 0, 7); c.fill();}} c.restore();}
+          else if (q.k === 'chest') {q.pop = Math.max(0, (q.pop || 0) - dt); if (!q.open) {c.globalAlpha = .5 + Math.sin(t * 4) * .25; c.strokeStyle = '#ffd43b'; c.lineWidth = 6 * k; c.beginPath(); c.ellipse(px, py, 52 * k, 22 * k, 0, 0, 7); c.stroke(); c.globalAlpha = 1;} else c.globalAlpha = .75; const w = 64 * k, h = 34 * k, o = q.open ? 1 : 0; c.fillStyle = '#8a4b16'; GX.rr(c, px - w / 2, py - h, w, h, 5 * k); c.fill(); c.fillStyle = '#b5651d'; c.save(); c.translate(px - w / 2, py - h); if (o) c.rotate(-.9); GX.rr(c, 0, -22 * k, w, 23 * k, 9 * k); c.fill(); c.fillStyle = '#ffd43b'; c.fillRect(w * .16, -22 * k, 6 * k, 23 * k); c.fillRect(w * .76, -22 * k, 6 * k, 23 * k); c.restore(); c.fillStyle = '#ffd43b'; c.fillRect(px - w * .34, py - h, 6 * k, h); c.fillRect(px + w * .26, py - h, 6 * k, h); if (o) {c.fillStyle = '#ffe066'; c.beginPath(); c.ellipse(px, py - h, w * .42, 9 * k, 0, 0, 7); c.fill();} else {GX.rr(c, px - 7 * k, py - h - 5 * k, 14 * k, 17 * k, 4 * k); c.fill(); if (Math.sin(t * 5 + q.x) > .7) GX.star(c, px + 26 * k, py - 58 * k, 9 * k, t);} c.globalAlpha = 1;}
+          else GX.spr(c, q.e, px, py + (q.k === 'tree' ? 9 : 4) * k - (q.k === 'pet' ? Math.abs(Math.sin(t * 7 + q.x)) * 6 : 0), q.s * k, q.k === 'tree' ? Math.sin(t * 1.3 + q.x) * .025 : 0, q.k === 'pet' && q.hx > 0 ? -1 : 1);}
+        const want = open === NC ? boat : all.filter(q => q.k === 'chest' && !q.open).sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y))[0]; if (want && !over && Math.hypot(want.x - x, want.y - y) > 170) {const a = Math.atan2(want.y - y, want.x - x), px = X(x) + Math.cos(a) * 92 * k, py = Y(y) - 34 * k + Math.sin(a) * 92 * k; c.save(); c.translate(px + Math.cos(a) * Math.sin(t * 6) * 5, py + Math.sin(a) * Math.sin(t * 6) * 5); c.rotate(a); c.fillStyle = '#ff6b6b'; c.strokeStyle = '#fff'; c.lineWidth = 5; c.lineJoin = 'round'; c.beginPath(); c.moveTo(22, 0); c.lineTo(-8, -15); c.lineTo(-2, 0); c.lineTo(-8, 15); c.closePath(); c.stroke(); c.fill(); c.restore();}
+        fx.draw(c, dt); putT(box, '#ic', `${open} of ${NC}`); putT(box, '#ig', coins); putT(box, '#ipw', shoes > 0 ? `Fast shoes ${Math.ceil(shoes)}` : mag > 0 ? `Magnet ${Math.ceil(mag)}` : ''); putT(box, '#ihint', over ? 'Sailing home!' : open === NC ? 'Go to the boat!' : 'Find the chests');
+      });
+      S.off = () => {document.removeEventListener('keydown', d1); document.removeEventListener('keyup', d2); window.removeEventListener('blur', stop);};
+      const pt = e => {const r = S.cv.getBoundingClientRect(); tgt = {x: e.clientX - r.left, y: e.clientY - r.top};}; S.cv.addEventListener('pointerdown', e => {try {S.cv.setPointerCapture(e.pointerId);} catch (x) {} pt(e);}); S.cv.addEventListener('pointermove', e => {if (tgt) pt(e);}); S.cv.addEventListener('pointerup', () => tgt = null); S.cv.addEventListener('pointercancel', () => tgt = null);
+      if (window.TEST_HOOK) window.__G = {st: () => ({x: Math.round(x), y: Math.round(y), open, NC, coins, asking, over, chests: all.filter(q => q.k === 'chest').length}), hop: () => {const q = open === NC ? boat : all.find(q => q.k === 'chest' && !q.open); if (q) {x = q.x + 70; y = q.y;}}, bot: () => {const q = open === NC ? boat : all.find(q => q.k === 'chest' && !q.open); if (!q) return; tgt = {x: S.X(q.x), y: S.Y(q.y) - 20};}};
+    }});
+}
+
+/* Snow Slide: hold to dive down the hills, let go to fly */
+function slide(set, st) {
+  if (!needs(set, st, 4)) return;
+  gameShell(set, st, {id: 'slide', name: 'Snow Slide', img: '🛷', unit: 'points', good: 600, picks: heroPicks(),
+    how: ['<b>Hold</b> the screen, or the space bar, when you go <b>down</b> a hill. Zoom!', '<b>Let go</b> when you go up, and fly through the air. Catch stars!', 'At each ice gate, a right answer gives you a rocket boost. Reach the cozy cabin!'],
+    levels: [['Easy', 'Gentle hills'], ['Medium', 'Bigger hills'], ['Hard', 'Giant hills']],
+    run: ({box, level, pick, end}) => {
+      box.classList.add('gxfull'); box.innerHTML = `<div class="gxhud"><span class="gxp"><b id="ls">0</b> m</span><span>${icon('⭐')} <b id="lst">0</b></span><span id="lsp"></span><span class="gxr" id="lt"></span></div><div class="gxbar" aria-hidden="true"><i id="lbar"></i></div><div class="gxpad one"><button type="button" data-k="up" class="j">Dive</button></div>`;
+      const me = heroOf(pick), fx = GX.bits(), next = GX.questions(set), missed = [], GAP = 5200, GN = 6, LEN = GAP * GN + 2600, amp = [62, 84, 104][level], hill = v => {const a = amp * Math.min(1, .35 + v / 5000) * (v > LEN - 700 ? Math.max(0, (LEN - v) / 700) : 1); return a * (Math.sin(v / 215) + .32 * Math.sin(v / 97 + 1.3) * Math.sin(v / 900));}, slope = v => (hill(v + 2) - hill(v - 2)) / 4;
+      const sts = []; for (let v = 900; v < LEN - 600; v += 330 + Math.random() * 260) {const n = 4, hi = Math.random() < .55 ? 120 + Math.random() * 90 : 34; for (let i = 0; i < n; i++) sts.push({x: v + i * 46, y: hill(v + i * 46) + hi + (hi > 60 ? Math.sin(i / 3 * Math.PI) * 26 : 0)});}
+      let x = 0, y = hill(0), vx = 260, vy = 0, air = 0, stars = 0, gate = 1, asking = false, over = false, boost = 0, t0 = 0, cam = 0, zoom = 1, rot = 0, smooth = 0, hold = false; const trail = [];
+      const S = GX.stage(box, (c, W, H, dt, t) => {
+        const dn = (hold || K.up) && !asking;
+        if (!asking && !over) for (let sub = 0; sub < 2; sub++) {const d = dt / 2; t0 += d; boost -= d; vy -= (dn ? 2500 : 880) * d; if (boost > 0) vx += (980 - vx) * d * 2.5; x += vx * d; y += vy * d; const g = hill(x);
+          if (y <= g + .5) {const m = slope(x), L = Math.hypot(1, m), v = (vx + vy * m) / L; if (air > .35) {const lost = Math.hypot(vx, vy) - v; if (m < -.12 && lost < 90) {smooth++; stars++; v < 1050 && (vx += 90); fx.say(W * .32, H * .36, smooth > 1 ? `Smooth × ${smooth}!` : 'Smooth!', '#ffe066'); SFX.whoosh();} else smooth = 0; fx.burst(S.X(x), S.Y(g), 10, ['#fff', '#d0ebff']);} air = 0; const nv = Math.max(210, Math.min(1080, v + (m > 0 ? -m * 60 : -m * 150) * d - v * .035 * d)); vx = nv / L; vy = nv * m / L; y = g;} else air += d;}
+        if (!asking && !over) {for (const q of sts) if (!q.hit && Math.abs(q.x - x) < 46 && Math.abs(q.y - y - 24) < 54) {q.hit = 1; stars++; SFX.coin(); fx.burst(S.X(q.x), S.Y(q.y), 7, ['#ffd23f', '#fff']);}
+          if (gate <= GN && x > gate * GAP) {gate++; asking = true; hold = false; K.none(); GX.ask(box, set, next, {title: 'Answer for a rocket boost!', missed, done: ok => {asking = false; if (ok) {boost = 2.6; stars += 3; vy = Math.max(vy, 420); SFX.whoosh(); fx.say(W / 2, H * .35, 'Rocket boost!', '#ffe066');}}});}
+          if (x > LEN) {over = true; confetti(box, 150); SFX.win(); later(() => end(stars * 10 + Math.max(0, Math.round(500 - t0 * 3)), {title: '🏡 You made it to the cabin!', sub: `points · ${stars} stars in ${mmss(Math.round(t0))}`, missed}), 2000);}}
+        else if (over) {vx *= 1 - dt * 3; x += vx * dt; y = hill(x);}
+        const wz = Math.max(.62, 1 - Math.max(0, y - hill(x) - 60) / 900 - Math.max(0, vx - 500) / 2600); zoom += (wz - zoom) * Math.min(1, dt * 3); const k = Math.min(H / 560, W / 420 * .9) * zoom, BX = W * (W < 600 ? .24 : .28); cam = x; const base = H * .66, X = S.X = v => BX + (v - cam) * k, Y = S.Y = v => base - (v) * k; const f = Math.min(1, x / LEN);
+        const A = [[84, 170, 255], [255, 126, 156], [44, 42, 120]], B = [[226, 243, 255], [255, 214, 170], [172, 130, 214]], u = f * 2, i = Math.min(1, Math.floor(u)); skyFill(c, W, H, MIXC(A[i], A[i + 1], u - i), MIXC(B[i], B[i + 1], u - i));
+        if (f > .6) for (let j = 0; j < 60; j++) {c.globalAlpha = (f - .6) * 2.4 * (.5 + .5 * Math.sin(t * 2 + j)); c.fillStyle = '#fff'; c.beginPath(); c.arc((j * 197.3) % W, (j * 71.7) % (H * .5), 1 + j % 3 * .6, 0, 7); c.fill();} c.globalAlpha = 1; c.fillStyle = 'rgba(255,255,235,.9)'; c.beginPath(); c.arc(W * .8, H * (.18 + f * .1), 38, 0, 7); c.fill();
+        for (const [sp, col, hh, wd] of [[.06, 'rgba(255,255,255,.35)', 230, 420], [.14, 'rgba(255,255,255,.5)', 150, 300]]) {c.fillStyle = col; c.beginPath(); c.moveTo(0, H); for (let j = -1; j < W / wd + 3; j++) {const o = -((cam * sp) % wd) + j * wd, s = Math.floor(cam * sp / wd) + j, h2 = hh * (.75 + ((s * 37) % 10 + 10) % 10 / 22); c.lineTo(o, base + 10); c.quadraticCurveTo(o + wd * .36, base - h2 * .55, o + wd / 2, base - h2); c.quadraticCurveTo(o + wd * .62, base - h2 * .6, o + wd, base + 10);} c.lineTo(W + 500, H); c.fill();}
+        for (let j = 0; j < 5; j++) GX.cloud(c, ((j * (W + 260) / 5 + j * 23 - cam * .1 + 1e6 * (W + 260)) % (W + 260)) - 130, 60 + j * 37 % 130, 44 + j % 3 * 20, 'rgba(255,255,255,.55)');
+        const v0 = cam - BX / k - 40, v1 = cam + (W - BX) / k + 40; for (let j = Math.floor(v0 / 260); j < v1 / 260; j++) {const v = j * 260 + (j * 71 % 100); if (j < 0 || Math.abs((v + GAP / 2) % GAP - GAP / 2) < 160) continue; GX.spr(c, ['🌲', '🌲', '⛄', '🌲', '🌲', '🌲', '🏠'][((j * 5) % 7 + 7) % 7], X(v), Y(hill(v)) + 12 * k, [150, 110, 80, 170, 200, 130, 130][((j * 5) % 7 + 7) % 7] * k);}
+        const line = () => {for (let px = 0; px <= W + 8; px += 8) {const v = cam + (px - BX) / k; c.lineTo(px, Y(hill(v)));}}; const g = c.createLinearGradient(0, base - 80, 0, H); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#b7d4ff'); c.fillStyle = g; c.beginPath(); c.moveTo(0, H); line(); c.lineTo(W + 8, H); c.fill(); c.strokeStyle = '#e3f0ff'; c.lineWidth = 9 * k; c.beginPath(); line(); c.stroke(); c.strokeStyle = 'rgba(120,165,235,.35)'; c.lineWidth = 5 * k; for (const o of [46, 100]) {c.beginPath(); for (let px = 0; px <= W + 8; px += 12) {const v = cam + (px - BX) / k; c.lineTo(px, Y(hill(v) - o));} c.stroke();}
+        for (let j = 1; j <= GN; j++) {const v = j * GAP; if (v < v0 || v > v1) continue; const py = Y(hill(v)); c.lineCap = 'round'; c.strokeStyle = '#74c0fc'; c.lineWidth = 26 * k; c.beginPath(); c.moveTo(X(v) - 78 * k, py + 10); c.lineTo(X(v) - 78 * k, py - 120 * k); c.arc(X(v), py - 120 * k, 78 * k, Math.PI, 0); c.lineTo(X(v) + 78 * k, py + 10); c.stroke(); c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 8 * k; c.stroke(); c.fillStyle = '#7048e8'; c.beginPath(); c.arc(X(v), py - 200 * k, 30 * k, 0, 7); c.fill(); c.fillStyle = '#fff'; c.font = `700 ${38 * k}px Fredoka, sans-serif`; c.textAlign = 'center'; c.fillText('?', X(v), py - 187 * k);}
+        if (LEN + 300 < v1 + 300) {GX.spr(c, '🏡', X(LEN + 260), Y(0) + 14 * k, 280 * k); GX.spr(c, '⛄', X(LEN + 60), Y(0) + 8 * k, 100 * k);}
+        for (const q of sts) if (!q.hit && q.x > v0 && q.x < v1) GX.star(c, X(q.x), Y(q.y) + Math.sin(t * 4 + q.x) * 3, 15 * k, Math.sin(t * 2 + q.x) * .3);
+        rot += (Math.atan2(vy, vx) - rot) * Math.min(1, dt * 10); const px = X(x), py = Y(y); if (!asking) {trail.push([x, y]); if (trail.length > 26) trail.shift();} if (boost > 0 || smooth > 1) trail.forEach(([a, b], j) => {c.globalAlpha = j / 40; c.fillStyle = ['#ff6b6b', '#ffa94d', '#ffe066', '#69db7c', '#4dabf7'][j % 5]; c.beginPath(); c.arc(X(a), Y(b) - 22 * k, 13 * k * j / 26, 0, 7); c.fill();}); c.globalAlpha = 1; if (air === 0 && vx > 380 && !asking) fx.puff(px - 20, py, '#fff', 6);
+        c.save(); c.translate(px, py); c.rotate(-rot); drawHero(c, me, -4 * k, -1 * k, 92 * k, {arms: air > .4 ? 'up' : 'hold', legs: false, ph: t * 9, amp: .3}); c.strokeStyle = '#364a86'; c.lineCap = 'round'; c.lineWidth = 11 * k; c.beginPath(); c.moveTo(0, -20 * k); c.lineTo(24 * k, -20 * k); c.stroke(); c.fillStyle = '#e03131'; c.beginPath(); c.ellipse(28 * k, -24 * k, 6 * k, 9 * k, 0, 0, 7); c.fill(); const sg = c.createLinearGradient(0, -18 * k, 0, -5 * k); sg.addColorStop(0, '#ff8787'); sg.addColorStop(1, '#c92a2a'); c.fillStyle = sg; GX.rr(c, -36 * k, -18 * k, 76 * k, 12 * k, 6 * k); c.fill(); c.strokeStyle = '#7c4a1e'; c.lineWidth = 5 * k; c.beginPath(); c.moveTo(-36 * k, -2 * k); c.lineTo(34 * k, -2 * k); c.quadraticCurveTo(50 * k, -4 * k, 46 * k, -20 * k); c.stroke(); c.restore();
+        for (let j = 0; j < 40; j++) {c.fillStyle = 'rgba(255,255,255,.8)'; c.beginPath(); c.arc((((j * 131 - cam * .5 * (1 + j % 3 * .3)) % W) + W) % W, (j * 97 + t * (40 + j % 4 * 18)) % H, 1.5 + j % 3, 0, 7); c.fill();}
+        fx.draw(c, dt); putT(box, '#ls', fmtN(Math.round(x / 20))); putT(box, '#lst', stars); putT(box, '#lt', mmss(Math.round(t0))); putT(box, '#lsp', boost > 0 ? '🚀 Boost!' : air > .5 ? 'Flying!' : ''); box.querySelector('#lbar').style.width = f * 100 + '%';
+      });
+      const K = GX.keysFor(S, box); S.cv.addEventListener('pointerdown', () => hold = true); ['pointerup', 'pointercancel', 'pointerleave'].forEach(e => S.cv.addEventListener(e, () => hold = false));
+      if (window.TEST_HOOK) window.__G = {st: () => ({m: Math.round(x), y: Math.round(y - hill(x)), v: Math.round(vx), stars, smooth, gate, asking, over}), warp: v => {x = v; y = hill(v);}, bot: () => {const s = slope(x + vx * .08); K.up = s < -.03;}};
+    }});
+}
+
+/* Fishing Lake: steer the hook, catch fish, fill an aquarium that stays (saved on this device) */
+const FISH = [['Goldie', '#ffa94d', '#ff6b35', 0, 0], ['Bluefin', '#4dabf7', '#1864ab', 0, 1], ['Lemon', '#ffe066', '#fab005', 0, 2], ['Rosy', '#faa2c1', '#e64980', 0, 0], ['Minty', '#8ce99a', '#2f9e44', 1, 1], ['Stripy', '#ff8787', '#ffffff', 1, 2], ['Violet', '#b197fc', '#7048e8', 1, 0], ['Tiger', '#ffa94d', '#5c3a10', 1, 2], ['Sunset', '#ff8787', '#ffd43b', 2, 1], ['Neon', '#3bc9db', '#e64980', 2, 2], ['Pearl', '#f1f3f5', '#91a7ff', 2, 1], ['Rainbow', '#ff6b6b', '#4dabf7', 3, 3], ['Giant Gold', '#ffd43b', '#f59f00', 3, 3]];
+const drawFish = (c, i, x, y, s, dir, t) => {const [, a, b, , pt] = FISH[i], w = Math.sin(t * 8 + x * .02) * .25; c.save(); c.translate(x, y); c.scale(dir < 0 ? -s : s, s); c.fillStyle = b; c.beginPath(); c.moveTo(-20, 0); c.lineTo(-40, -15 + w * 14); c.quadraticCurveTo(-33, 0, -40, 15 + w * 14); c.closePath(); c.fill(); c.beginPath(); c.moveTo(-8, -13); c.quadraticCurveTo(2, -28, 14, -12); c.fill(); c.beginPath(); c.moveTo(-4, 13); c.quadraticCurveTo(0, 23, 9, 13); c.fill();
+  const g = c.createLinearGradient(0, -17, 0, 17); if (pt === 3) ['#ff6b6b', '#ffa94d', '#ffe066', '#69db7c', '#4dabf7'].forEach((v, j) => g.addColorStop(j / 4, i === 12 ? ['#fff3bf', '#ffe066', '#ffd43b', '#fab005', '#f08c00'][j] : v)); else {g.addColorStop(0, shade(a, 34)); g.addColorStop(.45, a); g.addColorStop(1, shade(a, -52));} c.fillStyle = g; c.beginPath(); c.ellipse(0, 0, 26, 16, 0, 0, 7); c.fill(); if (pt === 2) {c.save(); c.clip(); c.fillStyle = b; for (const q of [-14, -2, 10]) c.fillRect(q, -20, 5, 40); c.restore();} if (pt === 1) {c.fillStyle = b; for (const [p, q] of [[-12, -5], [-3, 5], [-13, 6], [-2, -6]]) {c.beginPath(); c.arc(p, q, 3, 0, 7); c.fill();}}
+  c.strokeStyle = 'rgba(30,30,80,.13)'; c.lineWidth = 1.4; for (const [p, q] of [[-14, 0], [-7, -5], [-7, 5], [0, 0], [-1, 9], [-1, -9]]) {c.beginPath(); c.arc(p, q, 4, -1.2, 1.2); c.stroke();} c.strokeStyle = 'rgba(30,30,80,.25)'; c.beginPath(); c.arc(4, 0, 11, -.8, .8); c.stroke(); c.fillStyle = shade(b === '#ffffff' ? '#ffd8d8' : b, -8); c.beginPath(); c.moveTo(4, 3); c.quadraticCurveTo(-8, 5 + w * 10, -7, 13 + w * 14); c.quadraticCurveTo(4, 13, 7, 6); c.fill(); c.fillStyle = 'rgba(255,255,255,.45)'; c.beginPath(); c.ellipse(2, -10, 14, 3, -.05, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(15, -4, 5.6, 0, 7); c.fill(); c.fillStyle = '#1b1f3b'; c.beginPath(); c.arc(16.4, -4, 3, 0, 7); c.fill(); c.strokeStyle = '#1b1f3b'; c.lineWidth = 1.6; c.beginPath(); c.arc(19, 3, 4, .4, 1.9); c.stroke(); c.restore();};
+function fish(set, st) {
+  if (!needs(set, st, 4)) return;
+  gameShell(set, st, {id: 'fish', name: 'Fishing Lake', img: '🎣', unit: 'points', good: 400, picks: heroPicks(),
+    how: ['Move the boat with the <b>◀ ▶ arrow keys</b> or buttons. Press <b>Cast</b>, or space, to drop your line.', 'Keep steering! Your hook can hold <b>3 fish</b>. Go deeper for special fish, and watch out for old boots.', 'Answer to add your catch to <b>My Aquarium</b>. It is saved! Right answers make your line longer.'],
+    levels: [['Easy', 'Slow fish'], ['Medium', 'Faster fish'], ['Hard', 'Quick fish, more boots']],
+    run: ({box, level, pick, end}) => {
+      box.classList.add('gxfull'); box.innerHTML = `<div class="gxhud"><span class="gxp"><b id="fs">0</b> points</span><span>Casts left <b id="fc">8</b></span><span id="fl"></span><span class="gxr"><button type="button" id="faq">🐠 My aquarium</button></span></div><div class="gxpad"><button type="button" data-k="l" aria-label="Move left">◀</button><button type="button" data-k="up" class="j">Cast</button><button type="button" data-k="r" aria-label="Move right">▶</button></div>`;
+      const me = heroOf(pick), fx = GX.bits(), next = GX.questions(set), missed = [], tank = store.get('aqua', {}) || {}, total = () => Object.values(tank).reduce((a, b) => a + b, 0), VW = 800, SURF = 190, sw = [], bub = [];
+      let bx = VW / 2, bv = 0, hx = bx, hy = 0, mode = 'boat', got = [], casts = 8, line = 620, pts = 0, asking = false, over = false, view = false, was = true, cam = 0, face = 1, newT = 0, fresh = [];
+      const add = any => {const deep = Math.random(), y = SURF + 90 + deep * 1330, tier = y < 560 ? 0 : y < 850 ? (Math.random() < .4 ? 0 : 1) : y < 1160 ? (Math.random() < .35 ? 1 : 2) : (Math.random() < .5 ? 2 : 3), boot = Math.random() < [.08, .12, .18][level], P = FISH.map((f, i) => i).filter(i => FISH[i][3] === tier), d = Math.random() < .5 ? 1 : -1; sw.push({i: P[Math.floor(Math.random() * P.length)], boot, y, x: any ? Math.random() * VW : d > 0 ? -60 : VW + 60, d, v: boot ? 14 : (46 + Math.random() * 60) * [.8, 1.15, 1.5][level], s: [.95, 1.1, 1.2, 1.45][tier] * (.9 + Math.random() * .25), p: Math.random() * 7});}; for (let i = 0; i < 26; i++) add(true);
+      const finish = () => {if (over) return; over = true; store.set('aqua', tank); view = true; confetti(box, 120); SFX.win(); GX.toast(box, `🐠 Your aquarium has ${total()} fish!`); later(() => end(pts, {title: '🎣 What a catch!', sub: `points · ${total()} fish in your aquarium`, missed}), 4200);};
+      const up = () => {mode = 'boat'; const L = got; got = []; casts--; const F = L.filter(q => !q.boot); if (!F.length) {GX.toast(box, L.length ? 'Just an old boot! Try again.' : 'No fish this time. Steer into them!'); if (casts <= 0) finish(); return;}
+        asking = true; K.none(); GX.ask(box, set, next, {title: `You caught ${F.length} fish! Answer to keep ${F.length > 1 ? 'them' : 'it'}!`, missed, done: ok => {asking = false; was = true; const keep = ok ? F : F.slice(0, F.length - 1); keep.forEach(q => {if (!tank[q.i]) fresh.push(FISH[q.i][0]); tank[q.i] = Math.min(12, (tank[q.i] || 0) + 1); pts += [10, 20, 35, 70][FISH[q.i][3]];}); store.set('aqua', tank); if (ok) {line = Math.min(1400, line + 140); SFX.win(); fx.burst(S.W / 2, S.H * .3, 30);} GX.toast(box, fresh.length ? `⭐ New fish: ${fresh.join(', ')}!` : ok ? 'In the aquarium! Your line is longer now.' : keep.length ? `One got away. You keep ${keep.length}.` : 'It swam away. Cast again!'); fresh = []; if (casts <= 0) later(finish, 1500);}});};
+      box.querySelector('#faq').onclick = e => {if (asking || over) return; view = !view; e.target.textContent = view ? '🎣 Back to the lake' : '🐠 My aquarium'; e.target.blur(); if (view && !total()) GX.toast(box, 'Catch some fish to fill your aquarium!');};
+      const food = [], pets = []; const aquarium = (c, W, H, dt, t) => {skyFill(c, W, H, '#66d9e8', '#1971c2'); c.fillStyle = 'rgba(255,255,255,.1)'; for (let i = 0; i < 5; i++) {const a = W * (.1 + i * .22) + Math.sin(t * .4 + i) * 30; c.beginPath(); c.moveTo(a, 0); c.lineTo(a + 60, 0); c.lineTo(a + 190, H); c.lineTo(a - 30, H); c.fill();} c.fillStyle = '#ffe3a3'; c.beginPath(); c.moveTo(0, H); for (let p = 0; p <= W + 20; p += 20) c.lineTo(p, H - 62 - Math.sin(p / 90) * 12); c.lineTo(W, H); c.fill();
+        for (let i = 0; i < 9; i++) {const p = W * (i + .5) / 9, h = 70 + (i * 53) % 90; c.strokeStyle = ['#37b24d', '#e64980', '#2f9e44', '#f76707'][i % 4]; c.lineWidth = 11; c.lineCap = 'round'; for (const o of [-14, 0, 14]) {c.beginPath(); c.moveTo(p + o, H - 56); c.quadraticCurveTo(p + o + Math.sin(t + i) * 14, H - 56 - h * .5, p + o * 1.6 + Math.sin(t * 1.2 + i + o) * 20, H - 56 - h * (o ? .75 : 1)); c.stroke();}} GX.spr(c, '🐚', W * .3, H - 24, 50); GX.spr(c, '🏠', W * .72, H - 34, 120);
+        const want = []; Object.entries(tank).forEach(([i, n]) => {for (let j = 0; j < Math.min(n, 5); j++) want.push(i + '_' + j);}); want.slice(0, 45).forEach(id => {if (!pets.some(p => p.id === id)) pets.push({id, i: +id.split('_')[0], x: Math.random() * W, y: 110 + Math.random() * (H - 260), d: Math.random() < .5 ? 1 : -1, v: 30 + Math.random() * 40, p: Math.random() * 7});});
+        for (let j = food.length - 1; j >= 0; j--) {const q = food[j]; q.y += 40 * dt; if (q.y > H - 60) {food.splice(j, 1); continue;} c.fillStyle = '#f08c00'; c.beginPath(); c.arc(q.x + Math.sin(t * 3 + j) * 4, q.y, 5, 0, 7); c.fill();}
+        pets.forEach(p => {const q = food.slice().sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0]; if (q && Math.hypot(q.x - p.x, q.y - p.y) < 420) {const m = Math.hypot(q.x - p.x, q.y - p.y) || 1; p.x += (q.x - p.x) / m * 150 * dt; p.y += (q.y - p.y) / m * 150 * dt; p.d = q.x > p.x ? 1 : -1; if (m < 24) {food.splice(food.indexOf(q), 1); fx.burst(p.x, p.y, 6, ['#ff8787', '#ffd43b']); SFX.pop();}} else {p.x += p.d * p.v * dt; p.y += Math.sin(t + p.p) * 10 * dt; if (p.x < 40) p.d = 1; if (p.x > W - 40) p.d = -1;} drawFish(c, p.i, p.x, p.y, FISH[p.i][3] === 3 ? 1.7 : 1.25, p.d, t + p.p);});
+        c.fillStyle = 'rgba(255,255,255,.6)'; for (let i = 0; i < 16; i++) {c.beginPath(); c.arc((i * 97) % W + Math.sin(t * 2 + i) * 6, H - ((t * (30 + i % 4 * 12) + i * 71) % H), 3 + i % 4, 0, 7); c.fill();} c.font = '700 20px Nunito, sans-serif'; c.textAlign = 'center'; c.lineWidth = 5; c.strokeStyle = 'rgba(10,50,100,.7)'; c.fillStyle = '#fff'; const m = `${total()} fish · ${Object.keys(tank).length} of ${FISH.length} kinds · Tap to feed them`; if (!over) {c.strokeText(m, W / 2, 92, W - 20); c.fillText(m, W / 2, 92, W - 20);}};
+      const S = GX.stage(box, (c, W, H, dt, t) => {
+        const pad = box.querySelector('.gxpad'); pad.style.visibility = view ? 'hidden' : ''; putT(box, '#fs', pts); putT(box, '#fc', casts); putT(box, '#fl', mode === 'boat' ? '' : `Hook: ${got.length} of 3`); if (view) {aquarium(c, W, H, dt, t); fx.draw(c, dt); return;}
+        const k = Math.max(W / VW, H / 900), ox = (W - VW * k) / 2, vis = H / k, half = Math.min(VW / 2, W / k / 2), X = v => W / 2 + (v - camx()) * k, camx = () => Math.max(half, Math.min(VW - half, mode === 'boat' ? bx : hx)), Y = v => (v - cam) * k;
+        if (!asking && !over) {const d = (K.r ? 1 : 0) - (K.l ? 1 : 0); if (d) face = d; if (mode === 'boat') {bv += (d * 260 - bv) * Math.min(1, dt * 5); bx = Math.max(60, Math.min(VW - 60, bx + bv * dt)); hx = bx + 56 * face; hy = SURF - 20; if (K.up && !was && casts > 0) {mode = 'down'; hx = bx + 56 * face; SFX.whoosh();}}
+          else {hx = Math.max(24, Math.min(VW - 24, hx + d * 250 * dt)); if (mode === 'down') {hy += 185 * dt; if (hy > SURF + line || got.length >= 3 || (K.up && !was && hy > SURF + 80)) mode = 'up';} else {hy -= (got.length >= 3 ? 420 : 250) * dt; if (hy < SURF - 20) up();}
+            for (let j = sw.length - 1; j >= 0 && got.length < 3; j--) {const q = sw[j]; if (Math.abs(q.x - hx) < 30 * q.s && Math.abs(q.y - hy) < 24 * q.s) {got.push(q); sw.splice(j, 1); q.boot ? SFX.bad() : SFX.coin(); fx.burst(X(hx), Y(hy), 8, ['#fff', '#a5d8ff']); if (!q.boot) fx.say(X(hx), Y(hy) - 26, FISH[q.i][0] + '!');}}} was = K.up;
+          sw.forEach(q => {q.x += q.d * q.v * dt; if (q.x < -80 || q.x > VW + 80) q.d *= -1; q.y += Math.sin(t * 1.4 + q.p) * 6 * dt;}); newT -= dt; if (sw.length < 26 && newT < 0) {newT = .8; add();}}
+        cam += ((mode === 'boat' ? 0 : Math.max(0, hy - vis * .5)) - cam) * Math.min(1, dt * 4);
+        skyFill(c, W, H, '#8ed8ff', '#ffe8cc'); c.fillStyle = '#fff3b0'; c.beginPath(); c.arc(W * .82, Y(60), 34 * k, 0, 7); c.fill(); for (let j = 0; j < 5; j++) GX.cloud(c, ((j * 271 + t * 8) % (W + 200)) - 100, Y(30 + j * 23 % 80), 40 + j % 3 * 14, 'rgba(255,255,255,.8)'); c.fillStyle = '#8fd694'; c.beginPath(); c.ellipse(W * .2, Y(SURF + 10), W * .34, 74 * k, 0, 0, 7); c.fill(); c.fillStyle = '#79c77f'; c.beginPath(); c.ellipse(W * .78, Y(SURF + 10), W * .38, 56 * k, 0, 0, 7); c.fill(); [[.08, 110], [.17, 90], [.9, 100], [.73, 80]].forEach(([a, s]) => GX.spr(c, '🌲', W * a, Y(SURF - 30), s * k));
+        const wy = Y(SURF), g = c.createLinearGradient(0, wy, 0, Y(SURF + 1450)); g.addColorStop(0, '#3bc9db'); g.addColorStop(.4, '#1c7ed6'); g.addColorStop(1, '#2b2f77'); c.fillStyle = g; c.beginPath(); c.moveTo(0, H); for (let p = 0; p <= W + 12; p += 12) c.lineTo(p, wy + Math.sin(p / 44 + t * 2) * 4); c.lineTo(W + 12, H); c.fill(); c.fillStyle = 'rgba(255,255,255,.07)'; for (let j = 0; j < 5; j++) {const a = W * (.05 + j * .24) + Math.sin(t * .4 + j) * 20; c.beginPath(); c.moveTo(a, wy); c.lineTo(a + 60, wy); c.lineTo(a + 200, wy + 700 * k); c.lineTo(a - 40, wy + 700 * k); c.fill();}
+        c.fillStyle = 'rgba(255,255,255,.35)'; for (let j = 0; j < 26; j++) {const y = SURF + 40 + ((j * 173 - t * (24 + j % 4 * 9)) % 1400 + 1400) % 1400; c.beginPath(); c.arc(X((j * 131) % VW) + Math.sin(t * 2 + j) * 5, Y(y), (2 + j % 4) * k, 0, 7); c.fill();}
+        const by = Y(SURF + 1470); if (by < H + 100) {c.fillStyle = '#e6c88a'; c.fillRect(0, by, W, H); for (let j = 0; j < 8; j++) GX.spr(c, ['🐚', '🌿'][j % 2], W * (j + .5) / 8, by + 14, 60 * k);}
+        if (mode !== 'boat') {const e = Y(SURF + line); c.setLineDash([10, 10]); c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = 3; c.beginPath(); c.moveTo(0, e); c.lineTo(W, e); c.stroke(); c.setLineDash([]);}
+        for (const q of sw) {const px = X(q.x), py = Y(q.y); if (py < -40 || py > H + 40) continue; if (q.boot) GX.spr(c, '🥾', px, py + 22 * k, 46 * k, Math.sin(t + q.p) * .3); else drawFish(c, q.i, px, py, q.s * k, q.d, t + q.p);}
+        const bob = Math.sin(t * 2) * 4 * k, px = X(bx), py = wy + 12 * k + bob; const rx = px + 56 * k * face, ry = py - 78 * k; c.strokeStyle = 'rgba(255,255,255,.95)'; c.lineWidth = 2; if (mode === 'boat') {hx = bx + 56 * face;} c.beginPath(); c.moveTo(rx, ry); if (mode === 'boat') c.lineTo(rx, py - 34 * k); else c.quadraticCurveTo(X(hx), wy, X(hx), Y(hy) - 14 * k); c.stroke();
+        drawHero(c, me, px - 14 * k * face, py + 2 * k, 104 * k, {arms: 'hold', face, legs: false}); c.strokeStyle = '#8a4b16'; c.lineWidth = 5 * k; c.beginPath(); c.moveTo(px + 8 * k * face, py - 32 * k); c.lineTo(rx, ry); c.stroke(); c.fillStyle = '#c0392b'; c.beginPath(); c.moveTo(px - 74 * k, py - 26 * k); c.lineTo(px + 74 * k, py - 26 * k); c.quadraticCurveTo(px + 60 * k, py + 16 * k, px + 40 * k, py + 16 * k); c.lineTo(px - 40 * k, py + 16 * k); c.quadraticCurveTo(px - 60 * k, py + 16 * k, px - 74 * k, py - 26 * k); c.fill(); c.fillStyle = '#fff'; c.fillRect(px - 72 * k, py - 26 * k, 144 * k, 8 * k);
+        const qx = mode === 'boat' ? rx : X(hx), qy = mode === 'boat' ? py - 24 * k : Y(hy); c.strokeStyle = '#f1f3f5'; c.lineWidth = 5 * k; c.beginPath(); c.moveTo(qx, qy - 14 * k); c.lineTo(qx, qy + 2 * k); c.arc(qx - 8 * k, qy + 2 * k, 8 * k, 0, Math.PI * .95); c.stroke(); got.forEach((q, j) => {c.save(); c.translate(qx, qy + 20 * k); c.rotate(-1.2 + j * 1.1 - .3); q.boot ? GX.spr(c, '🥾', 0, 34 * k, 44 * k) : drawFish(c, q.i, 0, 20 * k, q.s * k * .85, 1, t); c.restore();}); fx.draw(c, dt);
+      });
+      const K = GX.keysFor(S, box); S.cv.addEventListener('pointerdown', e => {if (!view) return; const r = S.cv.getBoundingClientRect(); for (let i = 0; i < 4; i++) food.push({x: e.clientX - r.left + (i - 1.5) * 26, y: e.clientY - r.top + i * 6});});
+      if (window.TEST_HOOK) window.__G = {st: () => ({mode, casts, pts, line, got: got.length, asking, over, view, tank: JSON.stringify(tank)}), bot: () => {K.up = mode === 'boat' && Math.random() < .5; const q = sw.filter(q => !q.boot && q.y > hy + 10).sort((a, b) => (a.y - hy + Math.abs(a.x - hx)) - (b.y - hy + Math.abs(b.x - hx)))[0]; K.l = K.r = false; if (mode === 'down' && q) {if (q.x < hx - 8) K.l = true; else if (q.x > hx + 8) K.r = true;}}};
+    }});
+}
+/* ----- live progress: the strip on every student's screen, and everyone on the teacher's screen. Both redraw on every change in the game. ----- */
+const buddyOf = p => p.gear || HEROES[hue(p.name) % HEROES.length][0];
+const hasTeams = g => g.mode === 'tug' || !!(g.teams && FUN[g.mode]);
+const teamNums = g => g.mode === 'tug' ? teamTotals(g) : teamAvg(g);
+const answersOf = p => (p.correct || 0) + (p.wrong || 0);
+/* el stays the same element all game long, so buddies glide instead of jumping */
+const liveProg = (el, g, me) => {
+  const rs = ranked(g), i = rs.findIndex(x => x.id === me), p = rs[i]; if (!p) {el.innerHTML = ''; return;}
+  const unit = LIVE[g.mode].unit, tm = hasTeams(g), t = tm ? teamNums(g) : null, end = g.state === 'end', max = Math.max(1, rs[0].score), u1 = p.score === 1 ? unit.replace(/s$/, '') : unit;
+  if (!el.firstChild) el.innerHTML = '<div class="lptop"><b class="lpme"></b><span class="lpnx" role="status"></span></div><div class="lpteam"></div><div class="lptrack" role="img"><i class="lpflag">🏁</i></div>';
+  const set = (q, h) => {const e = el.querySelector(q); if (e._h !== h) {e._h = h; e.innerHTML = h;}};
+  set('.lpme', `${icon(buddyOf(p))} You: ${fmtN(p.score)} ${u1} · ${ord(i + 1)} of ${rs.length}${answersOf(p) ? ` · ${p.correct || 0} right` : ''}`);
+  const up = rs.slice(0, i).reverse().find(x => x.score > p.score), cur = g.mode === 'quiz' && g.phase === 'q' ? here(rs) : null;
+  set('.lpnx', end ? 'Final results' : cur ? `${cur.filter(x => x.ans && x.ans.q === g.qi).length} of ${cur.length} answered` : rs[0].score === 0 ? 'Off we go!' : up ? `${fmtN(up.score - p.score)} more to catch ${esc(up.name)}` : p.score && rs.some(x => x.id !== me && x.score === p.score) ? 'Tied for first place!' : p.score ? '🌟 You are in front!' : 'Answer to get moving!');
+  if (tm) {const r = t.red, b = t.blue, mine = p.team === 'red' ? r : b, o = p.team === 'red' ? b : r, n = rs.filter(x => x.team === p.team).length;
+    if (!el.querySelector('.lpbar')) el.querySelector('.lpteam').innerHTML = '<b class="r"></b><span class="lpbar"><i></i></span><b class="b"></b><em></em>';
+    set('.lpteam .r', `Red ${fmtN(r)}`); set('.lpteam .b', `${fmtN(b)} Blue`); el.querySelector('.lpbar i').style.width = (r + b ? r / (r + b) * 100 : 50) + '%';
+    set('.lpteam em', !p.team ? 'Picking teams…' : `Your team: <b class="${p.team === 'red' ? 'r' : 'b'}">${p.team === 'red' ? 'Red' : 'Blue'}</b> (${n} player${n === 1 ? '' : 's'}) ${mine > o ? 'is ahead!' : mine < o ? `needs ${fmtN(o - mine)} more to catch up` : 'is tied!'}`);}
+  const tr = el.querySelector('.lptrack'), seen = new Set(); tr.setAttribute('aria-label', `You are ${ord(i + 1)} of ${rs.length}.`); void tr.offsetWidth;
+  /* a name is written only where it has room, me first */
+  const gap = 84 / Math.max(200, tr.clientWidth) * 100, spots = [], named = new Set(); [p, ...rs.filter(x => x.id !== me)].forEach(x => {const at = x.score / max * 100; if (spots.every(v => Math.abs(v - at) >= gap)) {spots.push(at); named.add(x.id);}});
+  rs.forEach((x, k) => {seen.add(x.id); let e = [...tr.children].find(c => c.dataset.id === x.id); if (!e) {e = document.createElement('span'); e.className = 'lpb'; e.dataset.id = x.id; e.style.left = '0%'; e.innerHTML = `<b></b>${icon(buddyOf(x))}`; tr.appendChild(e); void e.offsetWidth;}
+    e.classList.toggle('me', x.id === me); e.classList.toggle('red', tm && x.team === 'red'); e.classList.toggle('blue', tm && x.team === 'blue'); e.style.left = Math.round(x.score / max * 1000) / 10 + '%'; e.style.zIndex = x.id === me ? 50 : 20 - Math.min(19, k); e.firstChild.textContent = x.id === me ? 'You' : named.has(x.id) ? x.name : '';});
+  [...tr.querySelectorAll('.lpb')].forEach(e => {if (!seen.has(e.dataset.id)) e.remove();});
+};
+/* Every student on the teacher's screen. The board is often shown to the whole class, so right/wrong counts stay hidden until the teacher asks, every game. */
+const liveAll = (el, g, now) => {
+  if (!el.firstChild) {el.innerHTML = `<div class="lahead"><h3>Everyone's progress <small></small></h3><button type="button" aria-pressed="false">Show right and wrong</button></div><p class="tip left" hidden>Only you should see this. Hide it before you show the board to the class.</p><div class="lagrid"></div>`;
+    el.querySelector('button').onclick = e => {const on = el.classList.toggle('detail'); e.target.textContent = on ? 'Hide right and wrong' : 'Show right and wrong'; e.target.setAttribute('aria-pressed', on); el.querySelector('.tip').hidden = !on; if (el._g) liveAll(el, el._g, el._now);};}
+  el._g = g; el._now = now; const rs = ranked(g), max = Math.max(1, ...rs.map(p => p.score)), tm = hasTeams(g), det = el.classList.contains('detail'), h = `${rs.length} student${rs.length === 1 ? '' : 's'}, by name`; const sm = el.querySelector('small'); if (sm.textContent !== h) sm.textContent = h;
+  const box = el.querySelector('.lagrid'), list = rs.map((p, i) => ({...p, place: i + 1})).sort((a, b) => (tm ? String(b.team || '').localeCompare(String(a.team || '')) : 0) || a.name.localeCompare(b.name) || (a.id < b.id ? -1 : 1));
+  list.forEach((p, i) => {let e = [...box.children].find(c => c.dataset.id === p.id); if (!e) {e = document.createElement('div'); e.dataset.id = p.id; e.innerHTML = '<span class="laf"></span><div><b></b><span class="labar"><i></i></span><small></small></div><strong></strong>'; box.appendChild(e);}
+    if (box.children[i] !== e) box.insertBefore(e, box.children[i]); const n = answersOf(p), pc = n ? Math.round((p.correct || 0) / n * 100) : 0, idle = g.state === 'play' && g.mode !== 'quiz' && p.at && now() - p.at > 60000;
+    e.className = 'lacard' + (tm && p.team ? ' ' + p.team : '') + (p.on === false ? ' gone' : '') + (det && n >= 5 && pc < 60 ? ' help' : ''); const f = e.querySelector('.laf'), bd = buddyOf(p); if (f.dataset.v !== bd) {f.dataset.v = bd; f.innerHTML = icon(bd);}
+    e.querySelector('b').textContent = p.name; e.querySelector('i').style.width = Math.max(2, p.score / max * 100) + '%'; e.querySelector('strong').textContent = fmtN(p.score);
+    const ansd = g.mode === 'quiz' && g.phase === 'q' ? (p.ans && p.ans.q === g.qi ? ' · answered ✓' : ' · thinking…') : ''; e.querySelector('small').textContent = p.on === false ? 'Left the game' : ord(p.place) + ' place' + ansd + (det ? ` · ${p.correct || 0} right, ${p.wrong || 0} wrong${n >= 5 && pc < 60 ? ' · needs help' : ''}` : '') + (idle ? ' · quiet for a minute' : '');});
+  const ids = new Set(list.map(p => p.id)); [...box.children].forEach(e => {if (!ids.has(e.dataset.id)) e.remove();});
+};
 const classTown = (g, h) => {const all = []; ranked(g).forEach(p => String(p.b || '').split(',').filter(Boolean).forEach(s => {const [t, id] = s.split(':'); if (TOWN.B[id]) all.push([+t, id, p.id, g.teams ? p.team : 0]);})); all.sort((a, b) => a[0] - b[0] || (a[2] < b[2] ? -1 : 1)); const N = h.N = all.length > 95 ? 13 : all.length > 60 ? 11 : all.length > 30 ? 9 : 7, P = TOWN.plots(N), T = {}; all.forEach((a, i) => {const [x, y] = P[i % P.length]; T[x + ',' + y] = [a[1], Math.min(3, 1 + Math.floor(i / P.length)), a[3]];}); return T;};
 const funBoard = (b, g, rs) => {
   if (!b.querySelector('.funb')) {b.innerHTML = `<div class="funb"><div class="funmain gxfull gplay" id="funm"></div><div class="funside"><div id="funt"></div><div class="lead" id="funl"></div><div class="feed"><div class="label">Class news</div><div id="funf"></div></div></div></div>`; const h = $('#funm'); h._g = g; h._rs = rs;
@@ -11840,22 +12257,25 @@ function pyramid(set, st) {
         <div class="q center pyq"><div class="label">Build the word one letter at a time</div>
         <div class="pyword" id="pyw" aria-live="polite"></div>
         <div class="bar">${canSay ? '<button type="button" class="primary" id="pyhear">🔊 Hear it</button>' : ''}<label class="chk"><input type="checkbox" id="pyh"${hide ? ' checked' : ''}> 🙈 Hide the word (harder)</label></div>
-        <div class="pyramid" id="pyr" aria-label="Your pyramid"></div>
-        <form class="pyrow" id="pyf" autocomplete="off"><label class="label" for="pyi" id="pyl"></label><input id="pyi" class="ansin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></form><div id="fb" role="status"></div><div class="bar" id="pyb"></div></div>
+        <p class="pyn"><label for="pyi" id="pyl"></label></p><div class="pyramid" id="pyr" style="--n:${L}"></div><div id="fb" role="status"></div><div class="bar" id="pyb"></div></div>
         <p class="tip">Word ${total - queue.length} of ${total}</p>`;
-      const inp = $('#pyi'), lab = $('#pyl'), pyr = $('#pyr'), setWord = () => {$('#pyw').textContent = hide ? '• '.repeat(Math.min(L, 12)).trim() : [...word].join(' ');};
-      const setLab = () => {lab.textContent = i === 1 ? 'Line 1: type the first letter' : `Line ${i}: type the first ${i} letters`; inp.maxLength = i;};
+      const lab = $('#pyl'), pyr = $('#pyr'); pyr.innerHTML = keys(L).map(r => `<div class="pyl" style="--h:${(r * 41 + 200) % 360}">${'<i></i>'.repeat(r + 1)}</div>`).join('') + '<form class="pyrow" id="pyf" autocomplete="off"><input id="pyi" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></form>';
+      const inp = $('#pyi'), rowOf = r => pyr.children[r - 1], fill = (r, t) => [...rowOf(r).children].forEach((b, j) => {b.textContent = t[j] === ' ' ? '␣' : t[j] || '';});
+      /* the child types straight into the bricks of the row being built */
+      const mark = () => {if (i > L) return; const r = rowOf(i); fill(i, inp.value); [...r.children].forEach((b, j) => b.classList.toggle('at', j === inp.value.length));};
+      const setWord = () => {$('#pyw').textContent = hide ? '• '.repeat(Math.min(L, 12)).trim() : [...word].join(' ');};
+      const setLab = () => {lab.textContent = i === 1 ? 'Row 1: type the first letter' : i === L ? 'Last row: type the whole word!' : `Row ${i}: type the first ${i} letters`; inp.maxLength = i; [...pyr.children].forEach((r, j) => r.classList.toggle('now', j === i - 1)); mark();};
       setWord(); setLab(); inp.focus();
       $('#pyh').onchange = e => {hide = e.target.checked; store.set('pyhide', hide); setWord(); inp.focus();};
       if (canSay) {$('#pyhear').onclick = () => {sayWord(set, k); inp.focus();}; later(() => sayWord(set, k), 300);}
       const finish = () => {
-        inp.disabled = true; if (!bad) right++; else missed.push(word); earn(!bad); FX.answer(!bad);
+        inp.disabled = true; lab.textContent = ''; if (!bad) right++; else missed.push(word); earn(!bad); FX.answer(!bad);
         $('#pyf').hidden = true; $('#fb').innerHTML = `<div class="fb ${bad ? 'bad' : 'good'}">${bad ? 'You built it! Look at the whole word once more:' : '🎉 Perfect pyramid!'}<span style="font-size:28px">${esc(word)}</span></div>`;
         $('#pyb').innerHTML = '<button type="button" class="primary" id="cont">Next word</button>'; $('#cont').onclick = ask; $('#cont').focus(); try {if (!bad) confetti(pyr, 40);} catch (e) {}};
-      inp.oninput = () => {const v = inp.value, want = word.slice(0, i);
+      inp.oninput = () => {const v = inp.value, want = word.slice(0, i); mark();
         if (v.length < i) return;
-        if (v.toLowerCase() === want.toLowerCase()) {const d = document.createElement('div'); d.className = 'pyl'; d.style.setProperty('--h', (i * 37) % 360); d.textContent = want; pyr.appendChild(d); i++; inp.value = ''; $('#fb').innerHTML = ''; if (i > L) finish(); else {setLab(); inp.focus();}}
-        else {bad = true; inp.value = ''; inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake'); $('#fb').innerHTML = `<div class="fb bad">Not quite. This line should be <b>${esc(want)}</b>. Try again!</div>`;}};
+        if (v.toLowerCase() === want.toLowerCase()) {fill(i, want); rowOf(i).classList.remove('now'); rowOf(i).classList.add('done'); SFX.tick(); i++; inp.value = ''; $('#fb').innerHTML = ''; if (i > L) finish(); else {setLab(); inp.focus();}}
+        else {bad = true; inp.value = ''; mark(); const rw = rowOf(i); rw.classList.remove('shake'); void rw.offsetWidth; rw.classList.add('shake'); $('#fb').innerHTML = `<div class="fb bad">Not quite. This row should be <b>${esc(want)}</b>. Try again!</div>`;}};
       $('#pyf').onsubmit = e => {e.preventDefault(); inp.oninput();};
     };
     ask();
@@ -12074,7 +12494,7 @@ const RT = (() => {
     else if (op === '+') {out.push([`${y} + ${x}`, String(x + y)]); out.push([`${x + y} − ${x}`, String(y)]); if (y > 0) out.push([`${x} + ${y + 1}`, String(x + y + 1)]);}
     else if (x - y >= 0) {out.push([`${y} + ${x - y}`, String(x)]); if (y > 0) out.push([`${x} − ${y - 1}`, String(x - y + 1)]); out.push([`${x} − ${x - y}`, String(y)]);}
     return out;};
-  return {make, show, maybe, related};
+  return {make, show, maybe, related, chunks};
 })();
 const PROG = (() => {
   const get = () => {const p = store.get('prog', {}); return Object.assign({day: 0, today: 0, tries: 0, total: 0, streak: 0, last: 0, sets: {}, st: {}, row: 0, rowMax: 0, subj: [], bonus: []}, p);};
@@ -12617,11 +13037,12 @@ const GAMES = [
   ['kart', 'Sunny Speedway', 'Drive a real race: steer, jump, catch stars, win power-ups.', '#1c7ed6', '🏎️', null, 1],
   ['town', 'My Little Town', 'Win buildings and build your very own town. It is saved!', '#2f9e44', '🏡', null, 1],
   ['hopper', 'Cloud Hopper', 'Bounce up the clouds, from the meadow to the stars.', '#7048e8', '🐸', null, 1],
+  ['fish', 'Fishing Lake', 'Steer your hook, catch fish, fill your own aquarium. It is saved!', '#1c7ed6', '🎣', null, 1],
+  ['isle', 'Treasure Island', 'Walk around an island, find the chests and sail home.', '#0c8599', '🏝️', null, 1],
+  ['slide', 'Snow Slide', 'Dive down the hills and fly off the tops.', '#4263eb', '🛷', null, 1],
+  ['stack', 'Sky Tower', 'Drop the floors and build up to the clouds.', '#e8590c', '🏙️', null, 1],
   ['chests', 'Mystery Boxes', 'Answer, pick a box, win surprises and power-ups.', '#d97706', '🎁', null, 1],
   ['chef', 'Order Up! Restaurant', 'Run a restaurant: orders, prep, cook, serve.', '#e8590c', '🧑‍🍳', null, 1],
-  ['spin', 'Spin & Win', 'Earn spins, win prizes on the wheel.', '#7048e8', '🎡', null, 1],
-  ['trail', 'Treasure Trail', 'Sail the island map to the buried treasure.', '#0c8599', '🧭', null, 1],
-  ['show', 'The Challenge Show', 'Quiz-show rounds, double points, sudden death.', '#c2255c', '🎤', null, 1],
   ['fuzz', 'Bug Lab', 'Drag bugs into machines, jars and bridges.', '#7c3aed', '🐛', null, 1],
   ['whack', 'Whack-a-mole', 'Bonk the critter with the right answer.', '#3f8f2a', 'chipmunk2'],
   ['balloon', 'Balloon pop', 'Pop the right balloon. Wrong ones go BANG!', '#e64980', 'balloon'],
@@ -12631,7 +13052,6 @@ const GAMES = [
   ['football', 'Field goal kicker', 'Beat the wind and split the posts.', '#7a4a1d', 'football'],
   ['hoops', 'Hoops', 'Release in the green for a swish.', '#c2410c', 'hoops'],
   ['pilot', 'Sky pilot', 'Fly into the cloud with the answer.', '#f08c00', 'plane'],
-  ['factfib', 'Fact or fib?', 'True or false at top speed.', '#0e7c86', 'check'],
   ['meteor', 'Meteor blaster', 'Type answers to save your planet.', '#2b2370', 'comet', s => !isLittle(s)],
   ['paint', 'Paint by answers', 'Relax and paint a picture.', '#b5487a', 'palette'],
   ['maze', 'Maze masters', 'Hearts, diamonds, dark mazes and keys.', '#14532d', 'maze'],
@@ -12661,6 +13081,9 @@ function respond(set, st) {
     const lv = lvOf(); pool.sort((a, b) => Math.abs(a.level - lv) - Math.abs(b.level - lv) || Math.random() - .5); return pool[0];};
   const show = p => {
     clear(); let qi = 0, right = 0;
+    const sk = set.id.replace(/^rr-/, ''), next = () => {qi++; askNext();};
+    /* a missed question offers a much shorter text on the same skill; it is extra help and is not scored */
+    const after = (msg, cls, help) => {const h = help && WAY.minis[sk]; $('#rrf').innerHTML = `<div class="fb ${cls} nopay">${msg}</div><div class="bar">${h ? '<button type="button" class="primary" id="rrsh">Try a shorter one</button>' : ''}<button type="button" class="${h ? '' : 'primary'}" id="rrnx">Next question</button></div>`; $('#rrnx').onclick = next; if (h) $('#rrsh').onclick = () => WAY.mini($('#rrq'), sk, fmt, next); $(h ? '#rrsh' : '#rrnx').focus();};
     const askNext = () => {
       if (qi >= p.qs.length) {mark(p, right); const up = right >= p.qs.length;
         $('#rrq').innerHTML = `<div class="q center"><div class="big">${right} of ${p.qs.length}</div><p>${right === p.qs.length ? 'Excellent reading!' : right >= 2 ? 'Nice work. Good thinking!' : 'Good effort. Try reading a little slower and look back at the text.'}</p>${up ? '<p class="tip">A harder text is coming next.</p>' : ''}<div class="bar"><button class="primary" id="rrn">Read another text</button></div></div>`;
@@ -12669,10 +13092,10 @@ function respond(set, st) {
       $('#rrq').innerHTML = `<div class="q"><div class="label">Question ${qi + 1} of ${p.qs.length}</div><h2 class="rrqt" dir="auto">${esc(q.q)}</h2><div class="rropts">${opts.map(o => `<button type="button" class="rropt" data-o="${esc(o)}" dir="auto">${esc(o)}</button>`).join('')}</div><div id="rrf" role="status"></div></div>`;
       $('#rrq').querySelectorAll('.rropt').forEach(b => b.onclick = () => {
         const ok = b.dataset.o === q.a; tries++;
-        if (ok) {$('#rrq').querySelectorAll('.rropt').forEach(x => {x.disabled = true; if (x.dataset.o === q.a) x.classList.add('good');}); if (tries === 1) {right++; earn(true); FX.answer(true);} $('#rrf').innerHTML = `<div class="fb good nopay">${tries === 1 ? 'Right!' : 'You found it!'}</div><div class="bar"><button class="primary" id="rrnx">Next</button></div>`; $('#rrnx').onclick = () => {qi++; askNext();}; $('#rrnx').focus();}
+        if (ok) {$('#rrq').querySelectorAll('.rropt').forEach(x => {x.disabled = true; if (x.dataset.o === q.a) x.classList.add('good');}); if (tries === 1) {right++; earn(true); FX.answer(true);} after(tries === 1 ? 'Right!' : 'You found it!', 'good', tries > 1);}
         else {b.disabled = true; b.classList.add('bad');
-          if (tries === 1) {earn(false); FX.answer(false); $('#rrf').innerHTML = '<div class="fb bad nopay">Not quite. Look back at the text and try again.</div>';}
-          else {$('#rrq').querySelectorAll('.rropt').forEach(x => {x.disabled = true; if (x.dataset.o === q.a) x.classList.add('good');}); $('#rrf').innerHTML = `<div class="fb bad nopay">The answer is <b>${esc(q.a)}</b>. Read it again to see why.</div><div class="bar"><button class="primary" id="rrnx">Next</button></div>`; $('#rrnx').onclick = () => {qi++; askNext();}; $('#rrnx').focus();}}});};
+          if (tries === 1) {earn(false); FX.answer(false); $('#rrf').innerHTML = `<div class="fb bad nopay">Not quite. Look back at the text and try again.</div>${WAY.tips[sk] ? `<p class="waytip">💡 ${esc(WAY.tips[sk])}</p>` : ''}`;}
+          else {$('#rrq').querySelectorAll('.rropt').forEach(x => {x.disabled = true; if (x.dataset.o === q.a) x.classList.add('good');}); after(`The answer is <b>${esc(q.a)}</b>. Read it again to see why.`, 'bad', true);}}});};
     st.innerHTML = `<div class="rrwrap"><article class="rrtext${poem(p.text) ? ' poem' : ''}" aria-label="Text"><h2>${esc(p.title)}</h2>${poem(p.text) ? p.text.split(/\n{2,}/).map(st => `<p class="stz">${st.split('\n').map(esc).join('<br>')}</p>`).join('') : fmt(p.text)}</article><div id="rrq"></div></div>`;
     askNext();};
   show(choose());
@@ -12732,6 +13155,8 @@ const PRINT_FMTS = [
 ];
 const printKind = set => set.math ? 'm' : set.spell ? 's' : set.vocab ? 'v' : set.heb ? 'h' : 'g';
 /* everyone can print a few formats; signed-in teachers get every format, answer keys and bulk packets */
+const LOOKS = [['sky', 'Blue sky', '#1c6fc9'], ['sunny', 'Sunny', '#f08c00'], ['garden', 'Garden', '#2f9e44'], ['berry', 'Berry', '#c2389a'], ['plain', 'Black and white (saves ink)', '#ffffff']], lookNow = () => {const l = store.get('plook', 'sky'); return LOOKS.some(x => x[0] === l) ? l : 'sky';};
+const FMT_ICON = {mc: '✏️', short: '📝', match: '🧩', tf: '✅', bank: '📖', drill: '⏰', missing: '🔍', family: '🏠', practice: '✏️', blank: '🎧', letters: '🔤', abc: '🔤', define: '📖', own: '💬', wsearch: '🔍', unscr: '🧩', pyramid: '🧱', mixed: '⭐'};
 const PUBLIC_FMTS = ['mc', 'cards', 'practice', 'drill', 'wsearch', 'pyramid'];
 let PRINT_TEACHER = null;
 const printTeacherCheck = async () => {
@@ -12788,6 +13213,8 @@ function printPage(setId) {
     <main class="wrap"><div class="printpick noprint">
       ${T ? '' : `<p class="pteach">👩‍🏫 <b>Teachers:</b> <a href="#teach">sign in</a> to get all ${PRINT_FMTS.filter(f => f[3].includes(kind) && (!f[4] || f[4](set))).length} formats, answer keys and bulk printing.</p>`}
       <div class="pfmts">${fmts.map(f => `<button class="pfmt" data-f="${f[0]}" aria-pressed="${f[0] === fmt}"><b>${f[1]}</b><span>${f[2]}</span></button>`).join('')}</div>
+      <details class="pwords" id="pwd"><summary>✅ Choose the ${kind === 'm' ? 'problems' : kind === 's' || kind === 'v' ? 'words' : 'cards'}: <span id="pwc">using all ${n}</span></summary><p class="bar left"><button type="button" id="pwall">Pick all</button><button type="button" id="pwnone">Clear all</button></p><div class="pwl">${set.cards.map((c, i) => `<label class="chk"><input type="checkbox" data-w="${i}" checked> <span dir="auto">${esc(set.spell ? c[1] : String(c[0]).slice(0, 60))}</span></label>`).join('')}</div></details>
+      <div class="plooks"><b>Look:</b>${LOOKS.map(l => `<button type="button" data-look="${l[0]}" aria-pressed="${l[0] === lookNow()}"><i style="background:${l[2]}"></i>${l[1]}</button>`).join('')}</div>
       <div class="popts"><label>Questions <select id="pn">${pnOpts(fmt, n, 20)}</select></label>
         ${T ? '<label class="chk"><input type="checkbox" id="pkey" checked> Include an answer key (on its own page)</label>' : ''}
         <button class="primary" id="pgo">🖨️ Print</button><button class="primary" id="pdl">⬇️ Download PDF</button><button id="pnew">↻ New mix</button></div><p class="tip left" id="pdlmsg" role="status"></p>
@@ -12800,9 +13227,13 @@ function printPage(setId) {
     <div id="sheet" class="sheetwrap"></div></main>`;
     const key = () => T && $('#pkey') ? $('#pkey').checked : false;
     let mix = 1 + rnd(2e9);
-    const draw = () => {$('#sheet').innerHTML = sheetHTML(set, fmt, +$('#pn').value, key(), mix);};
-    app.querySelectorAll('[data-f]').forEach(b => b.onclick = () => {fmt = b.dataset.f; store.set('pfmt-' + kind, fmt); $('#pn').innerHTML = pnOpts(fmt, n, +$('#pn').value); app.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x.dataset.f === fmt)); draw();});
-    $('#pn').onchange = draw; if ($('#pkey')) $('#pkey').onchange = draw; $('#pnew').onclick = () => {mix = 1 + rnd(2e9); draw();}; $('#pgo').onclick = () => window.print(); $('#pdl').onclick = () => savePDF($('#pdl'), $('#pdlmsg'), set.title);
+    const only = () => {const l = [...app.querySelectorAll('[data-w]:checked')].map(c => +c.dataset.w); return l.length === n ? null : l;};
+    const draw = () => {const o = only(); $('#sheet').innerHTML = o && !o.length ? '<div class="sheet"><p class="center">Pick at least one word above.</p></div>' : sheetHTML(set, fmt, +$('#pn').value, key(), mix, o); $('#pgo').disabled = $('#pdl').disabled = !!(o && !o.length);};
+    const words = () => {const o = only(), m = o ? o.length : n; $('#pwc').textContent = o ? `using ${m} of ${n}` : `using all ${n}`; $('#pn').innerHTML = pnOpts(fmt, Math.max(1, m), o ? 999 : wantN); draw();}; let wantN = 20;
+    app.querySelectorAll('[data-w]').forEach(c => c.onchange = words); const every = v => () => {app.querySelectorAll('[data-w]').forEach(c => c.checked = v); words();}; $('#pwall').onclick = every(true); $('#pwnone').onclick = every(false);
+    app.querySelectorAll('[data-look]').forEach(b => b.onclick = () => {store.set('plook', b.dataset.look); app.querySelectorAll('[data-look]').forEach(x => x.setAttribute('aria-pressed', x === b)); draw();});
+    app.querySelectorAll('[data-f]').forEach(b => b.onclick = () => {fmt = b.dataset.f; store.set('pfmt-' + kind, fmt); {const o = only(); $('#pn').innerHTML = pnOpts(fmt, o ? Math.max(1, o.length) : n, o ? 999 : wantN);} app.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x.dataset.f === fmt)); draw();});
+    $('#pn').onchange = () => {wantN = +$('#pn').value; draw();}; if ($('#pkey')) $('#pkey').onchange = draw; $('#pnew').onclick = () => {mix = 1 + rnd(2e9); draw();}; $('#pgo').onclick = () => window.print(); $('#pdl').onclick = () => savePDF($('#pdl'), $('#pdlmsg'), set.title);
     if (T) {
       $('#ball').onclick = () => app.querySelectorAll('[data-bs]').forEach(c => c.checked = true);
       $('#bnone').onclick = () => app.querySelectorAll('[data-bs]').forEach(c => c.checked = false);
@@ -12813,7 +13244,7 @@ function printPage(setId) {
         const bg = $('#bgo'), old = bg.innerHTML; bg.disabled = true; bg.innerHTML = '<span class="spin"></span> Building your packet…'; $('#bmsg').textContent = 'Putting your worksheets together. Big packets can take a little while.';
         setTimeout(() => {try {
         let html = '', pages = 0;
-        ss.forEach(x => fs.forEach(f => {const fm = PRINT_FMTS.find(y => y[0] === f); if (!fm[3].includes(printKind(x)) || (fm[4] && !fm[4](x))) return; for (let c = 0; c < cp; c++) {html += sheetHTML(x, f, +$('#pn').value, key(), mix + pages * 7919); pages++;}}));
+        ss.forEach(x => fs.forEach(f => {const fm = PRINT_FMTS.find(y => y[0] === f); if (!fm[3].includes(printKind(x)) || (fm[4] && !fm[4](x))) return; for (let c = 0; c < cp; c++) {html += sheetHTML(x, f, x.id === set.id && only() ? 999 : +$('#pn').value, key(), mix + pages * 7919, x.id === set.id && (only() || []).length ? only() : null); pages++;}}));
         $('#sheet').innerHTML = html || '<p class="tip">None of those formats fit those sets.</p>';
         $('#bmsg').innerHTML = pages ? `<b>✓ Packet ready: ${pages} worksheet${pages === 1 ? '' : 's'}.</b><span class="bar left" style="margin-top:8px"><button type="button" class="primary" id="bpr">🖨️ Print</button><button type="button" class="primary" id="bdl">⬇️ Download PDF</button></span><span id="bdlmsg" role="status"></span>` : '';
         if (pages) {$('#bpr').onclick = () => window.print(); $('#bdl').onclick = () => savePDF($('#bdl'), $('#bdlmsg'), 'MindSET packet');}
@@ -12826,17 +13257,18 @@ function printPage(setId) {
   if (PRINT_TEACHER === null) printTeacherCheck().then(T => {if (T && location.hash.slice(1) === 'print-' + setId) render(true);});
 }
 /* the same mix number always gives the same worksheet, so turning the key on or off keeps the questions */
-function sheetHTML(set, fmt, count, withKey, seed) {
-  if (!seed) return sheetHTML0(set, fmt, count, withKey);
+/* only = the card numbers the teacher picked (null = all of them) */
+function sheetHTML(set, fmt, count, withKey, seed, only) {
+  if (!seed) return sheetHTML0(set, fmt, count, withKey, only);
   const real = Math.random; let x = seed % 2147483647 || 1; Math.random = () => (x = x * 16807 % 2147483647) / 2147483647;
-  try {return sheetHTML0(set, fmt, count, withKey);} finally {Math.random = real;}
+  try {return sheetHTML0(set, fmt, count, withKey, only);} finally {Math.random = real;}
 }
-function sheetHTML0(set, fmt, count, withKey) {
-  const f = PRINT_FMTS.find(x => x[0] === fmt), n = set.cards.length, ks = shuffle(keys(n)).slice(0, Math.min(count, n));
+function sheetHTML0(set, fmt, count, withKey, only) {
+  const f = PRINT_FMTS.find(x => x[0] === fmt), n = set.cards.length, pool = only && only.length ? only : keys(n), ks = shuffle([...pool]).slice(0, Math.min(count, pool.length)), look = 'look-' + lookNow();
   const P = k => set.spell ? set.cards[k][1] : set.math ? Q(set, k, 'learn') : set.cards[k][0], Ans = k => set.spell ? set.cards[k][1] : set.math ? A(set, k, 'learn') : set.cards[k][1];
   const term = k => set.cards[k][0], def = k => set.cards[k][1], heb = set.heb ? ' dir="auto"' : '';
-  const head = (t, sub) => `<div class="sh-head"><div class="sh-name">Name ____________________ &nbsp; Date __________</div><h2>${esc(t)}</h2><p class="sh-sub">${esc(set.title)}${sub ? ' · ' + sub : ''}</p></div>`;
-  const page = (inner, key) => `<div class="sheet">${inner}<p class="sh-foot">MindSET</p></div>${withKey && key ? `<div class="sheet keypage"><h2>Answer key: ${esc(f[1])}</h2><p class="sh-sub">${esc(set.title)}</p>${key}</div>` : ''}`;
+  const head = (t, sub) => `<div class="sh-head"><span class="sh-ic">${icon(FMT_ICON[fmt] || '⭐')}</span><h2>${esc(t)}</h2><div class="sh-name">Name<span></span><br>Date&nbsp;&nbsp;<span></span></div><p class="sh-sub">${esc(set.title)}${sub ? ' · ' + sub : ''}</p></div>`;
+  const page = (inner, key) => `<div class="sheet ${look}">${inner}<p class="sh-foot">MindSET · ${esc(set.title)}</p></div>${withKey && key ? `<div class="sheet keypage ${look}"><h2>Answer key: ${esc(f[1])}</h2><p class="sh-sub">${esc(set.title)}</p>${key}</div>` : ''}`;
   const ol = (items, cls = '') => `<ol class="sh-list ${cls}">${items.map(i => `<li>${i}</li>`).join('')}</ol>`;
   const keyList = arr => `<ol class="sh-key">${arr.map(a => `<li${heb}>${esc(String(a))}</li>`).join('')}</ol>`;
   const L = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -12860,7 +13292,7 @@ function sheetHTML0(set, fmt, count, withKey) {
     case 'drill': {const list = keys(count).map(i => set.cards[ks[i % ks.length]]); return page(head(f[1], 'Start the timer: 3 minutes. Go!') + `<div class="sh-drill">${list.map(c => `<span>${esc(c[0])} = ____</span>`).join('')}</div><p class="sh-sub">I got ____ done in 3 minutes.</p>`, keyList(list.map(c => c[1])));}
     case 'missing': {const it = ks.map(k => {const [a, b] = set.cards[k][0].split(' × '), hideA = Math.random() < .5; return {q: `${hideA ? '____' : a} × ${hideA ? b : '____'} = ${set.cards[k][1]}`, a: hideA ? a : b};}); return page(head(f[1], f[2]) + `<div class="sh-drill wide">${it.map(x => `<span>${esc(x.q)}</span>`).join('')}</div>`, keyList(it.map(x => x.a)));}
     case 'family': {const it = ks.slice(0, 10).map(k => {const [a, b] = set.cards[k][0].split(' × '); return {a, b, p: set.cards[k][1]};}); return page(head(f[1], f[2]) + `<div class="sh-fam">${it.map(x => `<div class="fam"><div class="tri"><b>${x.p}</b><span>${x.a}</span><span>${x.b}</span></div><div class="famlines"><span>___ × ___ = ___</span><span>___ × ___ = ___</span><span>___ ÷ ___ = ___</span><span>___ ÷ ___ = ___</span></div></div>`).join('')}</div>`, keyList(it.map(x => `${x.a}×${x.b}=${x.p}, ${x.b}×${x.a}=${x.p}, ${x.p}÷${x.a}=${x.b}, ${x.p}÷${x.b}=${x.a}`)));}
-    case 'practice': {const list = keys(n).slice(0, count); return page(head(f[1], f[2]) + `<table class="sh-prac"><tr><th>Trace</th><th>Write</th><th>Write again</th></tr>${list.map(k => `<tr><td class="trace">${esc(Ans(k))}</td><td></td><td></td></tr>`).join('')}</table>`, '');}
+    case 'practice': {const list = pool.slice(0, count); return page(head(f[1], f[2]) + `<table class="sh-prac"><tr><th>Trace</th><th>Write</th><th>Write again</th></tr>${list.map(k => `<tr><td class="trace">${esc(Ans(k))}</td><td></td><td></td></tr>`).join('')}</table>`, '');}
     case 'blank': return page(head('Spelling test', 'Listen to each word and write it.') + `<ol class="sh-blank">${ks.map(() => '<li><span class="line"></span></li>').join('')}</ol>`, keyList(ks.map(Ans)));
     case 'letters': return page(head(f[1], f[2]) + ol(ks.map(k => `<span class="mono">${esc(spellClue(Ans(k)))}</span> <span class="line"></span>`)), keyList(ks.map(Ans)));
     case 'abc': {const list = ks; return page(head(f[1], f[2]) + `<div class="sh-bank">${list.map(k => esc(Ans(k))).join(' &nbsp;·&nbsp; ')}</div>` + ol(list.map(() => '<span class="line"></span>')), keyList(list.map(Ans).sort((a, b) => a.localeCompare(b))));}
@@ -12869,7 +13301,7 @@ function sheetHTML0(set, fmt, count, withKey) {
     case 'wsearch': {
       /* the grid drops spaces and hyphens, the word bank keeps the real spelling; terms too long for the grid are swapped for ones that fit */
       const want = Math.min(ks.length, 14), sq = w => String(w).toUpperCase().replace(/[^A-Z]/g, ''), fits = k => {const w = sq(set.vocab ? term(k) : Ans(k)); return w.length > 1 && w.length <= 15;};
-      const pickK = [...ks.filter(fits), ...shuffle(keys(set.cards.length)).filter(k => !ks.includes(k) && fits(k))].slice(0, want);
+      const pickK = [...ks.filter(fits), ...shuffle([...pool]).filter(k => !ks.includes(k) && fits(k))].slice(0, want);
       const real = {}; pickK.forEach(k => {const w = set.vocab ? term(k) : Ans(k); real[sq(w)] = String(w).trim();});
       let best = null; for (let t = 0; t < 25; t++) {const r = wsGrid(pickK.map(k => set.vocab ? term(k) : Ans(k)), 15); if (!best || r.placed.length > best.placed.length) best = r; if (r.placed.length === pickK.length) break;}
       const {grid, placed} = best, short = placed.length < ks.length;
@@ -12877,7 +13309,7 @@ function sheetHTML0(set, fmt, count, withKey) {
         + `<p class="sh-hint">${short ? `${placed.length} words are hidden (only ${placed.length} of this set's terms fit in the grid). ` : ''}Spaces and hyphens are left out of the grid.</p>`, '');}
     case 'unscr': return page(head(f[1], f[2]) + ol(ks.map(k => {const w = set.vocab ? term(k) : Ans(k); return `<span class="mono">${esc(scrambleW(w.toLowerCase()))}</span> <span class="line"></span>${set.vocab ? `<span class="sh-hint">Hint: ${esc(def(k))}</span>` : ''}`;})), keyList(ks.map(k => set.vocab ? term(k) : Ans(k))));
     case 'pyramid': {const list = ks.slice(0, 8).map(Ans);
-      return page(head(f[1], 'Write the word one more letter on each row.') + `<div class="sh-pyr">${list.map(w => `<div class="pyr"><b>${esc(w)}</b>${[...w].map((_, i) => `<div class="prow">${keys(i + 1).map(() => '<i></i>').join('')}</div>`).join('')}</div>`).join('')}</div>`, '');}
+      return page(head(f[1], 'Write the word one more letter on each row.') + `<div class="sh-pyr">${list.map(w => `<div class="pyr" style="--c:${Math.min(30, Math.floor(280 / w.length))}px"><b>${esc(w)}</b>${[...w].map((_, i) => `<div class="prow">${keys(i + 1).map(j => `<i${j === i ? ' class="nw"' : ''}>${i === 0 ? esc(w[0]) : ''}</i>`).join('')}</div>`).join('')}</div>`).join('')}</div>`, '');}
     case 'mixed': {
       if (set.spell) {const a = ks.slice(0, Math.ceil(ks.length / 3)), b = ks.slice(a.length, a.length * 2), c = ks.slice(a.length * 2);
         return page(head(f[1], '') + `<h3>Part 1: Unscramble the word</h3>${ol(a.map(k => `<span class="mono">${esc(scrambleW(Ans(k)))}</span> <span class="line"></span>`))}<h3>Part 2: Fill in the missing letters, then write the whole word</h3>${ol(b.map(k => `<span class="mono">${esc(spellClue(Ans(k)))}</span> <span class="line"></span>`))}<h3>Part 3: Use the word in a sentence</h3>${ol(c.map(k => `<b>${esc(Ans(k))}</b> <span class="line full"></span>`))}`,
