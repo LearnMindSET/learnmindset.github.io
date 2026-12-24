@@ -509,6 +509,37 @@ body.dashon{overflow:hidden}
 .gact{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}.gact button{display:grid;gap:2px;justify-items:start;text-align:left;padding:12px 14px;min-height:0;background:var(--ink);color:var(--card);border-color:var(--ink)}.gact button span{font-size:26px}.gact button b{font-size:17px}.gact button small{font-weight:600;opacity:.85;font-size:13px}
 .gdet{margin:10px 0;border:2px solid var(--line);border-radius:14px;background:var(--card)}.gdet>summary{cursor:pointer;font-weight:800;font-size:17px;padding:12px 16px;list-style:none}.gdet>summary::-webkit-details-marker{display:none}.gdet>summary::after{content:'▾';float:right;opacity:.6}.gdet[open]>summary::after{content:'▴'}.gdet>summary small{font-weight:700;color:var(--soft);margin-left:6px}.gdet>*:not(summary){margin-left:16px;margin-right:16px}.gdet>*:last-child{margin-bottom:14px}
 .gcard .tlist .bar button{min-height:36px;padding:4px 12px;font-size:14px}.gcard .tlist .gx{min-width:36px;padding:4px 8px;color:#c0392b}
+.gpickc{width:min(840px,94vw);max-width:none;text-align:center}.gpgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}.gpop{min-height:170px}
+.pyq{max-width:620px;margin-inline:auto}.pyword{font:700 44px Fredoka,sans-serif;letter-spacing:.06em;margin:6px 0 10px}.pyramid{display:flex;flex-direction:column;align-items:center;gap:6px;margin:10px 0}.pyl{font:700 28px Fredoka,sans-serif;letter-spacing:.14em;padding:4px 18px;border-radius:12px;background:hsl(var(--h) 80% 90%);color:#1b1f3b;border:2px solid hsl(var(--h) 60% 55%);animation:pyin .25s ease-out}@keyframes pyin{from{transform:translateY(-8px) scale(.9);opacity:0}}
+.pyrow{max-width:300px;margin:8px auto}.pyrow input{text-align:center;font-size:28px;letter-spacing:.14em}.shake{animation:shk .3s}@keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.th-chests{--thbg:linear-gradient(135deg,#d97706,#be185d)}.chwrap{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:18px;padding-top:12px;align-items:start}
+.chq{font:700 clamp(28px,5vw,52px)/1.2 Fredoka,sans-serif;text-align:center;margin:22px 0 26px;color:#fff}.chq span:first-child{display:block;font:700 18px Nunito,sans-serif;opacity:.9;margin-bottom:6px}
+.chopts{display:grid;grid-template-columns:1fr 1fr;gap:14px}.chmain .chopts button{min-height:96px;font-size:clamp(18px,2.6vw,28px);background:#fff;color:#1b1f3b;border-color:#1b1f3b;opacity:1}.chmain .chopts button.good{background:#2b8a3e;color:#fff}.chmain .chopts button.bad{background:#c92a2a;color:#fff}
+.chmain .chform{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}.chmain .chform input{width:min(360px,100%);flex:0 1 360px;min-height:64px;font-size:30px;text-align:center;margin:0}.chmain .chform button{min-height:64px}
+.chlb{background:#fff;color:#1b1f3b;border-radius:16px;padding:12px 14px;font-size:18px}.chlb div{display:grid;grid-template-columns:18px 30px 1fr auto;gap:6px;align-items:center;padding:6px}.chlb div.me{background:#ffd23f;border-radius:10px}.chlb em{font-style:normal;font-weight:800}
+.chpw{background:#ffd23f;color:#1b1f3b;border-radius:99px;padding:2px 10px;font-style:normal;font-weight:800;margin-right:6px}
+.chpick{position:fixed;inset:0;z-index:50;background:rgba(15,18,38,.88);display:grid;place-content:center;justify-items:center;gap:14px;padding:16px;color:#fff;text-align:center;overflow:auto}.chpick[hidden]{display:none}.chpick h3{font-size:38px;color:#fff;margin:0}
+.chrow{display:flex;gap:22px;flex-wrap:wrap;justify-content:center}.chpick .chbox{width:min(220px,28vw);min-height:min(230px,42vw);padding:10px;border-radius:24px;background:linear-gradient(160deg,#fcd34d,#b45309);border:5px solid #fde68a;color:#1b1f3b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:transform .15s;animation:chin .35s ease-out backwards}.chbox:nth-child(2){animation-delay:.08s}.chbox:nth-child(3){animation-delay:.16s}@keyframes chin{from{transform:translateY(40px);opacity:0}}
+.chbox:hover:not(:disabled){transform:translateY(-8px) rotate(-2deg)}.chbox .cho{font-size:clamp(48px,9vw,92px);line-height:1}.chbox .cho img{width:1em;height:1em;object-fit:contain}.chpick .chbox small{font-size:clamp(14px,2vw,19px);font-weight:800;color:#1b1f3b;line-height:1.2}.chpick .chopen{background:#fff7d6;border-color:#ffd23f;transform:scale(1.07);opacity:1}.chpick .chpeek{opacity:.5;filter:saturate(.5)}
+.chswap{background:#fff;color:#1b1f3b;padding:16px 20px;border-radius:18px;max-width:460px;font-size:19px;margin:0}
+@media(max-width:760px){.chwrap{grid-template-columns:1fr}.chmain .chopts button{min-height:72px}.chrow{gap:10px}}@media(prefers-reduced-motion:reduce){.chbox{animation:none!important}}
+body:has(.funb) main.wrap{max-width:min(1700px,97vw)}body:has(.funb) .hud{max-width:none}
+/* pretty reward games */
+.gplay.gxfull{position:relative;padding:0;overflow:hidden;border-radius:22px;min-height:min(calc(100dvh - 82px),760px);height:calc(100dvh - 82px);background:#74c9ff;touch-action:manipulation;user-select:none;-webkit-user-select:none;display:block}.gxfull canvas,.gxlive canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}.gxlive{position:absolute;inset:0}
+.gxhud{position:absolute;left:12px;right:12px;top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:3;pointer-events:none;color:#1b1f3b}.gxhud>span{background:rgba(255,255,255,.92);border-radius:99px;padding:7px 16px;font:700 18px/1.3 Nunito,sans-serif;box-shadow:0 3px 0 rgba(30,30,80,.18)}.gxhud>span:empty{display:none}.gxhud .gxr{margin-left:auto}.gxhud img,.gxhud .emo{width:22px;height:22px;font-size:20px;vertical-align:-4px}.gxhud button{pointer-events:auto;min-height:38px;padding:4px 14px;font-size:16px;background:#fff;color:#1b1f3b;border-color:#1b1f3b}.gxhud .gxr:has(button){background:none;box-shadow:none;padding:0}
+.gxbar{position:absolute;left:14px;right:14px;top:66px;height:10px;border-radius:9px;background:rgba(255,255,255,.55);z-index:3;overflow:hidden}.gxbar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#ffd43b,#ff6b9d)}
+.gxpad{position:absolute;left:72px;right:14px;bottom:14px;display:flex;justify-content:space-between;align-items:flex-end;z-index:3;pointer-events:none}.gxpad button{pointer-events:auto;width:84px;height:84px;border-radius:50%;padding:0;font-size:30px;background:rgba(255,255,255,.82);color:#1b1f3b;border:0;box-shadow:0 5px 0 rgba(30,30,80,.25);touch-action:none}.gxpad button.j{font:700 20px Fredoka,sans-serif;background:rgba(255,212,59,.95)}.gxpad button:active{transform:translateY(4px);box-shadow:none}
+.gxask{position:absolute;inset:0;z-index:6;display:grid;place-items:center;padding:14px;background:rgba(28,24,72,.42);overflow:auto;animation:gxf .2s}@keyframes gxf{from{opacity:0}}@keyframes gxp{from{transform:translateY(34px) scale(.92);opacity:0}}
+.gxcard{width:min(680px,100%);background:#fff;color:#1b1f3b;border-radius:28px;padding:20px 24px 22px;text-align:center;box-shadow:0 10px 0 #d0bfff,0 22px 50px rgba(20,10,60,.4);animation:gxp .28s cubic-bezier(.2,1.4,.5,1) backwards}.gxt{margin:0 0 4px;font:700 18px Nunito,sans-serif;color:#6741d9}.gxq{font:700 clamp(24px,4.4vw,42px)/1.25 Fredoka,sans-serif;margin:8px 0 18px}.gxq small{display:block;font:700 16px Nunito,sans-serif;color:#5b5f7a}
+.gxo{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gxo button{min-height:74px;font:700 clamp(17px,2.4vw,25px)/1.2 Nunito,sans-serif;border:0;border-radius:18px;color:#1b1f3b;background:#d0ebff;box-shadow:0 5px 0 #74c0fc}.gxo button:nth-child(2){background:#ffe3ec;box-shadow:0 5px 0 #faa2c1}.gxo button:nth-child(3){background:#fff3bf;box-shadow:0 5px 0 #ffd43b}.gxo button:nth-child(4){background:#d3f9d8;box-shadow:0 5px 0 #8ce99a}.gxo button:disabled{opacity:.45}.gxo button.yes{background:#2b8a3e;box-shadow:0 5px 0 #1b5e2a;color:#fff;opacity:1}.gxo button.no{background:#c92a2a;box-shadow:0 5px 0 #8a1c1c;color:#fff;opacity:1}
+.gxf{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.gxf input{flex:0 1 300px;width:300px;max-width:100%;min-height:58px;font-size:28px;text-align:center;margin:0;background:#fff;color:#1b1f3b;user-select:text;-webkit-user-select:text}.gxf button{min-height:58px}.gxcard .gxh{background:#fff;color:#1b1f3b;border-color:#1b1f3b}.gxcard .gxf .primary{background:#1b1f3b;color:#fff}.gxfb{min-height:30px;margin-top:12px;font-size:20px}
+.gxpick{text-align:center;color:#fff;max-width:100%}.gxpick h3{font:700 clamp(26px,4.6vw,42px)/1.15 Fredoka,sans-serif;color:#fff;margin:0 0 16px;text-shadow:0 3px 0 rgba(40,20,90,.6)}.gxrow{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}.gxbox{width:min(200px,28vw);min-height:min(230px,44vw);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px 8px;border:5px solid #fff;border-radius:28px;background:linear-gradient(180deg,#fff,#e5dbff);color:#1b1f3b;box-shadow:0 8px 0 rgba(60,30,140,.5);animation:gxp .32s cubic-bezier(.2,1.5,.5,1) backwards;animation-delay:calc(var(--i)*.07s);transition:transform .15s}.gxbox:hover:not(:disabled),.gxbox:focus-visible{transform:translateY(-8px) rotate(-1.5deg);border-color:#ffd43b}
+.gxbox .gxi{font-size:clamp(46px,8vw,84px);line-height:1.1;height:1.25em;display:grid;place-items:center}.gxbox .gxi img{width:1.15em;height:1.15em;object-fit:contain}.gxbox .gxi:has(.gxth){height:1.6em}.gxbox .gxi .gxth{width:1.6em;height:1.6em}.th-kart .gs-hero,.th-hopper .gs-hero{height:auto;font-size:56px!important}.gxbox b{font:700 clamp(15px,2.2vw,21px)/1.2 Fredoka,sans-serif}.gxbox small{font-size:clamp(13px,1.7vw,16px);color:#43476b;line-height:1.2}.gxbox.on{background:linear-gradient(180deg,#fff,#ffe066);border-color:#ffd43b;opacity:1;transform:scale(1.08)}.gxbox.off{opacity:.55}
+.gxtoast{position:absolute;left:50%;top:92px;transform:translateX(-50%);z-index:7;background:#1b1f3b;color:#fff;border-radius:99px;padding:10px 22px;font:700 18px Nunito,sans-serif;max-width:92%;text-align:center;animation:gxp .25s backwards}
+.gxtray{position:absolute;left:12px;right:12px;bottom:16px;z-index:3;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;pointer-events:none}.gxtray>*{pointer-events:auto}.gxtray button.big{font:700 21px Fredoka,sans-serif;min-height:60px;padding:8px 26px;border-radius:99px;border:4px solid #fff;box-shadow:0 5px 0 rgba(30,30,80,.35)}.gxtray button{background:#fff;color:#1b1f3b;border-color:#1b1f3b}.gxtray button.primary{background:#7048e8;color:#fff}.gxhold{background:#fff;color:#1b1f3b;border-radius:20px;padding:8px 18px;font-size:18px;display:flex;align-items:center;gap:8px;pointer-events:none!important}.gxhold img{width:58px;height:58px}
+.gxhero img,.gxhero .emo{width:44px;height:44px;font-size:38px;line-height:1.1}.th-kart{--thbg:linear-gradient(160deg,#4cc3ff,#7ed957)}.th-hopper{--thbg:linear-gradient(200deg,#5b6ee1,#ff9eb5)}.th-town{--thbg:linear-gradient(160deg,#74c9ff,#69c46a)}
+.funb{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}.funb .gplay.gxfull,#pfun.gxfull{height:min(74dvh,720px);min-height:420px}.fteams{display:flex;gap:10px;align-items:center;margin-bottom:12px;font-size:18px}.fteams span{flex:1;height:18px;border-radius:9px;background:#1c7ed6;overflow:hidden}.fteams i{display:block;height:100%;background:#e03131;transition:width .6s}.wcrate{display:inline-flex;gap:8px;align-items:center;background:#fff3bf;color:#1b1f3b;border-radius:99px;padding:6px 18px;font-weight:800;margin:6px 0}
+@media(max-width:820px){.funb{grid-template-columns:1fr}}@media(max-width:560px){.gxhud{gap:6px}.gxhud>span{padding:5px 11px;font-size:15px}.gxrow{gap:8px}.gxbar{top:58px}.gxhud:has(button)~.x{top:0}.gxcard{padding:16px 14px}}@media(hover:hover) and (pointer:fine){.gxpad{opacity:.55}.gxpad:hover{opacity:1}}@media(prefers-reduced-motion:reduce){.gxask,.gxcard,.gxbox,.gxtoast{animation:none!important}}
 .gmode{margin:8px 0 12px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--zone)}.gmode select{max-width:100%;margin-top:4px}
 .wrcard{background:light-dark(#fff8e1,#3a3320);color:var(--ink);border:2px solid #f2c94c;border-radius:14px;padding:10px 16px;margin:0 0 12px}.wrcard h4{margin:0 0 6px}.wrcard p{margin:4px 0}.wrmodal{position:fixed;inset:0;background:rgba(20,20,40,.55);display:grid;place-items:center;z-index:200;padding:16px}.wrmodal>div{background:var(--card);color:var(--ink);border-radius:18px;max-width:520px;width:100%;padding:20px 24px;max-height:85vh;overflow:auto}
 .rrwrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}@media(max-width:820px){.rrwrap{grid-template-columns:1fr}}
@@ -1296,6 +1327,20 @@ legend .qpic.lg{height:clamp(110px,20vh,170px)}
 .gcard .tlist .bar button{min-height:44px;font-size:16px;padding:6px 14px}.gcard .tlist .gx{min-width:44px}
 .gsi b{font-size:20px}
 @media(max-width:900px){.tdash{font-size:17px}.ttabs .tti{width:40px;height:40px}.ttl b{font-size:16px}.ttabs button{border-left-width:0;border-bottom:5px solid transparent}}
+/* classic games: scenery, buddy, flying gifts, candy buttons */
+.gwrapx{position:relative;border-radius:22px;overflow:hidden}.gscene{position:absolute;inset:0;z-index:0}.gscene canvas{position:absolute;inset:0;width:100%;height:100%}.juicy>.gplay{position:relative;z-index:1;background:none}.gbud{position:absolute;right:18px;bottom:12px;z-index:0;font-size:96px;line-height:1;pointer-events:none}.gwrapx:not(.juicy) .gbud{display:none}.gbud.yay{animation:gbh .7s}.gbud.aw{animation:gba .6s}@keyframes gbh{30%{transform:translateY(-46px) rotate(-8deg)}55%{transform:none}75%{transform:translateY(-20px) rotate(8deg)}}@keyframes gba{40%{transform:scale(1.1,.8)}}
+.gflyer{position:absolute;left:-130px;z-index:9;border:0;background:none;padding:14px;display:grid;justify-items:center;line-height:1;font-size:56px;animation:gfl 8.6s linear forwards;cursor:pointer;min-height:0}.gflyer .emo:first-child{margin-bottom:-14px}.gflyer.got{animation:none;left:auto;opacity:0}@keyframes gfl{25%{transform:translate(30vw,-26px)}50%{transform:translate(58vw,20px)}75%{transform:translate(86vw,-22px)}100%{transform:translate(120vw,0)}}
+.gshout{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;white-space:nowrap;max-width:96%;font:700 clamp(26px,5vw,54px)/1.1 Fredoka,sans-serif;color:#fff;-webkit-text-stroke:8px rgba(50,25,110,.85);paint-order:stroke fill;text-align:center;animation:gsh 1.6s forwards}@keyframes gsh{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}15%{transform:translate(-50%,-50%) scale(1.12);opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-90%)}}
+.gplay .hud{background:rgba(28,20,72,.62);border-radius:99px;padding:8px 22px;color:#fff}.gplay .q.gq{background:#fff;color:#1b1f3b;border:0!important;border-radius:24px;box-shadow:0 7px 0 #d0bfff}.gplay .q.gq .prompt{color:#1b1f3b;font-size:clamp(24px,3.6vw,38px)!important}.gplay .q.gq .label{color:#6741d9;opacity:1}
+.gplay .gq .opts{gap:12px}.gplay .gq .opt{border:0;border-radius:18px;min-height:64px;font-size:clamp(17px,2vw,23px);font-weight:800;color:#1b1f3b;background:#d0ebff;box-shadow:0 5px 0 #74c0fc}.gplay .gq .opt:nth-child(2){background:#ffe3ec;box-shadow:0 5px 0 #faa2c1}.gplay .gq .opt:nth-child(3){background:#fff3bf;box-shadow:0 5px 0 #ffd43b}.gplay .gq .opt:nth-child(4){background:#d3f9d8;box-shadow:0 5px 0 #8ce99a}.gplay .gq .opt b{opacity:.55;font-size:15px}.gplay .gq .opt.right{background:#2b8a3e;box-shadow:0 5px 0 #1b5e2a;color:#fff}.gplay .gq .opt.wrong{background:#c92a2a;box-shadow:0 5px 0 #8a1c1c;color:#fff}
+.gplay .actbar .act:not(:disabled){font:700 24px Fredoka,sans-serif;background:#ffd43b;color:#1b1f3b;border:0;border-radius:99px;box-shadow:0 6px 0 #e8890c;padding:10px 34px}.gplay .actbar .tip{background:rgba(28,20,72,.62);border-radius:99px;padding:6px 16px;font-weight:700}
+.scene.goldball{box-shadow:inset 0 0 0 6px #ffd43b}.scene.goldball #bl,.scene.goldball .sball{filter:drop-shadow(0 0 14px #ffd43b) drop-shadow(0 0 5px #fff)}
+.pzcol .pz,.pzcol .pz.r,.pzcol .pz.l{width:100%;height:auto;min-height:74px;border-radius:20px;filter:none;font-size:clamp(18px,2.6vh,26px);box-shadow:none}.pzcol .pz::before{display:none}.pzcol .pz.l{background:#ffe066}.pzcol .pz.r{background:#a5e8ff}.pzcol:first-child .pz:nth-child(even){background:#ffc9de}.pzcol:last-child .pz:nth-child(even){background:#d3f9b8}.pzbox{max-width:900px;width:100%;margin:0 auto}
+.mole.gold img{filter:drop-shadow(0 0 12px #ffd43b) sepia(1) saturate(4) hue-rotate(-8deg) brightness(1.25)}.mole.mstar{font-size:clamp(44px,8vh,80px)}.gplay .field{background:linear-gradient(#8ade5e,#4fa836);box-shadow:0 10px 0 #3c8429,inset 0 0 0 5px rgba(255,255,255,.35)}
+.mazebox{grid-template-columns:minmax(0,1fr) minmax(230px,300px)}.maze2{width:min(calc((100dvh - 170px) * var(--c) / var(--r)),100%,860px)!important;padding:10px;background:#2f9e44!important;border-radius:20px;box-shadow:0 9px 0 #1b6b2d}.maze2 .cell{border-color:#2f9e44;background:#ffeec2}.maze2 .cell.t{border-top-width:6px}.maze2 .cell.r{border-right-width:6px}.maze2 .cell.b{border-bottom-width:6px}.maze2 .cell.l{border-left-width:6px}.maze2.heart,.maze2.diamond,.maze2.orb{background:none!important;box-shadow:none}
+.maze2 .cell.mstar::after{content:"★";position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(16px,3vh,30px);color:#f59f00;animation:float 2s infinite;background:none}.maze2 .cell.mstar.me::after{content:""}
+.pstar{position:absolute;left:0;font-size:46px;line-height:1;z-index:1;margin-top:-23px}.airway{background:linear-gradient(#4c3a9e,#ff8fa3 60%,#ffd8a8)}
+@media(max-width:820px){.mazebox{grid-template-columns:1fr}.gbud{display:none}}@media(prefers-reduced-motion:reduce){.gflyer{animation-duration:8.6s}.gbud,.gshout{animation:none!important}}
 </style>
 </head>
 <body>
@@ -6951,15 +6996,15 @@ function folderPage(fid, path = []) {
   searchUI($('#main'), null, s => folderOf(s).id === f.id); /* a subject page searches only that subject */
 }
 
-const GAME_IDS = ['chef','race','spin','trail','show','match','meteor','maze','whack','fuzz','balloon','soccer','hockey','baseball','football','hoops','paint','memory','pilot','factfib','wsearch'];
-const MODES = [['cards','Cards'],['learn','Learn'],['write','Write'],['quiz','Quiz'],['timed','Timed test'],['games','Games'],['context','In context'],['fix','Catch the mistake'],['listen','Listen & spell'],['spot','Catch the mistake'],['scramble','Unscramble'],['test','Practice test'],['build','Build words'],['read','Read aloud'],['hpuz','Letter puzzles'],['boss','🔥 Challenge'], ...GAME_IDS.map(g => [g]),['respond','Read & respond']];
+const GAME_IDS = ['chef','race','spin','trail','show','match','meteor','maze','whack','fuzz','balloon','soccer','hockey','baseball','football','hoops','paint','memory','pilot','factfib','wsearch','chests','kart','hopper','town'];
+const MODES = [['cards','Cards'],['learn','Learn'],['write','Write'],['quiz','Quiz'],['timed','Timed test'],['games','Games'],['context','In context'],['fix','Catch the mistake'],['listen','Listen & spell'],['pyramid','Word pyramid'],['spot','Catch the mistake'],['scramble','Unscramble'],['test','Practice test'],['build','Build words'],['read','Read aloud'],['hpuz','Letter puzzles'],['boss','🔥 Challenge'], ...GAME_IDS.map(g => [g]),['respond','Read & respond']];
 const isLittle = set => folderOf(set).id === 'little';
 /* little ones can't type yet: only tap-and-pick modes */
 const practiceModes = set => set.rr ? [['respond', 'Read & respond']] : isLittle(set) ? [['cards', 'Cards'], ['learn', 'Learn'], ['quiz', 'Quiz']]
   : set.kriya ? [['cards', 'Cards'], ['learn', 'Learn'], ['read', 'Read aloud'], ['quiz', 'Quiz']]
   : set.build ? [['build', 'Build words'], ['cards', 'Cards'], ['learn', 'Learn'], ['quiz', 'Quiz']]
   : set.heb ? [['cards', 'Cards'], ['learn', 'Learn'], ...(set.noPuz ? [] : [['hpuz', 'Letter puzzles']]), ['write', 'Write'], ['quiz', 'Quiz'], ['timed', 'Timed test']]
-  : set.spell ? [['cards', 'Study'], ['listen', 'Listen & spell'], ['spot', 'Catch the mistake'], ['scramble', 'Unscramble'], ['write', 'Fill in letters'], ['test', 'Practice test']]
+  : set.spell ? [['cards', 'Study'], ['listen', 'Listen & spell'], ['pyramid', 'Word pyramid'], ['spot', 'Catch the mistake'], ['scramble', 'Unscramble'], ['write', 'Fill in letters'], ['test', 'Practice test']]
   : set.vocab ? [['cards', 'Cards'], ['learn', 'Learn'], ['context', 'In context'], ['fix', 'Catch the mistake'], ['write', 'Write'], ['quiz', 'Quiz'], ['timed', 'Timed test']] : MODES.slice(0, 5);
 
 /* ===== On-screen Hebrew keyboard: opens under typing boxes on Hebrew sets ===== */
@@ -7035,7 +7080,7 @@ function mode(set) {
   app.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === S.mode || (b.dataset.m === 'games' && GAME_IDS.includes(S.mode))));
   const mo = app.querySelector('.modes .more'); if (mo) {mo.open = false; mo.classList.toggle('on', !!mo.querySelector('[aria-pressed=true]'));}
   const st = $('#stage');
-  ({respond, cards, learn, write, quiz, games, context, fix, listen, spot, scramble, test, timed, build, read, hpuz, boss, match, meteor, maze, whack, fuzz, balloon, soccer, hockey, baseball, football, hoops, paint, memory, pilot, factfib, wsearch, chef: gChef, race: gRace, spin: gSpin, trail: gTrail, show: gShow})[S.mode](set, st);
+  ({respond, cards, learn, write, quiz, games, context, fix, listen, pyramid, spot, scramble, test, timed, build, read, hpuz, boss, match, meteor, maze, whack, fuzz, balloon, soccer, hockey, baseball, football, hoops, paint, memory, pilot, factfib, wsearch, chests, kart, hopper, town, chef: gChef, race: gRace, spin: gSpin, trail: gTrail, show: gShow})[S.mode](set, st);
 }
 
 
@@ -7439,6 +7484,9 @@ const FIREBASE = {
 };
 const FB_VER = '10.12.2';
 const LIVE = {
+  kart:  {name: 'Class Grand Prix', blurb: 'Everyone drives! Steer, jump and dodge on your own screen, and race on the big board. Right answers win rockets, gifts and trades.', unit: 'meters'},
+  boxes: {name: 'Mystery Boxes together', blurb: 'Right answers open surprise boxes. Send gifts and trade surprises with classmates. Nothing is ever taken away.', unit: 'points'},
+  town:  {name: 'Build a town together', blurb: 'The whole class builds one town on the big board. Every right answer adds a building.', unit: 'points'},
   quiz:  {name: 'Quiz show', blurb: 'Everyone answers the same question on the board. Faster right answers score more.', unit: 'points'},
   race:  {name: 'Race to the top', blurb: 'Climb the mountain! Every right answer climbs higher, fast answers climb farther. Who reaches the summit first?', unit: 'meters'},
   dig:   {name: 'Treasure dig', blurb: 'Every right answer opens a treasure chest. Most coins wins.', unit: 'coins'},
@@ -7458,6 +7506,7 @@ const liveSet = ids => {
   const all = f => list.every(s => s[f]);
   const m = {id: list.map(s => s.id).join('+'), title: list.length > 2 ? `Mixed review · ${list.length} skills` : list.map(s => s.title + (s.group ? ' (' + s.group + ')' : '')).join(' + '), folder: list[0].folder, group: '',
     cards: list.flatMap(s => s.cards), math: all('math'), spell: all('spell'), vocab: all('vocab'), homo: all('homo'), lang: list[0].lang};
+  if (!m.spell && list.some(s => s.spell)) m.spk = list.flatMap(s => s.cards.map(() => !!s.spell)); /* spelling words are typed even in a mixed game */
   if (m.vocab) {m.ctx = list.flatMap(s => s.ctx); m.ctxM = Object.assign({}, ...list.map(s => s.ctxM || {}));}
   if (m.spell) m.challenge = list.flatMap(s => s.challenge || []);
   if (!m.vocab && list.some(s => s.vocab)) m.vocab = false;
@@ -7983,6 +8032,7 @@ async function teachPage(pre) {
     <div class="tstep"><span>3</span> Settings</div><div class="tsettings">
     <p><label class="label" for="hnq">Quiz show: number of questions</label><select id="hnq">${[5, 10, 15, 20].map(n => `<option value="${n}"${n === 10 ? ' selected' : ''}>${n} questions</option>`).join('')}</select></p>
     <p><label class="label" for="hmin">Other games: game length</label><select id="hmin">${[3, 5, 8, 10].map(m => `<option value="${m}"${m === 5 ? ' selected' : ''}>${m} minutes</option>`).join('')}</select></p>
+    <label class="chk"><input type="checkbox" id="htm"> Red team against Blue team (Grand Prix, Mystery Boxes and Town)</label>
     <label class="chk"><input type="checkbox" id="hsw" checked> Treasure dig: let students swipe coins from classmates</label></div>
     <div id="err"></div><div class="bar left"><button class="primary" id="mk">Create game</button></div></form>${ownerPanel()}`;
   bindOut(); bindOwner();
@@ -8041,7 +8091,7 @@ async function teachPage(pre) {
     try {
       let code;
       for (let i = 0; i < 10; i++) {code = String(100000 + rnd(900000)); if (!(await net.get('games/' + code))) break;}
-      store.set('livepick', hp.get().slice(0, 40)); await net.set('games/' + code, {v: 2, host: me.user.uid, set: hp.get().slice(0, 40).join(','), mode: (box.querySelector('input[name=hm]:checked') || {}).value || 'race', mins: +$('#hmin').value, nq: +$('#hnq').value, swipe: $('#hsw').checked, state: 'lobby', created: net.now()});
+      store.set('livepick', hp.get().slice(0, 40)); await net.set('games/' + code, {v: 2, host: me.user.uid, set: hp.get().slice(0, 40).join(','), mode: (box.querySelector('input[name=hm]:checked') || {}).value || 'race', mins: +$('#hmin').value, nq: +$('#hnq').value, swipe: $('#hsw').checked, teams: $('#htm').checked, state: 'lobby', created: net.now()});
       location.hash = 'live-' + code;
     } catch (err) {$('#err').innerHTML = '<div class="fb bad">Could not create the game. Check that your account is on the teacher list and try again.</div>'; $('#mk').disabled = false;}
   };
@@ -8964,6 +9014,11 @@ async function hostGame(code) {
     const rs = ranked(g);
     if (g.state === 'end') {b.innerHTML = podium(g, rs); return;}
     if (g.mode === 'quiz') return quizBoard(b, rs);
+    if (FUN[g.mode]) {
+      const un = g.teams ? rs.filter(p => !p.team) : [];
+      if (un.length) {let {rn, bn} = teamTotals(g); const up = {}; un.forEach(p => {const tm = rn <= bn ? 'red' : 'blue'; tm === 'red' ? rn++ : bn++; up[`players/${p.id}/team`] = tm;}); net.update(P, up);}
+      return funBoard(b, g, rs);
+    }
     if (g.mode === 'tug') {
       const t = teamTotals(g), un = rs.filter(p => !p.team);
       if (un.length) {let rn = t.rn, bn = t.bn; const up = {}; un.forEach(p => {const tm = rn <= bn ? 'red' : 'blue'; tm === 'red' ? rn++ : bn++; up[`players/${p.id}/team`] = tm;}); net.update(P, up);}
@@ -9042,19 +9097,20 @@ async function hostGame(code) {
       await net.update(P, up); return ask(0);
     }
     const up = {state: 'play', endsAt: net.now() + g.mins * 60000, feed: null, winner: null};
-    if (g.mode === 'tug') shuffle(ranked(g)).forEach((p, i) => up[`players/${p.id}/team`] = i % 2 ? 'blue' : 'red');
+    if (g.mode === 'tug' || (g.teams && FUN[g.mode])) shuffle(ranked(g)).forEach((p, i) => up[`players/${p.id}/team`] = i % 2 ? 'blue' : 'red');
     await net.update(P, up);
   };
   let ending = false;
   const finish = async win => {
     if (ending || !g || g.state !== 'play') return; ending = true;
+    if (g.teams && FUN[g.mode] && !win) {const t = teamAvg(g); win = t.red === t.blue ? 'tie' : t.red > t.blue ? 'red' : 'blue';}
     if (g.mode === 'tug' && !win) {const t = teamTotals(g); win = t.red === t.blue ? 'tie' : t.red > t.blue ? 'red' : 'blue';}
     await net.update(P, {state: 'end', winner: win || null}).catch(() => {}); ending = false;
   };
   const again = async () => {
     const up = {state: 'lobby', feed: null, winner: null, endsAt: null, phase: null, qi: null, cur: null, ans: null, counts: null};
     qShown = '';
-    Object.keys(g.players || {}).forEach(id => Object.assign(up, {[`players/${id}/ans`]: null, [`players/${id}/last`]: null, [`players/${id}/score`]: 0, [`players/${id}/correct`]: 0, [`players/${id}/wrong`]: 0, [`players/${id}/streak`]: 0, [`players/${id}/team`]: null}));
+    Object.keys(g.players || {}).forEach(id => Object.assign(up, {[`players/${id}/ans`]: null, [`players/${id}/last`]: null, [`players/${id}/score`]: 0, [`players/${id}/correct`]: 0, [`players/${id}/wrong`]: 0, [`players/${id}/streak`]: 0, [`players/${id}/team`]: null, [`players/${id}/b`]: null}));
     await net.update(P, up);
   };
   const closeGame = async () => {await net.remove(P); location.hash = 'teach';};
@@ -9130,7 +9186,7 @@ const podium = (g, rs) => {
       <p>Top pullers: ${rs.slice(0, 5).map(p => `${esc(p.name)} (${p.score})`).join(', ')}</p></div>`;
   }
   const [a, b, c] = rs, step = (p, n, cls) => p ? `<div class="pod ${cls}"><span class="pn">${esc(p.name)}</span><span class="ps">${fmtN(p.score)} ${unit}</span><div class="pb">${n}</div></div>` : '<div class="pod"></div>';
-  return `<div class="q center wide"><h2>Winners</h2><div class="podium">${step(b, 2, 'p2')}${step(a, 1, 'p1')}${step(c, 3, 'p3')}</div>
+  return `<div class="q center wide">${g.teams && FUN[g.mode] ? `<h2>${g.winner === 'tie' ? "It's a tie!" : g.winner === 'red' ? 'Red team wins!' : 'Blue team wins!'}</h2>${funTeams(g)}` : ''}<h2>${g.mode === 'town' ? 'Top builders' : 'Winners'}</h2><div class="podium">${step(b, 2, 'p2')}${step(a, 1, 'p1')}${step(c, 3, 'p3')}</div>
     ${rs.length > 3 ? `<ol class="rest" start="4">${rs.slice(3).map(p => `<li>${esc(p.name)} · ${fmtN(p.score)}</li>`).join('')}</ol>` : ''}</div>`;
 };
 
@@ -9178,7 +9234,7 @@ async function playGame() {
   if (!u) {sess.set(null); location.hash = 'join'; return;}
   await loadRemote();
   const P = 'games/' + s.code, me = u.uid;
-  let g = null, shown = '', playing = false, deck = [], streak = 0;
+  let g = null, shown = '', playing = false, deck = [], streak = 0, fun = null; const seenF = new Set();
   const set = () => liveSet(g.set);
   const mine = () => (g && g.players && g.players[me]) || null;
   let pres = null;
@@ -9197,7 +9253,7 @@ async function playGame() {
     }
   };
   const layout = () => {
-    const p = mine(), m = LIVE[g.mode] || LIVE.race;
+    const p = mine(), m = LIVE[g.mode] || LIVE.race; if (fun) {fun.stop(); fun = null;}
     $('#lt').textContent = m.name; $('#ls').textContent = `${p.name} · ${set().title}`;
     if (!p.ok) {
       playing = false;
@@ -9205,10 +9261,14 @@ async function playGame() {
     } else if (g.state === 'lobby') {
       playing = false;
       box.innerHTML = `<div class="q center"><h2>You're in, ${esc(p.name)}!</h2><p>Look at the board. The game starts when your teacher presses Start.</p><p class="label">${esc(m.blurb)}</p>
-        ${g.mode === 'race' ? `<div class="label">Pick your climber</div><div class="gearpick">${CLIMBERS.map(c => `<button type="button" class="${(p.gear || '🧗') === c ? 'on' : ''}" data-c="${c}">${c}</button>`).join('')}</div>` : ''}</div>`;
+        ${g.mode === 'race' || FUN[g.mode] ? `<div class="label">${g.mode === 'race' ? 'Pick your climber' : 'Pick your buddy'}</div><div class="gearpick">${(FUN[g.mode] ? HEROES.map(h => h[0]) : CLIMBERS).map(c => `<button type="button" class="${(p.gear || '🧗') === c ? 'on' : ''}" data-c="${c}">${c}</button>`).join('')}</div>` : ''}</div>`;
       box.querySelectorAll('.gearpick [data-c]').forEach(bt => bt.onclick = () => {net.update(`${P}/players/${me}`, {gear: bt.dataset.c}); box.querySelectorAll('.gearpick button').forEach(x => x.classList.toggle('on', x === bt)); SFX.pop();});
     } else if (g.state === 'play' && g.mode === 'quiz') {
       playing = false; quizView();
+    } else if (g.state === 'play' && FUN[g.mode]) {
+      playing = false; box.innerHTML = '<div id="pfun"></div>'; Object.keys(g.feed || {}).forEach(k => seenF.add(k));
+      fun = funPlay({box: $('#pfun'), set: set(), me, get: () => g, now: net.now, add: addScore, mate: (id, n) => net.tx(`${P}/players/${id}/score`, v => (v || 0) + n).catch(() => {}), saw: ok => {streak = ok ? streak + 1 : 0; counts(ok);},
+        feed: (msg, to, n) => net.push(P + '/feed', {t: net.now(), msg: msg.slice(0, 118), ...(to ? {to, n} : {})}), build: id => net.tx(`${P}/players/${me}/b`, v => (v ? v + ',' : '') + net.now() + ':' + id)}); fun.tick(g);
     } else if (g.state === 'play') {
       box.innerHTML = g.mode === 'race' ? `<div class="hud" id="ph"></div><div class="climbwrap"><div id="pq"></div><div id="mtnbox"></div></div>` : `<div class="hud" id="ph"></div><div id="pq"></div>`;
       hud(); if (!playing) {playing = true; ask();}
@@ -9218,6 +9278,7 @@ async function playGame() {
       let msg;
       if (g.mode === 'tug') msg = g.winner === 'tie' ? "It's a tie!" : (g.winner === p.team ? 'Your team won!' : `${g.winner === 'red' ? 'Red' : 'Blue'} team won. Great pulling!`);
       else msg = rank === 1 ? 'You won!' : `You came ${ord(rank)} of ${rs.length}`;
+      if (g.teams && FUN[g.mode]) msg = (g.winner === 'tie' ? "It's a tie!" : g.winner === p.team ? 'Your team won!' : `${g.winner === 'red' ? 'Red' : 'Blue'} team won. Great game!`) + ' ' + msg + (/[!.]$/.test(msg) ? '' : '.');
       if (g.mode === 'race') msg += p.score >= SUMMIT ? ' 🚩 You reached the summit!' : ` · You climbed ${fmtN(p.score)} m`;
       box.innerHTML = `<div class="q center"><h2>${msg}</h2><div class="big">${fmtN(p.score)}</div><p>${LIVE[g.mode].unit} · ${p.correct || 0} right, ${p.wrong || 0} wrong</p><p class="tip">Your teacher may start another round. Stay on this page.</p></div>`;
     }
@@ -9363,6 +9424,7 @@ async function playGame() {
     if (!pres) {pres = net.presence(`${P}/players/${me}`); LV.offs.push(() => pres());}
     const key = g.state + (mine().ok ? '+' : '-') + (g.mode === 'quiz' && g.state === 'play' ? g.qi + g.phase : '');
     if (shown !== key) {shown = key; layout();} else hud();
+    if (fun) {fun.tick(g); Object.entries(g.feed || {}).forEach(([k, f]) => {if (seenF.has(k)) return; seenF.add(k); if (f.to === me) fun.toast(`${esc(f.msg)}. You got +${fmtN(f.n || 0)}!`);});}
   }));
   LV.ivs.push(setInterval(() => {if (g && g.state === 'play' && $('#ptl')) $('#ptl').textContent = mmss((g.endsAt - net.now()) / 1000);}, 500));
 }
@@ -9850,15 +9912,23 @@ const gpGet = () => {const d = today(); let g = store.get('gp', null); if (!g ||
 const gpBal = g => (g.f || 0) + g.e - g.u;
 const gpToast = (msg, cls) => {const d = document.createElement('div'); d.className = 'kstoast ' + (cls || ''); d.setAttribute('role', 'status'); d.textContent = msg; document.body.appendChild(d); setTimeout(() => d.remove(), 4200);};
 let gpSess = {s: 0, l: 0, shown: false};
+/* earning a game: three to pick from */
+const gamePick = () => {try {const set = cur; if (!set || set.rr || document.querySelector('.gplay,.gpick,.rtm')) return;
+  const list = GAMES.filter(g => !g[5] || g[5](set)); if (list.length < 1) return; const top4 = ['kart', 'town', 'hopper', 'chests'], isTop = g => top4.includes(g[0]) && set.cards.length > 3, three = shuffle([...shuffle(list.filter(isTop)).slice(0, 2), ...shuffle(list.filter(g => !isTop(g)))].slice(0, 3));
+  const m = document.createElement('div'); m.className = 'qmodal gpick'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Pick your game');
+  m.innerHTML = `<div class="qcard gpickc"><h2>🎉 You earned a game!</h2><p>Pick the one you want to play:</p><div class="gpgrid">${three.map(([k, t, d, c, im]) => `<a class="gcard2 gpop" href="#${esc(set.id)}--${k}" style="--gc:${c}">${icon(im)}<b>${t}</b><span>${d}</span></a>`).join('')}</div><div class="bar"><button type="button" id="gplater">Save it for later</button></div></div>`;
+  document.body.appendChild(m); const close = () => {m.remove(); document.removeEventListener('keydown', ek);}, ek = e => {if (e.key === 'Escape') close();}; document.addEventListener('keydown', ek);
+  m.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setTimeout(close, 50))); m.querySelector('#gplater').onclick = close; m.querySelector('a').focus(); try {confetti(m.querySelector('.qcard'), 70);} catch (e) {}
+} catch (e) {}};
 const gpAnswer = ok => {
-  if (GAME_MODE === 'free') return;
+  if (GAME_MODE === 'free' || document.body.classList.contains('gm')) return; /* playing a game never earns a game */
   const now = Date.now(); if (now - gpSess.l > 5 * 6e4) gpSess = {s: now, l: now, shown: false}; gpSess.l = now;
   if (!gpSess.shown && now - gpSess.s >= 25 * 6e4) {gpSess.shown = true; gpToast('💧 Great focus! You have been practicing for 25 minutes. Stretch, have a drink and take a little break.');}
   const g = gpGet(); if (g.e >= GP_DAILY) return; const ctx = (location.hash || '#').slice(1).split('?')[0];
   if (g.x !== ctx) {if (g.a.length && g.x != null) gpToast(`New practice, new round. A game is earned by finishing ${GP_ROUND} answers (${GP_NEED} right) in one practice.`); g.a = []; g.x = ctx;}
   g.a.push(ok ? 1 : 0);
   if (g.a.length >= GP_ROUND) {const r = g.a.reduce((n, x) => n + x, 0); g.a = [];
-    if (r >= GP_NEED) {g.e++; gpToast(g.e >= GP_DAILY ? `🎮 You earned a game! That is all of today’s games. Wonderful work!` : `🎮 ${r} of ${GP_ROUND} right! You earned a game!`, 'good');}
+    if (r >= GP_NEED) {g.e++; setTimeout(gamePick, 1300); gpToast(g.e >= GP_DAILY ? `🎮 You earned a game! That is all of today’s games. Wonderful work!` : `🎮 ${r} of ${GP_ROUND} right! You earned a game!`, 'good');}
     else gpToast(`That round: ${r} of ${GP_ROUND}. Aim for ${GP_NEED} right to earn a game. Take your time, fresh start!`);}
   store.set('gp', g); coinsShow();};
 const gpUse = () => {const g = gpGet(); if (g.f > 0) g.f--; else if (g.e - g.u > 0) g.u++; else return false; store.set('gp', g); coinsShow(); return true;};
@@ -10102,7 +10172,7 @@ const confetti = (el, n = 90) => {
 function gameShell(set, st, cfg) {
   let lvl = store.get('lvl-' + cfg.id, 0), pick = cfg.picks ? store.get('pick-' + cfg.id, cfg.picks.opts[0][0]) : null;
   if (cfg.levels && lvl >= cfg.levels.length) lvl = 0;
-  const bkey = () => cfg.id.slice(0, 9) + (cfg.levels ? lvl : '') + (pick ? String(pick)[0] : '');
+  const bkey = () => cfg.id.slice(0, 9) + (cfg.levels ? lvl : '') + (pick && !/[^a-z0-9]/i.test(String(pick)[0]) ? String(pick)[0] : '');
   const low = () => typeof cfg.lower === 'function' ? !!cfg.lower(pick) : !!cfg.lower;
   const top = () => `<div class="gtop"><a class="gback" href="#${esc(set.id)}--games">← All games</a><b class="gname">${icon(cfg.img)}${esc(cfg.name)}</b><span class="gsp"></span></div>`;
   const intro = () => {
@@ -10130,18 +10200,18 @@ function gameShell(set, st, cfg) {
   const start = () => {
     if (!spend(GAME_COST)) return needCoins();
     clear(); MUSIC.set(cfg.music || 'focus'); document.body.dataset.gimg = cfg.img; FX.reset();
-    st.innerHTML = top() + `<div class="gplay th-${cfg.id}" id="gp"></div>`;
+    st.innerHTML = top() + `<div class="gwrapx"><div class="gscene" aria-hidden="true"></div><div class="gbud" aria-hidden="true"></div><div class="gplay th-${cfg.id}" id="gp"></div></div>`;
     st.scrollIntoView({block: 'start'});
-    cfg.run({set, st, box: $('#gp'), level: lvl, pick, end: over});
+    cfg.run({set, st, box: $('#gp'), level: lvl, pick, end: over}); JUICE.start(st.querySelector('.gwrapx'), cfg.id);
   };
   const over = (score, {title = 'Game over', sub = '', missed = [], tier} = {}) => {
     clear(); MUSIC.set('focus');
-    const {best, rec} = localBest(set, bkey(), score, low());
+    const {best, rec} = localBest(set, bkey(), score, low()); if (cfg.id !== 'town') TOWN.crate(1);
     if (tier == null) tier = !score ? 0 : (rec && best != null) ? 3 : best == null ? (score >= (cfg.good || 5) ? 2 : 1) : (low() ? best / score : score / best) >= .8 ? 2 : 1;
     const ch = CHEERS[tier][rnd(4)], u = [...new Set(missed)];
     st.innerHTML = top() + `<div class="gscreen th-${cfg.id} end t${tier}" id="ge"><div class="gs-main">
       <img class="gs-face" src="${IMG[FACES[tier]]}" alt=""><p class="gs-title">${esc(title)}</p><h2 class="cheer">${rec && best != null ? 'NEW RECORD!' : esc(ch)}</h2>
-      <div class="big">${fmtScore(low(), score, '')}</div><p class="gs-sub">${sub}</p>
+      <div class="big">${fmtScore(low(), score, '')}</div><p class="gs-sub">${sub}</p>${cfg.id !== 'town' ? '<p class="wcrate">🎁 You won a surprise crate for My Little Town!</p>' : ''}
       <div class="stars">${keys(3).map(i => `<span class="${i < tier ? 'on' : ''}" style="animation-delay:${.25 + i * .2}s">★</span>`).join('')}</div>
       ${!rec && best != null ? `<p class="gs-best">Your best: <b>${fmtScore(low(), best, cfg.unit)}</b></p>` : ''}
       ${u.length ? `<details class="gs-missed"><summary>Practice these (${u.length})</summary><ul>${u.map(k => `<li>${esc(gq(set, k)[0])} → <b>${esc(gq(set, k)[1])}</b></li>`).join('')}</ul></details>` : ''}
@@ -10168,11 +10238,11 @@ const upClock = el => {const t0 = performance.now(); let pen = 0; timers.push(se
 function whack(set, st) {
   if (!needs(set, st, 2)) return;
   gameShell(set, st, {id: 'whack', name: 'Whack-a-mole', img: 'chipmunk2', unit: 'bonks',
-    how: ['Read the question at the top.', 'Critters pop out of holes holding answers.', 'Bonk the one with the <b>right answer</b>!', 'Wrong bonk? The screen flashes red and you lose a few seconds.'],
+    how: ['Read the question at the top.', 'Critters pop out of holes holding answers.', 'Bonk the one with the <b>right answer</b>!', 'Golden moles are worth 3. Every 6 right answers start a <b>star party</b>!'],
     levels: [['Easy', 'Slow critters'], ['Medium', 'Quicker'], ['Hard', 'Super fast']],
     run: ({box, level, end}) => {
       const next = qGen(set), missed = [], life0 = [2600, 2000, 1500][level], gap0 = [1.1, .85, .6][level];
-      let q, score = 0, stall = false, spawnT = 0, last = performance.now();
+      let q, score = 0, hits = 0, stall = false, spawnT = 0, last = performance.now();
       box.innerHTML = `<div class="hud"><span>Score <b id="sc">0</b></span><span>Time <b id="tl">1:00</b></span></div>
         <div class="q center gq qbar"><div class="label">Bonk the critter with the answer</div><div class="prompt" id="pr"></div></div>
         <div class="field" id="fd">${keys(9).map(i => `<div class="hole" data-h="${i}"></div>`).join('')}</div><div class="redflash" id="rf"></div>`;
@@ -10183,11 +10253,11 @@ function whack(set, st) {
         const free = holes.filter(h => !h.firstChild); if (!free.length || stall) return;
         const h = free[rnd(free.length)], showing = holes.map(x => x.dataset.v).filter(Boolean);
         const v = !showing.includes(q.right) && Math.random() < .5 ? q.right : q.opts[rnd(q.opts.length)];
-        h.dataset.v = v; h.innerHTML = `<button class="mole"><img src="${IMG.chipmunk2}" alt=""><span>${esc(v)}</span></button>`;
+        h.dataset.v = v; const gold = Math.random() < .2; h.innerHTML = `<button class="mole${gold ? ' gold' : ''}"><img src="${IMG.chipmunk2}" alt=""><span>${esc(v)}</span></button>`;
         const btn = h.firstChild; timers.push(setTimeout(() => {if (h.firstChild === btn) empty(h);}, Math.max(900, life0 - score * 30)));
         btn.onclick = () => {
           if (stall) return;
-          if (v === q.right) {score++; $('#sc').textContent = score; btn.classList.add('bonk'); later(newQ, 260);}
+          if (v === q.right) {score += gold ? 3 : 1; if (gold) JUICE.say('Golden! +3'); $('#sc').textContent = score; btn.classList.add('bonk'); later(++hits % 6 === 0 ? party : newQ, 260);}
           else {
             missed.push(q.k); btn.classList.add('nope'); stall = true;
             rf.classList.remove('go'); void rf.offsetWidth; rf.classList.add('go');
@@ -10195,6 +10265,8 @@ function whack(set, st) {
           }
         };
       };
+      /* every 6 right answers: six seconds of stars popping up everywhere, one point each */
+      const party = () => {stall = true; holes.forEach(empty); JUICE.say('⭐ STAR PARTY! ⭐'); $('#pr').innerHTML = 'Bonk every star!'; FX.hold(7600); let n = 0; const go = () => {if (n++ > 21) {holes.forEach(empty); stall = false; return newQ();} const f = holes.filter(h => !h.firstChild); if (f.length) {const h = f[rnd(f.length)]; h.innerHTML = '<button class="mole mstar" aria-label="Star">⭐</button>'; const b = h.firstChild; b.onclick = () => {if (b.dataset.d) return; b.dataset.d = 1; score++; $('#sc').textContent = score; SFX.coin(); b.classList.add('bonk'); later(() => {if (h.firstChild === b) empty(h);}, 160);}; later(() => {if (h.firstChild === b) empty(h);}, 1150);} later(go, 280);}; later(go, 700);};
       newQ();
       clock($('#tl'), 60, () => end(score, {title: "Time's up!", sub: 'critters bonked', missed}));
       timers.push(setInterval(() => {const now = performance.now(); spawnT -= (now - last) / 1000; last = now; if (spawnT <= 0) {pop(); spawnT = Math.max(.4, gap0 - score * .015);}}, 100));
@@ -10203,7 +10275,7 @@ function whack(set, st) {
 
 /* ===== Bug Lab: bugs, machines, jars and bridges. Every question is a task you do with drag and drop ===== */
 const BUGC = ['#8b5cf6', '#10b981', '#f59e0b', '#ef4444', '#3b82f6', '#ec4899'];
-const HATS = [['none', 'No hat', 0], ['party', 'Party hat', 5], ['bow', 'Bow', 15], ['glass', 'Cool shades', 30], ['cap', 'Baseball cap', 50], ['crown', 'Crown', 80], ['flower', 'Flower', 120], ['top', 'Top hat', 170], ['star', 'Star wand', 230]];
+const HATS = [['none', 'No hat', 0], ['party', 'Party hat', 5], ['bow', 'Bow', 15], ['glass', 'Cool shades', 30], ['cap', 'Baseball cap', 50], ['crown', 'Crown', 80], ['flower', 'Flower', 120], ['top', 'Top hat', 170], ['star', 'Star', 230]];
 const HATSVG = {
   party: '<path d="M27 27 L49 27 L38 0Z" fill="#f43f5e" stroke="#9f1239" stroke-width="2"/><circle cx="38" cy="0" r="4" fill="#fde047"/>',
   bow: '<path d="M38 24 L22 14 L22 34Z M38 24 L54 14 L54 34Z" fill="#ec4899" stroke="#9d174d" stroke-width="2"/><circle cx="38" cy="24" r="5" fill="#f9a8d4"/>',
@@ -10329,16 +10401,20 @@ function fuzz(set, st) {
 function balloon(set, st) {
   if (!needs(set, st, 2)) return;
   gameShell(set, st, {id: 'balloon', name: 'Balloon pop', img: 'balloon', unit: 'pops',
-    how: ['Balloons float up holding answers.', 'Pop the one with the <b>right answer</b>.', 'Pop a wrong one and it blows up in your face!', 'Wrong pops and escaped balloons cost a heart. You have 3.'],
+    how: ['Balloons float up holding answers.', 'Pop the one with the <b>right answer</b>.', 'Pop a wrong one and it blows up in your face!', 'Wrong pops and escaped balloons cost a heart. Every 5 right pops start a <b>balloon party</b>!'],
     levels: [['Easy', 'Floaty'], ['Medium', 'Breezy'], ['Hard', 'Windy']],
     run: ({box, level, end}) => {
       const next = qGen(set), missed = [], sp0 = [34, 48, 64][level];
-      let q, score = 0, lives = 3, items = [], alive = true, raf, last = performance.now();
+      let q, score = 0, pops = 0, lives = 3, items = [], alive = true, raf, last = performance.now();
       box.innerHTML = `<div class="hud"><span>Score <b id="sc">0</b></span><span id="lv">${'❤️'.repeat(3)}</span></div>
         <div class="q center gq qbar"><div class="label">Pop the balloon with the answer</div><div class="prompt" id="pr"></div></div>
         <div class="skybox" id="sk"><img class="cl c1" src="${IMG.cloud}" alt=""><img class="cl c2" src="${IMG.cloud}" alt=""><img class="cl c3" src="${IMG.cloud}" alt=""></div>`;
       const sk = $('#sk');
       const lose = () => {lives--; $('#lv').textContent = '❤️'.repeat(Math.max(0, lives)) + '🤍'.repeat(3 - Math.max(0, lives)); if (lives <= 0) {alive = false; later(() => end(score, {title: 'Out of hearts', sub: 'balloons popped', missed}), 700); return true;} return false;};
+      /* every 5 right answers: a sky full of balloons, and every pop counts */
+      const party = () => {if (!alive) return; items.forEach(it => it.el.remove()); items = []; JUICE.say('🎈 BALLOON PARTY! 🎈'); $('#pr').innerHTML = 'Pop them all!'; FX.hold(8000);
+        for (let i = 0; i < 18; i++) {const el = document.createElement('button'); el.className = 'bal'; el.setAttribute('aria-label', 'Balloon'); el.style.setProperty('--h', i * 47 % 360 + 'deg'); el.innerHTML = `<img src="${IMG.balloon}" alt="">`; el.style.left = (2 + (i * 37 % 78)) + '%'; sk.appendChild(el); const it = {el, v: null, y: -(i * 55), speed: 170 + Math.random() * 60}; items.push(it); el.onclick = () => {if (it.dead) return; it.dead = true; score++; $('#sc').textContent = score; SFX.pop(); el.classList.add('popped'); el.insertAdjacentHTML('beforeend', `<img class="pow" src="${IMG.sparkles}" alt="">`);};}
+        later(() => alive && round(), 7400);};
       const round = () => {
         items.forEach(it => it.el.remove()); items = [];
         q = next(); $('#pr').innerHTML = qP(q);
@@ -10351,7 +10427,7 @@ function balloon(set, st) {
             if (!alive || it.dead) return;
             if (v === q.right) {
               FX.answer(true, {sound: false, im: 'balloon', hue: [0, 95, 200, 280][i]}); SFX.pop(); score++; $('#sc').textContent = score; it.dead = true; el.classList.add('popped');
-              el.insertAdjacentHTML('beforeend', `<img class="pow" src="${IMG.sparkles}" alt="">`); later(round, 380);
+              el.insertAdjacentHTML('beforeend', `<img class="pow" src="${IMG.sparkles}" alt="">`); later(++pops % 5 === 0 ? party : round, 380);
             } else {
               /* wrong: it swells up... and BANG */
               missed.push(q.k); it.dead = true; it.speed = 0; el.disabled = true; el.classList.add('inflate'); later(() => SFX.pop(), 550);
@@ -10414,7 +10490,7 @@ function meteor(set, st) {
       inp.oninput = () => {
         const it = items.filter(x => grade(inp.value, x.a) === 'yes').sort((p, q) => q.y - p.y)[0];
         if (!it) return;
-        items = items.filter(x => x !== it); $('#sc').textContent = ++score; inp.value = '';
+        items = items.filter(x => x !== it); $('#sc').textContent = ++score; inp.value = ''; if (score % 6 === 0) {JUICE.say('💥 STAR BLAST! 💥'); SFX.whoosh(); items.forEach(x => {x.el.classList.add('flyaway'); x.el.animate([{transform: `translateY(${x.y}px)`}, {transform: `translate(${(Math.random() - .5) * 900}px, -400px) rotate(500deg) scale(.2)`, opacity: 0}], {duration: 900, fill: 'forwards'}); setTimeout(() => x.el.remove(), 900);}); items = []; wait = 1.5;}
         const dir = Math.random() < .5 ? -1 : 1;
         it.el.classList.add('flyaway');
         it.el.animate([{transform: `translateY(${it.y}px)`}, {transform: `translate(${dir * (sky.clientWidth * .7)}px, ${-it.y - 260}px) rotate(${dir * 720}deg) scale(.3)`, opacity: .2}], {duration: 1100, easing: 'cubic-bezier(.25,.6,.35,1)', fill: 'forwards'});
@@ -10516,12 +10592,12 @@ function memory(set, st) {
 function pilot(set, st) {
   if (!needs(set, st, 2)) return;
   gameShell(set, st, {id: 'pilot', name: 'Sky pilot', img: 'plane', unit: 'points',
-    how: ['Steer your plane up and down with the <b>arrow keys</b>, the ▲▼ buttons, or by dragging.', 'Fly through the cloud with the <b>right answer</b>.', 'Hit a wrong cloud and you lose a heart. You have 3.'],
+    how: ['Steer your plane up and down with the <b>arrow keys</b>, the ▲▼ buttons, or by dragging.', 'Fly through the cloud with the <b>right answer</b>.', 'Hit a wrong cloud and you lose a heart. Collect 8 <b>stars</b> to win one back!'],
     levels: [['Easy', 'Gentle breeze'], ['Medium', 'Jet stream'], ['Hard', 'Hurricane']],
     run: ({box, level, end}) => {
       const next = qGen(set), missed = [], LANES = 4, sp0 = [110, 150, 200][level];
-      let q, score = 0, lives = 3, lane = 1.5, target = 1, wave = null, alive = true, raf, last = performance.now(), dist = 0;
-      box.innerHTML = `<div class="hud"><span>Score <b id="sc">0</b></span><span id="lv">❤️❤️❤️</span></div>
+      let q, score = 0, lives = 3, lane = 1.5, target = 1, wave = null, alive = true, raf, last = performance.now(), dist = 0, stars = [], got = 0;
+      box.innerHTML = `<div class="hud"><span>Score <b id="sc">0</b></span><span>⭐ <b id="ps">0</b> / 8</span><span id="lv">❤️❤️❤️</span></div>
         <div class="q center gq qbar"><div class="label">Fly into the right answer</div><div class="prompt" id="pr"></div></div>
         <div class="airway" id="aw"><div class="hills"></div><img class="plane" id="pl" src="${IMG.plane}" alt="Your plane">
         <div class="steer"><button id="up" aria-label="Up">▲</button><button id="dn" aria-label="Down">▼</button></div></div>`;
@@ -10530,8 +10606,9 @@ function pilot(set, st) {
       $('#up').onclick = () => move(-1); $('#dn').onclick = () => move(1);
       key = e => {if (e.key === 'ArrowUp' || e.key === 'w') {e.preventDefault(); move(-1);} if (e.key === 'ArrowDown' || e.key === 's') {e.preventDefault(); move(1);}};
       aw.onpointerdown = aw.onpointermove = e => {if (e.buttons !== 1 && e.type === 'pointermove') return; if (e.target.closest('.steer')) return; const r = aw.getBoundingClientRect(); target = Math.max(0, Math.min(LANES - 1, Math.floor((e.clientY - r.top) / r.height * LANES)));};
+      const trail = () => {let l = rnd(LANES); for (let i = 0; i < 6; i++) {if (i % 2 === 0) l = Math.max(0, Math.min(LANES - 1, l + rnd(3) - 1)); const el = document.createElement('span'); el.className = 'pstar'; el.textContent = '⭐'; el.style.top = laneY(l) + '%'; aw.appendChild(el); stars.push({el, l, x: aw.clientWidth + 30 + i * 74});}};
       const newWave = () => {
-        q = next(); $('#pr').innerHTML = qP(q);
+        if (!alive) return; q = next(); $('#pr').innerHTML = qP(q);
         const els = shuffle(q.opts.slice()).map((v, i) => {const el = document.createElement('div'); el.className = 'acl'; el.style.top = laneY(i) + '%'; el.innerHTML = `<img src="${IMG.cloud}" alt=""><span>${esc(v)}</span>`; aw.appendChild(el); return {el, v, i};});
         wave = {x: aw.clientWidth + 40, els};
       };
@@ -10548,8 +10625,10 @@ function pilot(set, st) {
             else {missed.push(q.k); if (o) o.el.classList.add('bad'); aw.classList.remove('shake'); void aw.offsetWidth; aw.classList.add('shake'); lives--; $('#lv').textContent = '❤️'.repeat(Math.max(0, lives)) + '🤍'.repeat(3 - Math.max(0, lives)); wave.els.find(e => e.v === q.right)?.el.classList.add('show');
               if (lives <= 0) {alive = false; return later(() => end(score, {title: 'Crash landing!', sub: 'right clouds', missed}), 900);}}
           }
-          if (wave.x < -200) {wave.els.forEach(o => o.el.remove()); wave = null; later(newWave, 200);}
+          if (wave.x < -200) {wave.els.forEach(o => o.el.remove()); wave = null; trail(); later(newWave, 1500);}
         }
+        for (const s of stars) {s.x -= (sp0 + score * 4 + 90) * dt; s.el.style.transform = `translateX(${s.x}px)`; if (!s.hit && Math.abs(s.x - pl.offsetLeft - pl.offsetWidth * .35) < 50 && Math.abs(s.l - lane) < .5) {s.hit = 1; s.el.remove(); SFX.coin(); got++; if (got >= 8) {got = 0; if (lives < 3) {lives++; $('#lv').textContent = '❤️'.repeat(lives) + '🤍'.repeat(3 - lives); JUICE.say('A heart came back!');} else {FX.hold(300); $('#sc').textContent = ++score; JUICE.say('8 stars! +1');}} $('#ps').textContent = got;}}
+        stars = stars.filter(s => {if (s.x > -80 && !s.hit) return true; s.el.remove(); return false;});
         dist += dt; aw.style.setProperty('--off', -(dist * 60 % 2000) + 'px');
         raf = requestAnimationFrame(frame);
       };
@@ -10589,6 +10668,425 @@ function factfib(set, st) {
       timers.push(setInterval(() => {if (!cur || busy) return; const f = 1 - (performance.now() - t0) / 1000 / T; $('#fb').style.width = Math.max(0, f * 100) + '%'; if (f <= 0) {busy = true; streak = 0; missed.push(cur.k); $('#sk').textContent = '×1'; $('#ff').className = 'ffcard bad'; later(nextQ, 700);}}, 50));
       clock($('#tl'), 60, () => end(score, {title: "Time's up!", sub: 'points', missed}));
       nextQ();
+    }});
+}
+
+/* ===== GX: the pretty reward games (Sunny Speedway, Cloud Hopper, My Little Town). Shared drawing, questions and surprises.
+   Do not name anything #sc or #lv in these games: FX counts those as answers. Answers are recorded only by GX.ask. ===== */
+const GX = (() => {
+  const cache = {};
+  const img = e => {if (cache[e]) return cache[e]; const m = window.EMO3D || {}, k = m[e.replace(/\uFE0F/g, '')], u = IMG[e] || (k != null ? window.EMO3D_IMG[k] : ''); if (!u) return null; const im = new Image(); im.src = u; return cache[e] = im;};
+  /* draw a picture standing on (x, y) */
+  const spr = (c, e, x, y, s, rot = 0, flip = 1) => {if (s < 1) return; const im = img(e); c.save(); c.translate(x, y - s / 2); if (rot) c.rotate(rot); if (flip < 0) c.scale(-1, 1);
+    if (im && im.complete && im.naturalWidth) c.drawImage(im, -s / 2, -s / 2, s, s); else {c.font = `${s * .8}px sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(e, 0, 0);} c.restore();};
+  const rr = (c, x, y, w, h, r) => {c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();};
+  const poly = (c, col, ...p) => {c.fillStyle = col; c.beginPath(); for (let i = 0; i < p.length; i += 2) i ? c.lineTo(p[i], p[i + 1]) : c.moveTo(p[0], p[1]); c.closePath(); c.fill();};
+  const star = (c, x, y, r, rot = 0, col = '#ffd23f') => {c.save(); c.translate(x, y); c.rotate(rot); c.beginPath(); for (let i = 0; i < 10; i++) {const a = i * Math.PI / 5 - Math.PI / 2, q = i % 2 ? r * .5 : r; c.lineTo(Math.cos(a) * q, Math.sin(a) * q);} c.closePath(); c.lineJoin = 'round'; c.fillStyle = col; c.strokeStyle = '#fff'; c.lineWidth = r * .22; c.stroke(); c.fill(); c.restore();};
+  const cloud = (c, x, y, s, col = '#fff') => {c.fillStyle = col; c.beginPath(); c.ellipse(x, y, s, s * .34, 0, 0, Math.PI * 2); for (const [a, b, r] of [[-.5, -.18, .36], [-.05, -.36, .48], [.45, -.2, .38]]) {c.moveTo(x + a * s + r * s, y + b * s); c.arc(x + a * s, y + b * s, r * s, 0, Math.PI * 2);} c.fill();};
+  /* a canvas that fills its box and runs draw(c, W, H, dt, t) until it leaves the page */
+  const stage = (host, draw, fps = 60) => {
+    const cv = document.createElement('canvas'), c = cv.getContext('2d'), o = {cv, c, W: 0, H: 0}; host.prepend(cv);
+    const fit = () => {const r = host.getBoundingClientRect(), d = Math.min(1.75, window.devicePixelRatio || 1); if (o.W === r.width && o.H === r.height) return; o.W = r.width; o.H = r.height; cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); c.setTransform(d, 0, 0, d, 0, 0);};
+    let last = performance.now(), t = 0;
+    const go = now => {if (!cv.isConnected) {if (o.off) o.off(); return;} requestAnimationFrame(go); if (now - last < 1000 / fps - 4) return; const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now; t += dt; fit(); if (o.W > 10 && o.H > 10) draw(c, o.W, o.H, dt, t);};
+    fit(); requestAnimationFrame(go); return o;
+  };
+  /* arrow keys, space and on-screen buttons, removed by themselves when the game leaves the page */
+  const keysFor = (o, host) => {const k = {l: false, r: false, up: false}, map = {ArrowLeft: 'l', a: 'l', ArrowRight: 'r', d: 'r', ArrowUp: 'up', w: 'up', ' ': 'up'};
+    const f = on => e => {const m = map[e.key]; if (!m || /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(e.target.tagName)) return; e.preventDefault(); k[m] = on;}, dn = f(true), up = f(false), out = () => {k.l = k.r = k.up = false;};
+    document.addEventListener('keydown', dn); document.addEventListener('keyup', up); window.addEventListener('blur', out);
+    o.off = () => {document.removeEventListener('keydown', dn); document.removeEventListener('keyup', up); window.removeEventListener('blur', out);};
+    host.querySelectorAll('[data-k]').forEach(b => {const s = v => e => {e.preventDefault(); k[b.dataset.k] = v;}; b.onpointerdown = s(true); b.onpointerup = b.onpointerleave = b.onpointercancel = s(false); b.oncontextmenu = e => e.preventDefault();});
+    k.none = out; return k;};
+  /* sparkles and floating words */
+  const bits = () => {const a = []; return {
+    burst: (x, y, n = 14, cols = ['#ffd23f', '#ff6b9d', '#4dabf7', '#69db7c', '#fff']) => {for (let i = 0; i < n; i++) {const an = Math.random() * 7, v = 60 + Math.random() * 240; a.push({x, y, vx: Math.cos(an) * v, vy: Math.sin(an) * v - 90, l: .7, m: .7, r: 2 + Math.random() * 5, col: cols[i % cols.length]});}},
+    say: (x, y, txt, col = '#fff') => a.push({x, y, vx: 0, vy: -70, l: 1.1, m: 1.1, txt, col}),
+    puff: (x, y, col, r = 7) => a.push({x, y, vx: (Math.random() - .5) * 60, vy: 10 + Math.random() * 40, l: .45, m: .45, r: r * (.6 + Math.random()), col}),
+    draw: (c, dt) => {for (let i = a.length - 1; i >= 0; i--) {const p = a[i]; p.l -= dt; if (p.l <= 0) {a.splice(i, 1); continue;} p.x += p.vx * dt; p.y += p.vy * dt; if (!p.txt) p.vy += 420 * dt; c.globalAlpha = Math.min(1, p.l / p.m * 1.6);
+      if (p.txt) {c.font = '700 26px Fredoka, sans-serif'; c.textAlign = 'center'; c.lineWidth = 6; c.lineJoin = 'round'; c.strokeStyle = 'rgba(30,25,60,.75)'; c.strokeText(p.txt, p.x, p.y); c.fillStyle = p.col; c.fillText(p.txt, p.x, p.y);} else {c.fillStyle = p.col; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 7); c.fill();}} c.globalAlpha = 1;}};};
+  /* questions: spelling words are always typed, never multiple choice (also inside a mixed live set) */
+  const questions = set => {const gen = set.spell ? null : qGen(set); let deck = [];
+    return () => {if (gen) {const q = gen(); if (!(set.spk && set.spk[q.k])) return {...q, opts: [...new Set(q.opts)]}; return {k: q.k, prompt: set.cards[q.k][0], right: set.cards[q.k][1], typed: 1};}
+      if (!deck.length) deck = shuffle(keys(set.cards.length)); const k = deck.pop(); qMark(set, k); return {k, prompt: set.cards[k][0], right: set.cards[k][1], typed: 1};};};
+  const ask = (host, set, next, {title = 'Answer to power up!', done, missed = [], quit}) => {
+    const q = next(), el = document.createElement('div'); let used = false; el.className = 'gxask'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Question');
+    el.innerHTML = `<div class="gxcard"><p class="gxt">${title}</p><div class="gxq">${q.typed ? `<small>${set.homo ? 'Which spelling fits?' : 'Spell the whole word'}</small>${esc(q.prompt)}` : qHTML(set, q.k, q.prompt, set.vocab ? 1 : 0)}</div>
+      ${q.typed ? `<form class="gxf">${canSay ? '<button type="button" class="gxh">🔊 Hear it</button>' : ''}<input type="text" class="ansin" aria-label="Type the word" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="primary">Check</button></form>`
+        : `<div class="gxo">${q.opts.map((v, i) => `<button type="button" data-o="${i}"><span dir="auto">${esc(v)}</span></button>`).join('')}</div>`}<div class="gxfb" role="status"></div></div>`;
+    /* a live game can mix sets: save progress under the set the card really came from */
+    if (String(set.id).includes('+')) {let k = q.k; for (const id of set.id.split('+')) {const s = (ALLSETS || SETS).find(x => x.id === id); if (!s) break; if (k < s.cards.length) {qMark(s, k); break;} k -= s.cards.length;}}
+    host.appendChild(el);
+    const judge = (ok, b) => {if (used) return; used = true; FX.answer(ok); if (!ok) missed.push(q.k); el.querySelectorAll('.gxo button').forEach(x => {x.disabled = true; if (q.opts[+x.dataset.o] === q.right) x.classList.add('yes'); else if (x === b) x.classList.add('no');}); el.querySelectorAll('input,.gxf button').forEach(x => x.disabled = true);
+      el.querySelector('.gxfb').innerHTML = ok ? '<b>Yes!</b>' : `The answer is <b dir="auto">${esc(q.right)}</b>`; setTimeout(() => {if (!el.isConnected) return; el.remove(); done(ok);}, ok ? 650 : 2100);};
+    if (q.typed) {const i = el.querySelector('input'); el.querySelector('form').onsubmit = e => {e.preventDefault(); if (i.value.trim()) judge(sameSpelling(i.value, q.right));}; if (canSay) {const say = () => {try {sayWord(set, q.k);} catch (e) {}}; el.querySelector('.gxh').onclick = () => {say(); i.focus();}; say();} i.focus();}
+    else {el.querySelectorAll('.gxo button').forEach((b, i) => {b._ok = q.opts[i] === q.right; b.onclick = () => judge(b._ok, b);});
+      /* a key still held from steering must not answer by accident, so no button has the focus */ const f = e => {if (!el.isConnected) return document.removeEventListener('keydown', f); const n = +e.key - 1; if (n >= 0 && n < q.opts.length) {const b = el.querySelector(`[data-o="${n}"]`); judge(b._ok, b);}}; document.addEventListener('keydown', f);}
+    return el;};
+  /* pick one of three. opts: [picture, title, small words] ; hidden = wrapped boxes that open when picked */
+  const pick = (host, title, opts, done, hidden) => {const el = document.createElement('div'); el.className = 'gxask'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', title); let used = false;
+    el.innerHTML = `<div class="gxpick"><h3>${title}</h3><div class="gxrow">${opts.map((o, i) => `<button type="button" class="gxbox" style="--i:${i}"><span class="gxi">${hidden ? icon('🎁') : o[3] || icon(o[0])}</span><b>${hidden ? 'Box ' + (i + 1) : esc(o[1])}</b><small>${hidden ? '' : esc(o[2] || '')}</small></button>`).join('')}</div></div>`;
+    host.appendChild(el); const bs = [...el.querySelectorAll('.gxbox')];
+    bs.forEach((b, i) => b.onclick = () => {if (used) return; used = true; SFX.pop(); bs.forEach((x, j) => {x.disabled = true; x.classList.add(j === i ? 'on' : 'off'); if (hidden) {x.querySelector('.gxi').innerHTML = icon(opts[j][0]); x.querySelector('b').textContent = opts[j][1]; x.querySelector('small').textContent = opts[j][2] || '';}});
+      setTimeout(() => {if (!el.isConnected) return; el.remove(); done(i);}, hidden ? 1300 : 450);});
+    return el;};
+  const toast2 = (host, txt) => {const t = document.createElement('div'); t.className = 'gxtoast'; t.setAttribute('role', 'status'); t.innerHTML = txt; host.appendChild(t); setTimeout(() => t.remove(), 3200);};
+  return {img, spr, rr, poly, star, cloud, stage, keysFor, bits, questions, ask, pick, toast: toast2};
+})();
+const HEROES = [['🦊', 'Fox', '#ff8a3d'], ['🐻', 'Bear', '#4dabf7'], ['🐸', 'Frog', '#e64980'], ['🐧', 'Penguin', '#ffc531'], ['🦁', 'Lion', '#20c997'], ['🐶', 'Puppy', '#9775fa'], ['🐱', 'Kitty', '#ff6b6b'], ['🐥', 'Chick', '#339af0']];
+const heroPicks = () => ({label: 'Choose your buddy', opts: HEROES.slice(0, 6).map(h => [h[0], `<span class="gxhero">${icon(h[0])}</span>`])});
+const heroOf = e => HEROES.find(h => h[0] === e) || HEROES[0];
+
+/* ===== Sunny Speedway: a real driving game. Used alone (o.gates = race length) and in the live class race (no finish line). ===== */
+function kartEngine(host, o) {
+  const TH = [
+    {sky: ['#4cc3ff', '#c9f1ff'], far: '#8fd3a5', near: '#57b36a', g: ['#7ed957', '#74cf4e'], road: ['#6b7280', '#666d7b'], rum: ['#fff', '#ff6b6b'], fog: '201,241,255', side: ['🌳', '🌳', '🌷', '🌸', '🏡', '🍄', '🐑', '🌳'], sun: '#fff3b0'},
+    {sky: ['#ff8fa3', '#ffe0a3'], far: '#d99ac5', near: '#4fc3d9', g: ['#ffe2a0', '#ffdb8f'], road: ['#7a6f8f', '#756a8a'], rum: ['#fff', '#22b8cf'], fog: '255,224,163', side: ['🌴', '🌴', '🐚', '⛵', '🌴', '🥥', '🏖️', '🌴'], sun: '#fffbe0'},
+    {sky: ['#5b6ee1', '#e3ecff'], far: '#c5d4f5', near: '#e9f1ff', g: ['#ffffff', '#eef4ff'], road: ['#7c8db5', '#7788b0'], rum: ['#ff6b6b', '#fff'], fog: '227,236,255', side: ['⛄', '🏔️', '🏠', '🧊', '⛄', '🏔️', '❄️', '🏕️'], sun: '#ffffff'}][o.theme || 0];
+  const SEG = 200, DRAW = 130, ROAD = 1500, CAM = 1000, DEP = .84, PZ = 1400, GATE = o.gate || 430, FIN = o.gates ? o.gates * GATE + 240 : Infinity, CRUISE = 7600;
+  host.innerHTML = `<div class="gxhud"><span class="gxp" id="kpl"></span><span>${icon('⭐')} <b id="kst">0</b></span><span id="kpw"></span><span class="gxr" id="krt"></span></div><div class="gxbar" aria-hidden="true"><i id="kbar"></i></div>
+    <div class="gxpad"><button type="button" data-k="l" aria-label="Steer left">◀</button><button type="button" data-k="up" class="j" aria-label="Jump">Jump</button><button type="button" data-k="r" aria-label="Steer right">▶</button></div>`;
+  const me = heroOf(o.hero), fx = GX.bits(), next = GX.questions(o.set), missed = [], objs = new Map();
+  let pos = 0, px = 0, sp = 0, yy = 0, vy = 0, pause = 3.2, asking = false, over = false, stars = 0, right = 0, turbo = 0, magnet = 0, bub = 0, dbl = 0, spin = 0, lean = 0, bend = 0, shake = 0, told = 0;
+  const curve = i => i < 60 ? 0 : 2.4 * Math.sin(i / 97) + 1.7 * Math.sin(i / 41 + 2), hill = i => i < 0 ? 0 : 900 * Math.sin(i / 73) * Math.min(1, i / 100) + 500 * Math.sin(i / 31) * Math.min(1, i / 100);
+  const rnd2 = i => {const x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x);};
+  const at = i => {if (objs.has(i)) return objs.get(i); let a = []; const m = i % GATE; if (i > 60 && i < FIN) {if (m === 0) a.push({t: 'gate', x: 0}); else if (m > 24 && m < GATE - 26) {const s = Math.floor(m / 26), key = s + Math.floor(i / GATE) * 97, kind = Math.floor(rnd2(key) * 7), lane = Math.floor(rnd2(key + .5) * 3) * .62 - .62, q = m % 26;
+      if (kind <= 2 && q < 18 && q % 3 === 0) a.push({t: 'star', x: kind === 1 ? lane * (1 - q / 9) : lane, h: 0}); else if (kind === 3 && q === 6) {a.push({t: 'mud', x: lane}); } else if (kind === 4 && (q === 6)) a.push({t: 'cone', x: lane}, {t: 'cone', x: lane > .3 ? -.1 : lane + .62});
+      else if (kind === 5) {if (q === 4) a.push({t: 'ramp', x: lane}); else if (q > 9 && q < 22 && q % 3 === 0) a.push({t: 'star', x: lane, h: 520});} else if (kind === 6 && q === 5) a.push({t: 'pad', x: lane});}}
+    if (i === FIN) a.push({t: 'fin', x: 0}); objs.set(i, a); if (objs.size > 900) for (const k of objs.keys()) {if (k < i - 400) objs.delete(k); if (objs.size < 700) break;} return a;};
+  /* rivals: made-up buddies alone, real classmates in a live game */
+  const riv = o.rivals ? null : HEROES.filter(h => h[0] !== me[0]).slice(0, 4).map((h, i) => ({e: h[0], n: h[1], col: h[2], z: PZ + 700 + i * 260, x: [-.6, .6, -.2, .25][i], v: CRUISE * (.99 + i * .055), w: Math.random() * 7}));
+  const rivals = () => riv || o.rivals().map(r => ({...r, z: pos + PZ + (r.d - meters()) * 100, x: ((r.h % 13) / 6 - 1) * .75}));
+  const meters = () => pos / 100;
+  const give = i => {const P = o.powers || POW; P[i].go();};
+  const POW = [{o: ['🚀', 'Rocket', 'Zoom for 4 seconds'], go: () => {turbo = 4; SFX.whoosh();}}, {o: ['🧲', 'Star magnet', 'Pulls in stars'], go: () => {magnet = 10;}}, {o: ['🫧', 'Bubble', 'Nothing slows you down'], go: () => {bub = 12;}}, {o: ['✨', 'Double stars', 'Every star counts twice'], go: () => {dbl = 12;}}, {o: ['⭐', 'Star shower', '+15 stars right now'], go: () => {stars += 15;}}];
+  const gate = () => {asking = true; K.none(); GX.ask(host, o.set, next, {title: 'Answer to win a power-up!', missed, done: ok => {if (!ok) {asking = false; pause = .01; if (o.onAnswer) o.onAnswer(false); return;} right++; if (o.onAnswer) o.onAnswer(true);
+    const three = shuffle(POW.slice(1)).slice(0, 2); three.unshift(POW[0]); if (o.extra) {const x = o.extra(); if (x) three[2] = x;}
+    GX.pick(host, 'Pick your power-up!', three.map(p => p.o), i => {const go = () => {asking = false; boost = 5;}; if (three[i].wait) three[i].wait(go); else {three[i].go(); go();}});}});};
+  let boost = 0;
+  const S = GX.stage(host, (c, W, H, dt, t) => {
+    const M = Math.min(W, H * 1.7) / 2, hz = H * .46;
+    if (!asking && !over) {
+      if (pause > 0) pause -= dt;
+      else {
+        const top = CRUISE * (turbo > 0 ? 1.75 : boost > 0 ? 1.25 : 1) * (Math.abs(px) > 1.05 && turbo <= 0 && bub <= 0 ? .55 : 1);
+        sp += (top - sp) * Math.min(1, dt * (sp > top ? 3 : 1.3)); if (spin > 0) {spin -= dt; sp = Math.max(sp * (1 - dt * 2), 2600);}
+        const st = (K.r ? 1 : 0) - (K.l ? 1 : 0); lean += (st - lean) * Math.min(1, dt * 9); px += lean * dt * 1.9 * Math.min(1, sp / 5000) - curve((pos + PZ) / SEG) * dt * .075 * (sp / CRUISE); px = Math.max(-1.35, Math.min(1.35, px));
+        if (K.up && yy <= 0) {vy = 1500; yy = 1; SFX.whoosh(); K.up = false;} if (yy > 0) {yy += vy * dt; vy -= 3300 * dt; if (yy <= 0) {yy = 0; vy = 0; fx.puff(W / 2, H * .85, '#fff');}}
+        for (const k of ['turbo', 'magnet', 'bub', 'dbl', 'boost']) {if (k === 'turbo' && turbo > 0) turbo -= dt; if (k === 'magnet' && magnet > 0) magnet -= dt; if (k === 'bub' && bub > 0) bub -= dt; if (k === 'dbl' && dbl > 0) dbl -= dt; if (k === 'boost' && boost > 0) boost -= dt;}
+        const a = Math.floor((pos + PZ) / SEG); pos += sp * dt; bend += curve(a) * sp * dt / 200000; const b = Math.floor((pos + PZ) / SEG);
+        for (let i = a + 1; i <= b; i++) for (const q of at(i)) {if (q.hit) continue; const near = Math.abs(q.x - px), sx = W / 2 + lean * 20, sy = H * .72;
+          if (q.t === 'gate') {q.hit = 1; gate(); break;} if (q.t === 'fin') {q.hit = 1; over = true; confetti(host, 140); SFX.win(); later(() => o.onEnd({stars, right, place: 1 + riv.filter(r => r.z > pos + PZ).length, missed}), 1900); break;}
+          if (q.t === 'star' && (magnet > 0 || (near < .34 && Math.abs(q.h - yy) < 420))) {q.hit = 1; stars += dbl > 0 ? 2 : 1; SFX.tick(); fx.burst(sx, sy, 7, ['#ffd23f', '#fff']);}
+          else if (near < .3 && yy < 140) {if (q.t === 'ramp') {q.hit = 1; vy = 2100; yy = 1; SFX.whoosh(); fx.say(sx, sy - 60, 'Wheee!');} else if (q.t === 'pad') {q.hit = 1; turbo = Math.max(turbo, 1.4); SFX.whoosh(); fx.say(sx, sy - 60, 'Zoom!', '#ffe066');}
+            else if ((q.t === 'mud' || q.t === 'cone') && spin <= 0) {q.hit = 1; if (bub > 0 || turbo > 0) {fx.burst(sx, sy, 10); SFX.pop();} else {spin = .8; shake = .3; SFX.pop(); fx.say(sx, sy - 60, q.t === 'mud' ? 'Splash!' : 'Bonk!', '#a5d8ff');}}}}
+        if (riv) riv.forEach((r, i) => {const gap = r.z - pos - PZ; r.z += r.v * (gap > 9000 ? .72 : gap > 4000 ? .9 : gap < -7000 ? 1.12 : 1) * dt; r.w += dt; r.x += Math.sin(r.w * .7 + i) * dt * .16;});
+        if (o.onMeters && t - told > 2) {told = t; o.onMeters(meters());}
+      }
+    }
+    /* sky, sun, clouds, far hills */
+    const g = c.createLinearGradient(0, 0, 0, hz * 1.15); g.addColorStop(0, TH.sky[0]); g.addColorStop(1, TH.sky[1]); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    const sx0 = W * .74 - bend * 60; c.fillStyle = TH.sun; c.globalAlpha = .35; c.beginPath(); c.arc(((sx0 % W) + W) % W, hz * .36, 62, 0, 7); c.fill(); c.globalAlpha = 1; c.beginPath(); c.arc(((sx0 % W) + W) % W, hz * .36, 40, 0, 7); c.fill();
+    for (let i = 0; i < 6; i++) {const x = ((i * W / 4.5 - bend * 110 + t * 7) % (W + 260) + W + 260) % (W + 260) - 130; GX.cloud(c, x, hz * (.2 + (i * 37 % 40) / 100), 34 + i * 7 % 30, 'rgba(255,255,255,.88)');}
+    for (const [col, amp, f, par, base] of [[TH.far, 58, 170, 170, 1.02], [TH.near, 32, 110, 280, 1.07]]) {c.fillStyle = col; c.beginPath(); c.moveTo(0, H); for (let x = 0; x <= W + 20; x += 20) {const u = (x + bend * par) / f; c.lineTo(x, hz * base - amp * (.5 + .3 * Math.sin(u) + .25 * Math.sin(u * 2.3 + 1)));} c.lineTo(W, H); c.fill();}
+    c.save(); if (shake > 0) {shake -= dt; c.translate(Math.sin(t * 70) * 5, 0);}
+    /* the road */
+    const base = Math.floor(pos / SEG), frac = pos / SEG - base, camY = CAM + hill(pos / SEG + PZ / SEG), P = []; let x = 0, dx = -curve(base) * frac, clip = H; const rs = rivals();
+    for (let n = 0; n <= DRAW; n++) {const z = Math.max(60, (n - frac) * SEG), s = DEP / z; P.push({s, x: W / 2 + s * (x * 1.6 - px * ROAD) * M, y: hz - s * (hill(base + n) - camY) * H / 2, w: s * ROAD * M, clip: 0}); x += dx; dx += curve(base + n);}
+    c.fillStyle = TH.g[0]; c.fillRect(0, P[DRAW].y, W, H);
+    for (let n = 1; n < DRAW; n++) {const a = P[n - 1], b = P[n]; b.clip = clip; if (b.y >= clip || n < 2) continue; const i = base + n, l = Math.floor(i / 4) % 2, y1 = Math.min(clip, a.y);
+      c.fillStyle = TH.g[l]; c.fillRect(0, b.y - .5, W, y1 - b.y + 1); const r1 = a.w * 1.1, r2 = b.w * 1.1;
+      GX.poly(c, TH.rum[l], a.x - r1, a.y + 1.6, a.x + r1, a.y + 1.6, b.x + r2, b.y, b.x - r2, b.y); GX.poly(c, TH.road[l], a.x - a.w, a.y + 1.6, a.x + a.w, a.y + 1.6, b.x + b.w, b.y, b.x - b.w, b.y);
+      if (l) for (const q of [-.33, .33]) GX.poly(c, 'rgba(255,255,255,.75)', a.x + a.w * q - a.w * .014, a.y + .6, a.x + a.w * q + a.w * .014, a.y + .6, b.x + b.w * q + b.w * .014, b.y, b.x + b.w * q - b.w * .014, b.y);
+      if (n > 70) {c.fillStyle = `rgba(${TH.fog},${(n - 70) / 75})`; c.fillRect(0, b.y, W, y1 - b.y + 1);} clip = b.y;}
+    /* everything standing on the road, far to near */
+    const arch = (p, w, hh, col, label) => {const h = p.s * hh * H / 2, t0 = Math.max(3, p.w * .07); c.fillStyle = col; GX.rr(c, p.x - w - t0, p.y - h, t0, h, t0 * .3); c.fill(); GX.rr(c, p.x + w, p.y - h, t0, h, t0 * .3); c.fill(); GX.rr(c, p.x - w - t0, p.y - h - t0 * 3.4, w * 2 + t0 * 2, t0 * 3.6, t0); c.fill(); if (t0 > 3.4) {c.fillStyle = '#fff'; c.font = `700 ${t0 * 2.3}px Fredoka, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(label, p.x, p.y - h - t0 * 1.5); c.textBaseline = 'alphabetic';}};
+    for (let n = DRAW - 2; n > 3; n--) {const p = P[n], i = base + n; if (p.y > p.clip + 40) continue; c.globalAlpha = Math.min(1, (DRAW - n) / 24);
+      if (i % 5 === 0) for (const d of [-1, 1]) {const r = rnd2(i * d + 3), e = TH.side[Math.floor(r * TH.side.length)], big = /🌳|🌴|🏡|🏠|🏔|🏕|⛵/u.test(e) ? 1900 : 700; if (p.y <= p.clip + 6) GX.spr(c, e, p.x + d * p.w * (1.5 + rnd2(i + d) * 2.2 + (big > 1000 ? .5 : 0)), p.y + 2, p.s * big * M);}
+      if (p.y <= p.clip + 6) {
+        for (const q of at(i)) {const ox = p.x + q.x * p.w, u = p.s * M; if (q.t === 'gate' && !q.hit) {arch(p, p.w * 1.05, 1500, '#7950f2', '? POWER UP ?');} else if (q.t === 'fin') arch(p, p.w * 1.05, 1500, '#e03131', '🏁 FINISH 🏁');
+          else if (q.hit) continue; else if (q.t === 'star') {const yb = p.y - p.s * (q.h + 190) * H / 2; c.fillStyle = 'rgba(0,0,0,.16)'; c.beginPath(); c.ellipse(ox, p.y, u * 120, u * 30, 0, 0, 7); c.fill(); if (u * 150 > 1.5) GX.star(c, ox, yb + Math.sin(t * 5 + i) * u * 25, u * 150, Math.sin(t * 3 + i) * .3);}
+          else if (q.t === 'mud') {c.fillStyle = '#4dabf7'; c.beginPath(); c.ellipse(ox, p.y, u * 330, u * 80, 0, 0, 7); c.fill(); c.fillStyle = 'rgba(255,255,255,.55)'; c.beginPath(); c.ellipse(ox - u * 90, p.y - u * 15, u * 110, u * 18, 0, 0, 7); c.fill();}
+          else if (q.t === 'cone') {GX.poly(c, '#e8590c', ox - u * 170, p.y, ox + u * 170, p.y, ox + u * 40, p.y - u * 380, ox - u * 40, p.y - u * 380); GX.poly(c, '#fff', ox - u * 118, p.y - u * 130, ox + u * 118, p.y - u * 130, ox + u * 84, p.y - u * 230, ox - u * 84, p.y - u * 230);}
+          else if (q.t === 'ramp') {GX.poly(c, '#f783ac', ox - u * 420, p.y, ox + u * 420, p.y, ox + u * 360, p.y - u * 210, ox - u * 360, p.y - u * 210); GX.poly(c, '#fff', ox, p.y - u * 185, ox + u * 130, p.y - u * 45, ox - u * 130, p.y - u * 45);}
+          else if (q.t === 'pad') {GX.poly(c, '#22b8cf', ox - u * 330, p.y, ox + u * 330, p.y, ox + u * 290, p.y - u * 90, ox - u * 290, p.y - u * 90); GX.poly(c, '#e3fafc', ox, p.y - u * 82, ox + u * 150, p.y - u * 12, ox - u * 150, p.y - u * 12);}}
+        for (const r of rs) if (Math.floor(r.z / SEG) === i) kartDraw(c, p.x + r.x * p.w, p.y, p.s * 640 * M, r.col, r.e, 0, r.n, 0, t);
+      }
+    }
+    c.globalAlpha = 1;
+    /* me */
+    const u = DEP / PZ, kw = u * 640 * M, ky = hz + u * CAM * H / 2 - u * yy * H / 2 * .9, kx = W / 2 + lean * 14; c.fillStyle = 'rgba(0,0,0,.2)'; c.beginPath(); c.ellipse(kx, hz + u * CAM * H / 2, kw * .5, kw * .1, 0, 0, 7); c.fill();
+    if (turbo > 0 && !asking) for (let i = 0; i < 2; i++) fx.puff(kx + (i ? 1 : -1) * kw * .24, ky - kw * .12, ['#ffd43b', '#ff922b', '#ff6b6b'][Math.floor(Math.random() * 3)], kw * .07);
+    kartDraw(c, kx, ky + (sp > 800 && !yy ? Math.sin(t * 38) * 1.2 : 0), kw, me[2], me[0], lean * .13 + (spin > 0 ? Math.sin(spin * 22) * .35 : 0), '', turbo > 0, t);
+    if (bub > 0) {c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 4; c.fillStyle = 'rgba(165,216,255,.28)'; c.beginPath(); c.arc(kx, ky - kw * .42, kw * .72, 0, 7); c.fill(); c.stroke();}
+    if (turbo > 0 || yy > 0) {c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = 3; for (let i = 0; i < 12; i++) {const a = i / 12 * 6.28 + t, r1 = M * (.75 + (i * 31 % 10) / 20); c.beginPath(); c.moveTo(W / 2 + Math.cos(a) * r1, hz + Math.sin(a) * r1 * .7); c.lineTo(W / 2 + Math.cos(a) * r1 * 1.2, hz + Math.sin(a) * r1 * .84); c.stroke();}}
+    c.restore(); fx.draw(c, dt);
+    if (pause > 0 && !asking && !over) {const n = Math.ceil(pause - .2); c.font = '700 110px Fredoka, sans-serif'; c.textAlign = 'center'; c.lineWidth = 16; c.lineJoin = 'round'; c.strokeStyle = 'rgba(40,30,90,.75)'; c.fillStyle = '#fff'; const s = n > 0 ? String(n) : 'Go!'; c.strokeText(s, W / 2, H * .4); c.fillText(s, W / 2, H * .4);}
+    const pl = 1 + rs.filter(r => r.z > pos + PZ).length, q = host.querySelector('#kpl'); if (q) {const s = o.place ? o.place() : `${['1st', '2nd', '3rd', '4th', '5th'][pl - 1] || pl + 'th'} of ${rs.length + 1}`; if (q.textContent !== s) q.textContent = s; const e = host.querySelector('#kst'); if (e.textContent !== String(stars)) e.textContent = stars;
+      const pw = (turbo > 0 ? '🚀' : '') + (magnet > 0 ? '🧲' : '') + (bub > 0 ? '🫧' : '') + (dbl > 0 ? '✨×2' : ''), w = host.querySelector('#kpw'); if (w.dataset.v !== pw) {w.dataset.v = pw; w.textContent = pw;} host.querySelector('#kbar').style.width = (isFinite(FIN) ? Math.min(100, (pos + PZ) / SEG / FIN * 100) : (meters() % 5000) / 50) + '%';}
+  });
+  const K = GX.keysFor(S, host);
+  return {meters, stop: () => {over = true;}, turbo: n => {turbo = Math.max(turbo, n);}, el: host, res: () => ({stars, right, missed}), _t: {warp: n => {pos += n * SEG;}, pos: () => pos, state: () => ({asking, px, yy, stars, turbo, magnet, bub, sp, over})}};
+}
+const kartDraw = (c, x, y, w, col, e, rot, name, hot, t) => {if (w < 3) return; c.save(); c.translate(x, y); c.rotate(rot);
+  c.fillStyle = 'rgba(0,0,0,.2)'; c.beginPath(); c.ellipse(0, 0, w * .52, w * .08, 0, 0, 7); c.fill();
+  c.fillStyle = '#2b2d42'; for (const s of [-1, 1]) {GX.rr(c, s * w * .43 - w * .1, -w * .3, w * .2, w * .31, w * .06); c.fill();} c.fillStyle = '#adb5bd'; for (const s of [-1, 1]) {GX.rr(c, s * w * .43 - w * .045, -w * .21, w * .09, w * .13, w * .03); c.fill();}
+  GX.spr(c, e, 0, -w * .3, w * .62, Math.sin(t * 6 + x * .01) * .04);
+  const g = c.createLinearGradient(0, -w * .42, 0, 0); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,.35)'); c.fillStyle = col; GX.rr(c, -w * .37, -w * .4, w * .74, w * .33, w * .11); c.fill(); c.globalAlpha *= .5; c.fillStyle = g; c.fill(); c.globalAlpha *= 2;
+  c.fillStyle = 'rgba(255,255,255,.45)'; GX.rr(c, -w * .3, -w * .37, w * .6, w * .06, w * .03); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(0, -w * .2, w * .085, 0, 7); c.fill(); GX.star(c, 0, -w * .2, w * .05, 0, col);
+  c.fillStyle = '#ffe066'; for (const s of [-1, 1]) {c.beginPath(); c.arc(s * w * .28, -w * .2, w * .04, 0, 7); c.fill();} c.fillStyle = hot ? '#ff922b' : '#495057'; for (const s of [-1, 1]) {c.beginPath(); c.arc(s * w * .24, -w * .1, w * .045, 0, 7); c.fill();}
+  if (name && w > 26) {c.font = `700 ${Math.max(11, Math.min(20, w * .2))}px Nunito, sans-serif`; c.textAlign = 'center'; const m = c.measureText(name).width + 14; c.fillStyle = 'rgba(30,25,60,.75)'; GX.rr(c, -m / 2, -w * 1.02 - 20, m, 22, 10); c.fill(); c.fillStyle = '#fff'; c.fillText(name, 0, -w * 1.02 - 4);} c.restore();};
+function kart(set, st) {
+  if (!needs(set, st, 4)) return;
+  gameShell(set, st, {id: 'kart', name: 'Sunny Speedway', img: '🏎️', unit: 'points', good: 700, picks: heroPicks(),
+    how: ['<b>Drive!</b> Steer with the ◀ ▶ arrow keys or buttons. Press space or Jump to hop.', 'Catch stars, fly off ramps and dodge puddles and cones.', 'Drive through a purple arch and answer to <b>pick a power-up</b>: rocket, magnet, bubble and more.'],
+    levels: [['Meadow', 'Green hills'], ['Beach', 'Sunset drive'], ['Snow', 'Snowy mountains']],
+    run: ({box, level, pick, end}) => {box.classList.add('gxfull'); const K = kartEngine(box, {set, hero: pick, theme: level, gates: 6, onEnd: r => end(r.stars * 5 + r.right * 50 + [500, 350, 250, 150, 100][r.place - 1], {title: `You finished ${['1st 🏆', '2nd', '3rd', '4th', '5th'][r.place - 1]}!`, sub: `points · ${r.stars} stars caught`, missed: r.missed})}); if (window.TEST_HOOK) window.__K = K;}});
+}
+
+/* ===== Cloud Hopper: bounce from cloud to cloud, from the meadow up to the stars ===== */
+function hopper(set, st) {
+  if (!needs(set, st, 4)) return;
+  gameShell(set, st, {id: 'hopper', name: 'Cloud Hopper', img: '🐸', unit: 'points', good: 600, picks: heroPicks(),
+    how: ['You bounce by yourself. Move with the ◀ ▶ arrow keys or buttons to <b>land on clouds</b>.', 'Catch stars. Bounce on flowers to jump extra high.', 'Touch a <b>? balloon</b> and answer to fly up with balloons. If you slip, a right answer catches you!'],
+    levels: [['Easy', 'Big clouds'], ['Medium', 'Moving clouds'], ['Hard', 'Small clouds']],
+    run: ({box, level, pick, end}) => {
+      box.classList.add('gxfull'); box.innerHTML = `<div class="gxhud"><span class="gxp"><b id="hm">0</b> m</span><span>${icon('⭐')} <b id="hs">0</b></span><span id="hh"></span><span class="gxr">Top: 1,000 m</span></div><div class="gxbar" aria-hidden="true"><i id="hbar"></i></div><div class="gxpad"><button type="button" data-k="l" aria-label="Move left">◀</button><button type="button" data-k="r" aria-label="Move right">▶</button></div>`;
+      const VW = 460, TOP = 12000, me = heroOf(pick), fx = GX.bits(), next = GX.questions(set), missed = [], cl = [], it = []; let x = VW / 2, y = 0, vx = 0, vy = 900, cam = -120, best = 0, stars = 0, hearts = 3, fly = 0, asking = false, over = false, sq = 0, face = 1, gen = 0, qAt = 700, ready = .6;
+      const wide = [120, 104, 88][level], gap = [105, 120, 135][level];
+      cl.push({x: VW / 2, y: -10, w: 900, k: 'g'});
+      const grow = to => {while (gen < to && gen < TOP) {gen += gap * (.8 + Math.random() * .4); const c = {x: 60 + Math.random() * (VW - 120), y: gen, w: wide, k: 'c', m: Math.random() < [.12, .35, .45][level] && gen > 900 ? 40 + Math.random() * 40 : 0, p: Math.random() * 7}; if (Math.random() < .13) c.k = 'f'; cl.push(c); if (Math.random() < .55) it.push({x: c.x, y: gen + 55, k: 's', c}); if (gen > qAt) {qAt += 1050; it.push({x: 70 + Math.random() * (VW - 140), y: gen + 95, k: 'q'});}}};
+      const done = win => {if (over) return; over = true; if (win) {confetti(box, 150); SFX.win();} const m = Math.round(best / 12); later(() => end(m + stars * 10 + hearts * 50, {title: win ? '🌈 You reached the top!' : `You hopped ${m} meters high!`, sub: `points · ${stars} stars caught`, missed}), win ? 1700 : 600);};
+      const quiz = (title, fn) => {asking = true; K.none(); GX.ask(box, set, next, {title, missed, done: ok => {fn(ok); asking = false;}});};
+      const S = GX.stage(box, (c, W, H, dt, t) => {
+        const k = Math.min(H / 640, W / VW), oy = H - 10, X = v => W / 2 + (v - VW / 2) * k, Y = v => oy - (v - cam) * k; grow(cam + H / k + 300);
+        if (!asking && !over) {
+          if (ready > 0) ready -= dt; const d = (K.r ? 1 : 0) - (K.l ? 1 : 0); vx += (d * 330 - vx) * Math.min(1, dt * 9); if (d) face = d; x += vx * dt; if (x < -20) x = VW + 20; if (x > VW + 20) x = -20; sq = Math.max(0, sq - dt * 4);
+          const oldY = y; if (fly > 0) {fly -= dt; vy = 760; if (Math.random() < .5) fx.puff(X(x), Y(y), '#fff', 6);} else vy -= 1500 * dt; y += vy * dt;
+          for (const q of cl) {if (q.m) q.x = Math.max(50, Math.min(VW - 50, q.x + Math.cos(t * 1.3 + q.p) * q.m * dt)); if (vy < 0 && oldY >= q.y && y <= q.y && Math.abs(q.x - x) < q.w / 2 + 14) {y = q.y; vy = q.k === 'f' ? 1120 : 760; sq = 1; q.b = 1; if (q.k === 'f') {SFX.whoosh(); fx.say(X(x), Y(y) - 60, 'Boing!');} else SFX.tick(); fx.burst(X(x), Y(y), 5, ['#fff', '#e7f5ff']);} if (q.b > 0) q.b -= dt * 4;}
+          for (const q of it) {if (q.hit) continue; const qx = q.c ? q.c.x : q.x; if (Math.abs(qx - x) < 44 && Math.abs(q.y - (y + 34)) < 48) {q.hit = 1; if (q.k === 's') {stars++; SFX.coin(); fx.burst(X(qx), Y(q.y), 9, ['#ffd23f', '#fff']);} else {quiz('Answer to fly up with balloons!', ok => {if (ok) {fly = 2.3; stars += 3; SFX.whoosh(); fx.say(X(x), Y(y) - 80, 'Up you go!', '#ffe066');} else vy = 500;});}}}
+          best = Math.max(best, y); cam = Math.max(cam, y - 300); if (y < cam - 60) {const back = () => {const q = cl.filter(q => q.y > cam + 60 && q.y < cam + 420).sort((a, b) => a.y - b.y)[0]; x = q ? q.x : VW / 2; y = (q ? q.y : cam) + 30; vy = 700; vx = 0;}; quiz('Oops! Answer to catch your buddy!', ok => {if (!ok) hearts--; if (hearts <= 0) return done(false); back(); fly = ok ? .9 : 0; fx.say(X(x), Y(y) - 60, ok ? 'Saved!' : 'Try again!');});}
+          if (y > TOP) done(true); while (cl.length && cl[0].y < cam - 100) cl.shift(); while (it.length && it[0].y < cam - 100) it.shift();}
+        /* the sky changes from morning to sunset to stars as you climb */
+        const f = Math.min(1, cam / TOP), sky = [[0, [112, 205, 255], [214, 244, 255]], [.35, [92, 160, 255], [255, 214, 229]], [.62, [255, 122, 138], [255, 210, 138]], [.85, [58, 44, 122], [214, 110, 160]], [1, [22, 20, 70], [84, 60, 150]]]; let i = 0; while (i < 3 && f > sky[i + 1][0]) i++; const u = Math.max(0, (f - sky[i][0]) / (sky[i + 1][0] - sky[i][0])), mix = q => `rgb(${sky[i][q].map((v, j) => Math.round(v + (sky[i + 1][q][j] - v) * u)).join()})`;
+        const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, mix(1)); g.addColorStop(1, mix(2)); c.fillStyle = g; c.fillRect(0, 0, W, H);
+        if (f > .7) for (let j = 0; j < 60; j++) {c.globalAlpha = (f - .7) * 3 * (.5 + .5 * Math.sin(t * 2 + j)); c.fillStyle = '#fff'; c.beginPath(); c.arc((j * 197.3) % W, (j * 91.7 + cam * .05) % H, 1 + j % 3 * .7, 0, 7); c.fill();} c.globalAlpha = 1;
+        for (let j = 0; j < 9; j++) {const px = ((j * 233 + t * (5 + j % 4 * 3)) % (W + 300)) - 150, py = ((j * 167 + cam * .22) % (H + 160)) - 60; GX.cloud(c, px, py, 46 + j % 4 * 18, `rgba(255,255,255,${.22 + j % 3 * .1})`);}
+        const gy = Y(0); if (gy < H + 400) {c.fillStyle = '#9be28a'; c.beginPath(); c.ellipse(W * .22, gy + 40, W * .42, 130, 0, 0, 7); c.fill(); c.fillStyle = '#84d672'; c.beginPath(); c.ellipse(W * .8, gy + 46, W * .46, 110, 0, 0, 7); c.fill(); c.fillStyle = '#6fca5c'; c.fillRect(0, gy + 6, W, H); for (const [e, a, s] of [['🌳', .07, 150], ['🏡', .2, 130], ['🌷', .31, 52], ['🌷', .35, 44], ['🌸', .68, 52], ['🌳', .8, 170], ['🌳', .93, 130], ['🐑', .73, 60]]) GX.spr(c, e, W * a, gy + 16, s * k);}
+        if (f > .93) {const ry = Y(TOP + 60); ['#ff6b6b', '#ffa94d', '#ffe066', '#69db7c', '#4dabf7', '#9775fa'].forEach((col, j) => {c.strokeStyle = col; c.lineWidth = 14 * k; c.beginPath(); c.arc(W / 2, ry + 150 * k, (300 - j * 14) * k, Math.PI, 0); c.stroke();});}
+        for (const q of cl) {if (q.k === 'g') continue; const qx = X(q.x), qy = Y(q.y) + (q.b > 0 ? q.b * 8 : 0); if (qy > H + 40 || qy < -40) continue; GX.cloud(c, qx, qy + 15 * k, q.w / 2 * k * 1.05, 'rgba(90,110,190,.18)'); GX.cloud(c, qx, qy + 10 * k, q.w / 2 * k, q.k === 'f' ? '#ffe3ec' : q.m ? '#e0f3ff' : '#fff'); if (q.k === 'f') GX.spr(c, '🌸', qx, qy + 4 * k, 42 * k, Math.sin(t * 3) * .1);}
+        for (const q of it) {if (q.hit) continue; const qx = X(q.c ? q.c.x : q.x), qy = Y(q.y) + Math.sin(t * 3 + q.y) * 5; if (qy > H + 60 || qy < -60) continue; if (q.k === 's') GX.star(c, qx, qy, 17 * k, Math.sin(t * 2 + q.y) * .3); else {GX.spr(c, '🎈', qx, qy + 44 * k, 84 * k); c.font = `700 ${30 * k}px Fredoka, sans-serif`; c.textAlign = 'center'; c.fillStyle = '#fff'; c.fillText('?', qx, qy);}}
+        const s = 74 * k; if (fly > 0) for (const [a, b] of [[-26, 100], [0, 118], [26, 100]]) {c.strokeStyle = 'rgba(255,255,255,.8)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(X(x), Y(y + 50)); c.lineTo(X(x + a), Y(y + b)); c.stroke(); GX.spr(c, '🎈', X(x + a), Y(y + b - 20), 52 * k);}
+        c.save(); c.translate(X(x), Y(y)); c.scale(1 + sq * .22, 1 - sq * .25); GX.spr(c, me[0], 0, 4, s, vx / 330 * .18, face); c.restore(); fx.draw(c, dt);
+        const m = Math.max(0, Math.round(best / 12)), e = box.querySelector('#hm'); if (e && e.textContent !== fmtN(m)) e.textContent = fmtN(m); const e2 = box.querySelector('#hs'); if (e2 && e2.textContent !== String(stars)) e2.textContent = stars; const e3 = box.querySelector('#hh'); if (e3 && e3.dataset.v !== String(hearts)) {e3.dataset.v = hearts; e3.innerHTML = icon('❤️').repeat(Math.max(0, hearts));} const b = box.querySelector('#hbar'); if (b) b.style.width = Math.min(100, best / TOP * 100) + '%';
+      });
+      const K = GX.keysFor(S, box); if (window.TEST_HOOK) window.__H = {state: () => ({x, y, vy, asking, hearts, stars, over, cl: cl.map(q => [q.x, q.y]), it: it.filter(q => !q.hit).map(q => [q.k, q.c ? q.c.x : q.x, q.y])}), K, put: (a, b) => {x = a; y = b; vy = -50;}};
+    }});
+}
+/* ===== My Little Town: answer, pick a building, put it where you like. The town is kept for next time (localStorage, per child). The same drawing is used for the live class town. ===== */
+const TOWN = (() => {
+  /* id: [name, points, how common, wall, roof color, height, roof shape, sign picture] ; decor has no walls */
+  const B = {
+    house: ['Cozy house', 20, 9, '#ffe8cc', '#e8590c', 62, 'hip'], blue: ['Blue house', 20, 9, '#d0ebff', '#1c7ed6', 62, 'hip'], pink: ['Pink house', 20, 8, '#ffdeeb', '#c2255c', 70, 'hip'],
+    flat: ['Apartments', 35, 5, '#e5dbff', '#7048e8', 128, 'flat'], bakery: ['Bakery', 40, 6, '#fff3bf', '#f08c00', 60, 'awn', '🍞'], pizza: ['Pizza shop', 40, 6, '#ffe3e3', '#e03131', 60, 'awn', '🍕'], ice: ['Ice cream shop', 40, 6, '#e6fcf5', '#f06595', 60, 'awn', '🍦'], fruit: ['Fruit store', 35, 6, '#ebfbee', '#2f9e44', 56, 'awn', '🍎'],
+    toy: ['Toy store', 45, 5, '#e7f5ff', '#ae3ec9', 66, 'awn', '🧸'], books: ['Library', 50, 5, '#f8f0fc', '#5f3dc4', 78, 'hip', '📚'], school: ['School', 60, 4, '#ffd8a8', '#c92a2a', 84, 'hip', '🔔'], fire: ['Fire station', 60, 4, '#ffa8a8', '#a61e4d', 78, 'flat', '🚒'], shul: ['Shul', 80, 4, '#f1e3cb', '#1864ab', 92, 'dome'],
+    park: ['Park', 25, 7, 0, 0, 0, 'dec', ['🌳', '🌷', '🌳']], garden: ['Flower garden', 20, 7, 0, 0, 0, 'dec', ['🌷', '🌸', '🌷', '🌸']], farm: ['Petting farm', 40, 5, 0, 0, 0, 'dec', ['🐑', '🐐', '🐄']], camp: ['Campground', 30, 5, 0, 0, 0, 'dec', ['⛺', '🌳']], pond: ['Duck pond', 45, 4, 0, 0, 0, 'pond', ['🦆']], fount: ['Fountain', 70, 3, 0, 0, 0, 'fount'], wheel: ['Ferris wheel', 120, 2, 0, 0, 0, 'wheel'], loon: ['Balloon ride', 100, 2, 0, 0, 0, 'loon']};
+  const ID = Object.keys(B), pts = (id, lv = 1) => B[id] ? B[id][1] * lv : 0;
+  const roll = n => {const pool = ID.slice(), out = []; while (out.length < n) {let x = Math.random() * pool.reduce((a, k) => a + B[k][2], 0); const i = Math.max(0, pool.findIndex(k => (x -= B[k][2]) < 0)); out.push(pool.splice(i, 1)[0]);} return out;};
+  const shade = (hex, f) => {const n = parseInt(hex.slice(1), 16), q = v => Math.max(0, Math.min(255, Math.round(v * f))); return `rgb(${q(n >> 16)},${q(n >> 8 & 255)},${q(n & 255)})`;};
+  /* one building at tile width w, standing with the middle of its tile at (x, y) */
+  const build = (c, id, x, y, w, lv, t, night, grow = 1) => {const b = B[id]; if (!b) return; const u = w / 128; c.save(); c.translate(x, y); if (grow < 1) {const g = 1 + Math.sin(grow * Math.PI) * .18; c.scale(Math.min(1, grow * 1.6) * g, grow * g);} c.scale(u * 1.16, u * 1.16); const lit = night ? '#ffe066' : '#a5d8ff', [, , , wall, roof, h0, kind, sign] = b;
+    if (kind === 'dec') {c.fillStyle = 'rgba(255,255,255,.18)'; c.beginPath(); c.ellipse(0, 0, 54, 26, 0, 0, 7); c.fill(); const s = sign, P = s.length === 2 ? [[-20, 4], [24, -4]] : s.length === 3 ? [[-26, -2], [22, -8], [2, 16]] : [[-26, 0], [2, -10], [0, 18], [28, 2]]; s.map((e, i) => [e, ...P[i]]).sort((a, q) => a[2] - q[2]).forEach(([e, a, q], i) => GX.spr(c, e, a + (/[🐑🐐🐄]/u.test(e) ? Math.sin(t * .8 + i * 2) * 7 : 0), q, (/[🌳⛺]/u.test(e) ? 62 : 38) + (lv - 1) * 8)); c.restore(); return;}
+    if (kind === 'pond') {c.fillStyle = '#d8c99b'; c.beginPath(); c.ellipse(0, 0, 54, 27, 0, 0, 7); c.fill(); c.fillStyle = '#4dabf7'; c.beginPath(); c.ellipse(0, 0, 47, 22, 0, 0, 7); c.fill(); c.strokeStyle = 'rgba(255,255,255,.6)'; c.lineWidth = 2; c.beginPath(); c.ellipse(Math.sin(t) * 12, 2, 16, 6, 0, 0, 7); c.stroke(); GX.spr(c, '🦆', Math.sin(t * .5) * 24, 8 + Math.cos(t * .5) * 6, 30, 0, Math.cos(t * .5) > 0 ? -1 : 1); if (lv > 1) GX.spr(c, '🦆', Math.sin(t * .5 + 2) * 22, 2, 22); c.restore(); return;}
+    if (kind === 'fount') {c.fillStyle = '#ced4da'; c.beginPath(); c.ellipse(0, 2, 46, 23, 0, 0, 7); c.fill(); c.fillStyle = '#e9ecef'; c.beginPath(); c.ellipse(0, -4, 46, 23, 0, 0, 7); c.fill(); c.fillStyle = '#4dabf7'; c.beginPath(); c.ellipse(0, -4, 38, 18, 0, 0, 7); c.fill(); c.fillStyle = '#dee2e6'; c.fillRect(-5, -48, 10, 44); c.beginPath(); c.ellipse(0, -48, 20, 8, 0, 0, 7); c.fill(); c.fillStyle = '#a5d8ff'; for (let i = 0; i < 26; i++) {const f = (t * .9 + i / 26) % 1, a = i * 2.4, r = f * 30; c.globalAlpha = 1 - f * .5; c.beginPath(); c.arc(Math.cos(a) * r, -52 - Math.sin(f * Math.PI) * 30 + f * 48 + Math.sin(a) * r * .4, 3, 0, 7); c.fill();} c.globalAlpha = 1; c.restore(); return;}
+    if (kind === 'wheel') {c.strokeStyle = '#868e96'; c.lineWidth = 6; c.beginPath(); c.moveTo(-30, 8); c.lineTo(0, -72); c.lineTo(30, 8); c.stroke(); c.save(); c.translate(0, -72); c.strokeStyle = '#ff6b6b'; c.lineWidth = 5; c.beginPath(); c.arc(0, 0, 52, 0, 7); c.stroke(); c.strokeStyle = '#ffd43b'; c.lineWidth = 2.5; for (let i = 0; i < 8; i++) {const a = t * .5 + i * Math.PI / 4; c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(a) * 52, Math.sin(a) * 52); c.stroke();} for (let i = 0; i < 8; i++) {const a = t * .5 + i * Math.PI / 4; c.fillStyle = ['#4dabf7', '#ffd43b', '#69db7c', '#f783ac'][i % 4]; GX.rr(c, Math.cos(a) * 52 - 8, Math.sin(a) * 52, 16, 14, 5); c.fill();} c.fillStyle = '#fff'; c.beginPath(); c.arc(0, 0, 8, 0, 7); c.fill(); c.restore(); c.restore(); return;}
+    if (kind === 'loon') {const f = Math.sin(t * .7) * 10; c.fillStyle = 'rgba(0,0,0,.14)'; c.beginPath(); c.ellipse(0, 2, 24, 10, 0, 0, 7); c.fill(); c.translate(0, f - 20); const cs = ['#ff6b6b', '#ffd43b', '#4dabf7', '#ffd43b', '#ff6b6b']; cs.forEach((q, i) => {c.fillStyle = q; c.beginPath(); c.ellipse(0, -76, 40 - i * 9, 44, 0, 0, 7); c.fill();}); GX.poly(c, '#e03131', -20, -40, 20, -40, 9, -26, -9, -26); c.strokeStyle = '#846358'; c.lineWidth = 2; c.beginPath(); c.moveTo(-9, -26); c.lineTo(-9, -12); c.moveTo(9, -26); c.lineTo(9, -12); c.stroke(); c.fillStyle = '#a07855'; GX.rr(c, -11, -14, 22, 16, 4); c.fill(); c.restore(); return;}
+    /* a building: two walls, windows, a door, a roof */
+    const a = 44, q = 22, h = h0 + (lv - 1) * 30; c.fillStyle = 'rgba(30,40,60,.18)'; c.beginPath(); c.ellipse(8, 4, 56, 26, 0, 0, 7); c.fill();
+    GX.poly(c, shade(wall, night ? .62 : .98), -a, 0, 0, q, 0, q - h, -a, -h); GX.poly(c, shade(wall, night ? .48 : .8), a, 0, 0, q, 0, q - h, a, -h);
+    const win = (sd, fx, fy, ww = .2, hh = 15, col = lit) => {const X = v => sd * a * v, base = v => q * (1 - v) - fy; GX.poly(c, '#fff', X(fx) - sd * 1.6, base(fx) + 1.6, X(fx + ww) + sd * 1.6, base(fx + ww) + 1.6, X(fx + ww) + sd * 1.6, base(fx + ww) - hh - 1.6, X(fx) - sd * 1.6, base(fx) - hh - 1.6); GX.poly(c, col, X(fx), base(fx), X(fx + ww), base(fx + ww), X(fx + ww), base(fx + ww) - hh, X(fx), base(fx) - hh);};
+    const door = kind === 'awn' ? 0 : 1; for (let z = door ? 36 : 40; z < h - 16; z += 28) for (const sd of [-1, 1]) for (const f of [.16, .6]) win(sd, f, z, .22, 14); if (door) {win(-1, .4, 2, .24, 23, '#846358'); for (const f of [.16, .6]) win(1, f, 10, .22, 13);} 
+    if (kind === 'awn') {win(-1, .12, 4, .3, 26, '#846358'); win(-1, .52, 9, .38, 18); win(1, .12, 9, .76, 18); for (const sd of [-1, 1]) for (let i = 0; i < 6; i++) {const f = i / 6, g = (i + 1) / 6, X = v => sd * a * v, Y = v => q * (1 - v); GX.poly(c, i % 2 ? '#fff' : roof, X(f), Y(f) - 40, X(g), Y(g) - 40, X(g) + sd * 3 - 0, Y(g) - 29 + 3, X(f) + sd * 3, Y(f) - 29 + 3);} GX.poly(c, shade(roof, night ? .7 : 1.05), 0, q - h, a, -h, 0, -q - h, -a, -h); GX.poly(c, shade(wall, 1.05), 0, q - h - 3, a - 6, -h - 1, 0, -q - h + 3, -a + 6, -h - 1);}
+    else if (kind === 'flat') {GX.poly(c, shade(roof, night ? .7 : 1), 0, q - h + 3, a + 4, -h, 0, -q - h - 2, -a - 4, -h); GX.poly(c, shade(roof, night ? .9 : 1.35), 0, q - h - 2, a - 4, -h - 3, 0, -q - h + 1, -a + 4, -h - 3);}
+    else {const o = 7, top = -h - (kind === 'dome' ? 14 : 40); GX.poly(c, shade(roof, night ? .7 : 1.12), -a - o, -h + 2, 0, q - h + o, 0, top - (kind === 'dome' ? 0 : 0)); GX.poly(c, shade(roof, night ? .5 : .82), a + o, -h + 2, 0, q - h + o, 0, top); if (kind === 'dome') {const g = c.createRadialGradient(-10, -h - 26, 4, 0, -h - 10, 36); g.addColorStop(0, '#74c0fc'); g.addColorStop(1, '#1864ab'); c.fillStyle = g; c.beginPath(); c.ellipse(0, -h - 4, 29, 34, 0, Math.PI, 0); c.ellipse(0, -h - 4, 29, 12, 0, 0, Math.PI); c.fill();
+        c.strokeStyle = '#1864ab'; c.lineWidth = 2.6; c.lineJoin = 'round'; for (const r of [0, Math.PI]) {c.beginPath(); for (let i = 0; i < 3; i++) {const n = r - Math.PI / 2 + i * Math.PI * 2 / 3; c.lineTo(-22 + Math.cos(n) * 10, -h + 24 + Math.sin(n) * 10);} c.closePath(); c.stroke();}}}
+    if (sign && kind !== 'dec') {GX.spr(c, sign, 0, kind === 'hip' ? -h - 26 : -h + 6, 46);} if (lv > 1) for (let i = 1; i < lv; i++) GX.star(c, -12 + i * 12, q - 6, 6, 0); c.restore();};
+  const thumb = id => {const cv = document.createElement('canvas'); cv.width = 260; cv.height = 260; build(cv.getContext('2d'), id, 130, 200, 168, 1, 1, false); return `<img src="${cv.toDataURL()}" alt="" class="gxth">`;};
+  const isRoad = (x, y, n) => x === (n >> 1) || y === (n >> 1);
+  /* order of free tiles from the middle out, used for the class town */
+  const plots = n => {const a = [], m = n >> 1; for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) if (!isRoad(x, y, n)) a.push([x, y]); return a.sort((p, q) => Math.hypot(p[0] - m, p[1] - m) - Math.hypot(q[0] - m, q[1] - m) || p[0] - q[0] || p[1] - q[1]);};
+  /* o: n = tiles across, get() = {"x,y": [id, level]}, night(), hover(), tap(x, y) */
+  const view = (host, o) => {Object.values(B).forEach(b => [].concat(b[7] || []).forEach(GX.img)); /* load the pictures before the first card shows them */ let n = o.n, m = n >> 1, seen = {}; const fx = GX.bits(); let geo = {w: 60, x: 0, y: 0}, hov = null;
+    const S = GX.stage(host, (c, W, H, dt, t) => {
+      if (o.size && o.size() && o.size() !== n) {n = o.size(); m = n >> 1; seen = {}; const T0 = o.get(); for (const k in T0) seen[k + T0[k][0] + (T0[k][1] || 1)] = -9;}
+      const w = Math.min((W - 20) / n, (H - (o.top || 150)) * 2 / n, 190), ox = W / 2, oy = (H - n * w / 2) / 2 + (o.shift || 34), X = (a, b) => ox + (a - b) * w / 2, Y = (a, b) => oy + (a + b + 1) * w / 4, night = o.night && o.night(), T = o.get(); geo = {w, ox, oy};
+      const g = c.createLinearGradient(0, 0, 0, H); if (night) {g.addColorStop(0, '#1b1f4b'); g.addColorStop(1, '#5f5aa2');} else {g.addColorStop(0, '#74c9ff'); g.addColorStop(1, '#dff6ff');} c.fillStyle = g; c.fillRect(0, 0, W, H);
+      if (night) for (let i = 0; i < 50; i++) {c.globalAlpha = .4 + .5 * Math.sin(t * 2 + i); c.fillStyle = '#fff'; c.fillRect((i * 173) % W, (i * 71) % (H * .6), 2, 2);} c.globalAlpha = 1; for (let i = 0; i < 6; i++) GX.cloud(c, (i * 260 + t * (6 + i)) % (W + 240) - 120, 40 + i * 53 % (H * .5), 44 + i * 8, night ? 'rgba(255,255,255,.14)' : 'rgba(255,255,255,.8)');
+      /* the floating island */
+      const L = ox - n * w / 2, R = ox + n * w / 2, my = oy + n * w / 4, by = oy + n * w / 2, d = w * .5; GX.poly(c, night ? '#6b4a3a' : '#b08968', L, my, ox, by, ox, by + d * .95, L + w * .4, my + d * .8); GX.poly(c, night ? '#553829' : '#936d4e', R, my, ox, by, ox, by + d * .95, R - w * .4, my + d * .8); GX.poly(c, night ? '#3d7a4b' : '#5fbf5a', L, my, ox, by, ox, by + d * .3, L, my + d * .3); GX.poly(c, night ? '#326640' : '#4faa4b', R, my, ox, by, ox, by + d * .3, R, my + d * .3);
+      for (let s = 0; s < n * 2 - 1; s++) for (let a = 0; a < n; a++) {const b = s - a; if (b < 0 || b >= n) continue; const x = X(a, b), y = Y(a, b), rd = isRoad(a, b, n), hv = hov && hov[0] === a && hov[1] === b && o.can && o.can(a, b); GX.poly(c, rd ? (night ? '#5c6480' : '#adb5bd') : hv ? '#fff3bf' : (a + b) % 2 ? (night ? '#478a55' : '#8ce07a') : (night ? '#4d935b' : '#99e888'), x, y - w / 4, x + w / 2 + .5, y, x, y + w / 4 + .5, x - w / 2 - .5, y); if (rd && !(a === m && b === m)) {c.strokeStyle = 'rgba(255,255,255,.8)'; c.lineWidth = Math.max(1, w * .03); c.beginPath(); const e = a === m ? 1 : -1; c.moveTo(x + e * w * .1, y - w * .05); c.lineTo(x - e * w * .1, y + w * .05); c.stroke();}}
+      const cars = [['#ff6b6b', 0, .5], ['#ffd43b', 1, .4], ['#4dabf7', 0, .33]].slice(0, 1 + Math.min(2, Math.floor(Object.keys(T).length / 4))).map(([col, ax, v], i) => {const p = (t * v + i * 3.3) % (n * 2), f = p < n ? p : n * 2 - p, dir = p < n ? 1 : -1; return {car: 1, col, a: (ax ? f - .5 : m + dir * .18), b: (ax ? m - dir * .18 : f - .5), ax};});
+      const list = []; for (const k in T) {const [a, b] = k.split(',').map(Number); list.push({a, b, id: T[k][0], lv: T[k][1] || 1, k, tag: T[k][2]});} list.push(...cars); if (!o.live) for (let i = 0; i < 9; i++) {const a = (i * 5 + 1) % n, b = (i * 7 + 2) % n; if (!isRoad(a, b, n) && !T[a + ',' + b]) list.push({tree: 1, a, b});}
+      list.sort((p, q) => p.a + p.b - q.a - q.b);
+      for (const e of list) {const x = X(e.a, e.b), y = Y(e.a, e.b); if (e.car) {c.save(); c.translate(x, y); const s = w / 128, sx = e.ax ? 1 : -1; c.scale(s * sx, s); c.fillStyle = 'rgba(0,0,0,.2)'; c.beginPath(); c.ellipse(0, 3, 22, 9, 0, 0, 7); c.fill(); GX.poly(c, e.col, -20, -8, 14, 9, 14, -3, -20, -20); GX.poly(c, shade(e.col, .75), 14, 9, 24, 3, 24, -9, 14, -3); GX.poly(c, shade(e.col, 1.15), -20, -20, 14, -3, 24, -9, -10, -26); GX.poly(c, '#e7f5ff', -12, -17, 6, -8, 6, -17, -12, -26); GX.poly(c, shade(e.col, 1.2), -12, -26, 6, -17, 14, -22, -4, -31); c.fillStyle = '#212529'; for (const q of [-12, 8]) {c.beginPath(); c.arc(q, q * .5 - 1, 5, 0, 7); c.fill();} c.restore(); continue;}
+        if (e.tree) {GX.spr(c, '🌳', x, y + w * .06, w * .42); continue;} const id = e.k + e.id + e.lv; if (seen[id] == null) {seen[id] = t < .6 ? -9 : t; if (t >= .6) {fx.burst(x, y - w * .3, 22); if (o.live) fx.say(x, y - w * .9, B[e.id] ? B[e.id][0] : '');}} const gr = Math.min(1, (t - seen[id]) / .55); build(c, e.id, x, y, w, e.lv, t, night, Math.max(.02, gr)); if (e.tag) {c.fillStyle = e.tag === 'red' ? '#e03131' : '#1c7ed6'; c.fillRect(x + w * .3, y - w * .42, 2, w * .42); GX.poly(c, c.fillStyle, x + w * .3, y - w * .42, x + w * .47, y - w * .36, x + w * .3, y - w * .3);}}
+      if (night) {c.fillStyle = 'rgba(20,20,70,.12)'; c.fillRect(0, 0, W, H);} fx.draw(c, dt);
+    }, 30);
+    const tile = e => {const r = S.cv.getBoundingClientRect(), x = (e.clientX - r.left - geo.ox) / (geo.w / 2), y = (e.clientY - r.top - geo.oy) / (geo.w / 4), a = Math.floor((x + y) / 2), b = Math.floor((y - x) / 2); return a >= 0 && b >= 0 && a < n && b < n ? [a, b] : null;};
+    if (o.tap) {S.cv.onpointermove = e => {hov = tile(e);}; S.cv.onpointerleave = () => {hov = null;}; S.cv.onclick = e => {const p = tile(e); if (p) o.tap(...p);};}
+    return {at: (a, b) => {const r = S.cv.getBoundingClientRect(); return [r.left + geo.ox + (a - b) * geo.w / 2, r.top + geo.oy + (a + b + 1) * geo.w / 4];}, fx, hover: p => {hov = p;}};};
+  return {B, pts, roll, thumb, view, plots, isRoad, crate: n => store.set('towncrate', Math.min(12, (store.get('towncrate', 0) || 0) + n))};
+})();
+function town(set, st) {
+  if (!needs(set, st, 4)) return;
+  gameShell(set, st, {id: 'town', name: 'My Little Town', img: '🏡', unit: 'town points', good: 100,
+    how: ['Answer to <b>win a building</b>. You choose which one!', 'Tap the grass to <b>put it anywhere you like</b>. Put the same building on top of itself to make it bigger.', 'Your town is saved. Every other game you finish wins a <b>surprise crate</b> for your town.'],
+    run: ({box, end}) => {
+      const N = 9, VISIT = 10, T = store.get('town', {}) || {}, next = GX.questions(set), missed = []; let hold = null, left = VISIT, night = false, moving = null, sel = [4, 5]; box.classList.add('gxfull');
+      box.innerHTML = `<div class="gxhud"><span class="gxp"><b id="tnp">0</b> town points</span><span>Answers left <b id="tnl"></b></span><span class="gxr"><button type="button" id="tnn">🌙 Night</button> <button type="button" id="tnd">Finish</button></span></div><div class="gxtray" id="tray"></div>`;
+      const total = () => Object.values(T).reduce((a, b) => a + TOWN.pts(b[0], b[1]), 0), save = () => store.set('town', T);
+      const can = (a, b) => !TOWN.isRoad(a, b, N) && (hold ? !T[a + ',' + b] || (T[a + ',' + b][0] === hold && T[a + ',' + b][1] < 3) : !!T[a + ',' + b]);
+      const finish = () => {if (hold) return GX.toast(box, 'Put your building down first.'); end(total(), {title: 'Your town looks wonderful!', sub: 'town points in all', missed});};
+      const put = (a, b) => {const k = a + ',' + b; if (TOWN.isRoad(a, b, N)) return GX.toast(box, 'That is the road. Pick a grassy spot.');
+        if (hold) {if (!T[k]) T[k] = [hold, moving || 1]; else if (T[k][0] === hold && !moving && T[k][1] < 3) {T[k][1]++; GX.toast(box, '⭐ It grew bigger!');} else return GX.toast(box, 'Something is already there. Pick an empty spot.'); hold = null; moving = null; SFX.win(); save(); paint(); return;}
+        if (T[k]) {hold = T[k][0]; moving = T[k][1]; delete T[k]; SFX.pop(); paint();}};
+      const V = TOWN.view(box, {n: N, get: () => T, night: () => night, can, tap: put});
+      const full = () => Object.keys(T).length >= 64 && Object.values(T).every(b => b[1] >= 3);
+      const choose = (title, hidden) => {const ids = TOWN.roll(3); GX.pick(box, title, ids.map(id => [TOWN.B[id][6] === 'dec' ? '🌳' : '🏡', TOWN.B[id][0], TOWN.pts(id) + ' points', TOWN.thumb(id)]), i => {hold = ids[i]; moving = null; sel = null; paint(); if (hidden) save();});};
+      const paint = () => {$('#tnp').textContent = fmtN(total()); $('#tnl').textContent = left; const cr = store.get('towncrate', 0) || 0, tr = $('#tray');
+        if (hold) {tr.innerHTML = `<span class="gxhold">${TOWN.thumb(hold)}<b>${TOWN.B[hold][0]}</b> Tap the grass where it should go.</span><button type="button" id="tna">Place it for me</button>`; $('#tna').onclick = () => {const p = TOWN.plots(N).find(([a, b]) => !T[a + ',' + b]) || TOWN.plots(N).find(([a, b]) => can(a, b)); if (p) put(...p); else {hold = null; paint();}}; return;}
+        tr.innerHTML = `${left > 0 && !full() ? `<button type="button" class="primary big" id="tnq">Answer to win a building</button>` : ''}${cr ? `<button type="button" class="big" id="tnc">🎁 Open a crate (${cr})</button>` : ''}${left > 0 ? '' : '<b class="gxhold">Great visit! Move things around, then press Finish.</b>'}`;
+        if ($('#tnq')) $('#tnq').onclick = () => {tr.innerHTML = ''; GX.ask(box, set, next, {title: 'Answer to win a building!', missed, done: ok => {left--; if (ok) choose('Pick a building for your town!'); else {GX.toast(box, 'Good try! Here comes another chance.'); paint();}}});};
+        if ($('#tnc')) $('#tnc').onclick = () => {store.set('towncrate', cr - 1); tr.innerHTML = ''; choose('Your crate has 3 choices!');};};
+      $('#tnn').onclick = () => {night = !night; $('#tnn').innerHTML = night ? '☀️ Day' : '🌙 Night';}; $('#tnd').onclick = finish; paint(); if (window.TEST_HOOK) window.__W = {V, T};
+    }});
+}
+
+/* ===== The live class versions: Class Grand Prix, Mystery Boxes together, Build a town together.
+   Nothing is ever taken from a classmate: a gift gives to both, and a trade gives both a surprise. ===== */
+const FUN = {kart: 1, boxes: 1, town: 1};
+const teamAvg = g => {const t = teamTotals(g); return {red: t.rn ? Math.round(t.red / t.rn) : 0, blue: t.bn ? Math.round(t.blue / t.bn) : 0, rn: t.rn, bn: t.bn};};
+const funTeams = g => {if (!g.teams) return ''; const t = teamAvg(g), m = Math.max(1, t.red + t.blue); return `<div class="fteams"><b class="r">Red ${fmtN(t.red)}</b><span><i style="width:${t.red + t.blue ? t.red / m * 100 : 50}%"></i></span><b class="b">${fmtN(t.blue)} Blue</b></div>`;};
+/* every building the class has made, in the order it was built, on tiles from the middle out */
+const classTown = (g, h) => {const all = []; ranked(g).forEach(p => String(p.b || '').split(',').filter(Boolean).forEach(s => {const [t, id] = s.split(':'); if (TOWN.B[id]) all.push([+t, id, p.id, g.teams ? p.team : 0]);})); all.sort((a, b) => a[0] - b[0] || (a[2] < b[2] ? -1 : 1)); const N = h.N = all.length > 95 ? 13 : all.length > 60 ? 11 : all.length > 30 ? 9 : 7, P = TOWN.plots(N), T = {}; all.forEach((a, i) => {const [x, y] = P[i % P.length]; T[x + ',' + y] = [a[1], Math.min(3, 1 + Math.floor(i / P.length)), a[3]];}); return T;};
+const funBoard = (b, g, rs) => {
+  if (!b.querySelector('.funb')) {b.innerHTML = `<div class="funb"><div class="funmain gxfull gplay" id="funm"></div><div class="funside"><div id="funt"></div><div class="lead" id="funl"></div><div class="feed"><div class="label">Class news</div><div id="funf"></div></div></div></div>`; const h = $('#funm'); h._g = g; h._rs = rs;
+    if (g.mode === 'town') TOWN.view(h, {n: 7, size: () => h.N, live: 1, top: 130, get: () => h._T || {}}); else funTrack(h);}
+  const h = $('#funm'); h._g = g; h._rs = rs; if (g.mode === 'town') h._T = classTown(g, h);
+  $('#funt').innerHTML = funTeams(g); $('#funl').innerHTML = rs.slice(0, 8).map((p, i) => `<div class="lrow"><span class="rk">${i + 1}</span><span class="nm">${p.gear || ''} ${pname(p)}</span><b>${fmtN(p.score)}</b></div>`).join('') || '<p class="tip">Waiting for the first answer…</p>';
+  $('#funf').innerHTML = Object.values(g.feed || {}).sort((a, c) => c.t - a.t).slice(0, 5).map(f => `<p>${esc(f.msg)}</p>`).join('') || '<p class="tip">Nothing yet…</p>';
+};
+/* the big screen for the race and the boxes: everyone on one winding road through the hills */
+const funTrack = h => {const pos = {}; GX.stage(h, (c, W, H, dt, t) => {const g = h._g, rs = h._rs || [], top = Math.max(g.mode === 'kart' ? 3000 : 1500, ...rs.map(p => p.score)) * 1.06, bg = c.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#74c9ff'); bg.addColorStop(.3, '#d8f5ff'); c.fillStyle = bg; c.fillRect(0, 0, W, H); for (let i = 0; i < 5; i++) GX.cloud(c, (i * 300 + t * 9) % (W + 200) - 100, 34 + i * 19, 44, 'rgba(255,255,255,.9)');
+    c.fillStyle = '#8fd3a5'; c.beginPath(); c.moveTo(0, H); for (let x = 0; x <= W + 30; x += 30) c.lineTo(x, H * .24 - Math.sin(x / 140) * 26 - Math.sin(x / 57) * 9); c.lineTo(W, H); c.fill(); c.fillStyle = '#7ed957'; c.fillRect(0, H * .27, W, H);
+    const P = f => {f = Math.max(0, Math.min(1, f)); const r = f * 4, k = Math.min(3, Math.floor(r)), u = r - k, e = 70, y0 = H * .9 - k * H * .185, x = k % 2 ? W - e - u * (W - e * 2) : e + u * (W - e * 2); return [x, y0 - (u > .86 && k < 3 ? (u - .86) / .14 * H * .0925 : 0) - (u < .14 && k ? -(.14 - u) / .14 * H * .0925 : 0)];};
+    const line = (w, col, d) => {c.strokeStyle = col; c.lineWidth = w; c.lineJoin = c.lineCap = 'round'; c.setLineDash(d || []); c.beginPath(); for (let i = 0; i <= 160; i++) c.lineTo(...P(i / 160)); c.stroke(); c.setLineDash([]);}; line(62, '#5fbf5a'); line(54, '#fff'); line(46, '#6b7280'); line(3, 'rgba(255,255,255,.8)', [16, 18]);
+    [['🌳', .1, .36, 70], ['🏡', .3, .37, 70], ['🌳', .55, .36, 80], ['🌷', .8, .37, 40], ['🌳', .5, .56, 50], ['🌸', .25, .74, 40], ['🎡', .9, .4, 90]].forEach(([e, x, y, s]) => GX.spr(c, e, W * x, H * y, s)); GX.spr(c, '🏆', P(1)[0], P(1)[1] - 22, 56);
+    const sz = rs.length > 16 ? 46 : 60; [...rs].reverse().forEach(p => {const f = p.score / top; pos[p.id] = pos[p.id] == null ? f : pos[p.id] + (f - pos[p.id]) * Math.min(1, dt * 1.6); const [x, y] = P(pos[p.id]), hr = heroOf(p.gear || HEROES[hue(p.name) % HEROES.length][0]); kartDraw(c, x, y + 10 + (hue(p.name) % 5 - 2) * 5, sz, g.teams ? (p.team === 'red' ? '#e03131' : '#1c7ed6') : hr[2], hr[0], 0, p.name, 0, t);});}, 30);};
+/* a student's own screen. env: {box, set, get() = game, me, add(points), mate(id, points), feed(msg, to), saw(ok), build(id), now()} */
+const funPlay = env => {
+  const {box, set, me} = env, g0 = env.get(), mode = g0.mode, next = GX.questions(set), mineP = () => (env.get().players || {})[me] || {}; let K = null, dead = false, asked = 0;
+  const alive = () => !dead && box.isConnected && env.get() && env.get().state === 'play', friends = () => {const g = env.get(), p = mineP(), a = ranked(g).filter(x => x.id !== me && x.on !== false), tm = g.teams ? a.filter(x => x.team === p.team) : a; return shuffle(tm.length ? tm : a).slice(0, 6);};
+  const amt = {kart: 250, boxes: 300, town: 40}[mode];
+  const social = (kind, go) => {const f = friends(); if (!f.length) {env.add(amt); GX.toast(box, `Everyone is busy, so you got +${amt}!`); return go();}
+    GX.pick(box, kind === 'gift' ? 'Send a gift! Who gets it?' : 'Trade surprises! With whom?', f.map(p => [p.gear || heroOf(HEROES[hue(p.name) % HEROES.length][0])[0], p.name, '']), i => {const p = f[i], mn = mineP().name;
+      if (kind === 'gift') {env.mate(p.id, amt); env.add(Math.round(amt * .6)); env.feed(`🎁 ${mn} sent ${p.name} a gift`, p.id, amt); GX.toast(box, `🎁 ${esc(p.name)} got +${amt}, and you got +${Math.round(amt * .6)} for being kind!`);}
+      else {const a = Math.round(amt * (.5 + Math.random() * 1.5)), b = Math.round(amt * (.5 + Math.random() * 1.5)); env.mate(p.id, b); env.add(a); env.feed(`🔄 ${mn} and ${p.name} traded surprises`, p.id, b); GX.toast(box, `🔄 You got +${a} and ${esc(p.name)} got +${b}!`);} go();});};
+  box.classList.add('gxfull', 'gplay'); 
+  if (mode === 'kart') {let sent = 0, dist0 = null; const hd = document.createElement('div'); box.innerHTML = ''; hd.className = 'gxlive'; box.appendChild(hd);
+    K = kartEngine(hd, {set, hero: mineP().gear || HEROES[hue(mineP().name || '') % HEROES.length][0], theme: hue(String(g0.endsAt || '')) % 3, gate: 380, onAnswer: env.saw, onMeters: m => {if (!alive()) return; const d = Math.round(m - sent); if (d > 0) {sent += d; env.add(d);}},
+      rivals: () => {const g = env.get(), s = mineP().score || 0; return ranked(g).filter(p => p.id !== me).map(p => {const h = heroOf(p.gear || HEROES[hue(p.name) % HEROES.length][0]); return {e: h[0], n: p.name, col: g.teams ? (p.team === 'red' ? '#e03131' : '#1c7ed6') : h[2], h: hue(p.name), d: K ? K.meters() + (p.score - s) : 0};});},
+      place: () => {const rs = ranked(env.get()); return `${ord(rs.findIndex(x => x.id === me) + 1)} of ${rs.length} · ${fmtN(mineP().score || 0)} m`;},
+      extra: () => {const gift = Math.random() < .5; return {o: gift ? ['🎁', 'Gift', `+${amt} for a friend`] : ['🔄', 'Trade', 'You both get a surprise'], wait: go => social(gift ? 'gift' : 'trade', go)};}}); if (window.TEST_HOOK) window.__K = K;}
+  else {
+    box.innerHTML = `<div class="gxhud"><span class="gxp"><b id="fsc">0</b> points</span><span id="frk"></span><span class="gxr"></span></div>`; if (mode === 'town') TOWN.view(box, {n: 7, size: () => box.N, live: 1, top: 130, get: () => box._T || {}}); else {box._g = g0; box._rs = ranked(g0); funTrack(box);}
+    const R = [['🪙', '+100 points', '', 100, 26], ['💰', '+250 points', '', 250, 20], ['💎', '+600 points!', '', 600, 9], ['🎁', 'Gift', 'for a friend and you', 'gift', 20], ['🔄', 'Trade', 'you both get a surprise', 'trade', 16], ['✨', 'Double next box', '', 'x2', 9], ['🌟', 'JACKPOT +1,500', '', 1500, 2]]; let dbl = 1;
+    const roll = () => {let x = Math.random() * R.reduce((a, r) => a + r[4], 0); return R.find(r => (x -= r[4]) < 0) || R[0];}, turn = () => {if (alive()) setTimeout(() => alive() && loop(), mode === 'town' ? 900 : 350);};
+    const loop = () => GX.ask(box, set, next, {title: mode === 'town' ? 'Answer to build!' : 'Answer to open a box!', done: ok => {env.saw(ok); if (!alive()) return; if (!ok) return turn(); asked++;
+      if (mode === 'town') {if (asked % 4 === 0) return social('gift', turn); const ids = TOWN.roll(3); GX.pick(box, 'What should we build?', ids.map(id => ['🏡', TOWN.B[id][0], TOWN.pts(id) + ' points', TOWN.thumb(id)]), i => {env.build(ids[i]); env.add(TOWN.pts(ids[i])); env.feed(`🏗️ ${mineP().name} built: ${TOWN.B[ids[i]][0]}`); SFX.win(); turn();}); return;}
+      env.add(50); const r3 = [roll(), roll(), roll()]; GX.pick(box, 'Pick a mystery box!', r3, i => {const r = r3[i]; if (typeof r[3] === 'number') {env.add(r[3] * dbl); if (r[3] * dbl >= 600) {confetti(box, 90); env.feed(`💎 ${mineP().name} found ${fmtN(r[3] * dbl)} points!`);} dbl = 1; return turn();} if (r[3] === 'x2') {dbl = 2; GX.toast(box, 'Your next points box counts double!'); return turn();} social(r[3], turn);}, true);}}); setTimeout(() => alive() && loop(), 700);}
+  return {tick: g => {if (mode === 'town') box._T = classTown(g, box); else {box._g = g; box._rs = ranked(g);} const a = box.querySelector('#fsc'); if (a) {a.textContent = fmtN(mineP().score || 0); const rs = ranked(g), t = g.teams ? teamAvg(g) : null; box.querySelector('#frk').textContent = t ? `${mineP().team === 'red' ? 'Red' : 'Blue'} team · Red ${fmtN(t.red)}, Blue ${fmtN(t.blue)}` : `${ord(rs.findIndex(x => x.id === me) + 1)} of ${rs.length}`;}}, stop: () => {dead = true; if (K) K.stop(); box.classList.remove('gxfull', 'gplay');}, toast: s => GX.toast(box, s)};
+};
+
+/* ===== JUICE: what every classic game shares: a moving picture behind it, a buddy who cheers, and gifts that fly by.
+   The scene sits outside #gp, so a game can redraw itself freely. ===== */
+const JUICE = (() => {
+  const S = {
+    meadow: {sky: ['#5cc4ff', '#d9f6ff'], h: ['#a5dd9b', '#7fcf6d', '#62bd55'], sp: ['🌳', '🌷', '🏡', '🌸', '🌳'], cl: 1},
+    candy: {sky: ['#b197fc', '#ffd6e8'], h: ['#e5b8f4', '#c3a6ff', '#9f86ff'], sp: ['🌸', '🌷', '🍄', '🌸', '🎈'], cl: 1},
+    reef: {sky: ['#38bdf8', '#0b5fa5'], h: ['#0e6fb8', '#0b5c9c', '#e9c98a'], sp: ['🐚', '🦀', '🐚'], sw: ['🐠', '🐟', '🐠', '🐢', '🐳'], bub: 1},
+    sea: {sky: ['#7ad7ff', '#e6fbff'], h: ['#3fb8e8', '#1f9ed6', '#0f86bf'], sp: [], sw: ['🐟', '⛵', '🐳'], cl: 1, wave: 1},
+    dusk: {sky: ['#4c3a9e', '#ff9e7a'], h: ['#7a5bb5', '#5b4699', '#3f3480'], sp: ['🌳', '🏡', '🌳'], st: 1},
+    party: {sky: ['#3b1d8f', '#b14bd8'], h: ['#5e2bb0', '#4a1f96', '#371579'], sp: ['🎡', '🎈', '🎁', '🎈'], st: 1, bub: 2},
+    field: {sky: ['#4aa8ff', '#cdeeff'], h: ['#8fd08a', '#57b562', '#3a9a4b'], sp: ['🌳', '🌳', '🌳'], cl: 1}};
+  const WHICH = {whack: 'meadow', maze: 'meadow', wsearch: 'meadow', chef: 'meadow', pilot: 'dusk', balloon: 'meadow', match: 'candy', paint: 'candy', fuzz: 'candy', memory: 'reef', trail: 'sea', spin: 'party', factfib: 'dusk', chests: 'party', soccer: 'field', hockey: 'field', baseball: 'field', football: 'field', hoops: 'field', race: 'field'};
+  const draw = s => (c, W, H, dt, t) => {const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, s.sky[0]); g.addColorStop(1, s.sky[1]); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    if (s.st) for (let i = 0; i < 44; i++) {c.globalAlpha = .35 + .5 * Math.abs(Math.sin(t + i)); c.fillStyle = '#fff'; c.beginPath(); c.arc((i * 197) % W, (i * 83) % (H * .6), 1 + i % 3 * .6, 0, 7); c.fill();} c.globalAlpha = 1;
+    if (s.cl) for (let i = 0; i < 6; i++) GX.cloud(c, (i * 270 + t * (7 + i * 2)) % (W + 260) - 130, 50 + (i * 67) % (H * .45), 46 + i * 9 % 34, 'rgba(255,255,255,.75)');
+    s.h.forEach((col, j) => {c.fillStyle = col; c.beginPath(); c.moveTo(0, H); const y = H * (.72 + j * .1); for (let x = 0; x <= W + 20; x += 20) c.lineTo(x, y + Math.sin(x / (170 - j * 30) + j * 2 + (s.wave ? t * (.8 + j * .4) : 0)) * (s.wave ? 9 : 24)); c.lineTo(W, H); c.fill(); if (j === 1) s.sp.forEach((e, i) => GX.spr(c, e, W * ((i + .5) / s.sp.length), H * .84, /[🌳🏡🎡]/u.test(e) ? 120 : 52, Math.sin(t + i) * .03));});
+    (s.sw || []).forEach((e, i) => {const w = W + 200, x = (i * 331 + t * (18 + i * 7)) % w - 100; GX.spr(c, e, W - x, s.wave ? H * .8 + Math.sin(t + i) * 6 : H * (.25 + i * .14) + Math.sin(t + i) * 14, e === '🐳' ? 90 : 56);});
+    if (s.bub) for (let i = 0; i < 26; i++) {const r = 5 + i * 7 % 16, y = H - ((t * (16 + i % 5 * 8) + i * 97) % (H + 60)); c.globalAlpha = s.bub === 2 ? .22 : .35; c.fillStyle = s.bub === 2 ? ['#ffd43b', '#ff8787', '#74c0fc', '#fff'][i % 4] : '#fff'; c.beginPath(); c.arc((i * 149 + Math.sin(t + i) * 14) % W, y, r, 0, 7); c.fill();} c.globalAlpha = 1;};
+  let wrap = null, right = 0, gifts = 0;
+  const start = (w, id) => {wrap = w; right = gifts = 0; const s = S[WHICH[id]]; if (!s) return; w.classList.add('juicy'); GX.stage(w.querySelector('.gscene'), draw(s), 24); const b = w.querySelector('.gbud'), h = HEROES[rnd(HEROES.length)]; b.innerHTML = icon(h[0]); };
+  const hit = ok => {if (!wrap || !wrap.isConnected) return; const b = wrap.querySelector('.gbud'); if (b) {b.classList.remove('yay', 'aw'); void b.offsetWidth; b.classList.add(ok ? 'yay' : 'aw');} if (ok && ++right % 5 === 0 && gifts < 2) fly();};
+  const say = (txt, cls = '') => {if (!wrap || !wrap.isConnected) return; const d = document.createElement('div'); d.className = 'gshout ' + cls; d.setAttribute('role', 'status'); d.textContent = txt; wrap.appendChild(d); setTimeout(() => d.remove(), 1600);};
+  /* a gift floats across; catching it wins a crate for the town. It never costs anything to miss it. */
+  const fly = () => {gifts++; const f = document.createElement('button'); f.type = 'button'; f.className = 'gflyer'; f.setAttribute('aria-label', 'Catch the flying gift'); f.style.top = 18 + rnd(45) + '%'; f.innerHTML = icon('🎈') + icon('🎁'); const was = document.activeElement;
+    f.onpointerdown = e => {e.preventDefault(); e.stopPropagation(); if (f.dataset.d) return; f.dataset.d = 1; TOWN.crate(1); SFX.coin(); say('You caught a crate for your town!'); f.classList.add('got'); if (was && was.isConnected && was.tagName === 'INPUT') was.focus(); setTimeout(() => f.remove(), 350);}; f.onclick = f.onpointerdown; wrap.appendChild(f); setTimeout(() => f.remove(), 9000);};
+  return {start, hit, say, fly};
+})();
+/* ===== Mystery Boxes: answer, pick 1 of 3 chests, open it. Luck, choice, power-ups and friendly buddies. The clock and the buddies wait while a chest is open.
+   The points box is #chsc, not #sc: FX counts every rise of #sc as a right answer, and chest prizes are not answers. ===== */
+function chests(set, st) {
+  if (!needs(set, st, 4)) return;
+  gameShell(set, st, {id: 'chests', name: 'Mystery Boxes', img: '🎁', unit: 'points', good: 1500,
+    how: ['Answer the question. Every <b>right answer</b> lets you pick <b>1 of 3 mystery boxes</b>.', 'Boxes hide points, double-point power-ups, extra time, shields, gifts and swap offers.', 'Luck matters, so anyone can win. The clock stops while you choose. Can you pass your buddies?'],
+    levels: [['Relaxed', '90 seconds'], ['Quick', '60 seconds'], ['Speedy', '45 seconds']],
+    run: ({box, level, end}) => {
+      const missed = [], typed = !!set.spell, gen = qGen(set);
+      let score = 0, streak = 0, dbl = 0, shield = 0, deck = [], q = null, busy = true, paused = false, over = false, opened = 0, left = [90, 60, 45][level], last = performance.now(), budT = 0;
+      const bud = [['🦊', 'Fox'], ['🐻', 'Bear'], ['🐧', 'Penguin'], ['🐸', 'Frog']].map(([e, n]) => ({e, n, s: 0, r: .7 + Math.random() * .8}));
+      /* [picture, words, what it does, how common] */
+      const REW = [['coin', '+100 points', 100, 28], ['💰', '+250 points', 250, 20], ['💎', '+600 points!', 600, 9], ['⚡', 'Double points for 3 turns', 'x2', 12], ['⏰', '+8 seconds', 'time', 10], ['🛡️', 'Shield: keeps your streak safe', 'shield', 8], ['🎈', 'A gift from a buddy: +300', 300, 6], ['🔄', 'Swap offer', 'swap', 8], ['🌟', 'JACKPOT! +2,000', 2000, 2]];
+      const roll = () => {let x = Math.random() * REW.reduce((a, r) => a + r[3], 0); return REW.find(r => (x -= r[3]) < 0) || REW[0];};
+      const board = () => [{e: '⭐', n: 'You', s: score, me: 1}, ...bud].sort((a, b) => b.s - a.s);
+      box.innerHTML = `<div class="hud"><span>Points <b id="chsc">0</b></span><span>Streak <b id="chsk">0</b></span><span>Time <b id="chtl"></b></span><span>Boxes left <b id="chn">20</b></span><span id="pw"></span></div>
+        <div class="chwrap"><div class="chmain"><div class="chq" id="chq"></div><div id="cha"></div><div id="chfb" role="status"></div></div><aside class="chlb" id="chlb" aria-label="Scoreboard"></aside></div><div class="chpick" id="chpick" role="dialog" aria-label="Pick a box" hidden></div>`;
+      const paint = () => {$('#chsc').textContent = fmtN(score); $('#chsk').textContent = streak;
+        $('#pw').innerHTML = (dbl ? `<i class="chpw">⚡ Double (${dbl})</i>` : '') + (shield ? '<i class="chpw">🛡️ Shield</i>' : '');
+        $('#chlb').innerHTML = '<b>Scoreboard</b>' + board().map((x, i) => `<div class="${x.me ? 'me' : ''}"><span>${i + 1}</span><span>${x.e}</span><b>${x.n}</b><em>${fmtN(x.s)}</em></div>`).join('');};
+      const add = n => {score += n * (dbl ? 2 : 1);};
+      const finish = title => {over = true; const pos = board().findIndex(x => x.me); end(score, {title: (title ? title + ' ' : '') + (pos ? `You finished ${['', '2nd', '3rd', '4th', '5th'][pos]} of 5!` : '🏆 You came in first!'), sub: 'points', missed});};
+      /* 20 chests at most, so a quick child's game does not go on forever */
+      const nextQ = () => {if (over) return; if (opened >= 20) return finish('All 20 boxes are open!'); $('#chpick').hidden = true; $('#chpick').innerHTML = ''; $('#chfb').innerHTML = ''; paused = busy = false;
+        if (typed) {if (!deck.length) deck = shuffle(keys(set.cards.length)); const k = deck.pop(); qMark(set, k); q = {k, right: set.cards[k][1]};
+          $('#chq').innerHTML = `<span>${set.homo ? 'Which spelling fits?' : 'Spell the whole word'}</span>${esc(set.cards[k][0])}`;
+          $('#cha').innerHTML = `<form id="chf" class="chform">${canSay ? '<button type="button" id="chh">🔊 Hear it</button>' : ''}<input id="chi" class="ansin" type="text" aria-label="Type the word" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="primary">Check</button></form>`;
+          $('#chf').onsubmit = e => {e.preventDefault(); if (!busy && $('#chi').value.trim()) judge(sameSpelling($('#chi').value, q.right));};
+          if (canSay) {$('#chh').onclick = () => {sayWord(set, k); $('#chi').focus();}; sayWord(set, k);} $('#chi').focus();}
+        else {q = gen(); $('#chq').innerHTML = qHTML(set, q.k, q.prompt, set.vocab ? 1 : 0); const o = [...new Set(q.opts)];
+          $('#cha').innerHTML = `<div class="chopts">${o.map((v, i) => `<button type="button" data-o="${i}"><span dir="auto">${esc(v)}</span></button>`).join('')}</div>`;
+          $('#cha').querySelectorAll('button').forEach(b => {b._ok = o[+b.dataset.o] === q.right; b.onclick = () => {if (!busy) judge(b._ok, b);};});}};
+      const judge = (ok, btn) => {busy = true; FX.answer(ok); $('#cha').querySelectorAll('button,input').forEach(b => {if (b._ok) b.classList.add('good'); b.disabled = true;});
+        if (ok) {streak++; add(50 + Math.min(streak, 10) * 5); paint(); paused = true; later(pickChest, 1000); return;}
+        missed.push(q.k); if (btn) btn.classList.add('bad'); if (shield) shield = 0; else streak = 0; paint();
+        $('#chfb').innerHTML = `<div class="fb bad">The answer is <b dir="auto">${esc(q.right)}</b></div>`; later(nextQ, 1800);};
+      const pickChest = () => {const rw = [roll(), roll(), roll()], pk = $('#chpick'); pk.hidden = false;
+        pk.innerHTML = `<h3>Right! Pick a box</h3><div class="chrow">${rw.map((r, i) => `<button type="button" class="chbox" aria-label="Box ${i + 1}"><span class="cho">🎁</span><small>Box ${i + 1}</small></button>`).join('')}</div><div id="chx" role="status"></div>`;
+        const cs = [...pk.querySelectorAll('.chbox')]; cs[0].focus();
+        cs.forEach((b, i) => b.onclick = () => {const r = rw[i]; $('#chn').textContent = 20 - ++opened; cs.forEach((c, j) => {c.disabled = true; c.classList.add(j === i ? 'chopen' : 'chpeek'); c.querySelector('.cho').innerHTML = icon(rw[j][0]); c.querySelector('small').textContent = rw[j][1];});
+          if (r[2] === 'swap') return swap();
+          if (typeof r[2] === 'number') {add(r[2]); if (r[2] >= 600) confetti(pk, 90);} if (r[2] === 'time') left += 8; if (r[2] === 'shield') shield = 1;
+          if (r[2] === 'x2') dbl = 3; else if (dbl) dbl--; paint(); later(nextQ, 1500);});};
+      /* a swap can only help: it is offered by a buddy who is ahead; when nobody is, it turns into points */
+      const swap = () => {const up = bud.filter(b => b.s > score), x = $('#chx'); if (dbl) dbl--;
+        if (!up.length) {score += 300; paint(); x.innerHTML = '<p class="chswap">You are in the lead, so no swap is needed. Take +300 points!</p>'; later(nextQ, 2200); return;}
+        const b = up[rnd(up.length)]; x.innerHTML = `<div class="chswap"><p>${b.e} <b>${b.n}</b> has <b>${fmtN(b.s)}</b> points and you have <b>${fmtN(score)}</b>. Swap scores?</p><button type="button" class="primary" id="swy">Swap!</button> <button type="button" id="swn">Keep mine</button></div>`;
+        $('#swy').focus(); $('#swy').onclick = () => {[score, b.s] = [b.s, score]; paint(); nextQ();}; $('#swn').onclick = () => {paint(); nextQ();};};
+      timers.push(setInterval(() => {const now = performance.now(), dt = (now - last) / 1000; last = now; if (paused || over) return; left -= dt; budT += dt; $('#chtl').textContent = mmss(Math.max(0, left));
+        if (budT > 3) {budT = 0; bud.forEach(b => {b.s += Math.round((40 + Math.random() * 160) * b.r);}); paint();}
+        if (left <= 0) finish('');}, 200));
+      paint(); nextQ();
     }});
 }
 
@@ -10682,7 +11180,7 @@ function sportGame(set, st, cfg) {
   if (!needs(set, st, 2)) return;
   gameShell(set, st, {id: cfg.id, name: cfg.name, img: cfg.img, unit: cfg.unit, how: cfg.how, levels: cfg.levels,
     run: ({box, level, end}) => {
-      const next = qGen(set), missed = []; let pts = 0, balls = 0, busy = false;
+      const next = qGen(set), missed = []; let pts = 0, balls = 0, busy = false, rts = 0, golds = 0, gold = false;
       box.innerHTML = `<div class="hud wide"><span>${cfg.unitLabel} <b id="sc">0</b></span><span class="toks" id="bk"></span><span>Time <b id="tl">1:30</b></span></div>
         <div class="arena"><div class="q gq qb"></div>
         <div class="fieldwrap"><div class="scene sc-${cfg.id}" id="fs">${cfg.scene(level)}<div class="callout" id="co"></div></div>
@@ -10696,9 +11194,9 @@ function sportGame(set, st, cfg) {
       };
       const api = {
         fs: $('#fs'), level,
-        use: () => {if (!balls) return false; balls--; draw(); return true;},
+        use: () => {if (!balls) return false; balls--; gold = golds > 0; if (gold) golds--; api.fs.classList.toggle('goldball', gold); draw(); return true;},
         result: (p, msg, good) => {
-          busy = true; pts += p; $('#sc').textContent = pts;
+          busy = true; if (gold && p) {p *= 2; msg += ' ×2'; confetti(api.fs, 60);} gold = false; api.fs.classList.toggle('goldball', golds > 0); pts += p; $('#sc').textContent = pts;
           co.className = 'callout ' + (good ? 'good' : 'bad'); co.textContent = msg; draw();
           if (good) {api.fs.classList.remove('cheer'); void api.fs.offsetWidth; api.fs.classList.add('cheer');}
           later(() => {busy = false; co.className = 'callout'; co.textContent = ''; ctl.reset && ctl.reset(); draw();}, 1500);
@@ -10708,7 +11206,7 @@ function sportGame(set, st, cfg) {
       const ctl = cfg.setup(api, level);
       act.onclick = () => {if (!busy) {ctl.press(); draw();}};
       key = e => {if (e.key === ' ' || e.key === 'Enter') {if (document.activeElement && document.activeElement.classList.contains('opt')) return; e.preventDefault(); act.click();} else {const x = +e.key, o = box.querySelectorAll('.qb .opt'); if (x >= 1 && x <= o.length && !o[x - 1].disabled) o[x - 1].click();}};
-      tokenQuiz(box, set, next, missed, () => {balls++; draw();});
+      tokenQuiz(box, set, next, missed, () => {balls++; if (++rts % 3 === 0) {golds++; api.fs.classList.add('goldball'); JUICE.say('Golden ball! Next shot counts double');} draw();});
       draw();
       clock($('#tl'), 90, () => end(pts, {title: cfg.title, sub: cfg.unit, missed}));
     }});
@@ -11042,7 +11540,7 @@ const MAZE_SHAPES = {
 function maze(set, st) {
   if (!needs(set, st, 2)) return;
   gameShell(set, st, {id: 'maze', name: 'Maze masters', img: 'maze', lower: true,
-    how: ['Guide your explorer to the <b>trophy</b>. Use arrow keys, the arrow pad, swipes, or tap a square next to you.', 'Locked gates 🔒 open when you answer the question. Wrong answers add 5 seconds.', 'Dark maze: you can only see nearby. Key hunt: grab all 3 keys before the exit opens!'],
+    how: ['Guide your explorer to the <b>trophy</b>. Use arrow keys, the arrow pad, swipes, or tap a square next to you.', 'Locked gates 🔒 open when you answer the question. Each ★ takes <b>2 seconds off</b>; wrong answers add 5.', 'Dark maze: you can only see nearby. Key hunt: grab all 3 keys before the exit opens!'],
     levels: [['Easy', 'Small maze'], ['Medium', 'Bigger maze'], ['Hard', 'Giant maze']],
     picks: {label: 'Maze type', opts: [['classic', '🟩 Classic'], ['heart', '❤️ Heart'], ['diamond', '💎 Diamond'], ['orb', '⚪ Circle'], ['fog', '🌑 Dark maze'], ['keys', '🔑 Key hunt']]},
     run: ({box, level, pick, end}) => {
@@ -11060,6 +11558,7 @@ function maze(set, st) {
       const gates = new Set(keys(G).map(g => path[Math.round((g + 1) * (path.length - 1) / (G + 1))])); gates.delete(s0); gates.delete(goal);
       const keySpots = new Set();
       if (pick === 'keys') {const ends = [...seen].filter(i => i !== s0 && i !== goal && !gates.has(i) && nb(i).filter(([, w]) => !W[i][w]).length === 1); shuffle(ends).slice(0, 3).forEach(i => keySpots.add(i));}
+      const stars = new Set(shuffle([...seen].filter(i => i !== s0 && i !== goal && !gates.has(i) && !keySpots.has(i))).slice(0, [5, 8, 12][level]));
       const open = new Set(), got = new Set(); let pos = s0, asking = null, deck = []; const missed = [];
       box.innerHTML = `<div class="hud"><span>Time <b id="tl">0.0</b></span><span>Gates <b id="go2">0 / ${gates.size}</b></span>${pick === 'keys' ? `<span>Keys <b id="ky">0 / ${keySpots.size}</b></span>` : ''}</div>
         <div class="mazebox"><div class="mzwrap"><div class="maze2 ${pick}" id="mz" data-nokb role="img" aria-label="Maze. Use the arrow keys or the arrow buttons to move." style="--c:${C};--r:${R}">${keys(C * R).map(i => IN.has(i) ? `<div class="cell${W[i].t ? ' t' : ''}${W[i].r ? ' r' : ''}${W[i].b ? ' b' : ''}${W[i].l ? ' l' : ''}" data-i="${i}"></div>` : '<div class="void"></div>').join('')}</div></div>
@@ -11071,7 +11570,7 @@ function maze(set, st) {
         const px = pos % C, py = pos / C | 0;
         for (const i of cellsIn) {
           const c = cells[i]; c.classList.toggle('me', i === pos); c.classList.toggle('goal', i === goal);
-          c.classList.toggle('gate', gates.has(i) && !open.has(i)); c.classList.toggle('key', keySpots.has(i) && !got.has(i));
+          c.classList.toggle('gate', gates.has(i) && !open.has(i)); c.classList.toggle('key', keySpots.has(i) && !got.has(i)); c.classList.toggle('mstar', stars.has(i));
           c.classList.toggle('locked', i === goal && pick === 'keys' && got.size < keySpots.size);
           if (pick === 'fog') {const dd = Math.max(Math.abs(i % C - px), Math.abs((i / C | 0) - py)); c.classList.toggle('dark', dd > 2); c.classList.toggle('dim', dd === 2);}
         }
@@ -11095,7 +11594,7 @@ function maze(set, st) {
       const ways = () => {const n = nb(pos).filter(([, w]) => !W[pos][w]).map(([j]) => {const dx = j % C - pos % C, dy = (j / C | 0) - (pos / C | 0); return dx > 0 ? 'right' : dx < 0 ? 'left' : dy > 0 ? 'down' : 'up';});
         const gx = goal % C - pos % C, gy = (goal / C | 0) - (pos / C | 0); return `Open: ${n.join(', ')}. Trophy is ${[gy < 0 ? -gy + ' up' : gy > 0 ? gy + ' down' : '', gx > 0 ? gx + ' right' : gx < 0 ? -gx + ' left' : ''].filter(Boolean).join(' and ')}.`;};
       const step = j => {
-        pos = j; setTimeout(() => pos !== goal && asking === null && say(ways()), 50); if (keySpots.has(j) && !got.has(j)) {got.add(j); $('#ky').textContent = `${got.size} / ${keySpots.size}`; gb.innerHTML = '<div class="q"><div class="fb good" style="margin:0">🔑 Got a key!</div></div>';}
+        pos = j; if (stars.delete(j)) {if (t.t() > 2.5) t.add(-2); SFX.coin(); JUICE.say('-2 seconds!');} setTimeout(() => pos !== goal && asking === null && say(ways()), 50); if (keySpots.has(j) && !got.has(j)) {got.add(j); $('#ky').textContent = `${got.size} / ${keySpots.size}`; gb.innerHTML = '<div class="q"><div class="fb good" style="margin:0">🔑 Got a key!</div></div>';}
         draw();
         if (pos === goal) {
           if (pick === 'keys' && got.size < keySpots.size) {gb.innerHTML = `<div class="q"><div class="fb bad" style="margin:0">The exit is locked. Find ${keySpots.size - got.size} more key${keySpots.size - got.size > 1 ? 's' : ''}!</div></div>`; return;}
@@ -11322,6 +11821,42 @@ function listen(set, st) {
       };
       $('#lf').onsubmit = e => {e.preventDefault(); if (done || !inp.value.trim()) return; show(sameSpelling(inp.value, word));};
       $('#skip').onclick = () => show(false);
+    };
+    ask();
+  };
+  begin();
+}
+
+/* ----- Spelling: Word pyramid (p / pe / peo / peop / people) ----- */
+function pyramid(set, st) {
+  const n = set.cards.length;
+  const begin = () => {
+    const queue = shuffle(keys(n)).slice(0, Math.min(8, n)), total = queue.length; let right = 0; const missed = [];
+    const ask = () => {
+      clear();
+      if (!queue.length) return roundEnd(st, set, 'Pyramids built!', right, total, missed, begin, 'pyramid');
+      const k = queue.shift(), word = String(set.cards[k][1]).trim(), L = word.length; let i = 1, bad = false, hide = !!store.get('pyhide', false); qMark(set, k);
+      st.innerHTML = `<div class="progress"><i style="width:${(total - queue.length - 1) / total * 100}%"></i></div>
+        <div class="q center pyq"><div class="label">Build the word one letter at a time</div>
+        <div class="pyword" id="pyw" aria-live="polite"></div>
+        <div class="bar">${canSay ? '<button type="button" class="primary" id="pyhear">🔊 Hear it</button>' : ''}<label class="chk"><input type="checkbox" id="pyh"${hide ? ' checked' : ''}> 🙈 Hide the word (harder)</label></div>
+        <div class="pyramid" id="pyr" aria-label="Your pyramid"></div>
+        <form class="pyrow" id="pyf" autocomplete="off"><label class="label" for="pyi" id="pyl"></label><input id="pyi" class="ansin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></form><div id="fb" role="status"></div><div class="bar" id="pyb"></div></div>
+        <p class="tip">Word ${total - queue.length} of ${total}</p>`;
+      const inp = $('#pyi'), lab = $('#pyl'), pyr = $('#pyr'), setWord = () => {$('#pyw').textContent = hide ? '• '.repeat(Math.min(L, 12)).trim() : [...word].join(' ');};
+      const setLab = () => {lab.textContent = i === 1 ? 'Line 1: type the first letter' : `Line ${i}: type the first ${i} letters`; inp.maxLength = i;};
+      setWord(); setLab(); inp.focus();
+      $('#pyh').onchange = e => {hide = e.target.checked; store.set('pyhide', hide); setWord(); inp.focus();};
+      if (canSay) {$('#pyhear').onclick = () => {sayWord(set, k); inp.focus();}; later(() => sayWord(set, k), 300);}
+      const finish = () => {
+        inp.disabled = true; if (!bad) right++; else missed.push(word); earn(!bad); FX.answer(!bad);
+        $('#pyf').hidden = true; $('#fb').innerHTML = `<div class="fb ${bad ? 'bad' : 'good'}">${bad ? 'You built it! Look at the whole word once more:' : '🎉 Perfect pyramid!'}<span style="font-size:28px">${esc(word)}</span></div>`;
+        $('#pyb').innerHTML = '<button type="button" class="primary" id="cont">Next word</button>'; $('#cont').onclick = ask; $('#cont').focus(); try {if (!bad) confetti(pyr, 40);} catch (e) {}};
+      inp.oninput = () => {const v = inp.value, want = word.slice(0, i);
+        if (v.length < i) return;
+        if (v.toLowerCase() === want.toLowerCase()) {const d = document.createElement('div'); d.className = 'pyl'; d.style.setProperty('--h', (i * 37) % 360); d.textContent = want; pyr.appendChild(d); i++; inp.value = ''; $('#fb').innerHTML = ''; if (i > L) finish(); else {setLab(); inp.focus();}}
+        else {bad = true; inp.value = ''; inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake'); $('#fb').innerHTML = `<div class="fb bad">Not quite. This line should be <b>${esc(want)}</b>. Try again!</div>`;}};
+      $('#pyf').onsubmit = e => {e.preventDefault(); inp.oninput();};
     };
     ask();
   };
@@ -11602,7 +12137,7 @@ const FX = (() => {
   const art = im => im && IMG[im] ? `<img src="${IMG[im]}" alt="">` : `<span>${im || '⭐'}</span>`;
   /* a giant version of the thing (balloon, ball, meteor…) zooms over the whole screen and bursts */
   const big = (im, hue) => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || document.querySelector('.gxfull')) return; /* the pretty games have their own sparkles */
     const l = layer(), d = document.createElement('div'); d.className = 'fxbig';
     if (hue != null) d.style.setProperty('--h', hue + 'deg');
     const cols = ['#ff6b6b', '#ffd43b', '#69db7c', '#4dabf7', '#da77f2', '#ff922b'];
@@ -11636,7 +12171,7 @@ const FX = (() => {
     if (ok ? now - lastOk < gap : now - lastBad < gap) return; if (ok) lastOk = now; else lastBad = now;
     PROG.hit(ok);
     if (sound && now - (window.__sfxT || 0) > 160) ok ? SFX.ok() : SFX.bad();
-    if (document.body.classList.contains('gm')) {if (ok) big(im || document.body.dataset.gimg, hue); else oops();}
+    if (document.body.classList.contains('gm')) {JUICE.hit(ok); if (ok) big(im || document.body.dataset.gimg, hue); else oops();}
     hist.push({t: now, ok}); if (hist.length > 12) hist.shift();
     const last = n => hist.slice(-n);
     const l3 = last(3), l4 = last(4), l10 = last(10);
@@ -11645,18 +12180,19 @@ const FX = (() => {
     else if (ok && l10.length === 10 && l10.every(x => x.ok) && hist.length % 10 === 0) pep(HYPE, 'hype');
   };
   /* games: watch every score (#sc) go up and every heart/shield (#lv) go away */
+  let held = 0; const OWN = '.th-soccer,.th-hockey,.th-baseball,.th-football,.th-hoops,.th-spin,.th-trail,.th-show,.th-race,.th-chef'; /* these record each answer themselves, so a goal or a prize must not count as one more right answer */
   const val = {}; const count = s => (s.match(/❤|🛡|⚽|🏀|⭐/gu) || []).length;
   new MutationObserver(ms => {
     if (!document.body.classList.contains('gm')) return;
     for (const m of ms) {
       const el = m.target.nodeType === 3 ? m.target.parentElement : m.target; if (!el) continue;
       const box = el.closest('#sc, #lv'); if (!box) continue;
-      if (box.id === 'sc') {const v = parseFloat(box.textContent.replace(/[^\d.]/g, '')) || 0; if (val.sc != null && v > val.sc && box.isConnected) answer(true, {obs: 1}); val.sc = v;}
+      if (box.id === 'sc') {const v = parseFloat(box.textContent.replace(/[^\d.]/g, '')) || 0; if (val.sc != null && v > val.sc && box.isConnected && performance.now() > held && !box.closest(OWN)) answer(true, {obs: 1}); val.sc = v;}
       else {const v = count(box.textContent); if (val.lv != null && v < val.lv) answer(false, {obs: 1}); val.lv = v;}
     }
   }).observe(document.body, {subtree: true, childList: true, characterData: true});
   const reset = () => {val.sc = val.lv = null;};
-  return {answer, big, oops, pep, reset};
+  return {answer, big, oops, pep, reset, hold: ms => {held = performance.now() + ms;}};
 })();
 /* questions with a review queue: missed ones come back 3 questions later */
 const qMix = set => {
@@ -11702,7 +12238,7 @@ function gRace(set, st) {
     picks: {label: 'Your ride', opts: [['🏎️', '🏎️ Race car'], ['🚙', '🚙 Jeep'], ['🛵', '🛵 Scooter'], ['🚀', '🚀 Rocket kart']]},
     run: ({box, level, pick, end}) => {
       const {next, miss} = qMix(set), missed = [], T = [70, 52, 40][level];
-      const names = shuffle(['Zippy', 'Turbo Tova', 'Speedy Sam', 'Racer Rivka', 'Max Velocity', 'Dash', 'Flash Fraidy', 'Blaze']).slice(0, 3);
+      const names = shuffle(['Zippy', 'Turbo Turtle', 'Speedy Squirrel', 'Racer Rabbit', 'Dash', 'Zoomer', 'Flash Fox', 'Breezy']).slice(0, 3);
       const rides = shuffle(['🚗', '🚕', '🚓', '🚌', '🏍️', '🚒'].filter(r => r !== pick));
       const cars = [{n: 'You', r: pick, p: 0, me: true}, ...names.map((n, i) => ({n, r: rides[i], p: 0, sp: 100 / (T * (.88 + Math.random() * .3)), ph: Math.random() * 6}))];
       let streak = 0, nitro = false, done = false, place = 0, t0 = performance.now();
@@ -11859,7 +12395,7 @@ function gShow(set, st) {
     levels: [['Rookie', 'Friendly rivals'], ['Pro', 'Smart rivals'], ['Champion', 'Genius rivals']],
     run: ({box, level, end}) => {
       const {next, miss} = qMix(set), missed = [], acc = [.55, .7, .82][level];
-      const people = [{n: 'You', e: '😎', s: 0, me: true}, ...shuffle([['Chaya', '👩'], ['Eli', '👦'], ['Noa', '👧'], ['Yossi', '🧒'], ['Miri', '👩‍🦱'], ['Avi', '🧑']]).slice(0, 3).map(([n, e]) => ({n, e, s: 0}))];
+      const people = [{n: 'You', e: '😎', s: 0, me: true}, ...shuffle(HEROES.map(h => [h[1], h[0]])).slice(0, 3).map(([n, e]) => ({n, e, s: 0}))];
       const bots = pts => people.slice(1).forEach(p => {if (Math.random() < acc) p.s += Math.round(pts * (.55 + Math.random() * .45));});
       box.innerHTML = `<div class="showstage"><div class="lights"></div><div class="podiums" id="pod"></div><div class="host" id="host"><span>🎤</span><p id="say"></p></div><div class="qhost" id="qh"></div></div>`;
       const pod = () => {const mx = Math.max(1, ...people.map(p => p.s)); $('#pod').innerHTML = people.map(p => `<div class="podium${p.me ? ' me' : ''}"><span class="pe">${p.e}</span><b>${esc(p.n)}</b><i style="height:${12 + p.s / mx * 60}px"></i><em>${fmtN(p.s)}</em></div>`).join('');};
@@ -12078,8 +12614,11 @@ function gChef(set, st) {
 }
 
 const GAMES = [
+  ['kart', 'Sunny Speedway', 'Drive a real race: steer, jump, catch stars, win power-ups.', '#1c7ed6', '🏎️', null, 1],
+  ['town', 'My Little Town', 'Win buildings and build your very own town. It is saved!', '#2f9e44', '🏡', null, 1],
+  ['hopper', 'Cloud Hopper', 'Bounce up the clouds, from the meadow to the stars.', '#7048e8', '🐸', null, 1],
+  ['chests', 'Mystery Boxes', 'Answer, pick a box, win surprises and power-ups.', '#d97706', '🎁', null, 1],
   ['chef', 'Order Up! Restaurant', 'Run a restaurant: orders, prep, cook, serve.', '#e8590c', '🧑‍🍳', null, 1],
-  ['race', 'Brain Race', 'Answer fast to zoom past the other racers.', '#343a40', '🏎️', null, 1],
   ['spin', 'Spin & Win', 'Earn spins, win prizes on the wheel.', '#7048e8', '🎡', null, 1],
   ['trail', 'Treasure Trail', 'Sail the island map to the buried treasure.', '#0c8599', '🧭', null, 1],
   ['show', 'The Challenge Show', 'Quiz-show rounds, double points, sudden death.', '#c2255c', '🎤', null, 1],
