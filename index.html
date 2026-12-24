@@ -1277,6 +1277,25 @@ legend .qpic.lg{height:clamp(110px,20vh,170px)}
 /* the welcome card sits right under "Let's grow your brain!" and takes the folders' place on the purple; the folders follow below it */
 #main>.welcome:first-child{margin:-118px 0 26px;position:relative;z-index:2;box-shadow:0 10px 30px rgba(76,29,149,.18)}
 #main>.welcome:first-child+.folders.top{margin-top:0!important}
+
+/* Teacher page: bigger, easier to tell apart */
+.tdash{font-size:18px;grid-template-columns:310px minmax(0,1fr)}
+.tdash>.ttabs{gap:8px;padding:12px}
+.ttabs button{padding:12px 12px;border-radius:14px;border-left:6px solid transparent}
+.ttabs .tti{width:54px;height:54px;font-size:28px;border-radius:14px}
+.ttl b{font-size:20px}.ttl small{font-size:15px;line-height:1.35}
+.ttabs button:nth-child(1){border-left-color:#ef4b4b}.ttabs button:nth-child(2){border-left-color:#2f6fed}.ttabs button:nth-child(3){border-left-color:#16a34a}.ttabs button:nth-child(4){border-left-color:#f59e0b}.ttabs button:nth-child(5){border-left-color:#8b5cf6}.ttabs button:nth-child(6){border-left-color:#0ea5a5}.ttabs button:nth-child(7){border-left-color:#64748b}
+.ttabs button[aria-selected=true]{outline:3px solid var(--ink);outline-offset:-3px;background:var(--selbg)}
+.ttabs button[aria-selected=true] .ttl b::after{content:' ◂';opacity:.6}
+.tdash h2{font-size:34px}.tdash h3{font-size:26px}
+.tdash .tip,.tdash .label,.tdash small,.tdash .gsi small{font-size:15px}
+.tdash button{min-height:46px;font-size:17px}
+.gact button b{font-size:21px}.gact button small{font-size:15px}.gact button span{font-size:32px}
+.gdet>summary{font-size:20px;padding:16px 18px}
+.gcard .tlist li{padding:10px 12px}.gcard .tlist li b{font-size:20px}
+.gcard .tlist .bar button{min-height:44px;font-size:16px;padding:6px 14px}.gcard .tlist .gx{min-width:44px}
+.gsi b{font-size:20px}
+@media(max-width:900px){.tdash{font-size:17px}.ttabs .tti{width:40px;height:40px}.ttl b{font-size:16px}.ttabs button{border-left-width:0;border-bottom:5px solid transparent}}
 </style>
 </head>
 <body>
