@@ -1383,6 +1383,12 @@ body:has(#evry) main.wrap{max-width:min(1700px,97vw)}@media(max-width:600px){#lp
 @media print{.sheet[class*=look-]:not(.fcsheet){page:ws;padding:7mm 8mm 14mm;min-height:279mm;box-sizing:border-box}.sheet[class*=look-] .sh-foot{left:8mm;right:8mm;bottom:4mm}.sheetwrap{border-radius:0}.sheet[class*=look-] li,.sheet[class*=look-] tr,.sheet[class*=look-] .fam{break-inside:avoid}}
 @media(max-width:640px){.sheet[class*=look-]:not(.fcsheet){min-height:0;padding:16px 12px 50px}.sh-brand small{display:none}}
 .rpick{display:inline-flex;gap:10px;align-items:center;font-weight:700}.rpick select{width:auto;margin:0}.pnote{font-size:19px;text-align:center;margin:14px 0}.newver{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9000;background:#1b1f3b;color:#fff;border-radius:18px;padding:12px 18px;display:flex;gap:14px;align-items:center;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.35)}.newver button{background:#ffd23f;color:#1b1f3b;border:0}
+.kscard .mates{justify-content:center}.mate[disabled]{opacity:.55;cursor:default}.mate small{display:block;font-size:13px}#vstart{margin-top:18px}#vstart select{max-width:420px;margin:0 auto}
+.avbtn{position:relative;cursor:pointer;border:0;padding:2px;min-height:0;line-height:1;vertical-align:middle}.avbtn:not(.wav){background:none;box-shadow:none;font-size:inherit}.focusbox .avbtn{font-size:44px}.avbtn i{position:absolute;right:-6px;bottom:-4px;font-size:16px;font-style:normal;background:#fff;border-radius:50%;padding:3px;box-shadow:0 1px 4px rgba(0,0,0,.3)}.avbig{font-size:76px;margin:0 auto 4px;text-align:center}.avpick button{font-size:32px;padding:8px 4px;color:#111}@media(max-width:560px){.avgrid{grid-template-columns:repeat(5,1fr)}}
+.hitzone.now{border:6px solid #51ff7a;background:rgba(81,255,122,.35);box-shadow:0 0 40px #51ff7a}
+.clb{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px;max-width:620px}.clb li{display:grid;grid-template-columns:44px 48px 1fr auto;align-items:center;gap:10px;padding:8px 16px;border-radius:16px;background:light-dark(#f4f5fb,#262636);font-size:18px}.clb .rk{font:700 24px Fredoka,sans-serif;text-align:center}.clb .pav{font-size:30px}.clb .pt{font:700 24px Fredoka,sans-serif}.clb .p1{background:light-dark(#fff0b8,#4d4014)}.clb .me{outline:3px solid #7048e8}.lbb{flex:1;overflow:auto;padding:10px 24px}.lbbig .clb{max-width:900px;margin:0 auto}.lbbig .clb li{font-size:28px;background:#262a52;color:#fff;grid-template-columns:60px 60px 1fr auto}.lbbig .clb .p1{background:#ffd23f;color:#1b1f3b}.lbbig .clb .pt,.lbbig .clb .rk{font-size:34px}.lbbig .clb .pav{font-size:40px}.lbb p{text-align:center;color:#dfe3ff}
+.lbx{float:right;min-height:0;padding:5px 12px;font-size:14px;border-radius:99px}#clbox{max-width:none}#clbox .mh{max-width:620px}
+.mygm{margin:0 0 18px}.mygm .tip{margin:6px 0 0}
 /* the whole pyramid is always in view: beside the word on a computer, tighter on a phone */
 @media(min-width:820px){.pyq{max-width:1080px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);column-gap:28px;align-items:center;align-content:center;grid-template-rows:auto auto auto auto auto auto 1fr}.pyq>*{grid-column:1}.pyq>.pyramid{--b:min(62px,calc(500px / var(--n)),calc((100dvh - 290px) / var(--n)));grid-column:2;grid-row:1/8;align-self:center;margin:0 auto}}
 </style>
@@ -3818,9 +3824,14 @@ const shuffle = a => {a = a.slice(); for (let i = a.length - 1; i > 0; i--) {con
 const rnd = n => Math.random() * n | 0;
 /* the owner's "view the site as…" preview: lives only in this tab (sessionStorage), never touches real accounts */
 const VIEW = {get() {try {return JSON.parse(sessionStorage.getItem('fc-view')) || null;} catch (e) {return null;}}, set(v) {try {v ? sessionStorage.setItem('fc-view', JSON.stringify(v)) : sessionStorage.removeItem('fc-view');} catch (e) {}}};
-const LOCK = {get() {const pv = VIEW.get(); if (pv && pv.lock) return pv.lock; try {return JSON.parse(localStorage.getItem('fc-lock')) || null;} catch (e) {return null;}},
+const LOCK = {get() {const pv = VIEW.get(); if (pv && pv.lock) return pv.lock; try {const l = JSON.parse(localStorage.getItem('fc-lock')) || null; if (l) l.av = this.own(l) || l.av; return l;} catch (e) {return null;}},
+  /* the picture the student picked (saved with their progress, so it follows them to any computer) */
+  own(l) {try {const a = JSON.parse(localStorage.getItem('fc-k' + l.g.slice(1, 7) + l.pid + '-myav')); return typeof a === 'string' && a.length <= 16 ? a : '';} catch (e) {return '';}},
   set(v) {const pv = VIEW.get(); if (pv && pv.lock) {VIEW.set(v ? {...pv, lock: {...v, code: '', preview: true}} : null); return;} try {v ? localStorage.setItem('fc-lock', JSON.stringify(v)) : localStorage.removeItem('fc-lock');} catch (e) {}}};
-{const m = (LOCK.get() || {}).mode; GAME_MODE = m === 'coins' || m === 'free' ? m : 'focus'; COINS_ON = GAME_MODE === 'coins';}
+/* no class sign-in on this computer: use the choice the teacher made for their own account */
+const myMode = () => {try {return localStorage.getItem('fc-gmode') || 'focus';} catch (e) {return 'focus';}};
+const setMode = m => {GAME_MODE = m === 'coins' || m === 'free' ? m : 'focus'; COINS_ON = GAME_MODE === 'coins';};
+{const l = LOCK.get(), m = l ? l.mode : myMode(); GAME_MODE = m === 'coins' || m === 'free' ? m : 'focus'; COINS_ON = GAME_MODE === 'coins';}
 const PLAYER = {
   list() {const L = LOCK.get(); if (L) return [{id: 'k' + L.g.slice(1, 7) + L.pid, name: L.name, av: L.av, pin: ''}];try {return JSON.parse(localStorage.getItem('fc-profiles')) || [{id: 'main', name: 'Player 1', av: '🦊', pin: ''}];} catch (e) {return [{id: 'main', name: 'Player 1', av: '🦊', pin: ''}];}},
   save(l) {try {localStorage.setItem('fc-profiles', JSON.stringify(l));} catch (e) {}},
@@ -6939,7 +6950,7 @@ function read(set, st) {
 const isFresh = () => !PROG.today().total;
 const welcomeHTML = (back) => {const me = PLAYER.cur(), named = LOCK.get() || (me.name && !/^Player \d+$/.test(me.name)), L = LOCK.get();
   return `<section class="welcome" aria-label="Welcome">
-    <div class="wtop"><span class="wav" aria-hidden="true">${esc(me.av || '🦊')}</span><div>
+    <div class="wtop"><button type="button" class="wav avbtn" data-avpick aria-label="Change my picture" title="Change my picture">${esc(me.av || '🦊')}<i aria-hidden="true">✏️</i></button><div>
       <h2>${named ? `Welcome, ${esc(me.name)}! 👋` : back ? 'Hi there! 👋 Let\'s make MindSET yours.' : 'Welcome! 👋 We\'re so glad you\'re here.'}</h2>
       <p>${back ? 'Tell us your name and pick a buddy, and MindSET will greet you every time you come back.' : 'MindSET is your place to practice, play and grow. No pressure, no rush: a little bit every day adds up to a lot.'}</p></div></div>
     ${named ? '' : `<form id="wname" class="wname"><label class="label" for="wnv">What should we call you?</label>
@@ -6980,7 +6991,7 @@ function home() {
     <div class="heror"><div class="mecard"><div class="mecoinrow">${COINS_ON ? `<span class="mecoin"><img src="${IMG.coin}" alt=""><b class="coinv">${fmtN(coins())}</b> coins</span><button type="button" class="shopbtn" id="shopbtn">Coin shop</button>` : GAME_MODE === 'free' ? `<span class="mecoin"><span aria-hidden="true">🎮</span> <b>All games are open</b></span>` : `<span class="mecoin" title="Get ${GP_NEED} of ${GP_ROUND} answers right to earn a game"><span aria-hidden="true">🎮</span> <b class="coinv">${fmtN(coins())}</b> game${coins() === 1 ? '' : 's'} ready <small class="gpt">${gpLine()}</small></span>`}</div><button class="todayq" id="todayq"><img src="${BRAIN}" alt=""><span><small>Today's MindSET</small>${esc(dailyQ()[0])}${dailyChOn() ? `<em class="tqch"><b>${store.get('qdone', 0) === today() ? 'Challenge done!' : 'Today\'s challenge:'}</b> ${esc(dailyQ()[3] || '')}</em>` : ''}</span></button></div></div></div></header>
   <main class="wrap"><div id="results" hidden></div>
   <div id="main">${isFresh() ? welcomeHTML() : !LOCK.get() && /^Player \d+$/.test(PLAYER.cur().name || '') && !store.get('wskip') ? welcomeHTML(true) : ''}<div class="folders top">${fs.map(f => {const n = SETS.filter(s => folderOf(s).id === f.id).length; return `<a class="folder" href="#f-${f.id}" style="--fc:${f.color}"><span class="tab"></span><i class="femo"${f.id === 'kriya' ? ' dir="rtl"' : ''}>${EMO[f.id] || '📁'}</i><h2 class="fh">${esc(f.title)}</h2><span>${esc(f.blurb || '')}</span><b>${n} set${n === 1 ? '' : 's'} →</b></a>`;}).join('')}</div></div>
-  ${focusHTML()}${PATH.html()}<section id="mates" class="matesbox" aria-label="Classmates online" hidden></section>${isFresh() ? '' : progHTML()}
+  ${focusHTML()}${PATH.html()}<section id="mates" class="matesbox" aria-label="Classmates online" hidden></section><section id="clbox" class="matesbox" aria-label="Class leaderboard" hidden></section>${isFresh() ? '' : progHTML()}
   <div id="filtered"></div>
   </main>`;
   $('#todayq').onclick = () => dailyCard(); KS.paint(); welcomeBind(); if ($('#pathgo')) $('#pathgo').onclick = PATH.go;
@@ -7005,7 +7016,7 @@ function home() {
 /* the folder path a set lives in (vocab and spelling fold into Grade folders) */
 const focusHTML = () => {const L = LOCK.get(); if (!L) return ''; const fs = (L.focus || []).map(id => SETS.find(s => s.id === id)).filter(Boolean);
   const fk = L.fk || [], ids = L.focus || [], grp = (ids.length && fk.length === ids.length) ? [['fix', '💪 Let’s make these stronger'], ['rev', '🔁 Quick review'], ['next', '⭐ Ready for the next step']].map(([k, t]) => [t, ids.map((id, i) => fk[i] === k ? SETS.find(s => s.id === id) : null).filter(Boolean)]).filter(x => x[1].length) : null;
-  return `<section class="focusbox"><h2>${esc(L.av)} Hi, ${esc(L.name)}!</h2>${grp ? grp.map(([t, ss]) => setRow(t, ss)).join('') : fs.length ? setRow(L.kind === 'family' ? 'Practice these first' : 'Your teacher wants you to practice', fs) : '<p>Pick any subject below to practice.</p>'}</section>`;};
+  return `<section class="focusbox"><h2><button type="button" class="avbtn" data-avpick aria-label="Change my picture" title="Change my picture">${esc(L.av)}<i aria-hidden="true">✏️</i></button> Hi, ${esc(L.name)}!</h2>${grp ? grp.map(([t, ss]) => setRow(t, ss)).join('') : fs.length ? setRow(L.kind === 'family' ? 'Practice these first' : 'Your teacher wants you to practice', fs) : '<p>Pick any subject below to practice.</p>'}</section>`;};
 const dispGroup = x => {const L = {vocab: 'Vocabulary', spelling: 'Spelling'}[x.folder]; if (!L || (x.group || '').startsWith(L + ' · ')) return x.group || ''; return [L, x.grade ? 'Grade ' + x.grade : '', x.group || 'More sets'].filter(Boolean).join(' · ');};
 const folderHref = (fid, parts) => '#f-' + fid + parts.map(p => '/' + encodeURIComponent(p)).join('');
 const TOPIC_EMO = [[/brain stretch/i, '🚀'], [/temperature|time/i, '⏰'], [/divid/i, '➗'], [/multipl|times/i, '✖️'], [/place value|rounding/i, '🔢'], [/perimeter|area/i, '📐'], [/angle/i, '📐'], [/decimal/i, '💲'], [/measure/i, '📏'], [/^data/i, '📊'], [/statistic/i, '📊'], [/key terms/i, '📖'], [/practice/i, '🎯'], [/factor/i, '🧮'], [/sight word/i, '👀'], [/phonics/i, '🔊'], [/color/i, '🎨'], [/shape/i, '🔷'], [/number|count/i, '🔢'], [/letter|abc/i, '🔤'], [/spelling/i, '🐝'], [/vocab/i, '📖'], [/grammar/i, '✍️'], [/reading|comprehension/i, '📚'], [/times|multipl/i, '✖️'], [/addition|subtraction|add|subtract/i, '➕'], [/fraction/i, '🍕'], [/go math|chapter/i, '📘'], [/grade|kindergarten|pre-k/i, '🎒'], [/shorash|perek|parsha|פרשת|chumash/i, '📜'], [/skill/i, '🛠️'], [/builder|build/i, '🧱'], [/teaser|puzzle|riddle/i, '🧩']];
@@ -7107,7 +7118,7 @@ function setPage(set) {
   <p>${set.cards.length} ${set.math ? 'facts' : set.spell || set.vocab ? 'words' : 'cards'}${set.subject ? ' · ' + esc(set.subject) : ''}</p>
   <nav class="modes" aria-label="Ways to practice">${(() => {
     const pm = practiceModes(set), main = pm.slice(0, 4), rest = pm.slice(4);
-    const extra = rest.map(btn).join('') + (set.kriya || set.cards.length < 4 ? '' : '<button data-m="boss">Challenge mode</button>' + `<a class="btnlink" href="#duel-${esc(set.id)}">Challenge a friend</a>`) + `<a class="btnlink" href="#print-${esc(set.id)}">Print</a>`;
+    const extra = rest.map(btn).join('') + (set.kriya || set.cards.length < 4 ? '' : '<button data-m="boss">Challenge mode</button>' + (LOCK.get() && !KS.isClass() ? '' : `<a class="btnlink" href="#duel-${esc(set.id)}">Challenge a friend</a>`)) + `<a class="btnlink" href="#print-${esc(set.id)}">Print</a>`;
     return main.map(btn).join('') + (set.rr ? '' : '<button data-m="games" class="gamesbtn">Games</button>') + (set.rr ? '' : `<details class="more"><summary>More</summary><div class="morelist">${extra}</div></details>`);
   })()}</nav><div class="hdrtools">${set.kriya ? krToggle() : ''}${profChip()}${coinBadge()}</div></div></header>
   <main class="wrap"><section id="stage" class="stage" aria-live="polite"></section></main>${foot()}`;
@@ -8109,6 +8120,12 @@ async function teachPage(pre) {
     hero.innerHTML = `<img src="${BRAIN}" alt="" class="thbrain"><div class="thtxt"><h2>${hi}, ${esc(nm)}! 👋</h2><p>${esc(line)}</p><div class="thstats" id="thstats"><span class="thchip"><span class="spin" aria-hidden="true"></span> Loading your classes…</span></div></div>
 `;
     nav.before(hero); {const w = box.querySelector(':scope > .tip.left'); if (w) {w.classList.add('thwho'); hero.appendChild(w);}}
+    /* games on the teacher's own account (any use of this computer without a class sign-in). Saved here and with the account, so other computers follow after opening this page. */
+    {const gm = document.createElement('div'); gm.className = 'gmode mygm'; gm.innerHTML = `<label class="label" for="mygm">🎮 Games on my account</label><select id="mygm"><option value="focus">Focus: earn games by finishing practice at 85%</option><option value="coins">Coins: earn coins, spend them on games and the shop</option><option value="free">Free play: all games are always open</option></select> <span class="tip" id="mygms" role="status"></span><p class="tip left">This is for your own account on this computer. Each class has its own choice: <b>My classes</b>, then <b>Class settings</b>.</p>`;
+      hero.after(gm); const sel = gm.querySelector('#mygm'), path = `users/${me.user.uid}`; sel.value = myMode(); if (!sel.value) sel.value = 'focus';
+      const use = m => {try {localStorage.setItem('fc-gmode', m);} catch (e) {} if (!LOCK.get()) setMode(m);}; let touched = false;
+      net.get(path).then(r => {if (!touched && r && r.gmode && r.gmode !== myMode()) {use(r.gmode); sel.value = r.gmode;}}).catch(() => {});
+      sel.onchange = async () => {touched = true; use(sel.value); const o = gm.querySelector('#mygms'); o.textContent = '✓ Saved'; try {await net.update(path, {gmode: sel.value});} catch (e) {}};}
     (async () => {
       const meRec = (await net.get('users/' + me.user.uid).catch(() => null)) || {}, gs = (await Promise.all(Object.keys(meRec.groups || {}).map(g => net.get('groups/' + g).then(r => r && [g, r], () => null)))).filter(x => x && x[1].kind === 'class');
       const kids = gs.flatMap(([g, r]) => Object.keys((r.pub && r.pub.kids) || {}).map(k => [g, k]));
@@ -8157,10 +8174,12 @@ const lockRefresh = async () => {
   const L = LOCK.get(); if (!L || L.preview || !liveReady()) return;
   try {const net = await getNet(), pub = await net.get('groups/' + L.g + '/pub'); const k = pub && pub.kids && pub.kids[L.pid];
     if (!k) {LOCK.set(null); location.hash = ''; location.reload(); return;}
-    const nx = {...L, name: k.name, av: k.av, f: k.f || [], s: k.s || [], focus: k.focus || [], fk: k.fk || [], gname: pub.name || '', pinH: pub.pinH || L.pinH, mode: pub.mode || 'focus'};
-    if (JSON.stringify(nx) !== JSON.stringify(L)) {LOCK.set(nx); if (JSON.stringify([nx.f, nx.s, nx.mode]) !== JSON.stringify([L.f, L.s, L.mode])) location.reload(); else if (!location.hash.slice(1)) route();}
+    const nx = {...L, name: k.name, av: LOCK.own(L) || k.av, f: k.f || [], s: k.s || [], focus: k.focus || [], fk: k.fk || [], gname: pub.name || '', pinH: pub.pinH || L.pinH, mode: pub.mode || 'focus'};
+    if (JSON.stringify(nx) !== JSON.stringify(L)) {LOCK.set(nx); if (nx.av !== L.av || nx.name !== L.name) KS.face(); if (JSON.stringify([nx.f, nx.s, nx.mode]) !== JSON.stringify([L.f, L.s, L.mode])) location.reload(); else if (!location.hash.slice(1)) route();}
   } catch (e) {}
 };
+/* teacher pages: show the picture the student picked, if there is one */
+const avOf = (rec, k) => {try {const a = JSON.parse(JSON.parse(rec.d).myav); return typeof a === 'string' && a.length <= 16 && AVS.includes(a) ? {...k, av: a} : k;} catch (e) {return k;}};
 const kidsGrid = (kids, cur) => `<div class="plgrid">${Object.entries(kids || {}).sort((a, b) => String(a[1].name).localeCompare(b[1].name)).map(([id, k]) => `<button type="button" class="pl${id === cur ? ' on' : ''}" data-kid="${esc(id)}"><span class="pav big">${esc(k.av || '🙂')}</span><b>${esc(k.name)}</b></button>`).join('')}</div>`;
 const lockIn = (g, pub, pid, uname, code) => {const k = pub.kids[pid];
   LOCK.set({g, pid, uname, code: code || '', name: k.name, av: k.av || '🙂', f: k.f || [], s: k.s || [], focus: k.focus || [], fk: k.fk || [], gname: pub.name || '', kind: pub.kind, pinH: pub.pinH || '', mode: pub.mode || 'focus'});
@@ -8170,6 +8189,11 @@ const lockIn = (g, pub, pid, uname, code) => {const k = pub.kids[pid];
    kprog/$g/$kid {c, t, d}: this child's coins and progress (d = JSON of their fc-<player>- keys)
    kon/$g/$kid {c, u, n, av, t}: here right now (class groups only); removed by the server when the page closes
    kinv/$g/$kid {c, from, n, av, code, set, t} or {c, no:1, n, t}: a battle invite or a "not now" */
+const weekId = () => today() - new Date().getDay();
+const weekRight = () => {const ws = weekStart(), p = store.get('prog', {}) || {}; const n = (store.get('alog', []) || []).reduce((t, e) => t + (e && e.t >= ws ? +e.r || 0 : 0), 0); return Math.min(1e5, Math.max(n, p.day === today() ? +p.today || 0 : 0));};
+/* class leaderboard: right answers this week, starts fresh every Sunday */
+const lbRows = (kc, kids) => {const wk = weekId(), r = Object.keys(kids || {}).map(id => {const x = (kc || {})[id] || {}; return {id, n: String(kids[id].name || ''), av: x.a || kids[id].av || '🙂', s: x.wk === wk ? +x.w || 0 : 0};}).filter(x => x.s > 0).sort((a, b) => b.s - a.s || a.n.localeCompare(b.n)); r.forEach((x, i) => {x.p = i && r[i - 1].s === x.s ? r[i - 1].p : i + 1;}); return r;};
+const lbList = (rows, me) => `<ol class="clb">${rows.map(x => `<li class="p${x.p}${x.id === me ? ' me' : ''}"><span class="rk">${['🥇', '🥈', '🥉'][x.p - 1] || x.p}</span><span class="pav">${esc(x.av)}</span><b>${esc(x.n)}${x.id === me ? ' (you)' : ''}</b><span class="pt">${fmtN(x.s)}</span></li>`).join('')}</ol>`;
 const KS = (() => {
   let net = null, uid = '', pub = null, timer = 0, busy = false, on = {}, stops = [], started = false;
   const L = () => LOCK.get(), pre = () => 'fc-' + PLAYER.act() + '-', ok = () => {const l = L(); return !!(l && l.code && liveReady());};
@@ -8199,16 +8223,20 @@ const KS = (() => {
   let lastPing = '', pingT = 0;
   const ping = () => {clearTimeout(pingT); pingT = setTimeout(async () => {const l = L(); if (!net || !ok() || !isClass()) return;
     let b = store.get('brain', null); const td = typeof today === 'function' ? today() : 0;
-    const body = {c: l.code, k: COINS_ON ? Math.max(0, Math.round(+store.get('coins', 0) || 0)) : Math.min(GP_DAILY, (gpGet().e || 0)), b: b && b.d === td ? Math.round(b.n || 0) : 0, d: td, n: +store.get('bonusN', 0) || 0}, sig = JSON.stringify(body); if (sig === lastPing) return; lastPing = sig;
+    const body = {c: l.code, k: COINS_ON ? Math.max(0, Math.round(+store.get('coins', 0) || 0)) : Math.min(GP_DAILY, (gpGet().e || 0)), b: b && b.d === td ? Math.round(b.n || 0) : 0, d: td, n: +store.get('bonusN', 0) || 0, w: weekRight(), wk: weekId(), a: String(l.av || '🙂').slice(0, 16)}, sig = JSON.stringify(body); if (sig === lastPing) return; lastPing = sig;
     try {await net.set(`kcoin/${l.g}/${l.pid}`, {...body, t: net.now()});} catch (e) {lastPing = '';}}, 2500);};
   const okFor = (set, k) => {const f = (k && k.f) || [], ss = (k && k.s) || []; return (!f.length && !ss.length) || f.includes(folderOf(set).id) || ss.includes(set.id);};
   const toast = (msg) => {const d = document.createElement('div'); d.className = 'kstoast'; d.setAttribute('role', 'status'); d.textContent = msg; document.body.appendChild(d); setTimeout(() => d.remove(), 5000);};
   const modal = (label, html) => {const m = document.createElement('div'); m.className = 'qmodal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', label);
     m.innerHTML = `<div class="qcard kscard"><button class="qx" aria-label="Close">✕</button>${html}</div>`; document.body.appendChild(m);
-    const close = () => {m.remove(); document.removeEventListener('keydown', esc1);}, esc1 = e => {if (e.key === 'Escape') close();};
+    const close = () => {m.remove(); document.removeEventListener('keydown', esc1);}, esc1 = e => {if (e.key === 'Escape' && !m.classList.contains('locked')) close();};
     document.addEventListener('keydown', esc1); m.onclick = e => {if (e.target === m) close();}; m.querySelector('.qx').onclick = close; return [m, close];};
-  /* challenger: pick a set both children may practice */
-  const challenge = id => {const l = L(), k = (pub && pub.kids && pub.kids[id]) || {}, mate = on[id] || {};
+  /* the invite this device sent, and the one it is looking at */
+  let sent = null, inv = null, last = null, bad = '', pickM = null;
+  const kidsNow = async () => {try {pub = await net.get('groups/' + L().g + '/pub') || pub;} catch (e) {}};
+  const send = (sid, id, n) => {try {sessionStorage.setItem('fc-inv', JSON.stringify({to: id, n}));} catch (x) {} const h = 'duel-' + sid; if (location.hash.slice(1) === h) route(); else location.hash = h;};
+  /* challenger, from a friend's face: pick a set both children may practice */
+  const challenge = async id => {await kidsNow(); const l = L(), k = (pub && pub.kids && pub.kids[id]) || {}, mate = on[id] || {};
     const both = SETS.filter(x => x.cards && x.cards.length >= 4 && okFor(x, k)), fo = l.focus || [];
     if (!both.length) {toast('You and ' + (mate.n || 'your classmate') + ' have no sets in common yet.'); return;}
     let ps = {}; try {ps = PROG.today().sets || {};} catch (e) {}
@@ -8219,50 +8247,81 @@ const KS = (() => {
       <form id="ksf"><p><label class="label" for="kss">Pick a set</label><select id="kss">${Object.entries(groups).map(([g, xs]) => `<optgroup label="${esc(g)}">${xs.map(x => `<option value="${esc(x.id)}">${esc(x.title)}</option>`).join('')}</optgroup>`).join('')}</select></p>
       <div class="bar"><button class="primary">Send challenge</button></div></form>`);
     m.querySelector('#kss').focus();
-    m.querySelector('#ksf').onsubmit = e => {e.preventDefault(); const sid = m.querySelector('#kss').value; close();
-      try {sessionStorage.setItem('fc-inv', JSON.stringify({to: id, n: mate.n || ''}));} catch (x) {} location.hash = 'duel-' + sid;};
+    m.querySelector('#ksf').onsubmit = e => {e.preventDefault(); const sid = m.querySelector('#kss').value; close(); send(sid, id, mate.n || '');};
   };
-  /* called by duelHost once the challenge code exists */
+  /* challenger, from a set: pick a friend. The list updates by itself while it is open */
+  const matesNow = () => {const l = L(); return Object.keys(on).filter(id => id !== (l && l.pid) && on[id] && on[id].n).sort((a, b) => on[a].n.localeCompare(on[b].n));};
+  const drawPick = () => {if (!pickM || !pickM.el.isConnected) {pickM = null; return;} const set = pickM.set, ids = matesNow(), box = pickM.el.querySelector('#kpl'), kids = (pub && pub.kids) || {};
+    box.innerHTML = bad ? `<p>${bad}</p>` : !net ? '<p>Connecting to your class…</p>' : ids.length ? `<div class="mates">${ids.map(id => {const can = okFor(set, kids[id]); return `<button type="button" class="mate" data-pick="${esc(id)}"${can ? '' : ' disabled'}><span class="pav big">${esc(on[id].av || '🙂')}</span><b>${esc(on[id].n)}</b>${can ? '<i class="dot" aria-hidden="true"></i>' : '<small>does not have this set</small>'}</button>`;}).join('')}</div>`
+      : '<p>No classmates are on MindSET right now.</p><p class="tip">Ask your friend to open MindSET and sign in to your class. Their name will pop up here.</p>';
+    box.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => {const id = b.dataset.pick, n = on[id] ? on[id].n : ''; pickM.close(); pickM = null; send(set.id, id, n);});};
+  const pickFriend = async sid => {const set = SETS.find(x => x.id === sid); if (!set) return; const [m, close] = modal('Challenge a friend', `<h2>Who do you want to challenge?</h2><p>Set: <b>${esc(set.title)}</b></p><div id="kpl"></div>`);
+    pickM = {el: m, close, set}; drawPick(); m.querySelector('.qx').focus(); start(); if (net) {await kidsNow(); drawPick();}};
+  /* called by duelHost once the challenge code exists: true = sent, false = could not send, null = not a classmate challenge */
   const invite = async (code, set) => {let v = null; try {v = JSON.parse(sessionStorage.getItem('fc-inv')); sessionStorage.removeItem('fc-inv');} catch (e) {}
-    const l = L(); if (!v || !net || !isClass()) return null;
-    try {await net.set(`kinv/${l.g}/${v.to}`, {c: l.code, from: l.pid, n: l.name, av: l.av || '🙂', code, set: set.title, t: net.now()});} catch (e) {return null;}
-    return v.n;};
-  const answer = v => {const l = L(); if (!v || !v.t || net.now() - v.t > 120000) return;
-    net.remove(`kinv/${l.g}/${l.pid}`).catch(() => {});
-    if (v.no) {toast(`${v.n || 'Your classmate'} can't play right now.`); return;}
-    if (document.body.classList.contains('gm') && /^duel/.test(location.hash.slice(1))) return;
-    const [m, close] = modal('Battle invite', `<p class="pav big" aria-hidden="true">${esc(v.av || '🙂')}</p><h2>${esc(v.n)} wants to battle you!</h2><p>Set: <b>${esc(v.set || '')}</b></p>
+    const l = L(); if (!v || !isClass()) return null; last = {id: v.to, n: v.n};
+    try {if (!net) net = await getNet(); await net.set(`kinv/${l.g}/${v.to}`, {c: l.code, from: l.pid, n: String(l.name).slice(0, 16), av: l.av || '🙂', code, set: String(set.title).slice(0, 120), t: net.now()});} catch (e) {return {n: v.n, ok: false};}
+    sent = {to: v.to, n: v.n, code, set: set.id}; return {n: v.n, ok: true};};
+  /* the challenger left before the friend answered: take the invite back */
+  const cancel = async () => {const x = sent, l = L(); sent = null; if (!x || !net || !l) return; try {const v = await net.get(`kinv/${l.g}/${x.to}`); if (v && v.code === x.code) await net.remove(`kinv/${l.g}/${x.to}`);} catch (e) {}};
+  const joined = () => {sent = null;};
+  const no = (v, why) => net.set(`kinv/${L().g}/${v.from}`, {c: L().code, no: 1, n: String(L().name).slice(0, 16), t: net.now(), ...(why ? {busy: 1} : {})}).catch(() => {});
+  const answer = v => {const l = L(); if (!l) return; const clearIt = () => net.remove(`kinv/${l.g}/${l.pid}`).catch(() => {});
+    if (!v || !v.t) {if (inv) {inv.close(); inv = null; toast('That challenge was taken back.');} return;}
+    if (net.now() - v.t > 120000) {clearIt(); return;}
+    if (v.no) {clearIt(); if (sent && document.querySelector('.vsbox')) {const w = document.querySelector('.vsbox'), x = sent; sent = null; w.innerHTML = `<h2>${esc(v.n || 'Your friend')} can't play right now</h2><p>You can ask someone else, or try again later.</p><div class="bar"><button type="button" class="primary" id="vsel">Ask someone else</button><a class="btnlink" href="#${esc(x.set)}">Back to the set</a></div>`; w.querySelector('#vsel').onclick = () => pickFriend(x.set);} else toast(`${v.n || 'Your classmate'} can't play right now.`); return;}
+    if (inv) {if (inv.v.code === v.code) return; const old = inv; inv = null; old.close(); if (old.v.from !== v.from) no(old.v);}
+    if (document.querySelector('.th-duel, .vscount')) {clearIt(); no(v, 1); return;} /* in the middle of another battle */
+    const [m, close0] = modal('Battle invite', `<p class="pav big" aria-hidden="true">${esc(v.av || '🙂')}</p><h2>${esc(v.n)} wants to battle you!</h2><p>Set: <b>${esc(v.set || '')}</b></p>
       <div class="bar"><button class="primary" id="ksy">Let's go!</button><button id="ksn">Not now</button></div>`);
-    m.querySelector('#ksy').focus();
-    m.querySelector('#ksy').onclick = () => {close(); try {sessionStorage.setItem('fc-acc', v.code);} catch (e) {} location.hash = 'duel-' + v.code;};
-    m.querySelector('#ksn').onclick = () => {close(); net.set(`kinv/${l.g}/${v.from}`, {c: l.code, no: 1, n: l.name, t: net.now()}).catch(() => {});};
+    m.classList.add('invm', 'locked'); /* Escape and a stray tap must not make it vanish without an answer */
+    const mine = {v, close: () => {clearTimeout(tm); close0();}}, tm = setTimeout(() => {if (inv === mine) {inv = null; close0(); clearIt();}}, Math.max(1000, 120000 - (net.now() - v.t))); inv = mine;
+    const not = () => {inv = null; mine.close(); clearIt(); no(v);};
+    m.onclick = null; m.querySelector('.qx').onclick = not; m.querySelector('#ksn').onclick = not; try {SFX.tick();} catch (e) {}
+    m.querySelector('#ksy').onclick = () => {inv = null; mine.close(); clearIt(); last = {id: v.from, n: v.n}; try {sessionStorage.setItem('fc-acc', v.code);} catch (e) {} const h = 'duel-' + v.code; if (location.hash.slice(1) === h) route(); else location.hash = h;};
   };
-  const paint = () => {const el = document.getElementById('mates'), l = L(); if (!el) return;
+  /* "New challenge" after a battle: ask the same friend again */
+  const rematch = sid => {if (last) send(sid, last.id, last.n); else pickFriend(sid);};
+  let kc = null;
+  const drawBoard = () => {const el = document.getElementById('clbox'), l = L(); if (!el) return; const show = isClass() && l && !l.preview && pub && pub.lb !== false && !bad; el.hidden = !show; if (!show) return;
+    const rows = lbRows(kc, pub.kids), i = rows.findIndex(x => x.id === l.pid), me = rows[i], up = me && rows.slice(0, i).reverse().find(x => x.s > me.s);
+    if (store.get('lbhide', false)) {el.innerHTML = '<button type="button" class="linkbtn" id="lbshow">🏆 Show the class leaderboard</button>'; el.querySelector('#lbshow').onclick = () => {store.set('lbhide', false); drawBoard();}; return;}
+    el.innerHTML = `<h2 class="mh">🏆 Class leaderboard <small>Right answers this week</small> <button type="button" class="lbx" id="lbhide" aria-label="Hide the class leaderboard">✕ Hide</button></h2>${rows.length ? lbList(rows.slice(0, 5), l.pid) : ''}<p class="tip left">${!rows.length ? 'Nobody is on the board yet this week. Answer a question right and be the first!' : !me ? 'Answer one question right to get on the board!' : me.p === 1 ? "You're in first place! Keep it up!" : `You're in place ${me.p}. ${up.s - me.s + 1} more right to pass ${esc(up.n)}!`} It starts fresh every Sunday.</p>`; el.querySelector('#lbhide').onclick = () => {store.set('lbhide', true); drawBoard(); const b = document.getElementById('lbshow'); if (b) b.focus();};};
+  const paint = () => {drawPick(); drawBoard(); const el = document.getElementById('mates'), l = L(); if (!el) return;
     const ids = Object.keys(on).filter(id => id !== (l && l.pid) && on[id] && on[id].n);
     el.hidden = !isClass();
-    el.innerHTML = `<h2 class="mh">Classmates online <small>Tap a friend to battle</small></h2>${ids.length ? `<div class="mates">${ids.sort((a, b) => on[a].n.localeCompare(on[b].n)).map(id => `<button type="button" class="mate" data-mate="${esc(id)}"><span class="pav big">${esc(on[id].av || '🙂')}</span><b>${esc(on[id].n)}</b><i class="dot" aria-hidden="true"></i><span class="srt">online, tap to battle</span></button>`).join('')}</div>` : '<p class="tip left">No classmates are online right now.</p>'}`;
+    el.innerHTML = `<h2 class="mh">Classmates online <small>Tap a friend to battle</small></h2>${bad && ids.length ? `<p class="fb bad">${bad} Your friends can't see you until then.</p>` : ''}${ids.length ? `<div class="mates">${ids.sort((a, b) => on[a].n.localeCompare(on[b].n)).map(id => `<button type="button" class="mate" data-mate="${esc(id)}"><span class="pav big">${esc(on[id].av || '🙂')}</span><b>${esc(on[id].n)}</b><i class="dot" aria-hidden="true"></i><span class="srt">online, tap to battle</span></button>`).join('')}</div>` : `<p class="tip left">${bad || wait1 || 'No classmates are online right now. When a friend signs in to your class, their name pops up here.'}</p>`}`;
     el.querySelectorAll('[data-mate]').forEach(b => b.onclick = () => challenge(b.dataset.mate));};
-  const start = async () => {if (started || !ok()) return; started = true; const l = L();
-    try {net = await getNet(); uid = (await net.studentSignIn()).uid;} catch (e) {started = false; return;}
-    await pull(); ping();
+  let again = 0, wait1 = '';
+  const start = async () => {const l0 = L(); if (l0 && l0.kind === 'class' && !l0.code && !l0.preview) {bad = 'This computer needs to sign in to your class again. Tap your name at the top, sign out with the Teacher PIN, then type the class code.'; paint(); return;}
+    if (started || !ok()) return; started = true; const l = L();
+    try {net = await getNet(); uid = (await net.studentSignIn()).uid;} catch (e) {started = false; clearTimeout(again); again = setTimeout(start, 6000 + Math.random() * 6000); wait1 = 'Trying to connect to your class…'; paint(); return;}
+    wait1 = ''; /* no internet yet: try again by itself */
+    if (!isClass()) await pull(); ping(); /* in a class, show up as online first: a slow save must not hide a child */
     window.addEventListener('pagehide', () => {if (timer) {clearTimeout(timer); timer = 0; push();}});
     document.addEventListener('visibilitychange', () => {if (document.visibilityState === 'hidden' && timer) {clearTimeout(timer); timer = 0; push();}});
     if (!isClass()) return;
     try {pub = await net.get('groups/' + l.g + '/pub');} catch (e) {}
-    stops.push(net.here(`kon/${l.g}/${l.pid}`, () => ({c: l.code, u: uid, n: l.name, av: l.av || '🙂', t: net.now()})));
+    /* the server refuses a device that signed in with an old class code: say so instead of quietly showing nobody */
+    const tryOn = async () => {try {await net.set(`kon/${l.g}/${l.pid}`, {c: l.code, u: uid, n: String(l.name).slice(0, 16), av: l.av || '🙂', t: net.now()}); bad = '';} catch (e) {if (/permission/i.test(String((e && e.code) || '') + String((e && e.message) || ''))) bad = 'This computer is not connected to your class anymore. Ask your teacher to help you sign in again with the new class code.'; paint();}};
+    await tryOn(); setTimeout(pull, 50);
+    const back = () => {if (document.visibilityState !== 'hidden') tryOn();}; document.addEventListener('visibilitychange', back); window.addEventListener('online', back); window.addEventListener('pageshow', back); /* a computer that slept or lost the internet comes back right away */
+    stops.push(net.here(`kon/${l.g}/${l.pid}`, () => ({c: l.code, u: uid, n: String(l.name).slice(0, 16), av: (L() || l).av || '🙂', t: net.now()})));
     stops.push(net.listen('kon/' + l.g, v => {on = v || {}; paint();}));
     stops.push(net.listen(`kinv/${l.g}/${l.pid}`, answer));
+    stops.push(net.listen(`groups/${l.g}/pub/lb`, v => {pub = pub || {}; if (v === false) pub.lb = false; else delete pub.lb; drawBoard();}));
+    stops.push(net.listen(`kcoin/${l.g}`, v => {kc = v || {}; drawBoard();}));
     if (!L().preview) stops.push(net.listen(`kwatch/${l.g}/${l.pid}`, v => {watched = !!(v && v.t && net.now() - v.t < 120000); if (watched) mirrorOn(); else mirrorOff();}));
   };
   /* Watch my class -> See their screen: while a teacher is looking, this page sends a picture of itself (html only) every 2 seconds. Nothing is sent otherwise. */
-  let watched = false, mt = 0, lastH = '', pill = null;
+  let watched = false, mt = 0, lastS = 0, lastH = '', pill = null;
   const fp = u => u.length + ':' + u.slice(24, 64) + u.slice(-24);
   const snap = () => {
     const root = document.body.cloneNode(true);
     root.querySelectorAll('script,iframe,video,audio,object,embed,noscript,.kstoast,.mirpill').forEach(e => e.remove());
     const cs = document.body.querySelectorAll('canvas'), cc = root.querySelectorAll('canvas');
-    cs.forEach((c, i) => {try {if (!c.width || !c.height) return; const sc = Math.min(1, 560 / c.width), t = document.createElement('canvas'); t.width = c.width * sc | 0; t.height = c.height * sc | 0;
-      t.getContext('2d').drawImage(c, 0, 0, t.width, t.height); const im = document.createElement('img'); im.setAttribute('data-cv', '1'); im.src = t.toDataURL('image/jpeg', .45);
+    cs.forEach((c, i) => {try {if (!c.width || !c.height) return; const sc = Math.min(1, 860 / c.width), t = document.createElement('canvas'); t.width = c.width * sc | 0; t.height = c.height * sc | 0;
+      t.getContext('2d').drawImage(c, 0, 0, t.width, t.height); const im = document.createElement('img'); im.setAttribute('data-cv', '1'); im.src = t.toDataURL('image/jpeg', .6);
       im.className = cc[i].className; im.setAttribute('style', (cc[i].getAttribute('style') || '') + ';width:' + c.clientWidth + 'px;height:' + c.clientHeight + 'px'); cc[i].replaceWith(im);} catch (e) {}});
     root.querySelectorAll('img').forEach(im => {const u = im.getAttribute('src') || ''; if (u.startsWith('data:') && u.length > 1500 && !im.hasAttribute('data-cv')) im.setAttribute('src', 'fp:' + fp(u));});
     root.querySelectorAll('[style]').forEach(e => {const st = e.getAttribute('style'); if (st.includes('data:')) e.setAttribute('style', st.replace(/url\(["']?data:[^)]{1500,}\)/g, 'none'));});
@@ -8274,15 +8333,19 @@ const KS = (() => {
     return {h: root.innerHTML, y: Math.round(window.scrollY), w: window.innerWidth, ht: window.innerHeight, bc: document.body.className, dk: matchMedia('(prefers-color-scheme: dark)').matches ? 1 : 0};
   };
   const mirrorTick = async () => {mt = 0; if (!watched || !net) return; const l = L(); if (!l) return;
-    try {const v = snap(), key = v.h.length + '|' + v.y + '|' + v.w;
-      if (key !== lastH) {let h = v.h; if (h.length > 380000) {v.h = h.replace(/<img data-cv="1"[^>]*>/g, ''); } if (v.h.length < 395000) {await net.set(`kscreen/${l.g}/${l.pid}`, {c: l.code, t: net.now(), ...v}); lastH = key;}}
+    try {const v = snap(), key = v.y + '|' + v.w + '|' + v.ht + '|' + v.bc + '|' + v.h; /* the whole page is compared: a 5 that turns into a 6 has the same length */
+      if (key !== lastH) {let h = v.h; if (h.length > 380000) {v.h = h.replace(/<img data-cv="1"[^>]*>/g, ''); } if (v.h.length < 395000) {await net.set(`kscreen/${l.g}/${l.pid}`, {c: l.code, t: net.now(), ...v}); lastH = key; lastS = Date.now();}}
+      else if (Date.now() - lastS > 8000) {await net.update(`kscreen/${l.g}/${l.pid}`, {t: net.now()}); lastS = Date.now();} /* nothing changed: just say "still here" */
     } catch (e) {}
-    if (watched) mt = setTimeout(mirrorTick, 2000);};
+    if (watched) mt = setTimeout(mirrorTick, 1000);};
   const mirrorOn = () => {if (!pill) {pill = document.createElement('div'); pill.className = 'mirpill'; pill.setAttribute('role', 'status'); pill.textContent = '👁 Your teacher is watching your screen'; document.body.appendChild(pill);} if (!mt) {lastH = ''; mt = setTimeout(mirrorTick, 300);}};
   const mirrorOff = () => {if (mt) {clearTimeout(mt); mt = 0;} if (pill) {pill.remove(); pill = null;} const l = L(); if (net && l) net.remove(`kscreen/${l.g}/${l.pid}`).catch(() => {});};
-  return {start, paint, invite, isClass, ping, dirty() {if (!started || !ok()) return; ping(); clearTimeout(timer); timer = setTimeout(() => {timer = 0; push();}, 4000);}};
+  /* the student picked a new picture: classmates see it right away */
+  const face = () => {const l = L(); if (!net || !started || !uid || !isClass() || bad) return; net.set(`kon/${l.g}/${l.pid}`, {c: l.code, u: uid, n: String(l.name).slice(0, 16), av: l.av || '🙂', t: net.now()}).catch(() => {});};
+  return {start, face, paint, invite, cancel, joined, rematch, pickFriend, isClass, ping, dirty() {if (!started || !ok()) return; ping(); clearTimeout(timer); timer = setTimeout(() => {timer = 0; push();}, 4000);}};
 })();
 window.__KS = KS;
+document.addEventListener('click', e => {if (e.target.closest && e.target.closest('[data-avpick]')) pickAvatar();});
 /* the child's sign-in page */
 async function signinPage() {
   const box = livePage('Have a code?', 'Sign in with the username and code from your teacher or parent.');
@@ -8305,13 +8368,27 @@ async function signinPage() {
     $('#siback').onclick = signinPage; (box.querySelector('[data-kid]') || $('#siback')).focus();
   };
 }
+/* any student: tap your picture to change it */
+function pickAvatar() {
+  if (PLAYER.act() === '__locked') return openPlayers();
+  const L = LOCK.get(), was = PLAYER.cur().av; let av = was; const m = document.createElement('div'); m.className = 'qmodal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Pick your picture');
+  m.innerHTML = `<div class="qcard plcard"><button class="qx" aria-label="Close">✕</button><p class="pav big avbig" id="avb" aria-hidden="true">${esc(av)}</p><h2>Pick your picture</h2>
+    <div class="avgrid avpick">${AVS.map((x, i) => `<button type="button" data-av="${x}" aria-label="Picture ${i + 1}" aria-pressed="${x === av}">${x}</button>`).join('')}</div><div class="bar"><button type="button" class="primary" id="avok">Save my picture</button></div></div>`;
+  document.body.appendChild(m); const close = () => {m.remove(); document.removeEventListener('keydown', ek);}, ek = e => {if (e.key === 'Escape') close();}; document.addEventListener('keydown', ek);
+  m.onclick = e => {if (e.target === m) close();}; m.querySelector('.qx').onclick = close; const bs = [...m.querySelectorAll('[data-av]')];
+  bs.forEach(b => b.onclick = () => {av = b.dataset.av; bs.forEach(x => x.setAttribute('aria-pressed', x === b)); m.querySelector('#avb').textContent = av;});
+  (bs.find(b => b.dataset.av === av) || bs[0]).focus();
+  m.querySelector('#avok').onclick = () => {close(); if (av === was) return;
+    if (L) {if (L.preview) return; store.set('myav', av); KS.face();} else {const list = PLAYER.list(), me = list.find(x => x.id === PLAYER.act()); if (me) {me.av = av; PLAYER.save(list);}}
+    if (!location.hash.slice(1)) route(); document.querySelectorAll('.profchip .pav').forEach(e => {e.textContent = av;});};
+}
 /* signed-in child: switch to a brother/sister in the same group, or leave with the Teacher PIN */
 function lockedPlayers() {
   const L = LOCK.get(), m = document.createElement('div'); m.className = 'qmodal players'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', 'Signed in');
   const main = async () => {
-    m.innerHTML = `<div class="qcard plcard"><button class="qx" aria-label="Close">✕</button><h2><span class="pav">${esc(L.av)}</span> ${esc(L.name)}</h2><p>${esc(L.gname || '')}</p><div id="lkids"></div>
+    m.innerHTML = `<div class="qcard plcard"><button class="qx" aria-label="Close">✕</button><h2><span class="pav">${esc(L.av)}</span> ${esc(L.name)}</h2><p>${esc(L.gname || '')}</p><div class="bar"><button type="button" class="primary" id="lav">Change my picture</button></div><div id="lkids"></div>
       <div class="bar"><button type="button" id="lleave">Sign out (Teacher PIN)</button></div></div>`;
-    m.querySelector('.qx').onclick = () => m.remove(); m.querySelector('#lleave').onclick = () => leave();
+    m.querySelector('.qx').onclick = () => m.remove(); m.querySelector('#lleave').onclick = () => leave(); m.querySelector('#lav').onclick = () => {m.remove(); pickAvatar();};
     try {const pub = await (await getNet()).get('groups/' + L.g + '/pub'); if (pub && pub.kids && Object.keys(pub.kids).length > 1) {
       m.querySelector('#lkids').innerHTML = `<p class="tip">Switch to someone else? Your teacher types the PIN.</p>` + kidsGrid(pub.kids, L.pid);
       /* switching to a classmate or sibling needs the Teacher PIN, so nobody can play as someone else */
@@ -8659,7 +8736,7 @@ async function groupsPanel(net, me, host, kind) {
         ${kids.length > 1 ? `<p><button type="button" data-editall="${g}">Choose topics for everyone at once</button></p>` : ''}
         <form class="addkids" data-add="${g}"><label class="label" for="ak${g}">Add ${kind === 'class' ? 'students' : 'children'}: type or paste first names, one per line</label>
         <textarea id="ak${g}" rows="${kids.length ? 2 : 4}" placeholder="Avi&#10;Dina&#10;Moshe"></textarea><div class="bar left"><button class="primary">Add</button><span class="tip addmsg" role="status"></span></div></form></details>
-        ${kind === 'class' ? `<details class="gdet"><summary>⚙️ Class settings <small>games, delete class</small></summary><div class="gmode"><label class="label" for="gm${g}">🎮 How students get games in this class</label><select id="gm${g}" data-gmode="${g}"><option value="focus"${(r.pub && r.pub.mode || 'focus') === 'focus' ? ' selected' : ''}>Focus: games are earned by finishing practice rounds at 85%</option><option value="coins"${(r.pub && r.pub.mode) === 'coins' ? ' selected' : ''}>Coins: earn coins for right answers, spend them on games and the shop</option><option value="free"${(r.pub && r.pub.mode) === 'free' ? ' selected' : ''}>Free play: all games are always open</option></select> <span class="tip gmsaved" role="status"></span></div>` : ''}
+        ${kind === 'class' ? `<details class="gdet"><summary>⚙️ Class settings <small>games, delete class</small></summary><div class="gmode"><label class="mchk"><input type="checkbox" data-glb="${g}"${r.pub && r.pub.lb === false ? '' : ' checked'}> 🏆 Show the class leaderboard to students (top 5, right answers this week)</label> <span class="glbs" role="status"></span></div><div class="gmode"><label class="label" for="gm${g}">🎮 How students get games in this class</label><select id="gm${g}" data-gmode="${g}"><option value="focus"${(r.pub && r.pub.mode || 'focus') === 'focus' ? ' selected' : ''}>Focus: games are earned by finishing practice rounds at 85%</option><option value="coins"${(r.pub && r.pub.mode) === 'coins' ? ' selected' : ''}>Coins: earn coins for right answers, spend them on games and the shop</option><option value="free"${(r.pub && r.pub.mode) === 'free' ? ' selected' : ''}>Free play: all games are always open</option></select> <span class="tip gmsaved" role="status"></span></div>` : ''}
         ${kind === 'class' ? `<p><button type="button" class="linkbtn danger" data-gdel="${g}">Delete this class</button></p></details>` : ''}<div class="gedit"></div></div>`;}).join('');
     const G = Object.fromEntries(groups);
     const showNote = () => {const el = $('#gerr'); if (el) {el.innerHTML = note; note = ''; el.scrollIntoView({block: 'nearest'});}};
@@ -8711,27 +8788,43 @@ async function groupsPanel(net, me, host, kind) {
     const watchScreen = async (g, pid) => {
       const k = (((G[g] || {}).pub || {}).kids || {})[pid] || {}, w = document.createElement('div'); w.className = 'swatch'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', 'Watching ' + (k.name || 'student'));
       w.innerHTML = `<header><h2>${esc(k.av || '🙂')} ${esc(k.name || 'Student')}’s screen</h2><span class="swst" id="swst" role="status">Connecting…</span><button type="button" id="swview">👁 Open as them (their sets)</button><button type="button" id="swx">✕ Close</button></header><div class="swbox" id="swbox"><p class="swnone"><span class="spin" aria-hidden="true"></span> Waiting for ${esc(k.name || 'the student')}’s screen. They need to have MindSET open and be signed in to this class.</p></div>`;
-      document.body.appendChild(w); let stop = () => {}, iv = 0, alive = true, last = null, imgs = null;
-      const close = () => {alive = false; clearInterval(iv); try {stop();} catch (e) {} net.remove(`kwatch/${g}/${pid}`).catch(() => {}); net.remove(`kscreen/${g}/${pid}`).catch(() => {}); w.remove(); document.removeEventListener('keydown', ek);}, ek = e => {if (e.key === 'Escape') close();};
+      document.body.appendChild(w); let stop = () => {}, iv = 0, alive = true, last = null, imgs = null, iv2 = 0;
+      const close = () => {alive = false; clearInterval(iv); clearInterval(iv2); window.removeEventListener('resize', fit); try {stop();} catch (e) {} net.remove(`kwatch/${g}/${pid}`).catch(() => {}); net.remove(`kscreen/${g}/${pid}`).catch(() => {}); w.remove(); document.removeEventListener('keydown', ek);}, ek = e => {if (e.key === 'Escape') close();};
       document.addEventListener('keydown', ek); w.querySelector('#swx').onclick = close; w.querySelector('#swview').onclick = () => {close(); viewAs(g, pid);}; w.querySelector('#swx').focus();
       const fp = u => u.length + ':' + u.slice(24, 64) + u.slice(-24);
       const imap = () => {if (imgs) return imgs; imgs = {}; try {const add = u => {if (typeof u === 'string' && u.startsWith('data:')) imgs[fp(u)] = u;}; Object.values(IMG).forEach(add); add(BRAIN); add(SKADINA); try {Object.values(GPIC.IMG || {}).forEach(add);} catch (e) {} document.querySelectorAll('img').forEach(i => {const u = i.getAttribute('src') || ''; if (u.startsWith('data:') && u.length > 1500) imgs[fp(u)] = u;});} catch (e) {} return imgs;};
       const css = () => [...document.querySelectorAll('style')].map(x => x.textContent).join('\n'), links = () => [...document.querySelectorAll('link[rel=stylesheet],link[rel=preconnect]')].map(x => x.outerHTML).join('');
-      const fit = () => {const f = w.querySelector('.swfr'), b = w.querySelector('#swbox'); if (!f || !last) return; const sc = Math.min(1, (b.clientWidth - 8) / last.w, (b.clientHeight - 8) / last.ht); f.style.transform = `scale(${sc})`; f.style.marginRight = (last.w * sc - last.w) + 'px'; f.style.marginBottom = (last.ht * sc - last.ht) + 'px';};
-      const draw = v => {last = v; const m = imap(), body = v.h.replace(/src="fp:([^"]*)"/g, (a, f) => m[f] ? `src="${m[f]}"` : 'src=""');
-        const doc = `<!doctype html><html style="color-scheme:${v.dk ? 'dark' : 'light'}"><head><meta charset="utf-8">${links()}<style>${css()}\nhtml,body{overflow:hidden!important;margin:0}*{animation-play-state:paused!important}</style></head><body class="${esc(v.bc || '')}"><div style="width:${v.w}px;height:${v.ht}px;overflow:hidden;position:relative"><div style="transform:translateY(-${v.y || 0}px)">${body}</div></div></body></html>`;
-        let f = w.querySelector('.swfr'); if (!f) {w.querySelector('#swbox').innerHTML = '<iframe class="swfr" sandbox="" title="Student screen"></iframe>'; f = w.querySelector('.swfr');}
-        f.style.width = v.w + 'px'; f.style.height = v.ht + 'px'; f.srcdoc = doc; fit();};
+      const fit = () => {const f = w.querySelector('.swfr'), b = w.querySelector('#swbox'); if (!f || !last) return; const sc = Math.min(2.2, (b.clientWidth - 8) / last.w, (b.clientHeight - 8) / last.ht); f.style.transform = `scale(${sc})`; f.style.marginRight = (last.w * sc - last.w) + 'px'; f.style.marginBottom = (last.ht * sc - last.ht) + 'px';};
+      /* The student's page is drawn in one frame that stays open, and only what changed is replaced, so it never blinks.
+         The frame has no permission to run scripts, and anything that is not plain page content is taken out first. */
+      const clean = h => {const d = new DOMParser().parseFromString('<body>' + h, 'text/html'); d.querySelectorAll('script,style,meta,link,base,iframe,object,embed,form[action]').forEach(e => {if (e.tagName === 'FORM') e.removeAttribute('action'); else e.remove();});
+        d.querySelectorAll('*').forEach(e => [...e.attributes].forEach(a => {if (/^on/i.test(a.name) || (/^(src|srcset|poster)$/i.test(a.name) && !/^data:image\//i.test(a.value)) || (/^(href|xlink:href)$/i.test(a.name) && !/^#/.test(a.value))) e.removeAttribute(a.name);})); return d.body;};
+      const morph = (a, b) => {
+        for (const x of [...a.attributes]) if (!b.hasAttribute(x.name)) a.removeAttribute(x.name);
+        for (const x of [...b.attributes]) if (a.getAttribute(x.name) !== x.value) a.setAttribute(x.name, x.value);
+        if (a.tagName === 'INPUT') {a.value = b.getAttribute('value') || ''; a.checked = b.hasAttribute('checked');} else if (a.tagName === 'TEXTAREA') a.value = b.textContent;
+        const A = [...a.childNodes], B = [...b.childNodes];
+        B.forEach((n, k) => {const o = A[k]; if (!o) a.appendChild(a.ownerDocument.importNode(n, true)); else if (o.nodeType !== n.nodeType || o.nodeName !== n.nodeName || (n.nodeType === 1 && o.id !== n.id)) a.replaceChild(a.ownerDocument.importNode(n, true), o); else if (n.nodeType === 1) morph(o, n); else if (o.data !== n.data) o.data = n.data;});
+        A.slice(B.length).forEach(o => o.remove());
+        if (a.tagName === 'SELECT') {const k = [...a.options].findIndex(o => o.hasAttribute('selected')); if (k >= 0) a.selectedIndex = k;}};
+      const paintIt = f => {const d = f.contentDocument, v = last; if (!d || !d.body || !v) return;
+        const need = [...new Set(v.h.match(/e3-\d+/g) || [])].filter(c => !(f._e3 || (f._e3 = new Set())).has(c)); if (need.length) {const st = d.createElement('style'); st.textContent = need.map(c => {f._e3.add(c); const u = (window.EMO3D_IMG || [])[+c.slice(3)]; return u ? `.${c}{background-image:url(${u})}` : '';}).join('\n'); d.head.appendChild(st);} const m = imap(), b = clean(v.h.replace(/src="fp:([^"]*)"/g, (a, x) => {const k = x.replace(/&amp;/g, '&'); return m[k] ? `src="${m[k]}"` : '';}));
+        b.className = v.bc || ''; d.documentElement.style.colorScheme = v.dk ? 'dark' : 'light'; morph(d.body, b); f.contentWindow.scrollTo(0, v.y || 0);};
+      const draw = v => {last = v; let f = w.querySelector('.swfr');
+        if (!f) {w.querySelector('#swbox').innerHTML = '<iframe class="swfr" sandbox="allow-same-origin" tabindex="-1" title="Student screen"></iframe>'; f = w.querySelector('.swfr'); f.onload = () => {f.dataset.ready = 1; paintIt(f);};
+          f.srcdoc = `<!doctype html><html><head><meta charset="utf-8">${links()}<style>${css()}\nhtml,body{overflow:hidden!important;scroll-behavior:auto!important}body{pointer-events:none}*,*::before,*::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;animation-fill-mode:both!important;transition:none!important}</style></head><body></body></html>`;}
+        f.style.width = v.w + 'px'; f.style.height = v.ht + 'px'; fit(); if (f.dataset.ready) paintIt(f);};
+      const status = () => {const e = w.querySelector('#swst'); if (!e || !last) return; const ago = Math.max(0, Math.round((net.now() - last.t) / 1000)); e.textContent = ago < 25 ? '🟢 Live' : `⚪ Last seen ${ago < 90 ? ago + ' seconds' : Math.round(ago / 60) + ' minutes'} ago. They may have closed MindSET.`;};
       const beat = () => net.set(`kwatch/${g}/${pid}`, {t: net.now()}).catch(e => {const s = w.querySelector('#swst'); if (s) s.textContent = 'Could not start watching. The Firebase rules may need the update from HANDOFF.md.';});
       try {await beat();} catch (e) {} iv = setInterval(beat, 30000); window.addEventListener('resize', fit);
-      try {stop = net.listen(`kscreen/${g}/${pid}`, v => {if (!alive || !v || !v.h) return; const s = w.querySelector('#swst'); const ago = Math.max(0, Math.round((net.now() - v.t) / 1000)); if (s) s.textContent = ago < 8 ? '🟢 Live' : `Last update ${ago} seconds ago`; draw(v);});} catch (e) {}
+      try {stop = net.listen(`kscreen/${g}/${pid}`, v => {if (!alive || !v || !v.h) return; const same = last && last.h === v.h && last.y === v.y && last.w === v.w && last.ht === v.ht && last.bc === v.bc; if (same) last = v; else draw(v); status();}); iv2 = setInterval(status, 3000);} catch (e) {}
     };
     const openDash = g => {
       const r0 = G[g] || {}, cname = (r0.pub && r0.pub.name) || 'My class', title = id => {const st = SETS.find(x => x.id === id); return st ? st.title : null;};
       const modeLabel = (id, m) => {const st = SETS.find(x => x.id === id), pm = st ? practiceModes(st) : [], gm = GAMES.find(y => y[0] === m); return (pm.find(x => x[0] === m) || [])[1] || (gm && gm[1]) || ({cards: 'Cards', games: 'Games', boss: 'Challenge', duel: 'Battle', play: 'Practice'})[m] || String(m || '').replace(/[-_]/g, ' ');};
       const m = document.createElement('div'); m.className = 'mon'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Watch my class');
       m.innerHTML = `<header class="mtop"><div><span class="msub">${esc(new Date().toLocaleDateString([], {weekday: 'long', month: 'long', day: 'numeric'}))}</span><h1>${esc(cname)}</h1></div>
-        <div class="msum" id="msum" aria-live="polite"></div><div class="mact"><label class="mchk"><input type="checkbox" id="mneed"> Needs a look first</label><button type="button" data-fs>⛶ Full screen</button><button type="button" data-x>✕ Close</button></div></header>
+        <div class="msum" id="msum" aria-live="polite"></div><div class="mact"><label class="mchk"><input type="checkbox" id="mneed"> Needs a look first</label><button type="button" data-lb>🏆 Leaderboard</button><button type="button" data-fs>⛶ Full screen</button><button type="button" data-x>✕ Close</button></div></header>
         <section class="mgrid" id="mgrid"><p class="mnone"><span class="spin" aria-hidden="true"></span> Loading your class…</p></section>
         <p class="mfoot">Updates every 20 seconds. Students only show here when they practice on a device signed in to this class.</p>`;
       document.body.appendChild(m); document.body.classList.add('dashon');
@@ -8745,7 +8838,7 @@ async function groupsPanel(net, me, host, kind) {
         return {r, n, mins, last, lastT, streak: p.last >= td - 1 ? p.streak || 0 : 0, flags, sets: [...new Set(todayLog.map(e => e.s))].slice(0, 3)};};
       const render = () => {
         const ids = Object.keys(kids); let nOn = 0, nToday = 0, nLook = 0;
-        const rows = ids.map(id => {const d = parse(data[id]), here = !!on[id]; if (here) nOn++; if (d.n) nToday++; if (d.flags.length) nLook++; return {id, k: kids[id], d, here};});
+        const rows = ids.map(id => {const d = parse(data[id]), here = !!on[id]; if (here) nOn++; if (d.n) nToday++; if (d.flags.length) nLook++; return {id, k: avOf(data[id], kids[id]), d, here};});
         rows.sort((a, b) => $d('#mneed').checked ? (b.d.flags.length - a.d.flags.length) || (b.here - a.here) : String(a.k.name).localeCompare(String(b.k.name)));
         $d('#msum').innerHTML = `<span class="mchip"><b>🟢 ${nOn}</b> on now</span><span class="mchip"><b>✏️ ${nToday}</b> practiced today</span><span class="mchip${nLook ? ' look' : ''}"><b>🚩 ${nLook}</b> need a look</span>`;
         grid.innerHTML = rows.map(({id, k, d, here}) => {const acc = d.n ? Math.round(100 * d.r / d.n) : null, doing = here && d.last ? `${esc(title(d.last.s))} · ${esc(modeLabel(d.last.s, d.last.m))}` : d.last ? `Last: ${esc(title(d.last.s))}` : 'Hasn’t practiced yet';
@@ -8763,7 +8856,15 @@ async function groupsPanel(net, me, host, kind) {
       document.addEventListener('keydown', key); $d('[data-x]').onclick = close; $d('#mneed').onchange = render;
       $d('[data-fs]').onclick = () => {if (document.fullscreenElement) document.exitFullscreen(); else if (m.requestFullscreen) m.requestFullscreen().catch(() => {});};
       load(); $d('[data-x]').focus();
+      /* the class leaderboard, big enough for the board */
+      $d('[data-lb]').onclick = () => {const w = document.createElement('div'); w.className = 'swatch lbbig'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', 'Class leaderboard');
+        w.innerHTML = `<header><h2>🏆 ${esc(cname)}: top 10 this week</h2><span class="swst" data-lm role="status"></span><button type="button" data-lt></button><button type="button" data-lx>✕ Close</button></header><div class="lbb"><p>Loading…</p></div>`; m.appendChild(w);
+        const off = net.listen('kcoin/' + g, v => {const rows = lbRows(v, kids).slice(0, 10); w.querySelector('.lbb').innerHTML = rows.length ? lbList(rows) + '<p class="lbn">Right answers since Sunday. Updates by itself.</p>' : '<p>No right answers yet this week. The board fills up as students practice.</p>';});
+        const P0 = () => (G[g].pub = G[g].pub || {}), tb = w.querySelector('[data-lt]'), lm = w.querySelector('[data-lm]'), say = () => {const h = P0().lb === false; tb.textContent = h ? '🏆 Put it back for students' : '🗑 Remove from students'; lm.textContent = h ? 'Students do not see a leaderboard.' : 'Students see the top 5.';}; say();
+        tb.onclick = async () => {const v = P0().lb === false; tb.disabled = true; try {await net.set(`groups/${g}/pub/lb`, v); P0().lb = v; say(); const c = document.querySelector(`[data-glb="${g}"]`); if (c) c.checked = v;} catch (e) {lm.textContent = 'Could not save. Check the internet and try again.';} tb.disabled = false;};
+        const bye = () => {off(); w.remove(); document.removeEventListener('keydown', k2, true);}, k2 = e => {if (e.key === 'Escape') {e.stopPropagation(); bye();}}; document.addEventListener('keydown', k2, true); w.querySelector('[data-lx]').onclick = bye; w.querySelector('[data-lx]').focus();};
     };
+    gl.querySelectorAll('[data-glb]').forEach(c => c.onchange = async () => {const g = c.dataset.glb, out = c.closest('.gmode').querySelector('.glbs'); try {await net.set(`groups/${g}/pub/lb`, c.checked); G[g].pub = G[g].pub || {}; G[g].pub.lb = c.checked; out.textContent = c.checked ? '✓ Students see the leaderboard.' : '✓ Removed. Students do not see it.';} catch (e) {c.checked = !c.checked; out.textContent = 'Could not save. Check the internet and try again.';}});
     gl.querySelectorAll('[data-gmode]').forEach(sel => sel.onchange = async () => {const g = sel.dataset.gmode, m = sel.value, out = sel.closest('.gmode').querySelector('.gmsaved'); out.textContent = 'Saving…';
       try {await net.set(`groups/${g}/pub/mode`, m); G[g].pub = G[g].pub || {}; G[g].pub.mode = m; out.textContent = '✓ Saved. Students see it the next time they open the site.';} catch (e) {out.textContent = 'Could not save. Check the internet and try again.';}});
     gl.querySelectorAll('[data-viewas]').forEach(b => b.onclick = () => viewAs(b.dataset.g, b.dataset.viewas));
@@ -8837,7 +8938,7 @@ async function groupsPanel(net, me, host, kind) {
         const red = F.filter(f => f[0] === 'red').length, amb = F.filter(f => f[0] === 'amber').length;
         return {F, H, can, working, hard, misses, red, amb};
       };
-      const rows = kids.map(([pid, k], i) => {
+      const rows = kids.map(([pid, k0], i) => {const k = avOf(recs[i], k0);
         let d = {}; try {d = JSON.parse((recs[i] && recs[i].d) || '{}');} catch (e) {}
         const J = key => {try {return JSON.parse(d[key]);} catch (e) {return null;}};
         const p = J('prog') || {}, st = p.st || {}, recent = J('recent') || [], here = on && on[pid];
@@ -11726,13 +11827,13 @@ function hockey(set, st) {
 /* ===== Baseball: swing at just the right moment ===== */
 function baseball(set, st) {
   sportGame(set, st, {id: 'baseball', name: 'Home run derby', img: 'baseball', ball: 'baseball', unit: 'runs', unitLabel: 'Runs', title: 'Game over!', act: '⚾ Pitch!',
-    how: ['Answer questions to earn pitches.', 'Press <b>Pitch</b>. The ball flies toward you.', 'Press <b>Swing</b> (or Space) when the ball reaches the glowing zone.', 'Perfect timing = home run. A single or double puts you on base, and runners score when they cross home plate.', 'Early or late = foul or strike!'],
-    levels: [['Rookie', 'Slow pitches'], ['Pro', 'Fastballs'], ['Legend', 'Fastballs and changeups']],
+    how: ['Answer questions to earn pitches.', 'Press <b>Pitch</b>. The ball flies toward you.', 'Press <b>Swing</b> (or Space) when the circle turns <b>green</b>.', 'Perfect timing = home run. A single or double puts you on base, and runners score when they cross home plate.', 'Early or late = foul or strike!'],
+    levels: [['Rookie', 'Slow, easy pitches'], ['Pro', 'Medium pitches'], ['Legend', 'Fastballs and changeups']],
     scene: () => `<div class="park"><div class="wall"></div><div class="grass"></div><div class="dirt"></div><div class="mound"></div><div class="plate"></div><div class="hitzone" id="hz"></div>
       <img class="bb" id="bb" src="${IMG.baseball}" alt=""><div class="bat" id="bat"></div>
       <div class="bases" id="bss" role="img" aria-label="Bases empty"><i></i><i></i><i></i><b></b></div></div>`,
     setup: (api, L) => {
-      const bb = api.fs.querySelector('#bb'), bat = api.fs.querySelector('#bat');
+      const bb = api.fs.querySelector('#bb'), bat = api.fs.querySelector('#bat'), hz = api.fs.querySelector('#hz');
       let phase = 0, t0 = 0, dur = 1, raf, on = false, bases = [false, false, false];
       /* real base running: a hit moves every runner up; a run scores only when a runner crosses home */
       const BN = ['first', 'second', 'third'], bss = api.fs.querySelector('#bss');
@@ -11742,27 +11843,28 @@ function baseball(set, st) {
         if (n >= 4) runs++; else nb[n - 1] = true; bases = nb; showBases();
         const on0 = BN.filter((x, i) => bases[i]), on = on0.length > 2 ? ['first, second', 'third'] : on0;
         api.result(runs, n >= 4 ? (runs === 4 ? 'GRAND SLAM! 4 runs' : `HOME RUN! ${runs} ${runs === 1 ? 'run' : 'runs'}`) : `${name}! ${runs ? `${runs} ${runs === 1 ? 'run scores' : 'runs score'}. ` : ''}Runner${on0.length > 1 ? 's' : ''} on ${on.join(' and ')}.`, true);};
-      const fly = t => {if (!on) return; const p = (t - t0) / 1000 / dur; bb.style.setProperty('--p', Math.min(p, 1.3)); if (p > 1.3) {on = false; phase = 2; bat.classList.add('swing'); return api.result(0, 'Strike!', false);} raf = requestAnimationFrame(fly);};
+      const fly = t => {if (!on) return; const p = (t - t0) / 1000 / dur; bb.style.setProperty('--p', Math.min(p, 1.3)); hz.classList.toggle('now', Math.abs(p - 1) * dur * 1000 < [230, 160, 160][L]); if (p > [1.3, 1.3, 1.3][L]) {on = false; phase = 2; hz.classList.remove('now'); bat.classList.add('swing'); return api.result(0, 'Strike!', false);} raf = requestAnimationFrame(fly);};
       stops.push(() => {on = false; cancelAnimationFrame(raf);});
       return {
-        state: () => phase === 0 ? {label: '⚾ Pitch!', tip: 'Press to call for a pitch.'} : {label: '💥 SWING!', tip: 'Swing when the ball reaches the glowing zone!', mid: true},
+        state: () => phase === 0 ? {label: '⚾ Pitch!', tip: 'Press to call for a pitch.'} : {label: '💥 SWING!', tip: 'Swing when the circle turns GREEN!', mid: true},
         press: () => {
           if (phase === 0) {
             if (!api.use()) return; phase = 1;
-            const base = [1.5, 1.05, .85][L], change = L === 2 && Math.random() < .35;
-            dur = (change ? base * 1.45 : base) * (.9 + Math.random() * .2); bb.classList.toggle('curve', L > 0 && Math.random() < .4);
+            const base = [2.5, 1.7, 1.15][L], change = L === 2 && Math.random() < .35;
+            dur = (change ? base * 1.45 : base) * (.9 + Math.random() * .2); bb.classList.toggle('curve', L === 2 && Math.random() < .4);
             bb.classList.add('live'); t0 = performance.now() + 250; on = true; later(() => {raf = requestAnimationFrame(fly);}, 250);
           } else if (phase === 1) {
             on = false; cancelAnimationFrame(raf); phase = 2; bat.classList.add('swing');
             const p = (performance.now() - t0) / 1000 / dur, off = Math.abs(p - 1) * dur * 1000;
-            if (off < 45) {bb.classList.add('hr'); hit(4);}
-            else if (off < 95) {bb.classList.add('hit'); hit(2, 'Double');}
-            else if (off < 150) {bb.classList.add('hit'); hit(1, 'Single');}
-            else if (off < 230) {bb.classList.add('foul'); api.result(0, p < 1 ? 'Foul ball: too early!' : 'Foul ball: too late!', false);}
+            const W = [[130, 230, 340, 480], [85, 160, 240, 340], [70, 140, 215, 300]][L]; /* how close the swing has to be, in thousandths of a second */
+            if (off < W[0]) {bb.classList.add('hr'); hit(4);}
+            else if (off < W[1]) {bb.classList.add('hit'); hit(2, 'Double');}
+            else if (off < W[2]) {bb.classList.add('hit'); hit(1, 'Single');}
+            else if (off < W[3]) {bb.classList.add('foul'); api.result(0, p < 1 ? 'Foul ball: too early!' : 'Foul ball: too late!', false);}
             else api.result(0, p < 1 ? 'Strike! Way too early.' : 'Strike! Too late.', false);
           }
         },
-        reset: () => {phase = 0; bb.className = 'bb'; bb.style.setProperty('--p', 0); bat.classList.remove('swing');}
+        reset: () => {phase = 0; bb.className = 'bb'; hz.classList.remove('now'); bb.style.setProperty('--p', 0); bat.classList.remove('swing');}
       };
     }});
 }
@@ -13392,17 +13494,20 @@ async function duelHost(setId) {
     for (let t = 0; t < 6; t++) {code = String(10000 + Math.floor(Math.random() * 90000)); if (!(await net.get('duels/' + code))) break;}
     await net.set('duels/' + code, {set: set.id, c: net.now(), seed: Math.floor(Math.random() * 1e9), a: {u: u.uid, n: myNick(u.uid), s: 0}});
     $('#stage').innerHTML = `<div class="q center vsbox"><img src="${IMG.swords}" alt="" style="width:90px"><h2>Your challenge code</h2><div class="vscode">${code}</div>
-      <p>Tell your friend: go to MindSET, press <b>Join a friend's challenge</b> and type <b>${code}</b>.</p><p class="tip">Set: ${esc(set.title)}</p>
+      <p>Tell your friend: go to MindSET, press <b>Battle a friend</b> and type <b>${code}</b>.</p><p class="tip">Set: ${esc(set.title)}</p>
       <p class="vswait"><span class="dots"><i></i><i></i><i></i></span> Waiting for your friend to join…</p><div class="bar"><a class="btnlink" href="#${esc(set.id)}--games">Cancel</a></div></div>`;
-    const invN = await KS.invite(code, set);
-    if (invN != null) {const w = $('#stage .vsbox'); if (w) {w.querySelector('h2').textContent = 'Challenge sent!'; w.querySelector('.vscode').remove(); w.querySelector('p').innerHTML = `We asked <b>${esc(invN)}</b> to battle you.`; w.querySelector('.vswait').lastChild.textContent = ` Waiting for ${invN} to say yes…`; const cn = w.querySelector('.bar a'); if (cn) cn.href = '#';}}
+    const iv = await KS.invite(code, set), w = $('#stage .vsbox');
+    if (iv && w && !iv.ok) {w.innerHTML = `<h2>The challenge didn't go through</h2><p>We couldn't reach <b>${esc(iv.n)}</b>. Check the internet and try again. If it keeps happening, ask your teacher to sign you in again with the class code.</p><div class="bar"><button type="button" class="primary" id="vsag">Try again</button><a class="btnlink" href="#${esc(set.id)}">Back to the set</a></div>`; $('#vsag').onclick = () => KS.rematch(set.id); return;}
+    if (iv && w) {w.querySelector('h2').textContent = 'Challenge sent!'; w.querySelector('.vscode').remove(); w.querySelector('p').innerHTML = `A message just popped up on <b>${esc(iv.n)}</b>'s screen.`; w.querySelector('.vswait').lastChild.textContent = ` Waiting for ${iv.n} to say yes…`; const cn = w.querySelector('.bar a'); if (cn) cn.href = '#' + set.id;
+      stops.push(() => KS.cancel()); later(() => {if (!w.isConnected || !w.querySelector('.vswait')) return; KS.cancel(); w.innerHTML = `<h2>No answer from ${esc(iv.n)}</h2><p>They may have walked away from the computer.</p><div class="bar"><button type="button" class="primary" id="vsag">Ask again</button><a class="btnlink" href="#${esc(set.id)}">Back to the set</a></div>`; $('#vsag').onclick = () => KS.rematch(set.id);}, 120000);}
     duelRun(net, u, code, 'a', set);
   } catch (e) {$('#stage').innerHTML = '<div class="q center"><div class="fb bad">Could not make a challenge. Check the internet and try again.</div></div>';}
 }
 function duelJoin(code) {
   duelShell("Join a friend's challenge", `<form class="q center vsbox" id="vj"><img src="${IMG.swords}" alt="" style="width:90px"><h2>Join a challenge</h2><p>Type the 5-digit code your friend shows you.</p>
     <input id="vc" class="ansin" inputmode="numeric" maxlength="5" autocomplete="off" value="${esc(code || '')}" aria-label="Challenge code" style="max-width:240px;text-align:center;font-size:34px;letter-spacing:.2em">
-    <div class="bar"><button class="primary">Join</button></div><div id="vfb"></div><p class="tip">Want to start one? Open any set, press <b>Games</b>, then <b>Challenge a friend</b>.</p></form>`);
+    <div class="bar"><button class="primary">Join</button></div><div id="vfb"></div></form>${code || LOCK.get() ? '' : `<form class="q center vsbox" id="vstart"><h2>Start a challenge</h2><p><label for="vset">Pick a set. You get a code to give your friend.</label></p><select id="vset">${Object.entries(SETS.filter(x => x.cards && x.cards.length >= 4).reduce((o, x) => {const t = folderOf(x).title; (o[t] = o[t] || []).push(x); return o;}, {})).map(([t, xs]) => `<optgroup label="${esc(t)}">${xs.map(x => `<option value="${esc(x.id)}">${esc(x.title)}</option>`).join('')}</optgroup>`).join('')}</select><div class="bar"><button class="primary">Get my code</button></div><p class="tip">Is your friend in your class? <a href="#signin">Sign in with your class code</a> and the challenge pops up on their screen, no code needed.</p></form>`}`);
+  if ($('#vstart')) $('#vstart').onsubmit = e => {e.preventDefault(); location.hash = 'duel-' + $('#vset').value;};
   $('#vc').focus();
   let acc = ''; try {acc = sessionStorage.getItem('fc-acc') || '';} catch (e) {}
   if (code && acc === code) {try {sessionStorage.removeItem('fc-acc');} catch (e) {} setTimeout(() => $('#vj') && $('#vj').requestSubmit(), 0);}
@@ -13428,7 +13533,7 @@ function duelRun(net, u, code, me, set) {
   let started = false, score = 0, d = null, fin = false;
   const off = net.listen('duels/' + code, v => {
     if (!v || !$('#stage')) return; d = v;
-    if (v.go && !started) {started = true; countdown(v);}
+    if (v.go && !started) {started = true; KS.joined(); countdown(v);}
     if (started) {const o = $('#vso'); if (o) o.textContent = (v[them] || {}).s || 0; if (fin) results();}
   });
   stops.push(off);
@@ -13471,7 +13576,8 @@ function duelRun(net, u, code, me, set) {
     st.innerHTML = `<div class="gscreen end vsend ${win ? 't3' : tie ? 't2' : 't1'}"><div class="gs-main"><img class="gs-face" src="${IMG[win ? 'starstruck' : tie ? 'grin' : 'muscle']}" alt="">
       <p class="gs-title">${win ? 'YOU WIN!' : tie ? "IT'S A TIE!" : 'GOOD BATTLE!'}</p><h2 class="cheer">${win ? 'Champion of the challenge!' : tie ? 'Great minds think alike!' : 'Rematch? You can catch up!'}</h2>
       <div class="vsfinal"><div><b>${m}</b><span>${esc(d[me].n)} (you)</span></div><div class="vsv">VS</div><div><b>${o}</b><span>${esc((d[them] || {}).n || '')}</span></div></div>
-      <div class="bar"><a class="btnlink primary" href="#duel-${esc(set.id)}">⚔️ New challenge</a><a class="btnlink" href="#${esc(set.id)}--games">🎮 Back to games</a></div></div></div>`;
+      <div class="bar"><button type="button" class="primary" id="vsre">⚔️ ${KS.isClass() ? 'Battle again' : 'New challenge'}</button><a class="btnlink" href="#${esc(set.id)}--games">🎮 Back to games</a></div></div></div>`;
+    $('#vsre').onclick = () => {if (KS.isClass()) return KS.rematch(set.id); const h = 'duel-' + set.id; if (location.hash.slice(1) === h) route(); else location.hash = h;};
     if (win) later(() => confetti(st.querySelector('.vsend')), 100);
   };
 }
@@ -13487,6 +13593,9 @@ function route() {
   if (LOCK.get() && /^(teach|host|duel|print|family|signin)/.test(h)) {
     let acc = '', inv = ''; try {acc = sessionStorage.getItem('fc-acc') || ''; inv = sessionStorage.getItem('fc-inv') || '';} catch (e) {}
     const okDuel = KS.isClass() && ((acc && h === 'duel-' + acc) || (inv && /^duel-(?!\d{5}$)/.test(h)));
+    /* "Challenge a friend" on a set: a signed-in student picks a classmate, on top of the page they are on */
+    const ds = /^duel-/.test(h) && SETS.find(q => q.id === h.slice(5));
+    if (!okDuel && ds && KS.isClass()) {history.replaceState(null, '', '#' + ds.id); route(); KS.pickFriend(ds.id); return;}
     if (!okDuel) {location.hash = ''; return;}}
   if (h === 'signin') {cur = null; clear(); signinPage(); window.scrollTo(0, 0); return;}
   if (h === 'family' && !PARENTS) {location.replace('#'); return;}
@@ -13669,7 +13778,7 @@ const EMO3 = (() => {
 })();
 
 /* ===== Player profiles: brothers and sisters share a device without sharing coins ===== */
-const AVS = ['🦊', '🐼', '🦁', '🐯', '🐨', '🐸', '🐙', '🦄', '🐧', '🐢', '🦋', '🐬', '🦉', '🐝', '🐳', '🦒'];
+const AVS = ['🦊', '🐼', '🦁', '🐯', '🐨', '🐸', '🐙', '🦄', '🐧', '🐢', '🦋', '🐬', '🦉', '🐝', '🐳', '🦒', '🐶', '🐱', '🐰', '🐻', '🐮', '🐥', '🐘', '🦓', '🦔', '🦜', '🐿️', '🐞', '🚀', '🚂', '🚲', '⚽', '🏀', '⚾', '🎈', '🌟', '🌈', '🍎', '🍉', '🌻'];
 const profChip = () => {const p = PLAYER.cur(); return `<button type="button" class="profchip" id="profchip" aria-label="Switch player"><span class="pav">${p.av}</span><span>${esc(p.name)}</span><small>Switch</small></button>`;};
 function openPlayers(mustPick) {
   document.querySelectorAll('.qmodal.players').forEach(m => m.remove());
