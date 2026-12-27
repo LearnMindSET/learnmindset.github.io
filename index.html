@@ -11372,14 +11372,15 @@ const heroOf = e => HEROES.find(h => h[0] === e) || HEROES[0];
 function kartEngine(host, o) {
   const TH = [
     {sky: ['#4cc3ff', '#c9f1ff'], far: '#8fd3a5', near: '#57b36a', g: ['#7ed957', '#74cf4e'], road: ['#6b7280', '#666d7b'], rum: ['#fff', '#ff6b6b'], fog: '201,241,255', side: ['🌳', '🌳', '🌷', '🌸', '🏡', '🍄', '🐑', '🌳'], sun: '#fff3b0'},
-    {sky: ['#ff8fa3', '#ffe0a3'], far: '#d99ac5', near: '#4fc3d9', g: ['#ffe2a0', '#ffdb8f'], road: ['#7a6f8f', '#756a8a'], rum: ['#fff', '#22b8cf'], fog: '255,224,163', side: ['🌴', '🌴', '🐚', '⛵', '🌴', '🥥', '🏖️', '🌴'], sun: '#fffbe0'},
-    {sky: ['#5b6ee1', '#e3ecff'], far: '#c5d4f5', near: '#e9f1ff', g: ['#ffffff', '#eef4ff'], road: ['#7c8db5', '#7788b0'], rum: ['#ff6b6b', '#fff'], fog: '227,236,255', side: ['⛄', '🏔️', '🏠', '🧊', '⛄', '🏔️', '❄️', '🏕️'], sun: '#ffffff'}][o.theme || 0];
-  const SEG = 200, DRAW = 130, ROAD = 1500, CAM = 1000, DEP = .84, PZ = 1400, GATE = o.gate || 430, FIN = o.gates ? o.gates * GATE + 240 : Infinity, CRUISE = 7600;
+    {sky: ['#ff8fa3', '#ffe0a3'], far: '#d99ac5', near: '#4fc3d9', g: ['#ffe2a0', '#ffdb8f'], road: ['#7a6f8f', '#756a8a'], rum: ['#fff', '#22b8cf'], fog: '255,224,163', side: ['🌴', '🌴', '🐚', '🌺', '🌴', '🥥', '🐚', '🌴'], sun: '#fffbe0'},
+    {sky: ['#5b6ee1', '#e3ecff'], far: '#c5d4f5', near: '#e9f1ff', g: ['#ffffff', '#eef4ff'], road: ['#7c8db5', '#7788b0'], rum: ['#ff6b6b', '#fff'], fog: '227,236,255', side: ['⛄', '🌲', '🏠', '🧊', '⛄', '🌲', '❄️', '🌲'], sun: '#ffffff'}][o.theme || 0];
+  const SEG = 200, DRAW = 130, ROAD = 1500, CAM = 1650, DEP = .84, PZ = 1750, GATE = o.gate || 430, FIN = o.gates ? o.gates * GATE + 240 : Infinity, CRUISE = 7600;
   host.innerHTML = `<div class="gxhud"><span class="gxp" id="kpl"></span><span>${icon('⭐')} <b id="kst">0</b></span><span id="kpw"></span><span class="gxr" id="krt"></span></div><div class="gxbar" aria-hidden="true"><i id="kbar"></i></div>
     <div class="gxpad"><button type="button" data-k="l" aria-label="Steer left">◀</button><button type="button" data-k="up" class="j" aria-label="Jump">Jump</button><button type="button" data-k="r" aria-label="Steer right">▶</button></div>`;
   const me = heroOf(o.hero), fx = GX.bits(), next = GX.questions(o.set), missed = [], objs = new Map();
+  const REACH = {mud: .41, cone: .32, ramp: .48, pad: .43};
   let pos = 0, px = 0, sp = 0, yy = 0, vy = 0, pause = 3.2, asking = false, over = false, stars = 0, right = 0, turbo = 0, magnet = 0, bub = 0, dbl = 0, spin = 0, lean = 0, bend = 0, shake = 0, told = 0;
-  const curve = i => i < 60 ? 0 : 2.4 * Math.sin(i / 97) + 1.7 * Math.sin(i / 41 + 2), hill = i => i < 0 ? 0 : 900 * Math.sin(i / 73) * Math.min(1, i / 100) + 500 * Math.sin(i / 31) * Math.min(1, i / 100);
+  const curve = i => i < 60 ? 0 : 2.4 * Math.sin(i / 97) + 1.7 * Math.sin(i / 41 + 2), hill = i => i < 0 ? 0 : 520 * Math.sin(i / 73) * Math.min(1, i / 100) + 230 * Math.sin(i / 31) * Math.min(1, i / 100);
   const rnd2 = i => {const x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x);};
   const at = i => {if (objs.has(i)) return objs.get(i); let a = []; const m = i % GATE; if (i > 60 && i < FIN) {if (m === 0) a.push({t: 'gate', x: 0}); else if (m > 24 && m < GATE - 26) {const s = Math.floor(m / 26), key = s + Math.floor(i / GATE) * 97, kind = Math.floor(rnd2(key) * 7), lane = Math.floor(rnd2(key + .5) * 3) * .62 - .62, q = m % 26;
       if (kind <= 2 && q < 18 && q % 3 === 0) a.push({t: 'star', x: kind === 1 ? lane * (1 - q / 9) : lane, h: 0}); else if (kind === 3 && q === 6) {a.push({t: 'mud', x: lane}); } else if (kind === 4 && (q === 6)) a.push({t: 'cone', x: lane}, {t: 'cone', x: lane > .3 ? -.1 : lane + .62});
@@ -11390,13 +11391,13 @@ function kartEngine(host, o) {
   const rivals = () => riv || o.rivals().map(r => ({...r, z: pos + PZ + (r.d - meters()) * 100, x: ((r.h % 13) / 6 - 1) * .75}));
   const meters = () => pos / 100;
   const give = i => {const P = o.powers || POW; P[i].go();};
-  const POW = [{o: ['🚀', 'Rocket', 'Zoom for 4 seconds'], go: () => {turbo = 4; SFX.whoosh();}}, {o: ['🧲', 'Star magnet', 'Pulls in stars'], go: () => {magnet = 10;}}, {o: ['🫧', 'Bubble', 'Nothing slows you down'], go: () => {bub = 12;}}, {o: ['✨', 'Double stars', 'Every star counts twice'], go: () => {dbl = 12;}}, {o: ['⭐', 'Star shower', '+15 stars right now'], go: () => {stars += 15;}}];
+  const POW = [{o: ['🚀', 'Rocket', 'Zoom for 4 seconds'], go: () => {turbo = 4; SFX.whoosh();}}, {o: ['🧲', 'Star magnet', 'Stars fly to you for 10 seconds'], go: () => {magnet = 10; /* plenty of stars to pull in, all along the way */ const s0 = Math.floor((pos + PZ) / SEG); for (let i = s0 + 16; i < Math.min(FIN - 4, s0 + 440); i += 5) {const a = at(i); if (i % GATE > 12 && !a.length) a.push({t: 'star', x: Math.floor(rnd2(i) * 3) * .62 - .62, h: 0});}}}, {o: ['🫧', 'Bubble', 'Nothing slows you down'], go: () => {bub = 12;}}, {o: ['✨', 'Double stars', 'Every star counts twice'], go: () => {dbl = 12;}}, {o: ['⭐', 'Star shower', '+15 stars right now'], go: () => {stars += 15;}}];
   const gate = () => {asking = true; K.none(); GX.ask(host, o.set, next, {title: 'Answer to win a power-up!', missed, done: ok => {if (!ok) {asking = false; pause = .01; if (o.onAnswer) o.onAnswer(false); return;} right++; if (o.onAnswer) o.onAnswer(true);
     const three = shuffle(POW.slice(1)).slice(0, 2); three.unshift(POW[0]); if (o.extra) {const x = o.extra(); if (x) three[2] = x;}
     GX.pick(host, 'Pick your power-up!', three.map(p => p.o), i => {const go = () => {asking = false; boost = 5;}; if (three[i].wait) three[i].wait(go); else {three[i].go(); go();}});}});};
   let boost = 0;
   const S = GX.stage(host, (c, W, H, dt, t) => {
-    const M = Math.min(W, H * 1.7) / 2, hz = H * .46;
+    const M = Math.min(W, H * 1.7) / 2, hz = H * .37;
     if (!asking && !over) {
       if (pause > 0) pause -= dt;
       else {
@@ -11408,9 +11409,11 @@ function kartEngine(host, o) {
         const a = Math.floor((pos + PZ) / SEG); pos += sp * dt; bend += curve(a) * sp * dt / 200000; const b = Math.floor((pos + PZ) / SEG);
         for (let i = a + 1; i <= b; i++) for (const q of at(i)) {if (q.hit) continue; const near = Math.abs(q.x - px), sx = W / 2 + lean * 20, sy = H * .72;
           if (q.t === 'gate') {q.hit = 1; gate(); break;} if (q.t === 'fin') {q.hit = 1; over = true; confetti(host, 140); SFX.win(); later(() => o.onEnd({stars, right, place: 1 + riv.filter(r => r.z > pos + PZ).length, missed}), 1900); break;}
-          if (q.t === 'star' && (magnet > 0 || (near < .34 && Math.abs(q.h - yy) < 420))) {q.hit = 1; stars += dbl > 0 ? 2 : 1; SFX.tick(); fx.burst(sx, sy, 7, ['#ffd23f', '#fff']);}
-          else if (near < .3 && yy < 140) {if (q.t === 'ramp') {q.hit = 1; vy = 2100; yy = 1; SFX.whoosh(); fx.say(sx, sy - 60, 'Wheee!');} else if (q.t === 'pad') {q.hit = 1; turbo = Math.max(turbo, 1.4); SFX.whoosh(); fx.say(sx, sy - 60, 'Zoom!', '#ffe066');}
-            else if ((q.t === 'mud' || q.t === 'cone') && spin <= 0) {q.hit = 1; if (bub > 0 || turbo > 0) {fx.burst(sx, sy, 10); SFX.pop();} else {spin = .8; shake = .3; SFX.pop(); fx.say(sx, sy - 60, q.t === 'mud' ? 'Splash!' : 'Bonk!', '#a5d8ff');}}}}
+          if (q.t === 'star') {if (near < .42 && Math.abs(q.h - yy) < 460) {q.hit = 1; stars += dbl > 0 ? 2 : 1; SFX.tick(); fx.burst(sx, sy, 7, ['#ffd23f', '#fff']);}}
+          else if (near < REACH[q.t] && yy < 140) {if (q.t === 'ramp') {q.hit = 1; vy = 2100; yy = 1; SFX.whoosh(); fx.say(sx, sy - 60, 'Wheee!');} else if (q.t === 'pad') {q.hit = 1; turbo = Math.max(turbo, 1.6); SFX.whoosh(); fx.say(sx, sy - 60, 'Zoom!', '#ffe066');}
+            else {q.hit = 1; const wet = q.t === 'mud', cols = wet ? ['#4dabf7', '#a5d8ff', '#fff'] : ['#e8590c', '#fff', '#ff922b']; fx.burst(sx, sy + 30, 30, cols); if (bub > 0 || turbo > 0) {SFX.pop(); fx.say(sx, sy - 60, turbo > 0 ? 'Smash!' : 'Bubble saved you!');} else {if (spin <= 0) sp *= .4; spin = 1; shake = .35; SFX.bad(); fx.say(sx, sy - 60, wet ? 'Splash! Slow…' : 'Bonk! Slow…', '#a5d8ff');}}}}
+        /* the magnet: every star up ahead flies to the car */
+        if (magnet > 0) for (let i = b + 1; i < b + 34; i++) for (const q of at(i)) if (q.t === 'star' && !q.hit) {const f = Math.min(1, dt * (i < b + 14 ? 13 : 5)); q.x += (px - q.x) * f; q.h += (yy - q.h) * f; q.pull = 1;}
         if (riv) riv.forEach((r, i) => {const gap = r.z - pos - PZ; r.z += r.v * (gap > 9000 ? .72 : gap > 4000 ? .9 : gap < -7000 ? 1.12 : 1) * dt; r.w += dt; r.x += Math.sin(r.w * .7 + i) * dt * .16;});
         if (o.onMeters && t - told > 2) {told = t; o.onMeters(meters());}
       }
@@ -11427,17 +11430,17 @@ function kartEngine(host, o) {
     c.fillStyle = TH.g[0]; c.fillRect(0, P[DRAW].y, W, H);
     for (let n = 1; n < DRAW; n++) {const a = P[n - 1], b = P[n]; b.clip = clip; if (b.y >= clip || n < 2) continue; const i = base + n, l = Math.floor(i / 4) % 2, y1 = Math.min(clip, a.y);
       c.fillStyle = TH.g[l]; c.fillRect(0, b.y - .5, W, y1 - b.y + 1); const r1 = a.w * 1.1, r2 = b.w * 1.1;
-      GX.poly(c, TH.rum[l], a.x - r1, a.y + 1.6, a.x + r1, a.y + 1.6, b.x + r2, b.y, b.x - r2, b.y); GX.poly(c, TH.road[l], a.x - a.w, a.y + 1.6, a.x + a.w, a.y + 1.6, b.x + b.w, b.y, b.x - b.w, b.y);
+      GX.poly(c, TH.rum[l], a.x - r1, a.y + 1.6, a.x + r1, a.y + 1.6, b.x + r2, b.y, b.x - r2, b.y); GX.poly(c, TH.road[l], a.x - a.w, a.y + 2.8, a.x + a.w, a.y + 2.8, b.x + b.w, b.y, b.x - b.w, b.y);
       if (l) for (const q of [-.33, .33]) GX.poly(c, 'rgba(255,255,255,.75)', a.x + a.w * q - a.w * .014, a.y + .6, a.x + a.w * q + a.w * .014, a.y + .6, b.x + b.w * q + b.w * .014, b.y, b.x + b.w * q - b.w * .014, b.y);
-      if (n > 70) {c.fillStyle = `rgba(${TH.fog},${(n - 70) / 75})`; c.fillRect(0, b.y, W, y1 - b.y + 1);} clip = b.y;}
+      if (n > 92) {c.fillStyle = `rgba(${TH.fog},${(n - 92) / 60})`; c.fillRect(0, b.y, W, y1 - b.y + 1);} clip = b.y;}
     /* everything standing on the road, far to near */
     const arch = (p, w, hh, col, label) => {const h = p.s * hh * H / 2, t0 = Math.max(3, p.w * .07); c.fillStyle = col; GX.rr(c, p.x - w - t0, p.y - h, t0, h, t0 * .3); c.fill(); GX.rr(c, p.x + w, p.y - h, t0, h, t0 * .3); c.fill(); GX.rr(c, p.x - w - t0, p.y - h - t0 * 3.4, w * 2 + t0 * 2, t0 * 3.6, t0); c.fill(); if (t0 > 3.4) {c.fillStyle = '#fff'; c.font = `700 ${t0 * 2.3}px Fredoka, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(label, p.x, p.y - h - t0 * 1.5); c.textBaseline = 'alphabetic';}};
     for (let n = DRAW - 2; n > 3; n--) {const p = P[n], i = base + n; if (p.y > p.clip + 40) continue; c.globalAlpha = Math.min(1, (DRAW - n) / 24);
-      if (i % 5 === 0) for (const d of [-1, 1]) {const r = rnd2(i * d + 3), e = TH.side[Math.floor(r * TH.side.length)], big = /🌳|🌴|🏡|🏠|🏔|🏕|⛵/u.test(e) ? 1900 : 700; if (p.y <= p.clip + 6) GX.spr(c, e, p.x + d * p.w * (1.5 + rnd2(i + d) * 2.2 + (big > 1000 ? .5 : 0)), p.y + 2, p.s * big * M);}
+      if (i % 5 === 0) for (const d of [-1, 1]) {const r = rnd2(i * d + 3), e = TH.side[Math.floor(r * TH.side.length)], big = /🌲|🌳|🌴|🏡|🏠|🏔|🏕|⛵/u.test(e) ? 1900 : 700; if (p.y <= p.clip + 6) GX.spr(c, e, p.x + d * p.w * (1.5 + rnd2(i + d) * 2.2 + (big > 1000 ? .5 : 0)), p.y + 2, p.s * big * M);}
       if (p.y <= p.clip + 6) {
-        for (const q of at(i)) {const ox = p.x + q.x * p.w, u = p.s * M; if (q.t === 'gate' && !q.hit) {arch(p, p.w * 1.05, 1500, '#7950f2', '? POWER UP ?');} else if (q.t === 'fin') arch(p, p.w * 1.05, 1500, '#e03131', '🏁 FINISH 🏁');
+        for (const q of at(i)) {const ox = p.x + q.x * p.w, u = p.s * M; if (q.t === 'gate' && !q.hit) {arch(p, p.w * 1.05, 2300, '#7950f2', '? POWER UP ?');} else if (q.t === 'fin') arch(p, p.w * 1.05, 2300, '#e03131', '🏁 FINISH 🏁');
           else if (q.hit) continue; else if (q.t === 'star') {const yb = p.y - p.s * (q.h + 190) * H / 2; c.fillStyle = 'rgba(0,0,0,.16)'; c.beginPath(); c.ellipse(ox, p.y, u * 120, u * 30, 0, 0, 7); c.fill(); if (u * 150 > 1.5) GX.star(c, ox, yb + Math.sin(t * 5 + i) * u * 25, u * 150, Math.sin(t * 3 + i) * .3);}
-          else if (q.t === 'mud') {c.fillStyle = '#4dabf7'; c.beginPath(); c.ellipse(ox, p.y, u * 330, u * 80, 0, 0, 7); c.fill(); c.fillStyle = 'rgba(255,255,255,.55)'; c.beginPath(); c.ellipse(ox - u * 90, p.y - u * 15, u * 110, u * 18, 0, 0, 7); c.fill();}
+          else if (q.t === 'mud') {c.fillStyle = '#4dabf7'; c.beginPath(); c.ellipse(ox, p.y, u * 330, u * 125, 0, 0, 7); c.fill(); c.lineWidth = Math.max(1, u * 22); c.strokeStyle = '#e7f5ff'; c.stroke(); c.fillStyle = 'rgba(255,255,255,.55)'; c.beginPath(); c.ellipse(ox - u * 90, p.y - u * 35, u * 110, u * 26, 0, 0, 7); c.fill();}
           else if (q.t === 'cone') {GX.poly(c, '#e8590c', ox - u * 170, p.y, ox + u * 170, p.y, ox + u * 40, p.y - u * 380, ox - u * 40, p.y - u * 380); GX.poly(c, '#fff', ox - u * 118, p.y - u * 130, ox + u * 118, p.y - u * 130, ox + u * 84, p.y - u * 230, ox - u * 84, p.y - u * 230);}
           else if (q.t === 'ramp') {GX.poly(c, '#f783ac', ox - u * 420, p.y, ox + u * 420, p.y, ox + u * 360, p.y - u * 210, ox - u * 360, p.y - u * 210); GX.poly(c, '#fff', ox, p.y - u * 185, ox + u * 130, p.y - u * 45, ox - u * 130, p.y - u * 45);}
           else if (q.t === 'pad') {GX.poly(c, '#22b8cf', ox - u * 330, p.y, ox + u * 330, p.y, ox + u * 290, p.y - u * 90, ox - u * 290, p.y - u * 90); GX.poly(c, '#e3fafc', ox, p.y - u * 82, ox + u * 150, p.y - u * 12, ox - u * 150, p.y - u * 12);}}
@@ -11449,15 +11452,16 @@ function kartEngine(host, o) {
     const u = DEP / PZ, kw = u * 640 * M, ky = hz + u * CAM * H / 2 - u * yy * H / 2 * .9, kx = W / 2 + lean * 14; c.fillStyle = 'rgba(0,0,0,.2)'; c.beginPath(); c.ellipse(kx, hz + u * CAM * H / 2, kw * .5, kw * .1, 0, 0, 7); c.fill();
     if (turbo > 0 && !asking) for (let i = 0; i < 2; i++) fx.puff(kx + (i ? 1 : -1) * kw * .24, ky - kw * .12, ['#ffd43b', '#ff922b', '#ff6b6b'][Math.floor(Math.random() * 3)], kw * .07);
     kartDraw(c, kx, ky + (sp > 800 && !yy ? Math.sin(t * 38) * 1.2 : 0), kw, me[2], me[0], lean * .13 + (spin > 0 ? Math.sin(spin * 22) * .35 : 0), '', turbo > 0, t);
+    if (magnet > 0) for (let i = 0; i < 3; i++) {const f = 1 - (t * .9 + i / 3) % 1; c.strokeStyle = `rgba(255,212,59,${.75 * (1 - f)})`; c.lineWidth = 5; c.beginPath(); c.ellipse(kx, ky - kw * .3, kw * (.6 + f * 1.3), kw * (.35 + f * .6), 0, 0, 7); c.stroke();}
     if (bub > 0) {c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 4; c.fillStyle = 'rgba(165,216,255,.28)'; c.beginPath(); c.arc(kx, ky - kw * .42, kw * .72, 0, 7); c.fill(); c.stroke();}
     if (turbo > 0 || yy > 0) {c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = 3; for (let i = 0; i < 12; i++) {const a = i / 12 * 6.28 + t, r1 = M * (.75 + (i * 31 % 10) / 20); c.beginPath(); c.moveTo(W / 2 + Math.cos(a) * r1, hz + Math.sin(a) * r1 * .7); c.lineTo(W / 2 + Math.cos(a) * r1 * 1.2, hz + Math.sin(a) * r1 * .84); c.stroke();}}
     c.restore(); fx.draw(c, dt);
     if (pause > 0 && !asking && !over) {const n = Math.ceil(pause - .2); c.font = '700 110px Fredoka, sans-serif'; c.textAlign = 'center'; c.lineWidth = 16; c.lineJoin = 'round'; c.strokeStyle = 'rgba(40,30,90,.75)'; c.fillStyle = '#fff'; const s = n > 0 ? String(n) : 'Go!'; c.strokeText(s, W / 2, H * .4); c.fillText(s, W / 2, H * .4);}
     const pl = 1 + rs.filter(r => r.z > pos + PZ).length, q = host.querySelector('#kpl'); if (q) {const s = o.place ? o.place() : `${['1st', '2nd', '3rd', '4th', '5th'][pl - 1] || pl + 'th'} of ${rs.length + 1}`; if (q.textContent !== s) q.textContent = s; const e = host.querySelector('#kst'); if (e.textContent !== String(stars)) e.textContent = stars;
-      const pw = (turbo > 0 ? '🚀' : '') + (magnet > 0 ? '🧲' : '') + (bub > 0 ? '🫧' : '') + (dbl > 0 ? '✨×2' : ''), w = host.querySelector('#kpw'); if (w.dataset.v !== pw) {w.dataset.v = pw; w.textContent = pw;} host.querySelector('#kbar').style.width = (isFinite(FIN) ? Math.min(100, (pos + PZ) / SEG / FIN * 100) : (meters() % 5000) / 50) + '%';}
+      const pw = [[turbo, '🚀 Turbo'], [magnet, '🧲 Magnet'], [bub, '🫧 Bubble'], [dbl, '✨ Stars ×2']].filter(q => q[0] > 0).map(q => `${q[1]} ${Math.ceil(q[0])}`).join('  '), w = host.querySelector('#kpw'); if (w.dataset.v !== pw) {w.dataset.v = pw; w.textContent = pw;} host.querySelector('#kbar').style.width = (isFinite(FIN) ? Math.min(100, (pos + PZ) / SEG / FIN * 100) : (meters() % 5000) / 50) + '%';}
   });
   const K = GX.keysFor(S, host);
-  return {meters, stop: () => {over = true;}, turbo: n => {turbo = Math.max(turbo, n);}, el: host, res: () => ({stars, right, missed}), _t: {warp: n => {pos += n * SEG;}, pos: () => pos, state: () => ({asking, px, yy, stars, turbo, magnet, bub, sp, over})}};
+  return {meters, stop: () => {over = true;}, turbo: n => {turbo = Math.max(turbo, n);}, el: host, res: () => ({stars, right, missed}), _t: {warp: n => {pos += n * SEG;}, seg: () => Math.floor((pos + PZ) / SEG), at, set: v => {px = v.px === undefined ? px : v.px; if (v.magnet) POW[1].go(); if (v.bub) bub = v.bub; if (v.x) at(v.x).push(v.o);}, pos: () => pos, state: () => ({asking, px, yy, stars, turbo, magnet, bub, sp, over})}};
 }
 const kartDraw = (c, x, y, w, col, e, rot, name, hot, t) => {if (w < 3) return; c.save(); c.translate(x, y); c.rotate(rot);
   c.fillStyle = 'rgba(0,0,0,.2)'; c.beginPath(); c.ellipse(0, 0, w * .52, w * .08, 0, 0, 7); c.fill();
